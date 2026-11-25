@@ -1,0 +1,1 @@
+{"command": "node --test scripts/answer-record-shape.test.mjs && npx nx run angular-ai-devtools:test", "commit": "3a813ae802a6a2677743ba95082ac642f18872e4", "recorded_at": "2026-11-25T23:38:23+00:00", "result": "pass", "schema": "gsd-path/verify-ledger/v2"}
