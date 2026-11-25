@@ -1,1 +1,2 @@
 {"command": "node --test scripts/answer-record-shape.test.mjs && npx nx run angular-ai-devtools:test", "commit": "3a813ae802a6a2677743ba95082ac642f18872e4", "recorded_at": "2026-11-25T23:38:23+00:00", "result": "pass", "schema": "gsd-path/verify-ledger/v2"}
+{"command": "node --test scripts/answer-block.test.mjs && npm run check:panel", "commit": "bf17c8ce5f303194f0ce918d9628047c384b3e5a", "recorded_at": "2026-11-25T23:50:28+00:00", "result": "pass", "schema": "gsd-path/verify-ledger/v2"}
