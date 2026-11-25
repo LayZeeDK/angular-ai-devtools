@@ -61,3 +61,15 @@ renders there, with the fixture only where the portal carries no such surface.
 - A suite this milestone adds owes the census its `SUITE_DIFF_REASONS` row in the same task, and every recording it
   writes is named in `scripts/recordings.json` in the same task.
 - The project verify is the last task, after the last landing that changes what a recording counts.
+
+## Open questions
+
+<!-- Recorded at research time, 2026-11-25. This intent was approved at define/done without this section, because
+the four questions below were derived from the approved goal rather than carried in from the roadmap entry, and the
+research gate requires the manifest's assignments to equal this list exactly. The criteria, edges and prohibitions
+above are the ones the approval covered and none of them changed. The SYNTHESIS records the same fact. -->
+
+- [RESEARCH] What do the six surfaces repeat, in exact markup?
+- [RESEARCH] Which Angular construct can carry one answer block without changing the rendered DOM?
+- [RESEARCH] Can a recording of the six surfaces' rendered markup be taken here, and where?
+- [RESEARCH] What in this tree would block editing the six component files at all?
