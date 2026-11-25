@@ -39,6 +39,23 @@ research settled and the direction the plan must take. It is not the milestone's
 - **An answer that is null renders nothing at all.** E1 keeps the shell rendering an absence rather than an empty
   paragraph, because the four existing shapes all render nothing in that state.
 
+## For the planner
+
+- **Order matters and is not negotiable.** The record comes first, the constant second, the six surfaces third, the pins
+  fourth, the recordings and project verify last. A milestone that moves six surfaces before recording them proves
+  nothing about what they rendered before, and the pins cannot be re-based before the surfaces move because there is
+  nothing to re-base them to.
+- **The record is a nine-site record, not a six-surface one.** `n1` contributes two sites; the other five contribute one
+  each. A task that records six rows has lost one and its own assertion will not say so.
+- **Every task that touches a component must declare the suites that pin it**, including the three component specs, the
+  panel-drive suite and the held-out pin file. The census row for the new suites belongs to the task that re-derives the
+  recordings, not to the task that adds a suite, because `scripts/gate-integrity.test.mjs` is itself pinned by five
+  suites and adding it earlier drags them into a task that would otherwise not touch them.
+- **The verify of a task that changes only app sources has to use `npx nx run angular-ai-devtools:test`.** `npm run
+  test:app` is read by `plan-lint` as the project verify and pulls the claims record into that task's contract.
+- **No task may keep a local copy "for now".** N4 is the prohibition that makes the one-definition test meaningful, and
+  the mutant that copies one paragraph back is the only thing that proves it.
+
 ## Recorded honestly, because the boundary is real
 
 - **The intent gained its `## Open questions` section after approval.** It was approved at define/done without one, and
