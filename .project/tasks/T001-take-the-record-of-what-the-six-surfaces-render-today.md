@@ -2,10 +2,10 @@
 id: T001
 title: Take the record of what the six surfaces render today
 wave: 1
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T001
+base: 3454328974039aae822c6b0784d59b08de34eb46
 worktree: null
 task_branch: null
 files:
@@ -114,3 +114,4 @@ node --test scripts/answer-record-shape.test.mjs && npx nx run angular-ai-devtoo
 - scripts/token-baseline.test.mjs
 ---
 
+- Landed paths: `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `scripts/answer-record-shape.test.mjs`, `research/raw/m070-answer-blocks.json`, `scripts/recordings.json`, `scripts/head-record.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
