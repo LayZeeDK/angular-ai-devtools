@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: null
-phase: inspect
+phase: define
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: done
+status: active
 branch: gsd-path/M070
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1449,3 +1449,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-11-25 — inspect — router bound next milestone
 - 2026-11-25 — inspect — pre-approval: {"kinds": ["intent", "plan"]}
 - 2026-11-25 — inspect — inspect finished
+- 2026-11-25 — define — define started
