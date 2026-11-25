@@ -42,6 +42,8 @@ research settled and the direction the plan must take. It is not the milestone's
 
 ## For the planner
 
+- **Wave-1 blockers**: none. Nothing must be settled before T001 starts — the record is the first artefact, its harness
+  is proved inside it, and no later task can begin until it lands.
 - **Order matters and is not negotiable.** The record comes first, the constant second, the six surfaces third, the pins
   fourth, the recordings and project verify last. A milestone that moves six surfaces before recording them proves
   nothing about what they rendered before, and the pins cannot be re-based before the surfaces move because there is
