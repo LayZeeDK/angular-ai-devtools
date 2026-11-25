@@ -56,6 +56,12 @@ research settled and the direction the plan must take. It is not the milestone's
 - **No task may keep a local copy "for now".** N4 is the prohibition that makes the one-definition test meaningful, and
   the mutant that copies one paragraph back is the only thing that proves it.
 
+## User rulings
+
+- none — this phase took no decision that belongs to the owner. The one call that could have been: re-baselining the four
+  held-out pins, which the standing milestone grant covers and which the evidence supports, so it is recorded above as a
+  decision with its cost rather than deferred.
+
 ## Recorded honestly, because the boundary is real
 
 - **The intent gained its `## Open questions` section after approval.** It was approved at define/done without one, and
