@@ -18,9 +18,10 @@ Intent: `.project/intent/INTENT.md`
 
 ## Question assignments
 
-- `` [RESEARCH] What do the six surfaces repeat, in exact markup? `` → `duplication-inventory` — answered with four distinct answer blocks and three distinct answer sources.
-- `` [RESEARCH] Which Angular construct can carry one answer block without changing the rendered DOM? `` → `shell-pattern` — answered: a shared TS constant/template function, which is the only option that changes zero bytes.
-- `` [RESEARCH] Can a recording of the six surfaces' rendered markup be taken here, and where? `` → `recording-harness` — answered: yes, in the app's own vitest project via `test:app`, armed by an `M###_CAPTURE` variable.
+- `` [RESEARCH] What do the six surfaces repeat, in exact markup? `` → `duplication-inventory`
+- `` [RESEARCH] Which Angular construct can carry one answer block without changing the rendered DOM? `` → `shell-pattern`
+- `` [RESEARCH] Can a recording of the six surfaces' rendered markup be taken here, and where? `` → `recording-harness`
+- `` [RESEARCH] What in this tree would block editing the six component files at all? `` → `pitfalls`
 
 ## Settled evidence, quoted
 
