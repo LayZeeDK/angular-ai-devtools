@@ -13,7 +13,7 @@ Intent: `.project/intent/INTENT.md`
 - `recording-harness` — dispatched → `.project/research/evidence-recording-harness.md` — whether a recording of the six surfaces' rendered markup can be taken in this repository, by which runner, and where such a suite belongs. 28,072 bytes.
 - `domain` — skipped → none — the milestone's subject is this repository's own six components; no external domain question exists that a web read would answer better than the tree.
 - `stack` — skipped → none — the stack question is narrow (which Angular construct the tree supports) and the `shell-pattern` dimension answers it from the tree rather than from documentation.
-- `pitfalls` — dispatched → `.project/research/evidence-shell-pattern.md`  — the pitfall this milestone actually has: four of the six component files are SHA-256 pinned by a held-out guard, which the shell-pattern dimension found and the manifest records below.
+- `pitfalls` — dispatched → `.project/research/evidence-pitfalls.md` — the four SHA-256 pins on the explainer sources, what the pin actually guards and what re-baselining it costs, plus the two harness facts nothing in this repository has proved yet.
 - `similar` — skipped → none — prior art (Angular DevTools component inspection) is already recorded in `plans/` from generation 1 and says nothing about a shared answer block.
 
 ## Question assignments
