@@ -62,6 +62,16 @@ research settled and the direction the plan must take. It is not the milestone's
   held-out pins, which the standing milestone grant covers and which the evidence supports, so it is recorded above as a
   decision with its cost rather than deferred.
 
+## Still unknown
+
+- Whether a vitest spec in this project can write a file at all: no spec here does, so T001 proves it with a one-file
+  write before any record is claimed.
+- Whether `fixture.nativeElement.innerHTML` returns the rendered markup for these components: both ingredients exist
+  separately but no spec performs that exact read, so T001 asserts it first.
+- What `n1`'s two sites look like when both answers are non-empty at once. The research measured the markup of each site
+  but never drove both in one fixture; T001 records both, and if only one can be non-empty at a time the record states
+  that rather than inventing a state.
+
 ## Recorded honestly, because the boundary is real
 
 - **The intent gained its `## Open questions` section after approval.** It was approved at define/done without one, and
