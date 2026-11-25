@@ -26,18 +26,19 @@ research settled and the direction the plan must take. It is not the milestone's
 
 ## Decisions
 
-- **The shell is a shared TS constant or template function**, not a component and not a directive. Chosen for the one
-  property SC2 requires — byte-identical rendered output — and for the tree's existing precedent rather than for idiom.
-- **The four held-out pins are re-baselined, deliberately, in their own task.** `tests/held-out/fixture-explainers-unchanged.test.mjs:79-88`
-  pins four of the six component files by SHA-256; every candidate mechanism edits those four, so there is no path that
-  leaves them alone. The suite's own header (`:1-13`) says the pins "prove nobody edited an explainer's source to suit
-  the fixture" and that they "prove nothing about an answer" — so the re-baseline defeats one named failure mode, keeps
-  every behavioural case untouched, and is paid for by the record this milestone takes. It is declared, printed and
-  reviewed rather than slipped in.
-- **The record is taken before the first surface moves**, and it is the milestone's first task, because a milestone that
-  moves six surfaces and then records them proves nothing about what they rendered before.
-- **An answer that is null renders nothing at all.** E1 keeps the shell rendering an absence rather than an empty
-  paragraph, because the four existing shapes all render nothing in that state.
+### The shared answer block is a TS constant, not a component
+
+- **Decision**: One exported function in `apps/angular-ai-devtools/src/app/answer-block.ts` renders the paragraph, taking the value and the site's own `class`, so each of the nine sites keeps the markup it renders today.
+- **Runner-up**: A standalone component used as `<app-answer [text]=…>` — rejected because it adds a host element at nine sites and breaks the `.ai-answer` rules that live in the parents' own `styles:` (`n1:152-160`, `n2:220-229`), and this tree has never used `<ng-content>`, `ngTemplateOutlet` or a `@Directive`.
+- **Evidence**: `evidence-shell-pattern.md` finding "a shared TS constant interpolated at each site is the only option that changes zero rendered bytes"; `error-explainer.component.ts:21` and `:26-28` as the tree's own precedent.
+- **Confidence**: high
+
+### The four held-out pins are re-baselined, with the record paying for it
+
+- **Decision**: T004 moves the four SHA-256 digests in `tests/held-out/fixture-explainers-unchanged.test.mjs:79-88` to their post-move values, prints old and new, edits no behavioural case, and shows the behavioural cases still redden on a removed route.
+- **Runner-up**: Leaving the pins alone and moving only `interop` and `stale-view` — rejected because it is a different milestone: the entry's subject is all six, and a two-surface version proves nothing about the shape the other four share.
+- **Evidence**: `evidence-pitfalls.md` findings on the pin's purpose (`:1-13`) and on every mechanism editing the same four files; `research/raw/m070-answer-blocks.json` is the record that replaces the anti-tamper property for this window.
+- **Confidence**: high
 
 ## For the planner
 
