@@ -2,10 +2,10 @@
 id: T002
 title: One shared answer block, harvested from the four shapes
 wave: 2
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T002
+base: add8554c5e5b519ade8be63b09c0caea96096059
 worktree: null
 task_branch: null
 files:
@@ -80,3 +80,4 @@ node --test scripts/answer-block.test.mjs && npm run check:panel
 ## Log
 
 - pending
+- Landed paths: `apps/angular-ai-devtools/src/app/answer-block.ts`, `scripts/answer-block.test.mjs` — each is read from this tree, ready.
