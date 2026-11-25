@@ -5,7 +5,7 @@ milestone: null
 phase: inspect
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: done
 branch: gsd-path/M070
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1448,3 +1448,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-11-25 — shipped — archive preflight passed; shipment recorded
 - 2026-11-25 — inspect — router bound next milestone
 - 2026-11-25 — inspect — pre-approval: {"kinds": ["intent", "plan"]}
+- 2026-11-25 — inspect — inspect finished
