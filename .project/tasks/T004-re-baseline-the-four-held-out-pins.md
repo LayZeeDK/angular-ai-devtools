@@ -53,15 +53,16 @@ Every path this task may touch, and nothing else:
 
 Byte-identical across the tasks that share it:
 
-```js
-// tests/held-out/fixture-explainers-unchanged.test.mjs — the pin map, values moved only
-const PINS = {
-  'apps/angular-ai-devtools/src/app/n1-update-cause.component.ts': '<new digest>',
-  'apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts': '<new digest>',
-  'apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts': '<new digest>',
-  'apps/angular-ai-devtools/src/app/error-explainer.component.ts': '<new digest>',
-};
+```ts
+// apps/angular-ai-devtools/src/app/answer-block.ts
+export function answerBlock(value: string, className?: string): string;
+
+export const ANSWER_TESTID = 'ai-answer';
 ```
+
+`answerBlock` returns the paragraph markup for a non-empty value and the empty string for an empty one, so a null answer
+renders nothing at all rather than an empty paragraph. Every answer site this milestone touches passes its own `class`
+(or none) and its own value, and keeps the `data-testid` the record names.
 
 ## Verify
 

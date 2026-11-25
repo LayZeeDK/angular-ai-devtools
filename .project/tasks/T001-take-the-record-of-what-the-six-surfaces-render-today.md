@@ -91,21 +91,15 @@ Every path this task may touch, and nothing else:
 Byte-identical across the tasks that share it:
 
 ```ts
-// research/raw/m070-answer-blocks.json — one row per answer site
-{
-  "sites": [
-    {
-      "surface": "n1-update-cause",
-      "site": "recorded-components",
-      "testid": "ai-answer",
-      "class": "ai-answer",
-      "markup": "<p class=\"ai-answer\" data-testid=\"ai-answer\"> … </p>"
-    }
-  ]
-}
+// apps/angular-ai-devtools/src/app/answer-block.ts
+export function answerBlock(value: string, className?: string): string;
+
+export const ANSWER_TESTID = 'ai-answer';
 ```
 
-`class` is the empty string where the paragraph carries none; `markup` is the element as rendered, with its text.
+`answerBlock` returns the paragraph markup for a non-empty value and the empty string for an empty one, so a null answer
+renders nothing at all rather than an empty paragraph. Every answer site this milestone touches passes its own `class`
+(or none) and its own value, and keeps the `data-testid` the record names.
 
 ## Verify
 

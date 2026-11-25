@@ -90,11 +90,16 @@ recordings.
 
 Byte-identical across the tasks that share it:
 
-```bash
-# the order this milestone's recordings must be derived in
-M044_CAPTURE=1 node --test scripts/gate-integrity.test.mjs
-M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs
+```ts
+// apps/angular-ai-devtools/src/app/answer-block.ts
+export function answerBlock(value: string, className?: string): string;
+
+export const ANSWER_TESTID = 'ai-answer';
 ```
+
+`answerBlock` returns the paragraph markup for a non-empty value and the empty string for an empty one, so a null answer
+renders nothing at all rather than an empty paragraph. Every answer site this milestone touches passes its own `class`
+(or none) and its own value, and keeps the `data-testid` the record names.
 
 ## Verify
 
