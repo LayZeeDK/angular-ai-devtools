@@ -44,6 +44,8 @@ research settled and the direction the plan must take. It is not the milestone's
 
 - **Wave-1 blockers**: none. Nothing must be settled before T001 starts — the record is the first artefact, its harness
   is proved inside it, and no later task can begin until it lands.
+- **Walking skeleton**: T001 mounts one surface in the app's own vitest target, drives its `explain()`, reads `fixture.nativeElement.innerHTML`, writes one record file and reads it back — the thinnest path that proves a rendered answer can be observed and stored. T002 then declares `answerBlock` and its two shapes, and T003 replaces one site with it before the other eight, so the smallest end-to-end change is reviewable before the mass move.
+- **Pitfalls → tasks**: the four held-out pins → their own task (T004) with old and new digests printed; a pristine fixture rendering no answer block → T001 drives `explain()` with the prompt service substituted; the census chain → T005, after the last suite edit, in the order shape-then-stability.
 - **Order matters and is not negotiable.** The record comes first, the constant second, the six surfaces third, the pins
   fourth, the recordings and project verify last. A milestone that moves six surfaces before recording them proves
   nothing about what they rendered before, and the pins cannot be re-based before the surfaces move because there is
