@@ -138,3 +138,4 @@ esearch/raw/m059-record-shapes.json.
   of them (the missing claims record, the hardcoded edge count) are plan defects that belong in a task of their own.
   Forging the claims record, or widening a budget, would turn five honest reds into a green that proves less.
 - 2026-11-26: task reset to pending — the project verify is red in five classes; the repair is planned, not retried
+- 2026-11-26: task reset to pending — the repair's commits moved the recordings again; T005 is the final re-derivation
