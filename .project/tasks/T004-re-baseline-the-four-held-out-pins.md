@@ -2,11 +2,11 @@
 id: T004
 title: Re-baseline the four held-out pins
 wave: 4
-status: pending
+status: done
 deps:
 - T003
-agent: null
-base: null
+agent: build_T004
+base: 583d77ea1447963d317dc324bd590046003d0cc6
 worktree: null
 task_branch: null
 files:
@@ -75,3 +75,18 @@ node --test tests/held-out/fixture-explainers-unchanged.test.mjs
 ## Log
 
 - pending
+- 2026-11-26: the four pins moved, and nothing else in the file did. `git diff` shows four literal pairs only: no
+  behavioural case, pinned question, asserted answer or comment about the pin's purpose was edited. Old to new, each new
+  value measured with a real SHA-256 at this head rather than copied from the plan:
+  n1 `790e7306…4a0e4c` → `a1d72dbb…6d34523`; n2 `43d8cd0c…cda1d58` → `6c38e530…729439c63`;
+  n3 `0e87a59b…526d3f68` → `45931e31…afc94ca5`; error-explainer `528dc5e7…c43f1fc` → `ee616093…9b7bc18f`.
+- 2026-11-26: why they moved, stated here because the file itself carries no note and should not: nine answer sites now
+  render through `AnswerBlockComponent` (M070 T003), and `research/raw/m070-answer-blocks.json` proves each site's
+  rendered paragraph is byte-identical to what it rendered before the move, once the compiler's content attribute is
+  excluded on both sides. The pin's subject — that nobody edited an explainer's source **to suit the fixture** — is
+  re-established from this baseline.
+- 2026-11-26: the behavioural half was shown alive rather than assumed. Deleting the `di-doctor` route made the suite
+  redden naming both the route and the explainer (`no route "di-doctor" … so N3 "DI Doctor" can no longer be reached and
+  answers nothing`), and restoring the file byte-for-byte returned it to 10 pass / 0 fail. The temporary edit was never
+  committed.
+- Landed paths: `tests/held-out/fixture-explainers-unchanged.test.mjs` — each is read from this tree, ready.
