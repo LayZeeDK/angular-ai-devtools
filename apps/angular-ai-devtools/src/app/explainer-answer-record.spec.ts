@@ -115,6 +115,15 @@ const CHECK_COMMAND =
 const CAPTURE_COMMAND = `set "${ARM}"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts`;
 
 /**
+ * The commit this record was captured at: T001's landing. It is an input the brief names rather than a
+ * value a reading of the tree settles, and it is deliberately not `HEAD` — the markups recorded here
+ * are the pre-move truth, taken before T003 rendered the nine paragraphs through the shared block, so
+ * a head derived now would name a tree the record does not describe. Every re-capture states it again
+ * from here, so the field says where the record came from rather than where it was last written.
+ */
+const CAPTURED_HEAD = 'bf17c8ce5f303194f0ce918d9628047c384b3e5a';
+
+/**
  * The arm, read off the process the runner gave us. `process` is not in this project's type set
  * either, so it is read as the global it is rather than imported.
  */
@@ -635,6 +644,7 @@ interface AnswerRecord {
     readonly command: string;
     readonly check: string;
     readonly records: string;
+    readonly head: string;
     readonly writes: string;
     readonly armedBy: string;
     readonly note: string;
@@ -827,6 +837,7 @@ async function derive(capturedAt: string): Promise<AnswerRecord> {
       command: CAPTURE_COMMAND,
       check: CHECK_COMMAND,
       records: RECORD_REL,
+      head: CAPTURED_HEAD,
       writes:
         'one: the armed spec re-derives this record from the six surfaces it mounts and re-drives, and writes it only when a value moved, after refusing a candidate that is not a fixed point of its own default read',
       armedBy: ARM,

@@ -78,6 +78,7 @@ const CAPTURE_KEYS = [
   'capturedAt',
   'check',
   'command',
+  'head',
   'note',
   'records',
   'writes',
