@@ -15,7 +15,6 @@ files:
 - scripts/gate-integrity-default-tasks.test.mjs
 - scripts/navigation-blocking.test.mjs
 - scripts/m069-verdict-claims.test.mjs
-- scripts/m070-verdict-claims.test.mjs
 - scripts/m067-verdict-claims.test.mjs
 - scripts/guard-verdict-claims.test.mjs
 - scripts/outlet-verdict-claims.test.mjs
@@ -121,3 +120,5 @@ node --test scripts/gate-integrity.test.mjs scripts/navigation-blocking.test.mjs
 ## Log
 
 - pending
+- Landed paths: `research/raw/m044-gate-shapes.json`, `scripts/gate-integrity.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/m070-verdict-claims.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/overlay-verdict-claims.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/console-panel-record.test.mjs`, `scripts/console-panel-render.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/navigation-capture.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/nx-config-policy.test.mjs`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `scripts/error-boundary-capture.test.mjs`, `scripts/stability-capture.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
+- 2026-11-26: task reset to pending — declared a suite that does not exist; the record is written by the m067 census
