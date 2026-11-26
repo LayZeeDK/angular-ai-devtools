@@ -2,13 +2,13 @@
 id: T003
 title: Move the six surfaces onto it
 wave: 3
-status: in-progress
+status: pending
 deps:
 - T001
 - T002
-agent: build_T003
-base: 9996a3f4f17ae85eb0f7fc3bd6e6d8954a50b226
-worktree: D:\projects\sandbox\angular-ai-devtools
+agent: null
+base: null
+worktree: null
 task_branch: null
 files:
 - apps/angular-ai-devtools/src/app/n1-update-cause.component.ts
@@ -126,3 +126,4 @@ npx nx run angular-ai-devtools:test && node --test scripts/stale-view-panel-driv
 - scripts/m068-verdict-claims.test.mjs
 ---
 
+- 2026-11-26: task reset to pending — T003's contract is unsatisfiable as written: the runtime-string block cannot reproduce compiled markup; the plan repair re-scopes the mechanism and the oracle before it is rebuilt
