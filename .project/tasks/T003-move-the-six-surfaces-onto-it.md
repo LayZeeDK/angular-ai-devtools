@@ -44,6 +44,7 @@ files:
 - scripts/tutor-record-shapes.test.mjs
 - scripts/tutor-signals-shapes.test.mjs
 - scripts/answer-record-shape.test.mjs
+- apps/angular-ai-devtools/src/app/answer-block.component.spec.ts
 ---
 
 # T003 — Move the six surfaces onto it
@@ -141,3 +142,4 @@ npx nx run angular-ai-devtools:test && node --test scripts/stale-view-panel-driv
   enforced by landing instead: T006 landed at 2a238669 before this task landed at 5d15233e. A later plan that
   renumbers the waves can restore the edge.
 - 2026-11-26: task reset to pending — the dependency edge names a later wave, which build_state rejects
+- 2026-11-26: task reset to pending — the shared block's spec pins this task, and the rule names it

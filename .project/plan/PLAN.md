@@ -62,6 +62,12 @@ one definition exists, because C4 measured the runtime-string shape unrenderable
 encapsulation attribute and the styling.
 Review depth: full
 
+## Wave 7 — T007: re-derive the three recordings and read the edge table from the plan
+
+Goal: the project verify green again by re-deriving what legitimately moved and by replacing two hardcoded edge counts
+with the plan's own mapping, without widening any tolerance.
+Review depth: full
+
 ## Intent coverage
 
 | Criterion | Task | Acceptance |
@@ -79,6 +85,11 @@ Review depth: full
 | SC3 | T006 | AC3 |
 | SC2 | T006 | AC1 |
 | SC1 | T006 | AC4 |
+
+| SC2 | T007 | AC1 |
+| SC3 | T007 | AC2 |
+| SC4 | T007 | AC3 |
+| SC1 | T007 | AC5 |
 
 ## Surface contract
 
