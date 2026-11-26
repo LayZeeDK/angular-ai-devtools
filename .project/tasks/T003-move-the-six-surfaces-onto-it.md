@@ -45,6 +45,7 @@ files:
 - scripts/tutor-signals-shapes.test.mjs
 - scripts/answer-record-shape.test.mjs
 - apps/angular-ai-devtools/src/app/answer-block.component.spec.ts
+- research/raw/m044-gate-shapes.json
 ---
 
 # T003 — Move the six surfaces onto it
@@ -143,3 +144,4 @@ npx nx run angular-ai-devtools:test && node --test scripts/stale-view-panel-driv
   renumbers the waves can restore the edge.
 - 2026-11-26: task reset to pending — the dependency edge names a later wave, which build_state rejects
 - 2026-11-26: task reset to pending — the shared block's spec pins this task, and the rule names it
+- 2026-11-26: task reset to pending — its own edits moved the gate shapes record, which the landing must be allowed to carry
