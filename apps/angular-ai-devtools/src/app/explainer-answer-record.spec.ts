@@ -35,6 +35,19 @@
  * and the single space either side of the answer that four sites carry. A difference the exclusion
  * does not account for reddens naming the site and the attribute: it is reported, never absorbed.
  *
+ * THE HEAD THIS RECORD IS HELD AT, AND WHY THE MARKUPS ARE NOT RE-TAKEN. `capture.head` is T001's
+ * landing, and the markups beside it are the pre-move truth taken there. T003 then rendered all nine
+ * paragraphs through one component, so a re-capture at this head would stamp the answer block's
+ * content attribute into every row and record the rendering the move produced — the comparison the
+ * milestone rests on would then prove nothing, because the criterion is that the post-move render
+ * equals what was recorded before the move. The record therefore declares its own head held, in its
+ * own `capture.reading`, and the pipeline holds it rather than comparing it to the landing head
+ * (`lib/capture-check.ts`: a reading matching `held to capture.head rather than HEAD`). The
+ * declaration is emitted by the writer below, never typed into the JSON, and the writer earns it: it
+ * holds each site's recorded markups and writes only when its own default read — which re-drives all
+ * nine sites at this head and sets the compiled content attribute aside on both sides — agrees with
+ * the bytes it keeps.
+ *
  * The one write, armed by its own flag:
  *
  *   set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**\/explainer-answer-record.spec.ts
@@ -122,6 +135,22 @@ const CAPTURE_COMMAND = `set "${ARM}"&& npx nx run angular-ai-devtools:test --in
  * from here, so the field says where the record came from rather than where it was last written.
  */
 const CAPTURED_HEAD = 'bf17c8ce5f303194f0ce918d9628047c384b3e5a';
+
+/**
+ * The record's own statement of how its head is read, written into `capture.reading` by the
+ * derivation below. The pipeline reads exactly this sentence — a `capture.reading` matching
+ * `held to capture.head rather than HEAD` — and holds the record's head instead of comparing it to
+ * the landing head, which is the exemption a record that pins its own tree needs: by its own design
+ * its head is not the head that carries it. It is a derived field rather than a note: `pinIsRecord`
+ * refuses a record whose reading does not say it, and the armed writer refuses to keep a markup the
+ * default read does not agree with, so the sentence is a claim this suite keeps rather than one it
+ * asserts about itself.
+ */
+const HEAD_HELD =
+  "the recorded markups are the pre-move truth taken at capture.head and are held to capture.head rather than HEAD: T003 renders all nine answer paragraphs through answer-block.component.ts, so a re-capture at this head would stamp that one component's compiled content attribute into every row and record the rendering the move produced, and the milestone's criterion — that the post-move render equals what was recorded before the move — would prove nothing. The armed writer therefore keeps every byte of every site's recorded markups from the record already on disk, states capture.head from the commit T001 landed at rather than from the tree it writes in, and writes only when its own default read — all nine sites re-driven at this head with one compiled content attribute set aside on both sides — agrees with the bytes it keeps; nothing but the two markups per site is held.";
+
+/** The sentence the pipeline reads out of `capture.reading`, spelled as it spells it. */
+const HELD_READING = /held to capture\.head rather than HEAD/i;
 
 /**
  * The arm, read off the process the runner gave us. `process` is not in this project's type set
@@ -648,6 +677,7 @@ interface AnswerRecord {
     readonly writes: string;
     readonly armedBy: string;
     readonly note: string;
+    readonly reading: string;
   };
   readonly harness: {
     readonly markupRead: {
@@ -842,6 +872,7 @@ async function derive(capturedAt: string): Promise<AnswerRecord> {
         'one: the armed spec re-derives this record from the six surfaces it mounts and re-drives, and writes it only when a value moved, after refusing a candidate that is not a fixed point of its own default read',
       armedBy: ARM,
       note: 'the instant this record was first written; every re-capture derives through it, so the record moves for no clock — nothing else here is a time, and a markup is read from the DOM the drive rendered',
+      reading: HEAD_HELD,
     },
     harness: {
       markupRead: {
@@ -967,6 +998,11 @@ function pinIsRecord(record: AnswerRecord): true {
   if (record.capture.armedBy !== ARM) {
     fail(
       `defect: capture.armedBy is ${JSON.stringify(record.capture.armedBy)}`,
+    );
+  }
+  if (!HELD_READING.test(String(record.capture.reading))) {
+    fail(
+      `defect: capture.reading is ${JSON.stringify(record.capture.reading)}, and this record's head is held rather than tracked: the reading is the one declaration the pipeline reads, so a record that does not carry it is compared with the head that lands it and refused as stale`,
     );
   }
 
@@ -1337,10 +1373,48 @@ function harness(): void {
 }
 
 /**
+ * The render this head produced, with each site's two markups held to the bytes the record already
+ * on disk carries.
+ *
+ * This is the writer's half of the declaration in `capture.reading`. The record's markups were taken
+ * at `capture.head`, before T003 moved the nine paragraphs onto one component, so they name the tree
+ * the milestone compares against rather than the tree this writer runs in; a capture that replaced
+ * them would record the rendering the move produced and leave the criterion nothing to test. Only the
+ * markups are held: the site names, the classes, the test ids, the drives, the absences, the counts
+ * and the statement are all the live read, so a change anywhere else still moves the record.
+ *
+ * A hold is only sound if the live read agrees with it, which is why `captureRecord` runs this
+ * suite's own live pin over the pair before a byte is written: a markup that differs by anything the
+ * compiled content attribute does not explain reddens there, naming the site and the attribute,
+ * rather than being kept as a stale row nobody compared.
+ */
+function heldMarkups(live: AnswerRecord, held: AnswerRecord): AnswerRecord {
+  const copy = clone(live);
+  for (const site of copy.sites) {
+    const before = held.sites.find((entry) => entry.site === site.site);
+    if (before === undefined) {
+      fail(
+        `the armed writer refused to write: ${RECORD_REL} carries no row for ${site.site}, so there is no markup held at its capture.head to keep and the hold this record declares cannot be earned`,
+      );
+    }
+    (site.answer as { markup: string }).markup = before.answer.markup;
+    (site.affordance as { markup: string }).markup = before.affordance.markup;
+  }
+  return copy;
+}
+
+/**
  * The armed capture: derive, compare, write only when a value moved, so two armed runs leave the
  * file byte-identical and a default run never writes at all. The candidate must be a fixed point of
  * this suite's own default read — a writer that derived a different shape from its reader would
  * write bytes its own default run calls wrong, silently.
+ *
+ * The markups are held (see `heldMarkups`) and the hold is proven rather than assumed: the record
+ * this writer would leave on disk is put through `pinLive` against the render this head produced
+ * before it is written, so the only difference it may carry is the compiled content attribute the
+ * default read is allowed to set aside. Everything else — the head, the instant, the sites, the
+ * counts — is either a constant of this suite or the live read, so the record cannot be moved by a
+ * hand.
  */
 async function captureRecord(): Promise<{
   readonly wrote: boolean;
@@ -1351,8 +1425,12 @@ async function captureRecord(): Promise<{
   harness();
   const present = fs.existsSync(RECORD_PATH);
   const before = present ? fs.readFileSync(RECORD_PATH, 'utf8') : '';
-  const record = await derive(recordedInstant(fs));
-  pinIsRecord(record);
+  const live = await derive(recordedInstant(fs));
+  pinIsRecord(live);
+  const record = present
+    ? heldMarkups(live, JSON.parse(before) as AnswerRecord)
+    : live;
+  if (present) pinLive(record, live);
   const candidate = canonical(record);
   let moved = 'the record had not been written';
   if (present && before === candidate) {
@@ -1362,7 +1440,8 @@ async function captureRecord(): Promise<{
   }
   if (moved === '') return { wrote: false, moved, text: before };
   const fixedPoint = await derive(record.capture.capturedAt);
-  if (canonical(fixedPoint) !== candidate) {
+  const settled = present ? heldMarkups(fixedPoint, record) : fixedPoint;
+  if (canonical(settled) !== candidate) {
     fail(
       "armed capture refused: the bytes it would write fail this suite's default read, so the capture does not derive through the pin its reader holds. Nothing was written.",
     );

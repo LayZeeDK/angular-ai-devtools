@@ -80,9 +80,17 @@ const CAPTURE_KEYS = [
   'command',
   'head',
   'note',
+  'reading',
   'records',
   'writes',
 ].sort();
+// `reading` is the one prose the pipeline reads to decide how a head is held: a `capture.reading`
+// matching `/held to capture\.head rather than HEAD/i` is exempt from the landing's head comparison
+// (`lib/capture-check.ts`), which is what lets this record keep the pre-move markups it took at
+// `capture.head` instead of being re-captured after T003 moved the nine paragraphs onto one
+// component. The key is required here for the same reason every other one is: the record's shape is
+// a derivation, so a field its writer emits and this reader does not know is refused rather than
+// tolerated.
 const HARNESS_KEYS = ['fileWritten', 'markupRead', 'order'].sort();
 const MARKUP_READ_KEYS = [
   'contained',
@@ -255,6 +263,14 @@ function pinShape(candidate) {
       `defect: capture.armedBy is ${JSON.stringify(candidate.capture.armedBy)}, and the only arm that writes this record is ${ARM}`,
     );
   }
+  // The declaration the landing reads: a record whose head is held states it in its own reading, so
+  // the record that keeps pre-move markups is the one that says so rather than the one that is
+  // simply older than the head it lands under.
+  assert.match(
+    String(candidate.capture.reading),
+    /held to capture\.head rather than HEAD/i,
+    `defect: capture.reading is ${JSON.stringify(candidate.capture.reading)}, and this record's head is held to capture.head rather than tracked - a record without that sentence is compared with the head that carries it and refused as stale`,
+  );
   if (
     !candidate.capture.command.includes(ARM) ||
     !candidate.capture.command.includes(WRITER_REL.split('/').pop())

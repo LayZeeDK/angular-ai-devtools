@@ -2,12 +2,12 @@
 id: T003
 title: Move the six surfaces onto it
 wave: 3
-status: pending
+status: done
 deps:
 - T001
 - T002
-agent: null
-base: null
+agent: build_T003
+base: a7f1bbba00e35a4bb749a6c1b6d8c1dcb33992e4
 worktree: null
 task_branch: null
 files:

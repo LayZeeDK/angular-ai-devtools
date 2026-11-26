@@ -11,7 +11,8 @@
     "head": "bf17c8ce5f303194f0ce918d9628047c384b3e5a",
     "writes": "one: the armed spec re-derives this record from the six surfaces it mounts and re-drives, and writes it only when a value moved, after refusing a candidate that is not a fixed point of its own default read",
     "armedBy": "M070_CAPTURE=1",
-    "note": "the instant this record was first written; every re-capture derives through it, so the record moves for no clock — nothing else here is a time, and a markup is read from the DOM the drive rendered"
+    "note": "the instant this record was first written; every re-capture derives through it, so the record moves for no clock — nothing else here is a time, and a markup is read from the DOM the drive rendered",
+    "reading": "the recorded markups are the pre-move truth taken at capture.head and are held to capture.head rather than HEAD: T003 renders all nine answer paragraphs through answer-block.component.ts, so a re-capture at this head would stamp that one component's compiled content attribute into every row and record the rendering the move produced, and the milestone's criterion — that the post-move render equals what was recorded before the move — would prove nothing. The armed writer therefore keeps every byte of every site's recorded markups from the record already on disk, states capture.head from the commit T001 landed at rather than from the tree it writes in, and writes only when its own default read — all nine sites re-driven at this head with one compiled content attribute set aside on both sides — agrees with the bytes it keeps; nothing but the two markups per site is held."
   },
   "harness": {
     "markupRead": {
