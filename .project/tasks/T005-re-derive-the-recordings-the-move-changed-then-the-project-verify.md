@@ -2,12 +2,12 @@
 id: T005
 title: Re-derive the recordings the move changed, then the project verify
 wave: 5
-status: in-progress
+status: pending
 deps:
 - T004
-agent: build_T005
-base: 8c761d1e607b6cedb4a51cbc1fa5b802c1097e21
-worktree: D:\projects\sandbox\angular-ai-devtools
+agent: null
+base: null
+worktree: null
 task_branch: null
 files:
 - scripts/gate-integrity.test.mjs
@@ -137,3 +137,4 @@ esearch/raw/m059-record-shapes.json.
 - 2026-11-26: none of the five was fixed here, deliberately. Every one needs a path outside this task's iles:, and two
   of them (the missing claims record, the hardcoded edge count) are plan defects that belong in a task of their own.
   Forging the claims record, or widening a budget, would turn five honest reds into a green that proves less.
+- 2026-11-26: task reset to pending — the project verify is red in five classes; the repair is planned, not retried
