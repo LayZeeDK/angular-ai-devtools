@@ -2,13 +2,13 @@
 id: T003
 title: Move the six surfaces onto it
 wave: 3
-status: pending
+status: in-progress
 deps:
 - T001
 - T002
-agent: null
-base: null
-worktree: null
+agent: build_T003
+base: 9996a3f4f17ae85eb0f7fc3bd6e6d8954a50b226
+worktree: D:\projects\sandbox\angular-ai-devtools
 task_branch: null
 files:
 - apps/angular-ai-devtools/src/app/n1-update-cause.component.ts
