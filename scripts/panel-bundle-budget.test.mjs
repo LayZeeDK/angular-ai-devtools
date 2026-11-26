@@ -103,13 +103,20 @@ export const PRE_MILESTONE_INITIAL_KB = 535.44;
 
 /** What this milestone buys with the bytes above the pre-milestone measurement, and who buys them. A
  * ceiling whose reason does not name its milestone and its cost is the quiet widening N5 prohibits,
- * so the two are read together and the pair is pinned by its own assertion. */
+ * so the two are read together and the pair is pinned by its own assertion. The move is cumulative: it
+ * carries what every milestone since the measurement declared, and each milestone's share is stated, so
+ * the next reader can still see an unexplained jump against the bytes this one bought. */
 export const MILESTONE_BUDGET_MOVE = {
-  milestone: 'M069',
-  costKb: 2.81,
+  milestone: 'M070',
+  costKb: 3.66,
   reason:
-    'the token layer: 57 custom properties declared and 63 declarations reading them, which grew the ' +
-    'eager styles.css from 1,955 B to 5,535 B, 3,580 B emitted',
+    'M070’s compiled answer block: the standalone AnswerBlockComponent and its paragraph are compiled ' +
+    'into the eager main chunk instead of being a runtime string, which measured 850 B — the total ' +
+    'moved from 538.25 kB to 539.10 kB — and that growth is intended, because the compiled form is what ' +
+    'keeps the data-testid, the class and the encapsulation attribute the pre-move record pins; the ' +
+    '2.81 kB already declared for M069’s token layer is unchanged, so this ceiling is 535.44 kB plus ' +
+    'both moves: the measurement is 539,098 B of the 539,100 B the ceiling allows, so two added bytes ' +
+    'already redden it',
 };
 
 /** The initial total this milestone holds itself to: the measurement plus the declared cost. A later
@@ -640,24 +647,22 @@ test('a present build older than the newest source file it must carry is refused
     `the panel build reads at least one source file under ${PANEL_SOURCE_PATHS.length} declared path(s), so there is always an age to compare against`,
   );
 
-  // The build's own `index.html` when one has been built, so the reading is taken over the artefact
-  // the budget measures a few lines above; a minimal index in a temp directory otherwise, because
-  // this direction must hold in a fresh checkout too, where the measurement itself is skipped.
+  // The reading is taken over a copy of the build's own `index.html` in a temp directory, never over the
+  // artefact itself. `scripts/image-budget.test.mjs` imports this module, so one `node --test` invocation
+  // runs these tests in two processes, and one process doctoring the shared artefact's mtime made the
+  // other measure it as stale - or leave the doctored timestamp behind for the next run. The copy carries
+  // the artefact's own bytes, so what is refused is this build's index, and the artefact's own mtime is
+  // only ever read.
   const builtIndex = join(PANEL_OUTPUT_DIR, 'index.html');
   const hasBuild = existsSync(builtIndex);
-  const temp = hasBuild
-    ? null
-    : mkdtempSync(join(tmpdir(), 'panel-bundle-freshness-'));
-  const outputDir = hasBuild ? PANEL_OUTPUT_DIR : temp;
-  const indexPath = join(outputDir, 'index.html');
-  if (!hasBuild) {
-    writeFileSync(
-      indexPath,
-      '<script src="main.js" type="module"></script>\n',
-      'utf8',
-    );
-  }
-  const saved = statSync(indexPath);
+  const temp = mkdtempSync(join(tmpdir(), 'panel-bundle-freshness-'));
+  const indexPath = join(temp, 'index.html');
+  writeFileSync(
+    indexPath,
+    hasBuild
+      ? readFileSync(builtIndex)
+      : '<script src="main.js" type="module"></script>\n',
+  );
   // Old enough to be unambiguous on any filesystem's timestamp granularity, and older than the
   // newest source by that much: the staleness the gate could not see for three milestones.
   const stale = new Date(newest.mtimeMs - 60 * 60 * 1000);
@@ -665,7 +670,7 @@ test('a present build older than the newest source file it must carry is refused
   try {
     utimesSync(indexPath, stale, stale);
     assert.throws(
-      () => assertBuildIsCurrent(outputDir),
+      () => assertBuildIsCurrent(temp),
       (err) =>
         err instanceof assert.AssertionError &&
         String(err.message).includes('stale build') &&
@@ -675,20 +680,25 @@ test('a present build older than the newest source file it must carry is refused
       'a present build older than the newest source it must carry must be refused, naming the staleness and the rebuild command',
     );
 
-    // The control: the same output, carrying a current mtime, is not refused. The rule bites on the
+    // The control: the same bytes, carrying a current mtime, are not refused. The rule bites on the
     // output's age and not on the presence of one.
     utimesSync(indexPath, fresh, fresh);
     assert.doesNotThrow(
-      () => assertBuildIsCurrent(outputDir),
+      () => assertBuildIsCurrent(temp),
       'a current build must not be refused: the freshness rule must not redden what the Verify just built',
     );
+    // And the artefact itself, where it sits and never doctored, is current after a build of this tree.
+    if (hasBuild) {
+      assert.doesNotThrow(
+        () => assertBuildIsCurrent(PANEL_OUTPUT_DIR),
+        `${PANEL_OUTPUT_RELATIVE}/index.html must not be refused by the freshness rule when it was built after the sources this head carries`,
+      );
+    }
     console.log(
-      `panel-bundle-budget: freshness reddens an index.html older than ` +
+      `panel-bundle-budget: freshness reddens a copy of the build's index.html made older than ` +
         `${relative(REPO_ROOT, newest.file).split(sep).join('/')} and passes a current one`,
     );
   } finally {
-    // The real artefact keeps its bytes and gets its own timestamps back; the temp tree is removed.
-    if (hasBuild) utimesSync(indexPath, saved.atime, saved.mtime);
-    else rmSync(temp, { recursive: true, force: true });
+    rmSync(temp, { recursive: true, force: true });
   }
 });

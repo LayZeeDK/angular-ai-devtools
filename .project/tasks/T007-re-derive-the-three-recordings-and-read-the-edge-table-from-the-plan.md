@@ -2,11 +2,11 @@
 id: T007
 title: Re-derive the three recordings and read the edge table from the plan
 wave: 7
-status: pending
+status: done
 deps:
 - T005
-agent: null
-base: null
+agent: build_T007
+base: 2d1d654d3841654c339ea1b08ea456fcc30e4189
 worktree: null
 task_branch: null
 files:
@@ -135,3 +135,4 @@ node --test scripts/m067-verdict-claims.test.mjs scripts/guard-verdict-claims.te
 ## Log
 
 - pending
+- Landed paths: `research/raw/m070-verdict-claims.json`, `research/raw/m059-record-shapes.json`, `scripts/guard-verdict-claims.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/panel-bundle-budget.test.mjs`, `scripts/image-budget.test.mjs`, `scripts/verdict-claims-intent.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/console-panel-record.test.mjs`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `scripts/console-panel-render.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/navigation-capture.test.mjs`, `scripts/nx-config-policy.test.mjs`, `scripts/overlay-verdict-claims.test.mjs`, `scripts/error-boundary-capture.test.mjs`, `scripts/panel-styles.test.mjs`, `scripts/performance-capture.test.mjs`, `scripts/stability-capture.test.mjs`, `scripts/teardown-leak.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `scripts/teardown-leak-shapes.test.mjs` — each is read from this tree, ready.

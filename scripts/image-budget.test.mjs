@@ -90,6 +90,13 @@ test('unknown when digest lacks the code even with a finding', () => {
 
 // ---------------------------------------------------------------------------
 // Bundle budget — image-budget surface/route added; initial total must not grow
+//
+// The ceiling this assertion reads is `panel-bundle-budget.test.mjs`'s, so the baseline moves with that
+// suite's: 538.25 kB -> 539.10 kB, because M070 added a compiled component rather than a runtime string
+// (`AnswerBlockComponent`, 850 B, 0.85 kB). This surface renders through that same compiled paragraph —
+// its answer text is an `AnswerBlockComponent` paragraph like every explainer's — so the growth is shared
+// with every answer site and intended, and no tolerance is widened here: the assertion below still fails
+// on `MILESTONE_INITIAL_KB + 0.001`, so an inflated measurement reddens.
 // ---------------------------------------------------------------------------
 test('image-budget: the initial total stays inside the declared ceiling', () => {
   const measurement = measureInitialTotal(PANEL_OUTPUT_DIR);
