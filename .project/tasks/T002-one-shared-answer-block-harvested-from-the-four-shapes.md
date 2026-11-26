@@ -11,6 +11,7 @@ task_branch: null
 files:
 - apps/angular-ai-devtools/src/app/answer-block.component.ts
 - apps/angular-ai-devtools/src/app/answer-block.component.spec.ts
+- apps/angular-ai-devtools/src/app/answer-block.ts
 - scripts/answer-block.test.mjs
 ---
 
@@ -101,3 +102,9 @@ node --test scripts/answer-block.test.mjs && npx nx run angular-ai-devtools:test
 ## Log
 
 - pending
+- 2026-11-26: reset to pending by the plan repair. This task landed at `9996a3f4` with the runtime-string
+  `answerBlock(value, className)`, and C4 measured that shape unrenderable without `[innerHTML]` — the sanitizer strips
+  `data-testid`, the compiled content attribute is lost so `.ai-answer[_ngcontent-…]` stops matching, and the bypass
+  needs the platform-browser package. The contract is now a compiled `AnswerBlockComponent`, so this task is rebuilt
+  rather than restored: `answer-block.ts` joins its files because the superseded module must be removed, not left
+  behind as a second definition.
