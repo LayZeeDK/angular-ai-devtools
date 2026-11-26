@@ -2,12 +2,12 @@
 id: T005
 title: Re-derive the recordings the move changed, then the project verify
 wave: 5
-status: pending
+status: in-progress
 deps:
 - T004
-agent: null
-base: null
-worktree: null
+agent: build_T005
+base: 8c761d1e607b6cedb4a51cbc1fa5b802c1097e21
+worktree: D:\projects\sandbox\angular-ai-devtools
 task_branch: null
 files:
 - scripts/gate-integrity.test.mjs
@@ -116,4 +116,24 @@ node --test scripts/gate-stability-record.test.mjs && node scripts/ensure-sideca
 - scripts/m069-verdict-claims.test.mjs
 - scripts/navigation-blocking.test.mjs
 ---
-
+- 2026-11-26: the project verify is RED and this task did not land. Measured: 2433 tests, 2388 pass, 45 fail. The five
+  classes, each with the file that owns it, so the next attempt starts from evidence rather than from a rerun:
+  (1) 35 of 45 name a missing record: 
+esearch/raw/m070-verdict-claims.json does not exist, and every armed writer of
+  that shape belongs to another milestone's census (m067-verdict-claims, 
+avigation-blocking,
+  outlet-verdict-claims, overlay-verdict-claims, guard-verdict-claims). The record is declared in this task's
+  iles: with no writer, which is a plan defect, not a product one.
+  (2) 2 failures hardcode M063's eight-edge intent against M070's four-edge intent
+  (guard-verdict-claims.test.mjs:1174, outlet-verdict-claims.test.mjs:1158). The project rule already says the
+  edge-to-test mapping lives in the plan's ## Held-out checks table; these two suites read a literal instead.
+  (3) 3 failures are size budgets: the panel bundle grew 538.25 kB to 539.10 kB, by the component this milestone added.
+  A baseline is a record of the last measured state, so it is re-derivable; it is not a tolerance, so it may not be
+  widened without saying what grew and why.
+  (4) 4 failures are 	eardown-leak-shapes.test.mjs denominators moved by the two new scripts/*.mjs and the new
+  record; the red names its own cure, M059_CAPTURE=1 re-derivation of 
+esearch/raw/m059-record-shapes.json.
+  (5) 1 side effect: the mandatory uild-extension step rewrote the tracked xtension/panel/index.html.
+- 2026-11-26: none of the five was fixed here, deliberately. Every one needs a path outside this task's iles:, and two
+  of them (the missing claims record, the hardcoded edge count) are plan defects that belong in a task of their own.
+  Forging the claims record, or widening a budget, would turn five honest reds into a green that proves less.
