@@ -68,6 +68,12 @@ Goal: the project verify green again by re-deriving what legitimately moved and 
 with the plan's own mapping, without widening any tolerance.
 Review depth: full
 
+## Wave 8 — T008: cure the three residual reds without weakening a single pin
+
+Goal: re-derive the gate-shapes record, drive the dropped-row mutant off the intent's own last edge, and let the M069
+census stand down instead of throwing at import, so the project verify reaches green without a pin being relaxed.
+Review depth: full
+
 ## Intent coverage
 
 | Criterion | Task | Acceptance |
@@ -90,6 +96,10 @@ Review depth: full
 | SC3 | T007 | AC2 |
 | SC4 | T007 | AC3 |
 | SC1 | T007 | AC5 |
+
+| SC1 | T008 | AC1 |
+| SC2 | T008 | AC2 |
+| SC4 | T008 | AC4 |
 
 ## Surface contract
 

@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-explainer-shell
-phase: build
+phase: plan
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: blocked
+status: active
 branch: gsd-path/M070
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1469,3 +1469,5 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-11-26 — plan — plan approved
 - 2026-11-26 — build — build started
 - 2026-11-26 — build — build blocked
+- 2026-11-26 — plan — build plan repair requested
+- 2026-11-26 — plan — build recovery: {"base": "493ef4179b4aa433ebbc782e1fca6677ca25979b", "branch": "gsd-path/M070", "kind": "plan", "source": "build"}
