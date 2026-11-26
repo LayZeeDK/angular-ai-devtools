@@ -46,7 +46,10 @@
         "SC2 T007 AC1",
         "SC3 T007 AC2",
         "SC4 T007 AC3",
-        "SC1 T007 AC5"
+        "SC1 T007 AC5",
+        "SC1 T008 AC1",
+        "SC2 T008 AC2",
+        "SC4 T008 AC4"
       ],
       "resolved": [
         "SC1 apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",

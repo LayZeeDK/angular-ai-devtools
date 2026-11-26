@@ -3649,7 +3649,7 @@
         "file": "scripts/tutor-answer.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 2110,
+        "addedLines": 2115,
         "removedLines": 0,
         "addedAssertionLines": 136,
         "removedAssertionLines": 0,
@@ -3714,7 +3714,7 @@
         "file": "scripts/tutor-signals-shapes.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 866,
+        "addedLines": 870,
         "removedLines": 0,
         "addedAssertionLines": 94,
         "removedAssertionLines": 0,
@@ -3941,6 +3941,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-11-26T03:06:28.743Z"
+    "at": "2026-11-26T03:48:50.454Z"
   }
 }

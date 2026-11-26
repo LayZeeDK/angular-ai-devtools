@@ -2,11 +2,11 @@
 id: T005
 title: Re-derive the recordings the move changed, then the project verify
 wave: 5
-status: pending
+status: done
 deps:
 - T004
-agent: null
-base: null
+agent: build_T005
+base: 18b40f9c58bcfe1ee6ede9094f0ef6c622495326
 worktree: null
 task_branch: null
 files:
@@ -139,3 +139,4 @@ esearch/raw/m059-record-shapes.json.
   Forging the claims record, or widening a budget, would turn five honest reds into a green that proves less.
 - 2026-11-26: task reset to pending — the project verify is red in five classes; the repair is planned, not retried
 - 2026-11-26: task reset to pending — the repair's commits moved the recordings again; T005 is the final re-derivation
+- Landed paths: `scripts/gate-integrity.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-stability-record.test.mjs`, `scripts/head-record.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/ds-tokens.test.mjs`, `research/raw/m044-gate-shapes.json`, `research/raw/m056-gate-stability.json`, `scripts/guard-verdict-claims.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `research/raw/m070-verdict-claims.json`, `scripts/chunk-failure-claims.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
