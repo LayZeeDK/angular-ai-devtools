@@ -55,6 +55,13 @@ Goal: The census row for the new suites, the gate-shape and stability records re
 the project verify from a landing that changes nothing the recordings count.
 Review depth: full
 
+## Wave 6 — T006: replace the runtime-string block with a compiled component
+
+Goal: A standalone `AnswerBlockComponent` whose paragraph is compiled in place, with `answer-block.ts` deleted so only
+one definition exists, because C4 measured the runtime-string shape unrenderable without losing the testid, the
+encapsulation attribute and the styling.
+Review depth: full
+
 ## Intent coverage
 
 | Criterion | Task | Acceptance |
@@ -68,10 +75,14 @@ Review depth: full
 | SC4 | T003 | AC3 |
 | SC4 | T004 | AC1 |
 | SC4 | T005 | AC1 |
+| SC3 | T006 | AC2 |
+| SC3 | T006 | AC3 |
+| SC2 | T006 | AC1 |
+| SC1 | T006 | AC4 |
 
 ## Surface contract
 
-### design system — T001, T002, T003
+### design system — T001, T003, T006
 
 Entry: `apps/angular-ai-devtools/src/app/n1-update-cause.component.ts`, `n2-signal-provenance.component.ts`,
 `n3-di-doctor.component.ts`, `error-explainer.component.ts`, `interop.component.ts`, `stale-view.component.ts` — the six
