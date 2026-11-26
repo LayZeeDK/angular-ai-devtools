@@ -2,13 +2,13 @@
 id: T003
 title: Move the six surfaces onto it
 wave: 3
-status: pending
+status: done
 deps:
 - T001
 - T002
 - T006
-agent: null
-base: null
+agent: build_T003
+base: dd6b35f7a15e22068a573704f507b94090eb114e
 worktree: null
 task_branch: null
 files:
@@ -135,3 +135,4 @@ npx nx run angular-ai-devtools:test && node --test scripts/stale-view-panel-driv
 ---
 
 - 2026-11-26: task reset to pending — T003's contract is unsatisfiable as written: the runtime-string block cannot reproduce compiled markup; the plan repair re-scopes the mechanism and the oracle before it is rebuilt
+- Landed paths: `apps/angular-ai-devtools/src/app/n1-update-cause.component.ts`, `apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts`, `apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts`, `apps/angular-ai-devtools/src/app/error-explainer.component.ts`, `apps/angular-ai-devtools/src/app/interop.component.ts`, `apps/angular-ai-devtools/src/app/stale-view.component.ts`, `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `scripts/answer-block.test.mjs`, `apps/angular-ai-devtools/src/app/n1-update-cause.component.spec.ts`, `apps/angular-ai-devtools/src/app/n3-di-doctor.component.spec.ts`, `apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts`, `scripts/stale-view-panel-drive.test.mjs`, `tests/held-out/fixture-explainers-unchanged.test.mjs`, `research/raw/m070-answer-blocks.json`, `scripts/chunk-failure-claims.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `scripts/answer-record-shape.test.mjs` — each is read from this tree, ready.

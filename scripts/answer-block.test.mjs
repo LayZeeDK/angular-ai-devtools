@@ -19,17 +19,18 @@
 //                   no paragraph at all — the shape the spec reads from the DOM is pinned here,
 //                   where a mutant can redden on it;
 //   one definition  the paragraph is constructed in `answer-block.component.ts` and nowhere else
-//                   under `apps/angular-ai-devtools/src/app/`, above the nine local copies T003
-//                   removes, and `answer-block.ts` is gone;
+//                   under `apps/angular-ai-devtools/src/app/`, where the nine local copies once
+//                   stood and T003 removed them, and `answer-block.ts` is gone;
 //   no shell        the block carries no picker and no chain, which stay with the six surfaces.
 //
-// The one-definition pin is scoped deliberately. At this head six component templates still hold
-// their own `data-testid="ai-answer"` literal, because T003 is the task that moves them, so an
-// assertion that no other file names it would be red before the move and would prove nothing. The
-// pin is a ceiling per file instead: a count that falls is T003 landing, a count that rises is a
-// copy added beside a surface's own, and a file that never carried one appearing is a second
-// definition. Which files still carry a local literal is named in the failure message and in this
-// suite's output, and all six surface names are in it.
+// The one-definition pin was scoped deliberately while the copies stood: at M070 T002's head six
+// component templates still held their own `data-testid="ai-answer"` literal, because T003 is the
+// task that moves them, so an assertion that no other file names it would have been red before the
+// move and would have proved nothing. It is a ceiling per file instead: a count that falls is T003
+// landing, a count that rises is a copy added beside a surface's own, and a file that never carried
+// one appearing is a second definition. T003 landed, so all six ceilings now stand at zero and any
+// local paragraph reddens naming the surface it was written into; the ceiling is kept rather than
+// replaced by a plain zero-scan, because it is what says which surface the copy belongs to.
 //
 // Every mutant is a candidate held by the same guard the real file is held by, so what reddens is
 // the guard rather than a comparison written for the mutant, and each mutant asserts that its
@@ -90,18 +91,18 @@ const SURFACE_FILES = [
 
 /**
  * The answer paragraphs each surface still constructs at this head, as a ceiling rather than an
- * equality: T003 moves all nine onto the component, so a count that falls is the move landing and a
- * count that rises is a second definition. Measured at M070 T002's head — the nine the record
- * counts, n1 three, n2 two and the other four one each — and T006 changes none of them, because the
- * surfaces are T003's files and a ceiling lowered here would be a move that did not happen.
+ * equality: T003 moved all nine onto the component, so every ceiling stands at zero and a count that
+ * rises is a second definition. At M070 T002's head the nine were n1 three, n2 two and the other
+ * four one each, and the ceilings stood there; each was lowered to zero as its surface moved, so a
+ * local paragraph put back into any one of the six reddens naming that surface.
  */
 const LOCAL_LITERALS_AT_THIS_HEAD = new Map([
-  ['n1-update-cause.component.ts', 3],
-  ['n2-signal-provenance.component.ts', 2],
-  ['n3-di-doctor.component.ts', 1],
-  ['error-explainer.component.ts', 1],
-  ['interop.component.ts', 1],
-  ['stale-view.component.ts', 1],
+  ['n1-update-cause.component.ts', 0],
+  ['n2-signal-provenance.component.ts', 0],
+  ['n3-di-doctor.component.ts', 0],
+  ['error-explainer.component.ts', 0],
+  ['interop.component.ts', 0],
+  ['stale-view.component.ts', 0],
 ]);
 
 /** The nine sites and six surfaces this head renders, so a tenth paragraph is not a re-derivation. */
@@ -434,7 +435,9 @@ function pinOneDefinition(sources) {
     const which =
       surface === undefined
         ? `${file} carries none at this head`
-        : `${surface[0]} (${file}) already carries ${String(ceiling)}`;
+        : ceiling === 0
+          ? `${surface[0]} (${file}) carries no local paragraph at this head`
+          : `${surface[0]} (${file}) already carries ${String(ceiling)}`;
     const others = [...LOCAL_LITERALS_AT_THIS_HEAD]
       .filter(
         ([name]) =>
@@ -446,7 +449,7 @@ function pinOneDefinition(sources) {
         ? 'no local literal remains'
         : `the local literals are still carried by ${others.join(', ')}`;
     fail(
-      `defect: ${file} constructs ${String(count)} answer paragraph(s) and ${which}, so this is a second definition — ${DEFINITION_REL} already defines the one block, the compiled component every answer site renders. At this head ${stillCarried}, and a copy added beside them is the second definition this suite refuses`,
+      `defect: ${file} constructs ${String(count)} answer paragraph(s) and ${which}, so this is a second definition — ${DEFINITION_REL} already defines the one block, the compiled component every answer site renders. At this head ${stillCarried}, so a paragraph constructed here is exactly the second definition this suite refuses`,
     );
   }
 
@@ -610,7 +613,7 @@ describe('the interface the answer sites are written against', () => {
 });
 
 describe('the one definition', () => {
-  it('constructs the paragraph in answer-block.component.ts, above the copies this head still carries', () => {
+  it('constructs the paragraph in answer-block.component.ts, and in none of the six surfaces', () => {
     const sources = appSources();
     assert.ok(
       sources.has(DEFINITION_FILE),
@@ -627,7 +630,7 @@ describe('the one definition', () => {
         `${name} (${file}): ${String(paragraphCount(sources.get(file) ?? ''))}`,
     );
     console.log(
-      `one definition in ${DEFINITION_REL}; ${pinned.holders.length === 0 ? 'no local literal remains' : `T003 has yet to move these: ${pinned.holders.join(', ')}`}`,
+      `one definition in ${DEFINITION_REL}; ${pinned.holders.length === 0 ? 'no local literal remains: all nine sites render through it' : `T003 has yet to move these: ${pinned.holders.join(', ')}`}`,
     );
     console.log(`the six surfaces, named: ${measured.join(', ')}`);
   });

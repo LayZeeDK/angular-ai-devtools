@@ -2,8 +2,10 @@ import { Component, inject, signal } from '@angular/core';
 import { SignalProvenanceService } from './signal-provenance.service';
 import { ExtensionMessageService } from './extension-message.service';
 import { ExtensionPromptService } from './extension-prompt.service';
+import { AnswerBlockComponent } from './answer-block.component';
 
 @Component({
+  imports: [AnswerBlockComponent],
   selector: 'app-n2-signal-provenance',
   template: `
     <h2>Signal Provenance</h2>
@@ -91,13 +93,15 @@ import { ExtensionPromptService } from './extension-prompt.service';
             </p>
           }
           @if (cachedAnswer()) {
-            <p class="ai-answer" data-testid="ai-answer">
-              {{ cachedAnswer() }}
-            </p>
+            <app-answer
+              [value]="' ' + cachedAnswer()! + ' '"
+              [className]="'ai-answer'"
+            />
           } @else if (prompt.answer()) {
-            <p class="ai-answer" data-testid="ai-answer">
-              {{ prompt.answer() }}
-            </p>
+            <app-answer
+              [value]="' ' + prompt.answer()! + ' '"
+              [className]="'ai-answer'"
+            />
           }
           @if (prompt.error() && !prompt.answer()) {
             <p class="ai-error" data-testid="ai-error">{{ prompt.error() }}</p>

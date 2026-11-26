@@ -23,7 +23,17 @@
  * cached/fallback pair. The other four surfaces carry one each. 3 + 2 + 4 = nine.
  *
  * Default run: a read. It re-mounts and re-drives all nine sites, compares each one's live markup
- * with the record byte for byte, and asserts the record's own bytes did not move during the run.
+ * with the record byte for byte once the compiler's content attribute is set aside on both sides, and
+ * asserts the record's own bytes did not move during the run.
+ *
+ * THE ONE EXCLUSION, AND WHY IT IS A PIN RATHER THAN A LOOSENING. M070 T003 renders every answer
+ * paragraph through `answer-block.component.ts`, so nine paragraphs compiled by six surfaces are now
+ * compiled by one and carry that one component's content attribute. T001 took the record before the
+ * move, so its markups carry each surface's own. The comparison therefore sets `_ngcontent-…` aside
+ * on both sides — and requires exactly one such attribute on each side, thereby bounding what the
+ * exclusion may hide — then demands byte equality of everything else, including the attribute order
+ * and the single space either side of the answer that four sites carry. A difference the exclusion
+ * does not account for reddens naming the site and the attribute: it is reported, never absorbed.
  *
  * The one write, armed by its own flag:
  *
@@ -1099,21 +1109,147 @@ function pinIsRecord(record: AnswerRecord): true {
 }
 
 /**
+ * The compiler's emulated-encapsulation content attribute, spelled once. It is the attribute Angular
+ * stamps on every element a template compiles, and its id names the component whose template
+ * compiled that element — never anything a site or a reader writes. Any form is spelled the same:
+ * the bare name, `_ngcontent-x=""`, or `_ngcontent-x="value"`.
+ */
+const CONTENT_ATTRIBUTE = '_ngcontent-[a-z0-9-]+(?:="[^"]*")?';
+
+/** Every compiled content attribute a markup carries, in the order it writes them. */
+function contentAttributes(markup: string): readonly string[] {
+  return [...markup.matchAll(new RegExp(CONTENT_ATTRIBUTE, 'g'))].map(
+    (match) => match[0],
+  );
+}
+
+/**
+ * A markup with the compiler's content attribute — and the single space that introduced it — set
+ * aside, so two markups compiled by different components compare byte for byte.
+ *
+ * This is the one difference M070 T003 is allowed to make. Each site's paragraph used to be
+ * compiled by its own surface, so n1's carried n1's content attribute and n2's carried n2's; every
+ * one of the nine is now compiled by `answer-block.component.ts`, so all nine carry that component's
+ * id. Nothing else may move: the class, the test id, the text, the attribute order and the space
+ * either side of the answer are all compared, and a difference the content attribute does not
+ * account for reddens naming the site and the attribute rather than being absorbed here.
+ */
+function withoutContentAttributes(markup: string): string {
+  return markup.replace(new RegExp(`\\s?${CONTENT_ATTRIBUTE}`, 'g'), '');
+}
+
+/** The attributes an opening tag writes, name by name, in the order it writes them. */
+function openingAttributes(
+  markup: string,
+): readonly (readonly [string, string | null])[] {
+  const opening = /^<[^>]*>/.exec(markup)?.[0] ?? '';
+  const pairs: Array<readonly [string, string | null]> = [];
+  for (const match of opening.matchAll(/([^\s"'<>/=]+)(?:="([^"]*)")?/g)) {
+    pairs.push([match[1] ?? '', match[2] ?? null]);
+  }
+  return pairs;
+}
+
+/** The text a markup renders between its opening tag and its close. */
+function innerText(markup: string): string {
+  return markup.replace(/^<[^>]*>/, '').replace(/<\/[^>]*>$/, '');
+}
+
+/**
+ * One markup recorded beside the one this head renders: `null` when the two are the same bytes once
+ * the compiler's content attribute is set aside on both sides, and a sentence naming the attribute
+ * (or the text) that still differs when they are not. The caller names the site.
+ */
+function markupDifference(recorded: string, rendered: string): string | null {
+  const recordedContent = contentAttributes(recorded);
+  const renderedContent = contentAttributes(rendered);
+  if (recordedContent.length !== 1 || renderedContent.length !== 1) {
+    return `carries ${String(recordedContent.length)} compiled content attribute(s) in ${RECORD_REL} and ${String(renderedContent.length)} in this render, and a compiled element carries exactly one: ${JSON.stringify(recordedContent)} -> ${JSON.stringify(renderedContent)}`;
+  }
+  const recordedBare = withoutContentAttributes(recorded);
+  const renderedBare = withoutContentAttributes(rendered);
+  if (recordedBare === renderedBare) return null;
+
+  const recordedAttributes = openingAttributes(recordedBare);
+  const renderedAttributes = openingAttributes(renderedBare);
+  const count = Math.max(recordedAttributes.length, renderedAttributes.length);
+  for (let index = 0; index < count; index += 1) {
+    const [recordedName, recordedValue] = recordedAttributes[index] ?? [
+      '<no attribute>',
+      null,
+    ];
+    const [renderedName, renderedValue] = renderedAttributes[index] ?? [
+      '<no attribute>',
+      null,
+    ];
+    if (recordedName !== renderedName) {
+      return `writes the attribute ${JSON.stringify(recordedName)} in ${RECORD_REL} and ${JSON.stringify(renderedName)} in this render — the compiled content attribute does not account for it`;
+    }
+    if (recordedValue === renderedValue) continue;
+    return `carries ${recordedName}="${recordedValue ?? ''}" in ${RECORD_REL} and ${recordedName}="${renderedValue ?? ''}" in this render — the compiled content attribute does not account for it`;
+  }
+  return `renders ${JSON.stringify(innerText(recordedBare))} in ${RECORD_REL} and ${JSON.stringify(innerText(renderedBare))} in this render — the compiled content attribute does not account for it`;
+}
+
+/** A record whose compiled content attributes are set aside, for the byte-for-byte comparison. */
+function withoutCompiledContent(record: AnswerRecord): AnswerRecord {
+  const copy = clone(record);
+  for (const site of copy.sites) {
+    (site.answer as { markup: string }).markup = withoutContentAttributes(
+      site.answer.markup,
+    );
+    (site.affordance as { markup: string }).markup = withoutContentAttributes(
+      site.affordance.markup,
+    );
+  }
+  return copy;
+}
+
+/**
  * The live pin: every site re-driven and its markup compared with the record, naming the site and
- * showing what was recorded beside what the surface renders now.
+ * the attribute that differs.
+ *
+ * The comparison is per site and in two moves. First each site's paragraph and affordance are
+ * compared on both sides with the compiler's content attribute set aside, and each side is required
+ * to carry exactly one such attribute, so what the exclusion is allowed to hide is bounded rather
+ * than assumed. Second the rest of the record — the site names, the drives, the absences, the counts,
+ * the statement, and every markup once its content attribute is set aside — is compared with
+ * `firstDifference`, so a value dropped from a row or added to one reddens there. A difference the
+ * first move does not explain is therefore reported as that site's own attribute rather than
+ * tolerated: the exclusion has to account for the whole difference, or it is not an exclusion.
  */
 function pinLive(record: AnswerRecord, live: AnswerRecord): true {
   pinIsRecord(record);
   pinIsRecord(live);
-  const difference = firstDifference(record.sites, live.sites, 'sites');
-  if (difference !== '') {
-    const index = Number(/^sites\[(\d+)\]/.exec(difference)?.[1] ?? '-1');
-    const site = record.sites[index]?.site ?? null;
+  if (record.sites.length !== live.sites.length) {
     fail(
-      `${RECORD_REL} is not what this head renders: ${difference}${site === null ? '' : ` (site ${site})`} — re-capture with ${CAPTURE_COMMAND}`,
+      `${RECORD_REL} carries ${String(record.sites.length)} site(s) and this head renders ${String(live.sites.length)} — re-capture with ${CAPTURE_COMMAND}`,
     );
   }
-  const rest = firstDifference(record, live, '');
+  for (let index = 0; index < record.sites.length; index += 1) {
+    const recorded = record.sites[index]!;
+    const rendered = live.sites[index]!;
+    if (recorded.site !== rendered.site) {
+      fail(
+        `${RECORD_REL} is not what this head renders: sites[${String(index)}] is ${recorded.site} in the record and ${rendered.site} here — re-capture with ${CAPTURE_COMMAND}`,
+      );
+    }
+    for (const part of ['answer', 'affordance'] as const) {
+      const difference = markupDifference(
+        recorded[part].markup,
+        rendered[part].markup,
+      );
+      if (difference === null) continue;
+      fail(
+        `${RECORD_REL} is not what this head renders: site ${recorded.site} ${part}.markup ${difference}. Recorded ${JSON.stringify(recorded[part].markup)}, rendered ${JSON.stringify(rendered[part].markup)} — re-capture with ${CAPTURE_COMMAND}`,
+      );
+    }
+  }
+  const rest = firstDifference(
+    withoutCompiledContent(record),
+    withoutCompiledContent(live),
+    '',
+  );
   if (rest !== '') {
     fail(`${RECORD_REL} is not what this head derives: ${rest}`);
   }
@@ -1405,31 +1541,102 @@ describe('the mutants', () => {
     );
   });
 
-  it('one moved byte in a recorded markup reddens the live pin, naming the site', async () => {
+  it('takes the compiled content attribute as the whole difference, and absorbs nothing else', async () => {
     const fs = await nodeFs();
     const record = JSON.parse(
       fs.readFileSync(RECORD_PATH, 'utf8'),
     ) as AnswerRecord;
     const live = await derive(record.capture.capturedAt);
     expect(() => pinLive(record, live)).not.toThrow();
+
+    // The exclusion is load-bearing at this head: T003 moved all nine paragraphs onto one compiled
+    // component, so every recorded paragraph carries a surface's content attribute and every
+    // rendered one carries the answer block's. A pin that tolerated the difference without this
+    // being true would be a loosening, not a pin.
+    const recompiled = record.sites.filter(
+      (site, index) =>
+        (contentAttributes(site.answer.markup)[0] ?? '') !==
+        (contentAttributes(live.sites[index]?.answer.markup ?? '')[0] ?? ''),
+    );
+    expect(recompiled).toHaveLength(record.sites.length);
+
+    // A content attribute that moved, and nothing else with it: byte equality survives, because
+    // that is the one difference the move is allowed to make.
+    const moved = clone(record);
+    for (const site of moved.sites) {
+      (site.answer as { markup: string }).markup = site.answer.markup.replace(
+        /_ngcontent-a-c\d+/g,
+        '_ngcontent-a-c1',
+      );
+      (site.affordance as { markup: string }).markup =
+        site.affordance.markup.replace(/_ngcontent-a-c\d+/g, '_ngcontent-a-c1');
+    }
+    expect(() => pinLive(moved, live)).not.toThrow();
+
+    // …and one non-content byte inside that same mutant reddens, naming the site and the attribute:
+    // the exclusion accounts for the content attribute, and for nothing it did not name. The mutant
+    // moves the class in the markup and in the row's own claim together, so it is a record whose
+    // shape still agrees with itself and only the render disagrees with it.
+    const classed = moved.sites.find((site) => site.answer.class !== null);
+    expect(classed).toBeDefined();
+    if (classed === undefined) return;
+    const movedByte = classed.answer.markup.replace(
+      'class="ai-answer"',
+      'class="ai-answers"',
+    );
+    expect(movedByte).not.toBe(classed.answer.markup);
+    (classed.answer as { markup: string }).markup = movedByte;
+    (classed.answer as { class: string | null }).class = 'ai-answers';
+    expect(() => pinIsRecord(moved)).not.toThrow();
+    const failure = reddens(
+      () => pinLive(moved, live),
+      'a recorded markup that differs by one byte the content attribute does not explain',
+    );
+    expect(failure.message).toContain(classed.site);
+    expect(failure.message).toContain('answer.markup');
+    expect(failure.message).toContain('class="ai-answers"');
+    expect(failure.message).toContain('class="ai-answer"');
+    expect(failure.message).toContain(
+      'the compiled content attribute does not account for it',
+    );
+    expect(failure.message).toContain(CAPTURE_COMMAND);
+    console.log(
+      `unaccounted-byte mutant: ${failure.message.split('\n')[0] ?? ''}`,
+    );
+  });
+
+  it('one moved byte in a recorded markup reddens the live pin, naming the site and the attribute', async () => {
+    const fs = await nodeFs();
+    const record = JSON.parse(
+      fs.readFileSync(RECORD_PATH, 'utf8'),
+    ) as AnswerRecord;
+    const live = await derive(record.capture.capturedAt);
+    expect(() => pinLive(record, live)).not.toThrow();
+    const classed = record.sites.find((site) => site.answer.class !== null);
+    expect(classed).toBeDefined();
+    if (classed === undefined) return;
     const mutant = clone(record);
-    const row = mutant.sites[0];
+    const row = mutant.sites.find((site) => site.site === classed.site);
     if (row === undefined) return;
     // One attribute value of the paragraph's own markup, moved: the record still parses, still
     // carries its class, its test id and its text, and is still not the markup a re-render gives.
+    // The row's own class claim moves with it, so the record disagrees with the render rather than
+    // with itself.
     const movedByte = row.answer.markup.replace(
-      /_ngcontent-a-c\d+=""/,
-      '_ngcontent-a-c1=""',
+      'class="ai-answer"',
+      'class="ai-answer "',
     );
     expect(movedByte).not.toBe(row.answer.markup);
     (row.answer as { markup: string }).markup = movedByte;
+    (row.answer as { class: string | null }).class = 'ai-answer ';
+    expect(() => pinIsRecord(mutant)).not.toThrow();
     const failure = reddens(
       () => pinLive(mutant, live),
       'a recorded markup a re-render did not reproduce',
     );
     expect(failure.message).toContain(row.site);
     expect(failure.message).toContain('answer.markup');
-    expect(failure.message).toContain('_ngcontent-a-c1');
+    expect(failure.message).toContain('class="ai-answer "');
     expect(failure.message).toContain(CAPTURE_COMMAND);
     console.log(`moved-markup mutant: ${failure.message.split('\n')[0] ?? ''}`);
   });

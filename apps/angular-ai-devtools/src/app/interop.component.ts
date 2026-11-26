@@ -6,8 +6,10 @@ import {
 } from './interop.service';
 import { ExtensionMessageService } from './extension-message.service';
 import { ExtensionPromptService } from './extension-prompt.service';
+import { AnswerBlockComponent } from './answer-block.component';
 
 @Component({
+  imports: [AnswerBlockComponent],
   selector: 'app-interop',
   providers: [InteropService],
   template: `
@@ -42,7 +44,7 @@ import { ExtensionPromptService } from './extension-prompt.service';
         </p>
       }
       @if (svc.answer()) {
-        <p data-testid="ai-answer">{{ svc.answer() }}</p>
+        <app-answer [value]="svc.answer()!" />
       }
     }
   `,

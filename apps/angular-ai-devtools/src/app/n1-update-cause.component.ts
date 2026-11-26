@@ -6,8 +6,10 @@ import {
   ChainResultLike,
 } from './extension-prompt.service';
 import { walkChain, ChainResult } from './update-cause-chain';
+import { AnswerBlockComponent } from './answer-block.component';
 
 @Component({
+  imports: [AnswerBlockComponent],
   selector: 'app-n1-update-cause',
   template: `
     <h2>Why did this update?</h2>
@@ -56,13 +58,15 @@ import { walkChain, ChainResult } from './update-cause-chain';
             </p>
           }
           @if (cachedAnswer()) {
-            <p class="ai-answer" data-testid="ai-answer">
-              {{ cachedAnswer() }}
-            </p>
+            <app-answer
+              [value]="' ' + cachedAnswer()! + ' '"
+              [className]="'ai-answer'"
+            />
           } @else if (prompt.answer()) {
-            <p class="ai-answer" data-testid="ai-answer">
-              {{ prompt.answer() }}
-            </p>
+            <app-answer
+              [value]="' ' + prompt.answer()! + ' '"
+              [className]="'ai-answer'"
+            />
           }
           @if (prompt.error() && !prompt.answer()) {
             <p class="ai-error" data-testid="ai-error">{{ prompt.error() }}</p>
@@ -90,7 +94,7 @@ import { walkChain, ChainResult } from './update-cause-chain';
         {{ prompt.working() ? 'Asking AI…' : 'Explain version with AI' }}
       </button>
       @if (prompt.answer()) {
-        <p class="ai-answer" data-testid="ai-answer">{{ prompt.answer() }}</p>
+        <app-answer [value]="prompt.answer()!" [className]="'ai-answer'" />
       }
       @if (prompt.error() && !prompt.answer()) {
         <p class="ai-error" data-testid="ai-error">{{ prompt.error() }}</p>
