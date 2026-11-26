@@ -2,12 +2,12 @@
 id: T003
 title: Move the six surfaces onto it
 wave: 3
-status: done
+status: pending
 deps:
 - T001
 - T002
-agent: build_T003
-base: dd6b35f7a15e22068a573704f507b94090eb114e
+agent: null
+base: null
 worktree: null
 task_branch: null
 files:
@@ -140,3 +140,4 @@ npx nx run angular-ai-devtools:test && node --test scripts/stale-view-panel-driv
   ([ready] T003 depends on later-wave T006), so the dependency graph names only T001 and T002 and the order was
   enforced by landing instead: T006 landed at 2a238669 before this task landed at 5d15233e. A later plan that
   renumbers the waves can restore the edge.
+- 2026-11-26: task reset to pending — the dependency edge names a later wave, which build_state rejects
