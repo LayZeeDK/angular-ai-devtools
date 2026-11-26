@@ -6,6 +6,7 @@ status: pending
 deps:
 - T001
 - T002
+- T006
 agent: null
 base: null
 worktree: null
