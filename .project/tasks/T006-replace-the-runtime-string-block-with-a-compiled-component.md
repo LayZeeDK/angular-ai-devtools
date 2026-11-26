@@ -2,11 +2,11 @@
 id: T006
 title: Replace the runtime-string block with a compiled component
 wave: 6
-status: pending
+status: done
 deps:
 - T002
-agent: null
-base: null
+agent: build_T006
+base: 83a34a97b071446e045c01fd884c7358a9bde584
 worktree: null
 task_branch: null
 files:
@@ -104,3 +104,4 @@ node --test scripts/answer-block.test.mjs && npx nx run angular-ai-devtools:test
 ## Log
 
 - pending
+- Landed paths: `apps/angular-ai-devtools/src/app/answer-block.component.ts`, `apps/angular-ai-devtools/src/app/answer-block.component.spec.ts`, `apps/angular-ai-devtools/src/app/answer-block.ts`, `scripts/answer-block.test.mjs` — each is read from this tree, ready.
