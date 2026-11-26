@@ -1048,7 +1048,7 @@
       },
       {
         "file": "scripts/guard-verdict-claims.test.mjs",
-        "line": 233,
+        "line": 236,
         "path": null,
         "site": "comment",
         "class": "undecided",
@@ -1056,7 +1056,7 @@
       },
       {
         "file": "scripts/guard-verdict-claims.test.mjs",
-        "line": 239,
+        "line": 242,
         "path": ".project/STATE.md",
         "site": "segment",
         "class": "undecided",
@@ -1410,7 +1410,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 300,
+        "line": 320,
         "path": null,
         "site": "comment",
         "class": "undecided",
@@ -1418,7 +1418,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 303,
+        "line": 323,
         "path": ".project/STATE.md",
         "site": "path",
         "class": "undecided",
@@ -1426,7 +1426,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 735,
+        "line": 798,
         "path": null,
         "site": "comment",
         "class": "undecided",
@@ -1434,7 +1434,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 735,
+        "line": 798,
         "path": null,
         "site": "comment",
         "class": "undecided",
@@ -1442,7 +1442,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 736,
+        "line": 799,
         "path": null,
         "site": "comment",
         "class": "undecided",
@@ -1450,7 +1450,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 742,
+        "line": 805,
         "path": null,
         "site": "pattern",
         "class": "undecided",
@@ -1458,7 +1458,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 745,
+        "line": 808,
         "path": ".project",
         "site": "message",
         "class": "undecided",
@@ -1466,7 +1466,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 1543,
+        "line": 1635,
         "path": ".project/intent/INTENT.md",
         "site": "path",
         "class": "archived-by-the-move",
@@ -1474,7 +1474,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 1544,
+        "line": 1636,
         "path": ".project/intent/INTENT.md",
         "site": "message",
         "class": "archived-by-the-move",
@@ -1482,7 +1482,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 1548,
+        "line": 1640,
         "path": ".project/plan/PLAN.md",
         "site": "path",
         "class": "archived-by-the-move",
@@ -1490,7 +1490,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 1549,
+        "line": 1641,
         "path": ".project/plan/PLAN.md",
         "site": "message",
         "class": "archived-by-the-move",
@@ -1498,7 +1498,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 1551,
+        "line": 1643,
         "path": ".project/the intent must sit under .project, and it resolves to ${shown(intentPath)}",
         "site": "segment",
         "class": "undecided",
@@ -1508,7 +1508,7 @@
       },
       {
         "file": "scripts/m067-verdict-claims.test.mjs",
-        "line": 1554,
+        "line": 1646,
         "path": ".project",
         "site": "message",
         "class": "undecided",
@@ -1692,7 +1692,7 @@
       },
       {
         "file": "scripts/outlet-verdict-claims.test.mjs",
-        "line": 213,
+        "line": 216,
         "path": null,
         "site": "comment",
         "class": "undecided",
@@ -1700,7 +1700,7 @@
       },
       {
         "file": "scripts/outlet-verdict-claims.test.mjs",
-        "line": 219,
+        "line": 222,
         "path": ".project/STATE.md",
         "site": "segment",
         "class": "undecided",
@@ -3213,9 +3213,9 @@
         "file": "scripts/guard-verdict-claims.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1838,
+        "addedLines": 1953,
         "removedLines": 0,
-        "addedAssertionLines": 111,
+        "addedAssertionLines": 120,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3252,7 +3252,7 @@
         "file": "scripts/image-budget.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 9,
+        "addedLines": 16,
         "removedLines": 6,
         "addedAssertionLines": 0,
         "removedAssertionLines": 0,
@@ -3330,9 +3330,9 @@
         "file": "scripts/m067-verdict-claims.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1858,
+        "addedLines": 1963,
         "removedLines": 0,
-        "addedAssertionLines": 127,
+        "addedAssertionLines": 130,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3356,7 +3356,7 @@
         "file": "scripts/m069-verdict-claims.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 2366,
+        "addedLines": 2430,
         "removedLines": 0,
         "addedAssertionLines": 161,
         "removedAssertionLines": 0,
@@ -3369,9 +3369,9 @@
         "file": "scripts/navigation-blocking.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 2235,
+        "addedLines": 2262,
         "removedLines": 4,
-        "addedAssertionLines": 125,
+        "addedAssertionLines": 128,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3449,9 +3449,9 @@
         "file": "scripts/outlet-verdict-claims.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1746,
+        "addedLines": 1860,
         "removedLines": 0,
-        "addedAssertionLines": 107,
+        "addedAssertionLines": 116,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3462,9 +3462,9 @@
         "file": "scripts/panel-bundle-budget.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 242,
+        "addedLines": 252,
         "removedLines": 11,
-        "addedAssertionLines": 11,
+        "addedAssertionLines": 12,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3848,7 +3848,7 @@
       "removedAssertionLines": 203,
       "recutAssertionLines": 203,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 9452
+      "addedAssertionLines": 9477
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
@@ -3865,9 +3865,9 @@
       "total": 236
     },
     "declarations": {
-      "tests": 3137,
-      "describes": 429,
-      "total": 3566
+      "tests": 3139,
+      "describes": 428,
+      "total": 3567
     },
     "rule": "a suite is a file under one of the named roots whose basename carries `.test.` or `.spec.` before its extension; a declaration is a line whose first token is `test(`, `it(` or `describe(`",
     "run": {
@@ -3941,6 +3941,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-11-26T01:35:25.301Z"
+    "at": "2026-11-26T03:06:28.743Z"
   }
 }

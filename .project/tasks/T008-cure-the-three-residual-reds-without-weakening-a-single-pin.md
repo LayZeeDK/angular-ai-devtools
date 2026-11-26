@@ -2,11 +2,11 @@
 id: T008
 title: Cure the three residual reds without weakening a single pin
 wave: 8
-status: pending
+status: done
 deps:
 - T007
-agent: null
-base: null
+agent: build_T008
+base: 0d09d4eba67c4ddf6da35574cd2888c81c982ebe
 worktree: null
 task_branch: null
 files:
