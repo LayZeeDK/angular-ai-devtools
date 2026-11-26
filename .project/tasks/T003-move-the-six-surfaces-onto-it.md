@@ -18,6 +18,7 @@ files:
 - apps/angular-ai-devtools/src/app/interop.component.ts
 - apps/angular-ai-devtools/src/app/stale-view.component.ts
 - apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts
+- scripts/answer-block.test.mjs
 - apps/angular-ai-devtools/src/app/n1-update-cause.component.spec.ts
 - apps/angular-ai-devtools/src/app/n3-di-doctor.component.spec.ts
 - apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts
@@ -42,6 +43,7 @@ files:
 - scripts/teardown-leak-shapes.test.mjs
 - scripts/tutor-record-shapes.test.mjs
 - scripts/tutor-signals-shapes.test.mjs
+- scripts/answer-record-shape.test.mjs
 ---
 
 # T003 — Move the six surfaces onto it
@@ -56,8 +58,10 @@ states and their own `styles:` — only the answer paragraph is delegated.
 
 ## Approach
 
-For each site, replace the literal paragraph with the constant's output, passing the site's own `class` (or none) and
-its answer value, and leave every other line of each template alone. Then re-derive the armed record against the live
+For each site, replace the literal paragraph with `<app-answer [value]="…" [className]="…" />`, passing the exact text
+the site renders today — including the one space either side of the answer that four sites carry — and leave every other
+line of each template alone. Lower `scripts/answer-block.test.mjs`'s per-file literal ceiling to zero as each surface
+moves, so the one-definition assertion still means something after the move. Then re-derive the armed record against the live
 markup: it must equal what T001 captured, site for site, including `n1`'s two.
 
 ## Intent coverage
@@ -70,8 +74,9 @@ markup: it must equal what T001 captured, site for site, including `n1`'s two.
 
 1. All nine answer sites render through the shared constant, and a mutant that puts a local paragraph back into any one
    surface reddens naming that surface.
-2. Every site's markup equals the record T001 took, including `n1`'s second site in its separate block, and the two
-   existing component specs are left unedited.
+2. Every site's paragraph markup equals the record T001 took once the compiler's content attribute is excluded on both
+   sides, the comparison asserts that the exclusion accounts for the whole difference, and the two existing component
+   specs are left unedited.
 3. No surface gains or loses a picker, a chain or a state, and the shell renders neither on a surface's behalf.
 
 ## Files
@@ -102,15 +107,17 @@ be refused for an undeclared path.
 Byte-identical across the tasks that share it:
 
 ```ts
-// apps/angular-ai-devtools/src/app/answer-block.ts
-export function answerBlock(value: string, className?: string): string;
-
-export const ANSWER_TESTID = 'ai-answer';
+// apps/angular-ai-devtools/src/app/answer-block.component.ts
+@Component({ selector: 'app-answer', ... })
+export class AnswerBlockComponent {
+  readonly value = input.required<string>();
+  readonly className = input<string>('');
+}
 ```
 
-`answerBlock` returns the paragraph markup for a non-empty value and the empty string for an empty one, so a null answer
-renders nothing at all rather than an empty paragraph. Every answer site this milestone touches passes its own `class`
-(or none) and its own value, and keeps the `data-testid` the record names.
+The rendered paragraph is `<p [class]="className()" data-testid="ai-answer">{{ value() }}</p>`, it renders nothing at all
+when `value()` is empty, and the host carries `display: contents` so it adds no box. Every answer site this milestone
+touches supplies the class it renders today (or none) and the value it holds today.
 
 ## Verify
 

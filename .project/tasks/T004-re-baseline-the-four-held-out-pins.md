@@ -54,15 +54,17 @@ Every path this task may touch, and nothing else:
 Byte-identical across the tasks that share it:
 
 ```ts
-// apps/angular-ai-devtools/src/app/answer-block.ts
-export function answerBlock(value: string, className?: string): string;
-
-export const ANSWER_TESTID = 'ai-answer';
+// apps/angular-ai-devtools/src/app/answer-block.component.ts
+@Component({ selector: 'app-answer', ... })
+export class AnswerBlockComponent {
+  readonly value = input.required<string>();
+  readonly className = input<string>('');
+}
 ```
 
-`answerBlock` returns the paragraph markup for a non-empty value and the empty string for an empty one, so a null answer
-renders nothing at all rather than an empty paragraph. Every answer site this milestone touches passes its own `class`
-(or none) and its own value, and keeps the `data-testid` the record names.
+The rendered paragraph is `<p [class]="className()" data-testid="ai-answer">{{ value() }}</p>`, it renders nothing at all
+when `value()` is empty, and the host carries `display: contents` so it adds no box. Every answer site this milestone
+touches supplies the class it renders today (or none) and the value it holds today.
 
 ## Verify
 

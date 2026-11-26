@@ -2,14 +2,15 @@
 id: T002
 title: One shared answer block, harvested from the four shapes
 wave: 2
-status: done
+status: pending
 deps: []
-agent: build_T002
-base: add8554c5e5b519ade8be63b09c0caea96096059
+agent: null
+base: null
 worktree: null
 task_branch: null
 files:
-- apps/angular-ai-devtools/src/app/answer-block.ts
+- apps/angular-ai-devtools/src/app/answer-block.component.ts
+- apps/angular-ai-devtools/src/app/answer-block.component.spec.ts
 - scripts/answer-block.test.mjs
 ---
 
@@ -17,21 +18,37 @@ files:
 
 ## Context
 
-Research measured four distinct answer-block shapes across nine sites and chose the mechanism for one property: the
-rendered output must not change. `error-explainer.component.ts:21` already interpolates an imported TS constant into an
-element that keeps its literal `class` and `data-testid`, so a constant is this tree's own precedent; a standalone
-component would add a host element at nine sites and break the `.ai-answer` rules that live in the parents' `styles:`
-(`n1:152-160`, `n2:220-229`), and the tree has never used `<ng-content>`, `ngTemplateOutlet` or a `@Directive`.
+C4 records why the first shape failed: `answerBlock(value, className)` returned a runtime HTML string, which can only be
+rendered through `[innerHTML]`, and that path loses `data-testid` to Angular's sanitizer, loses the compiled content
+attribute so `.ai-answer[_ngcontent-…]` stops matching, and needs the platform-browser package for a bypass that reddens
+the held-out harness from four to seven. The mechanism the research actually pointed at
+(`error-explainer.component.ts:21`) interpolates at **source** level, where Angular still compiles the element.
 
 ## Approach
 
-Declare the block once, as the markup each site needs rather than as one standardised paragraph: a function that takes
-the answer value and the site's own `class` and returns the element's markup, so a site keeps what it renders today and
-loses only its own copy of the structure. Two shapes exist because the record shows two: a classed paragraph and an
-unclassed one, and the function renders whichever the site asks for.
+Declare the block as a standalone component, so the paragraph is compiled once and rendered in place:
 
-The suite proves one definition: no other module in `apps/angular-ai-devtools/src/app/` may contain a
-`data-testid="ai-answer"` literal, and a mutant that copies the paragraph back into one surface reddens naming it.
+```ts
+@Component({
+  selector: 'app-answer',
+  template: `<p [class]="className()" data-testid="ai-answer">{{ value() }}</p>`,
+})
+export class AnswerBlockComponent {
+  readonly value = input.required<string>();
+  readonly className = input<string>('');
+}
+```
+
+The host element is the price of compilation and is the only structural difference from today's markup; the paragraph
+inside it is byte-identical to what each site renders now, and the component keeps `display: contents` in its own styles
+so it adds no box. `answer-block.component.ts` renders nothing for an empty value — the whole host is absent — because
+every one of the four shapes renders nothing when its answer is null (E1).
+
+The two shapes the record holds are carried by the `className` input: `ai-answer` for the six classed sites, none for
+the three unclassed ones.
+
+`scripts/answer-block.test.mjs` reads each component file and asserts the paragraph is constructed only inside
+`answer-block.component.ts`; its ceiling map is lowered to zero by T003 as each site moves.
 
 ## Intent coverage
 
@@ -41,43 +58,46 @@ The suite proves one definition: no other module in `apps/angular-ai-devtools/sr
 
 ## Acceptance criteria
 
-1. The block is declared once and renders both shapes the record carries, with the `class` and `data-testid` each site
-   passes through unchanged.
-2. A mutant that adds a second definition — a copy of the paragraph inside any component template — reddens naming the
-   surface it was added to and the file that already defines it.
-3. The constant carries no picker and no chain, and a mutant that gives it either reddens naming the surface whose own
-   picker it would replace.
+1. The component renders `<p data-testid="ai-answer">` with the class it is given, and renders nothing at all for an empty
+   value; a mutant that renders an empty paragraph reddens naming the empty case.
+2. A mutant that adds a second definition — the paragraph written into any component template — reddens naming that
+   surface and the file that already defines it.
+3. It carries no picker and no chain, and a mutant that gives it either reddens naming the surface whose own picker it
+   would replace.
+4. Its own spec mounts it through `TestBed` and reads the rendered paragraph, so the shape is proved by rendering rather
+   than by reading source text.
 
 ## Files
 
 Every path this task may touch, and nothing else:
 
-- `apps/angular-ai-devtools/src/app/answer-block.ts`
+- `apps/angular-ai-devtools/src/app/answer-block.component.ts`
+- `apps/angular-ai-devtools/src/app/answer-block.component.spec.ts`
 - `scripts/answer-block.test.mjs`
-- `scripts/gate-integrity.test.mjs`
 
 ## Interface contract
 
 Byte-identical across the tasks that share it:
 
 ```ts
-// apps/angular-ai-devtools/src/app/answer-block.ts
-export function answerBlock(value: string, className?: string): string;
-
-export const ANSWER_TESTID = 'ai-answer';
+// apps/angular-ai-devtools/src/app/answer-block.component.ts
+@Component({ selector: 'app-answer', ... })
+export class AnswerBlockComponent {
+  readonly value = input.required<string>();
+  readonly className = input<string>('');
+}
 ```
 
-`answerBlock` returns the paragraph markup for a non-empty value and the empty string for an empty one, so a null answer
-renders nothing at all rather than an empty paragraph. Every answer site this milestone touches passes its own `class`
-(or none) and its own value, and keeps the `data-testid` the record names.
+The rendered paragraph is `<p [class]="className()" data-testid="ai-answer">{{ value() }}</p>`, it renders nothing at all
+when `value()` is empty, and the host carries `display: contents` so it adds no box. Every answer site this milestone
+touches supplies the class it renders today (or none) and the value it holds today.
 
 ## Verify
 
 ```bash
-node --test scripts/answer-block.test.mjs && npm run check:panel
+node --test scripts/answer-block.test.mjs && npx nx run angular-ai-devtools:test --include=**/answer-block.component.spec.ts
 ```
 
 ## Log
 
 - pending
-- Landed paths: `apps/angular-ai-devtools/src/app/answer-block.ts`, `scripts/answer-block.test.mjs` — each is read from this tree, ready.

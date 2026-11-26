@@ -10,6 +10,19 @@ max_review_cycles: 3
 
 Project verify: `node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test`
 
+Plan patch 2026-11-26: T003 stopped and reverted instead of landing, and the measurement it brought back invalidates this
+plan in two places. First, the oracle: the record pins Angular's compiled `_ngcontent-a-c<id>`, which is derived from the
+component's own compiled source and moves on any template edit, so SC2's "byte-identical" was unsatisfiable for every
+mechanism and not just the one chosen. The intent gains C4 and SC2 is re-expressed as identity with that attribute
+excluded, with the exclusion asserted rather than assumed. Second, the mechanism: `answerBlock(value, className)` returned
+a runtime HTML string, which can only be rendered through `[innerHTML]` — that loses `data-testid` to the sanitizer, loses
+the content attribute so `.ai-answer[_ngcontent-…]` stops matching, and needs the platform-browser package for a bypass,
+which reddens the held-out harness from four to seven. T002 therefore declares a standalone `AnswerBlockComponent` whose
+paragraph is compiled in place, and T003 moves the nine sites onto it, lowers `scripts/answer-block.test.mjs`'s
+local-literal ceiling to zero as each surface moves, and extends the recording spec so the live comparison normalizes the
+compiler attribute on both sides. `scripts/answer-block.test.mjs` joins T003's files for that reason: no earlier task may
+own it, and T005 requires `npm test` to exit 0.
+
 ## Waves
 
 ## Wave 1 — T001: take the record of what the six surfaces render today
