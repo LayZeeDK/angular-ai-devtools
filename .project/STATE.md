@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: recordings-manifest-truth
-phase: shipped
+milestone: ds-services
+phase: define
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: done
-branch: gsd-path/M071
-archive: .project/archive/071-recordings-manifest-truth
+status: active
+branch: gsd-path/M072
+archive: null
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1512,3 +1512,6 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — build — build done
 - 2026-12-14 — ship — build done; final review pending
 - 2026-12-14 — shipped — archive preflight passed; shipment recorded
+- 2026-12-14 — inspect — Promoted M072 ds-services to gsd-path/M072 from shipped M071 recordings-manifest-truth; base 6a15ff2f3e29140fa8cf227c276bd057f67158e1; integration 6a15ff2f3e29140fa8cf227c276bd057f67158e1
+- 2026-12-14 — inspect — inspection artifacts passed
+- 2026-12-14 — define — definition started
