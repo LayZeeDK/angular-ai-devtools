@@ -4091,7 +4091,12 @@ describe('the claim list', () => {
     // 1. A row the section writes and the reader does not parse: the first arrow of the first bullet
     // is rewritten to a colon. The row still names E1, so the section still writes every row, and the
     // reader returns one fewer - the count in the reading above is what reddens, naming both numbers.
-    const unreadRow = rewritten((test, task, line) => line.replace('→', ':'));
+    // The arrow is whatever the bullet writes: the reader accepts the three spellings plans in this
+    // repository use (`→`, `->` and `—`), so a mutant that rewrote only one of them would be a no-op
+    // on a plan written with another, and a mutant that changes nothing proves nothing.
+    const unreadRow = rewritten((test, task, line) =>
+      line.replace(/→|->|—/, ':'),
+    );
     assert.notEqual(
       unreadRow,
       subject,
@@ -4184,16 +4189,20 @@ describe('the claim list', () => {
       heldClaim,
       `the derivation must carry a claim for ${droppedEdge.criterion}, the criterion ${droppedEdge.edge} is held by`,
     );
-    const fallback = suiteForEdge(
-      { edge: droppedEdge.edge, criterion: droppedEdge.criterion },
-      new Map(),
-      coverage,
-      tasksDir,
+    // The claim's artefact is the suite the criterion's **first** edge resolves to on the milestone's
+    // own census, not the first suite a task's files list declares. The dropped edge need not be that
+    // first edge: a criterion held by two edges of two different suites is proved by both, and the
+    // criterion's claim names the first of them. What must hold is that the artefact came from the
+    // census rather than from the task-file fallback, so the edge compared is the criterion's first.
+    const criterionEdges = edges.filter(
+      (edge) => edge.criterion === droppedEdge.criterion,
     );
+    const firstEdge = criterionEdges[0] ?? droppedEdge;
+    const fallback = suiteForEdge(firstEdge, new Map(), coverage, tasksDir);
     assert.equal(
       heldClaim.artefactPath,
       fallback,
-      `the edge no row names resolves to ${fallback}, which is the suite the milestone's own claim census states for ${droppedEdge.edge} rather than the first suite a task's files list declares`,
+      `the edge no row names resolves to ${fallback}, which is the suite the milestone's own claim census states for ${firstEdge.edge}, the first edge ${droppedEdge.criterion} is held by, rather than the first suite a task's files list declares`,
     );
     const assignedDropped = live.get(droppedEdge.edge)?.test;
     assert.ok(
@@ -4214,9 +4223,14 @@ describe('the claim list', () => {
 
     // 3. A row whose task the plan's own coverage table does not assign that edge's criterion: the task
     // named here is one the table names for no criterion, because a task it does name can gain a
-    // coverage row and satisfy the mutant - T009 did, when wave 9 gave it SC1 and SC4 rows.
+    // coverage row and satisfy the mutant - T009 did, when wave 9 gave it SC1 and SC4 rows. The task is
+    // rewritten between whatever arrows the bullet writes, for the same reason the row above is: a
+    // mutant that rewrote one spelling of the arrow would be a no-op on a plan written with another.
     const movedTask = rewritten((test, task, line) =>
-      line.replace(`→ ${task} →`, '→ T999 →'),
+      line.replace(
+        new RegExp(`((?:→|->|—)\\s*)${task}(\\s*(?:→|->|—))`),
+        (_all, before, after) => `${before}T999${after}`,
+      ),
     );
     let movedMessage = '';
     try {

@@ -113,5 +113,10 @@
     "recording": "research/raw/m057-record-shapes.json",
     "suite": "scripts/tutor-signals-shapes.test.mjs",
     "arm": "M057_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m072-verdict-claims.json",
+    "suite": "scripts/m072-verdict-claims.test.mjs",
+    "arm": "M072_CAPTURE=1"
   }
 ]

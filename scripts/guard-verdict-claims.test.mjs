@@ -1169,11 +1169,25 @@ describe('measurement', () => {
     const criteria = intentCriteria(intentSource);
     const edges = intentEdges(intentSource);
 
-    assert.deepEqual(
-      Object.keys(criteria),
-      ['SC1', 'SC2', 'SC3', 'SC4'],
-      'the intent declares four criteria, and every one of them is ruled',
-    );
+    // The criterion count is the bound intent's own list, not a number this file remembers, for the
+    // same reason the edge count below is the plan's own mapping: a literal here is what made this
+    // suite assert M063's four criteria against a milestone that declares three. When the bound record
+    // is this census's, the literal is still the pin - M063's intent is the one this file derives. When
+    // it is another census's, the intent is another milestone's, so what is asserted is that it
+    // declares criteria at all: that every one of them is ruled exactly once is the claim-list tests'
+    // reading, held against the bound record's own rows.
+    if (CLAIMS_OWNED_ELSEWHERE) {
+      assert.ok(
+        Object.keys(criteria).length > 0,
+        `the intent ${MILESTONE} binds declares no success criterion, so the readings below are over an empty list`,
+      );
+    } else {
+      assert.deepEqual(
+        Object.keys(criteria),
+        ['SC1', 'SC2', 'SC3', 'SC4'],
+        'the intent declares four criteria, and every one of them is ruled',
+      );
+    }
     // The edge count is the plan's own mapping, not a number this file remembers. The project rule is
     // explicit about where the edge-to-test mapping lives - the plan's `## Held-out checks` table, because
     // an intent carries no `Test` column - and a plan that holds nothing out states its mapping through
@@ -1875,7 +1889,21 @@ function planWithHeldOutRows(planSource, rows) {
     '| --- | --- | --- |',
     ...rows.map((row) => `| ${row.edge} | ${row.task} | ${row.suite} |`),
   ].join('\n');
-  return `${planSource.slice(0, bodyEnd)}\n${table}\n${planSource.slice(bodyEnd)}`;
+  // A plan that already writes its mapping as rows - the bullet form this milestone's plan uses, or a
+  // table - carries that mapping in the section body. Those rows are the same mapping in the other
+  // form, so they are removed before the table is written: appending would write each edge twice, and
+  // the reader counts rows rather than edges, so the copy would be refused as a section it cannot read
+  // in full rather than read as the one mapping it is.
+  const kept = planSource
+    .slice(restFrom, bodyEnd)
+    .split(/\r?\n/)
+    .filter(
+      (line) =>
+        !/^\s*\|\s*E\d+\s*\|/.test(line) && !/^\s*[-*]\s*E\d+\b/.test(line),
+    )
+    .join('\n');
+  const beforeTable = kept === '' || kept.endsWith('\n') ? '' : '\n';
+  return `${planSource.slice(0, restFrom)}${kept}${beforeTable}${table}\n${planSource.slice(bodyEnd)}`;
 }
 
 describe('the edge mapping, read from the plan', () => {

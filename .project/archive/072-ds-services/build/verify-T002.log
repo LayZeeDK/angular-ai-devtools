@@ -1,0 +1,286 @@
+head: 13d61a3997389f3a2d2beebed7955d6d09276e0c at 2026-12-14T13:28:46.226Z
+identity producer extension/field-state.js: echoes ["policyNumber","insuranceStartOn","customer","status"] for the fields the tree reported
+Insurance Portal /contract/create "Contract Create": 4 field(s) ["policyNumber","insuranceStartOn","customer","status"]
+AC1: 4 field(s); identity read 4; hosted read 3, not read 1; expected read 0, not read 4; absences ["policyNumber.expected","insuranceStartOn.expected","customer.expected","status.hosted","status.expected"]
+fallback /field-form (spikes/ng222-app/src/app/app.routes.ts): the portal carries a form whose fields host elements: 3 of the 4 fields research/raw/m066-schema-record.json read on /contract/create host one (policyNumber <input>, insuranceStartOn <p-datepicker>, customer <p-select>), so the fixture route /field-form was not needed and was not driven
+research/raw/m067-field-binder.json at load and after the run: 9362 characters, sha256 0f52eab5edd9588f5ebf1bb9a28c855dea7a1fd952c6fff50d353f3179f7493d
+research/raw/m067-field-binder.json: re-derived field for field; a moved value names its path
+hosted: policyNumber <input id=policyNumber>; insuranceStartOn <p-datepicker id=insuranceStartOn>; customer <p-select name=customer>; not read: ["status"]
+expected: not read for ["policyNumber","insuranceStartOn","customer","status"] (no key of research/raw/m066-schema-record.json names a control a field expects); read for []
+identity: ["policyNumber","insuranceStartOn","customer","status"] from extension/field-state.js via globalThis.angularAiFieldState
+invented-host mutant: defect: fields[status].hosted names <input> and the page reading carries no element for it: the status field hosts no element in the page reading this record derives from: 3 of the 4 fields carry one (policyNumber, insuranceStartOn, customer) and no element carries status; this task read no page of its own, so the hosted element is stated as not read rather than inferred from the field's label
+moved-tag mutant: defect: fields[policyNumber].hosted.tag is "input-other" but research/raw/m066-schema-record.json recorded <input> for it
+invented-expected mutant: defect: fields[policyNumber].expected names "p-select" and no key of research/raw/m066-schema-record.json names the control a field expects: the reading carries ["boundFields","disabled","disabledType","element","field","fieldDisabled","formText","hidden","id","nameAttr"], and this record may not name a control it was not given
+second-identity mutant: defect: fields[policyNumberName].identity.value "policyNumberName" is not an identity extension/field-state.js produces: run over the 4 fields the page's tree reported it produces ["policyNumber","insuranceStartOn","customer","status"], and a second identity for a field is the defect this pin exists for
+research/raw/m067-field-binder.json: 4 pins hold 4 field(s)
+▶ measurement
+  ✔ AC3: the identity this record carries is the one extension/field-state.js produces (4.4212ms)
+  ✔ reads the portal route M066 captured, one form and the field tree that names every field (2.2342ms)
+  ✔ AC1: names each field’s identity, hosted element and expected control, or which of the three was not read and why (1.4571ms)
+  ✔ does not drive the fixture, because the portal carries a form whose fields host controls (0.8499ms)
+✔ measurement (10.0296ms)
+▶ the field-binder record
+  ✔ is a read: a default run hashes the record the same before and after (0.3107ms)
+  ✔ is exactly what this head derives, and a value that moved is named (1.0504ms)
+  ✔ is serialized as the capture writes it, so a re-capture would move no byte (0.2083ms)
+  ✔ records the hosted element the page reading carries, tag and distinguishing attribute (0.3167ms)
+  ✔ states the expected control as an absence wherever the reading carries none, each absence naming the field (0.333ms)
+  ✔ carries the identity the producer echoes, asserted against extension/field-state.js (0.3815ms)
+  ✔ is written from one place, and only after M067_CAPTURE=1 armed the run (0.3017ms)
+✔ the field-binder record (3.2022ms)
+▶ the mutants
+  ✔ a hosted control invented for a field that hosts nothing reddens the hosted pin, naming the field (0.4132ms)
+  ✔ a hosted element whose tag moved reddens the hosted pin, naming the field and both tags (0.2478ms)
+  ✔ an expected control added to a field whose reading carries none reddens the expected pin (0.4848ms)
+  ✔ a second identity reddens the identity pin, naming the field and what the producer produces (0.3969ms)
+  ✔ the four mutants are four different defects, and each is proved against the same record (0.5434ms)
+✔ the mutants (2.2243ms)
+panel-confirm-gate: @angular/cdk at ~22.1.0 is the only added dependency, declared in package.json and locked in package-lock.json
+panel-confirm-gate: node_modules/@angular/cdk/overlay-prebuilt.css is the first entry of build-extension's styles, ahead of apps/angular-ai-devtools/src/styles.css
+panel-confirm-gate: app.html mounts <app-panel-shell> once, app.ts imports it once, and the shell awaits the gate
+panel-confirm-gate: apps/angular-ai-devtools/src/app/panel-confirm.service.ts maps the dialog's close value with `return result === true;`, and the dialog closes true on accept and false on dismiss
+panel-confirm-gate: a mapping collapsed to `return true;` reddens naming the dismiss branch and `return false;` naming the accept branch
+✔ the CDK is the only package this milestone adds, at ~22.1.0, in package.json and package-lock.json (4.882ms)
+✔ the CDK overlay sheet joins the panel build ahead of the token sheet (0.3211ms)
+✔ the shell is the panel’s one mount, and the confirm control is reached through it (0.5873ms)
+✔ the service answers both branches from the dialog’s own close value, with no timer and no default (0.4273ms)
+✔ a mapping collapsed to one constant reddens naming the branch it collapsed (1.8806ms)
+ℹ tests 21
+ℹ suites 3
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.7478
+Checking formatting...
+All matched files use Prettier code style!
+
+[2m> [22m[2mnx run[22m angular-ai-devtools:test
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation complete. [2.325 seconds] - 2026-12-14T13:27:52.899Z
+[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/projects/sandbox/angular-ai-devtools[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 94[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/hostile-tools.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-message.service.spec.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 108[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n1-update-cause.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 99[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n3-di-doctor.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/tool-registry.spec.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/worker-read.service.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 160[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/summarize-job.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/role-name.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mreads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML
+[22m[39mproved: fixture.nativeElement.innerHTML rendered 1349 characters on n3-di-doctor and carried "The answer the record was taken with."
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs
+[22m[39mproved: wrote research/raw/.m070-harness-probe.json (19 characters), read it back byte for byte and removed it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/read-tools.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/error-digest.tool.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/job-handles.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/chunked-fact-list-job.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 213[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 192[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/app-facts.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/message-ring-buffer.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-outlet.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-groups.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/panel-environment.tool.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/app.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 35[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/context-budget.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/feature-fingerprint.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/companion.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-context.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/update-cause-chain.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/di-path-display.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/anti-pattern-detector.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/page-picker.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 339[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 292[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe answer-block record[2m > [22m[2mis exactly what this head renders: all nine sites re-driven and compared
+[22m[39mresearch/raw/m070-answer-blocks.json: 9 site(s) across 6 surface(s) re-derived; 5 classed, 4 unclassed; 0 answer paragraph(s) in pristine mounts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mfive rows instead of nine reddens the record pin, naming a site it lost
+[22m[39mfive-of-nine mutant: defect: the record carries 5 site(s), and this head renders nine — n1 three, n2 two and the other four one each; missing: ["n3-di-doctor#explain#answer","error-explainer#explain#answer","interop#explain#answer","stale-view#explain#answer"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma skipped explain() drive reddens the site read, naming the site and the search
+[22m[39mskipped-drive mutant: site n3-di-doctor#explain#answer: the drive rendered 0 answer paragraph(s) where this site's own stands (the whole surface), and exactly one is what the record names — the paragraph sits behind an @if this drive did not reach
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma markup that omits the class it claims reddens the record pin, naming the site
+[22m[39mmissing-class mutant: defect: sites[n1-update-cause#explain#cached-answer] claims the class "ai-answer" and its markup carries null: a markup that omits the class it claims is the defect this pin exists for
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mtakes the compiled content attribute as the whole difference, and absorbs nothing else
+[22m[39munaccounted-byte mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answers" in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c1=\"\" data-testid=\"ai-answer\" class=\"ai-answers\"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded markup reddens the live pin, naming the site and the attribute
+[22m[39mmoved-markup mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answer " in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer \"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven markup read reddens the writer, naming the fact the run is missing
+[22m[39munproven-harness mutant: the armed writer refused to write: this run has not proved that a spec here can read fixture.nativeElement.innerHTML, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 680[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-demo.spec.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 2123[2mms[22m[39m
+[2m Test Files [22m [1m[32m37 passed[39m[22m[90m (37)[39m
+[2m      Tests [22m [1m[32m433 passed[39m[22m[90m (433)[39m
+[2m   Start at [22m 14:27:53
+[2m   Duration [22m 4.45s[2m (transform 3.28s, setup 3.82s, import 4.52s, tests 4.63s, environment 24.20s)[22m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest[22m for project angular-ai-devtools[39m
+
+
+  Run duration:      8.1s
+  Cache:             0/1 hit (0%)
+  Critical path:     8.0s (1 task)
+  Recoverable time:  <1ms
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M072; stages archive-paths
+gate-integrity: archive-paths clean - examined 24 live path reference(s) of 238 reference(s) in 210 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M072; stages fix-record
+gate-integrity: fix-record clean - examined 1 claim(s) in 5 task log(s) of .project/tasks (logs of M072) against 12 changed path(s) of 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c (rule ship: M071's ship commit, 4bc0cd52 (ship: M071 — recordings-manifest-truth); the head is this tree's HEAD, 13d61a39 (state: T002 files: declares the re-derived field-binder pin and navigation-capture.test.mjs); claims: declared)
+gate-integrity: fix-record pins - 78 declared path(s) byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as changes
+gate-integrity: pin research/raw/m067-field-binder.json at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/panel-confirm-gate.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/project.json at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/app.html at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/app.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/app.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-confirm-dialog.component.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-confirm.service.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-shell.component.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin package-lock.json at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin package.json at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin packages/ai-devtools-companion/test/facade.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin research/raw/m067-field-binder.json at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/after-render-fixture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/docs-correction.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/error-boundary-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/error-boundary-measure.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/facade-dev-build.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/field-binder-record.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/field-binder.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/field-state-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/held-out-nested-run.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/image-budget.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/legacy-diagnostic-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/linked-state-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/lint-observability.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-measure.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/ng-context-dev-build.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/npm-test-guard.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/nx-config-policy.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/onpush-metadata-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/panel-bundle-budget.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/panel-confirm-gate.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/panel-routes.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/panel-styles.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/panel-typecheck-scope.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/performance-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/performance-measure.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/recording-consistency.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/render-phase-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/render-phase-measure.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/resource-graph-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/router-config-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/router-diagnostic-capture.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/sanitizer-bypass.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/sidecar-deps-bridge.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/stability-measure.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: pin tests/held-out/fixture-rebuild-idempotent.test.mjs at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:193 (T002) - declared and byte-identical across 4bc0cd52c604ef1f8e266ff96104c853b5095871..13d61a3997389f3a2d2beebed7955d6d09276e0c, recorded and not judged as a change
+gate-integrity: mention panel-confirm.service.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - recorded and not judged
+gate-integrity: mention panel-demo.spec.ts at .project/tasks/T002-add-the-cdk-the-awaitable-confirm-gate-and-the-shell-that-reaches-it.md:192 (T002) - recorded and not judged
+gate-integrity: pass - 0 finding(s), 2 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run npx
+npm notice run prettier --check apps/angular-ai-devtools/src/app/app.html apps/angular-ai-devtools/src/app/app.ts apps/angular-ai-devtools/src/app/panel-confirm.service.ts apps/angular-ai-devtools/src/app/panel-confirm-dialog.component.ts apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts apps/angular-ai-devtools/src/app/panel-shell.component.ts apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts scripts/panel-confirm-gate.test.mjs scripts/panel-bundle-budget.test.mjs
+npm notice run npx
+npm notice run nx run angular-ai-devtools:test
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .

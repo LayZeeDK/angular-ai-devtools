@@ -31,8 +31,9 @@
  *    way. An output that is present but older than the newest source file the panel build reads is
  *    therefore refused by name, with the rebuild command in the message, rather than compared.
  *    Both directions are proven: an `index.html` made old enough reddens, and the freshly built
- *    output does not. The rebuild the refusal names skips the Nx cache, because a task replayed
- *    from cache restores the output it recorded without refreshing its timestamp.
+ *    output does not. The rebuild the refusal names is a plain re-run of the target, which is the
+ *    whole rebuild: `build-extension` is uncacheable (`"cache": false`, pinned by
+ *    `scripts/nx-config-policy.test.mjs`), so no replayed output with an old timestamp can answer it.
  *
  * The measured total is compared in decimal kB (1000 bytes) because that is the unit the build
  * reports: the emitted `chunk-DweK769i.js` is 326,974 bytes and the build prints 326.97 kB. Summed
@@ -107,16 +108,22 @@ export const PRE_MILESTONE_INITIAL_KB = 535.44;
  * carries what every milestone since the measurement declared, and each milestone's share is stated, so
  * the next reader can still see an unexplained jump against the bytes this one bought. */
 export const MILESTONE_BUDGET_MOVE = {
-  milestone: 'M070',
-  costKb: 3.66,
+  milestone: 'M072',
+  costKb: 68.28,
   reason:
-    'M070’s compiled answer block: the standalone AnswerBlockComponent and its paragraph are compiled ' +
-    'into the eager main chunk instead of being a runtime string, which measured 850 B — the total ' +
-    'moved from 538.25 kB to 539.10 kB — and that growth is intended, because the compiled form is what ' +
-    'keeps the data-testid, the class and the encapsulation attribute the pre-move record pins; the ' +
-    '2.81 kB already declared for M069’s token layer is unchanged, so this ceiling is 535.44 kB plus ' +
-    'both moves: the measurement is 539,098 B of the 539,100 B the ceiling allows, so two added bytes ' +
-    'already redden it',
+    'M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css ' +
+    'stylesheet in the build-extension styles list so the panel confirm dialog is styled rather than ' +
+    'transparent; measured after a plain `npx nx run angular-ai-devtools:build-extension`, whose ' +
+    'target is uncacheable, the ' +
+    'extension/panel initial total is 603,713 B (603.71 kB) versus the 535.44 kB pre-milestone baseline. ' +
+    'This figure carries T002’s CDK share and T003’s three presentational services: PanelToastService ' +
+    'with its one outlet, PanelTooltipDirective and PanelClipboardService, plus the three controls the ' +
+    'shell carries them on, which moved the total from T002’s 600,537 B (600.54 kB) by 3,176 B ' +
+    '(3.17 kB). The move is declared as 68.28 kB — 603.71 kB less 535.44 kB is 68.27 kB — because the ' +
+    'ceiling is computed in the two decimals the build prints and 603.713 kB exceeds a 603.71 kB ' +
+    'ceiling by 3 B, so the declared cost is the smallest two-decimal figure that contains the ' +
+    'measurement: 535.44 kB + 68.28 kB = 603.72 kB, which leaves 7 B of slack rather than a widened ' +
+    'tolerance. PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.',
 };
 
 /** The initial total this milestone holds itself to: the measurement plus the declared cost. A later
@@ -335,9 +342,10 @@ export function newestSourceFile(sourcePaths = PANEL_SOURCE_PATHS) {
  * `none`, so a stale build persists and reads like a current one; refused here, it names itself
  * stale and says to rebuild, rather than being compared as if it were this tree's.
  *
- * The rebuild the message asks for skips the Nx cache on purpose: a task replayed from cache restores
- * the output it recorded and does not refresh its timestamp, so a plain re-run of the target can
- * answer from cache and leave the age it is being judged on exactly where it was.
+ * The rebuild the message asks for is the plain command, and it is enough: `build-extension` is
+ * uncacheable, so the target always runs and always rewrites the output the age is judged on. A
+ * cacheable target would be the opposite — a replayed output that does not refresh its timestamp —
+ * which is why `scripts/nx-config-policy.test.mjs` pins `"cache": false` on it.
  *
  * Returns the reading, or `null` when there is no output to judge — the same absent case the
  * measurement skips for, so a fresh checkout is never asked to have built anything.

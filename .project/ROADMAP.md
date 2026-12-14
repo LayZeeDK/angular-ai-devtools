@@ -2471,8 +2471,8 @@ Open questions
 Depends on: [M069]
 Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/072-ds-services
 Integrated: null
 
 Goal: The panel offers toast, tooltip and clipboard through presentational services, and an awaitable confirm gate rendered with the CDK dialog rather than a page protocol.

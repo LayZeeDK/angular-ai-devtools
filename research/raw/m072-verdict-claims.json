@@ -1,0 +1,627 @@
+{
+  "schema": "m072-verdict-claims/v1",
+  "milestone": "M072",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M072\"))",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 3 criteria it declares are [\"SC1\",\"SC2\",\"SC3\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read from the plan's ## Held-out checks bullets (5 row(s), 5 written) rather than stated by this census: [\"E1 -> apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts\",\"E2 -> apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts\",\"E3 -> scripts/panel-services-guard.test.mjs\",\"E4 -> apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts\",\"E5 -> scripts/panel-services-guard.test.mjs\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 0 row(s) [], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 26 test-declaration citation(s) over [\"apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts\",\"scripts/panel-confirm-gate.test.mjs\",\"scripts/panel-services-guard.test.mjs\",\"apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts\"], each opened at the line it states and each held to the test title that line declares, and 21 further line citation(s) over the 5 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 3,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 3 criteria this milestone declares is written about is a fact about the panel's own sources, the suites that drive them and the guard that holds one definition per behaviour; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the panel's own files.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "coverage": [
+        "SC1 T002 AC4",
+        "SC2 T003 AC4",
+        "SC3 T003 AC5"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "missingTasks": [],
+      "disagreements": [],
+      "edgeSuites": [
+        "E1 apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+        "E2 apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+        "E3 scripts/panel-services-guard.test.mjs",
+        "E4 apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+        "E5 scripts/panel-services-guard.test.mjs"
+      ]
+    },
+    "edges": {
+      "rows": 5,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+        "tests": 2,
+        "groups": 1
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+        "tests": 3,
+        "groups": 1
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+        "tests": 3,
+        "groups": 1
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+        "tests": 3,
+        "groups": 1
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+        "tests": 5,
+        "groups": 1
+      },
+      {
+        "path": "scripts/panel-confirm-gate.test.mjs",
+        "tests": 5,
+        "groups": 0
+      },
+      {
+        "path": "scripts/panel-services-guard.test.mjs",
+        "tests": 8,
+        "groups": 0
+      }
+    ],
+    "recordings": [
+      "research/raw/m072-ds-services-measurement.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M072_CAPTURE=1 node --test scripts/m072-verdict-claims.test.mjs",
+    "check": "node --test scripts/m072-verdict-claims.test.mjs",
+    "records": "research/raw/m072-verdict-claims.json",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "`confirm(request)` resolves `true` when the dialog is accepted and `false` when it is dismissed, proven by driving both answers; a mutant that resolves a constant reddens naming the branch it collapsed.",
+      "criterionCharacters": 202,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"`confirm(request)` resolves `true` when the dialog is accepted and `false` when it is dismissed, proven by driving both answers; a mutant that resolves a constant reddens naming the branch it collapsed.\" - a fact about this repository's own panel sources, the suites that drive them and the guard that holds them to one definition each, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say what a component resolves, which answer a promise settled on or how many definitions of one behaviour a tree carries, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\"] the intent itself assigns the criterion, each held by [\"apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts\"] as the plan's own held-out mapping states, and the 5 test declaration(s) below name the file and the line that carry each part of them.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+      "test": "resolves true when the dialog is accepted and false when it is dismissed",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "test": "resolves true when the dialog is accepted and false when it is dismissed",
+          "line": 98,
+          "lineText": "it('resolves true when the dialog is accepted and false when it is dismissed'",
+          "holds": "the gate is driven through both of its answers on one service: the accept control resolves true and the dialog’s dismiss control resolves false, so the gate is not a constant and neither branch is inferred from the other"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "test": "dismissal arrives as an answer: Escape settles the gate false and nothing is left pending",
+          "line": 122,
+          "lineText": "it('dismissal arrives as an answer: Escape settles the gate false and nothing is left pending'",
+          "holds": "an Escape keydown dispatched at the dialog container settles the promise false with no timeout widened, and the next caller opens the gate again, so a dismissal is an answer rather than a hang"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+          "test": "renders the confirm control",
+          "line": 66,
+          "lineText": "it('renders the confirm control'",
+          "holds": "the shell that every existing panel route renders through carries the confirm control, so the gate is reachable from a surface rather than only from a test that injects the service"
+        },
+        {
+          "suite": "scripts/panel-confirm-gate.test.mjs",
+          "test": "the service answers both branches from the dialog’s own close value, with no timer and no default",
+          "line": 407,
+          "lineText": "test('the service answers both branches from the dialog’s own close value",
+          "holds": "the service source is read at this head: both branches come from the dialog’s own close value, with no timer, no default and no second path, so the two answers are the dialog’s and not the service’s own guess"
+        },
+        {
+          "suite": "scripts/panel-confirm-gate.test.mjs",
+          "test": "a mapping collapsed to one constant reddens naming the branch it collapsed",
+          "line": 416,
+          "lineText": "test('a mapping collapsed to one constant reddens naming the branch it collapsed'",
+          "holds": "a mapping collapsed to one constant reddens naming the branch it collapsed, which is the mutant the criterion names, so the both-answers reading is proven to bite rather than asserted once"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "precision",
+          "disposition": "criterion SC1",
+          "detail": "Accept and dismiss are the two answers of one gate; both are driven, because a gate that only ever resolves one of them is indistinguishable from a constant.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts"
+        },
+        {
+          "edge": "E2",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "Dismissal arrives as an explicit answer (Escape or the dialog's own dismiss path), not as a hang; a promise that never settles in a panel blocks the surface that awaited it.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts"
+        }
+      ],
+      "artefactPath": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+      "artefact": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts (test \"resolves true when the dialog is accepted and false when it is dismissed\" at line 98; edge [\"E1\",\"E2\"] of the intent's own coverage: E1 precision criterion SC1: Accept and dismiss are the two answers of one gate; both are driven, because a gate that only ever resolves one of them is indistinguishable from a constant.; E2 boundary criterion SC1: Dismissal arrives as an explicit answer (Escape or the dialog's own dismiss path), not as a hang; a promise that never settles in a panel blocks the surface that awaited it.; the suite carries 2 test declaration(s) in 1 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\"] and the 4 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "5 test declaration citation(s) over 3 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/panel-confirm-gate.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "No surface calls `window.confirm`, `window.alert` or a page protocol message, proven by a guard that reddens when a mutant adds one and names the file and line that added it.",
+      "criterionCharacters": 174,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"No surface calls `window.confirm`, `window.alert` or a page protocol message, proven by a guard that reddens when a mutant adds one and names the file and line that added it.\" - a fact about this repository's own panel sources, the suites that drive them and the guard that holds them to one definition each, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say what a component resolves, which answer a promise settled on or how many definitions of one behaviour a tree carries, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E3\"] the intent itself assigns the criterion, each held by [\"scripts/panel-services-guard.test.mjs\"] as the plan's own held-out mapping states, and the 4 test declaration(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/panel-services-guard.test.mjs",
+      "test": "no surface calls window.confirm, window.alert or a page protocol message",
+      "citations": [
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "no surface calls window.confirm, window.alert or a page protocol message",
+          "line": 532,
+          "lineText": "test('no surface calls window.confirm, window.alert or a page protocol message'",
+          "holds": "the scan of every source file under the two trees reports no page protocol call, and the exemption list it is allowed is asserted empty, so the absence is measured rather than assumed"
+        },
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "a page protocol call added to a source file reddens naming the file and the line",
+          "line": 542,
+          "lineText": "test('a page protocol call added to a source file reddens naming the file and the line'",
+          "holds": "four planted calls - window.confirm, window.alert, globalThis.prompt and a bare confirm( - each redden naming the file the mutant was written into and the line it was written on, so the absence is proved by a guard that can fail"
+        },
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "an exemption added to the guard reddens, so the guard cannot be widened",
+          "line": 620,
+          "lineText": "test('an exemption added to the guard reddens, so the guard cannot be widened'",
+          "holds": "an entry added to the guard’s own exemption list reddens naming the file it exempted, so the criterion cannot be satisfied by excusing a surface"
+        },
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "the scan reads the two trees and skips only build output and test shapes",
+          "line": 488,
+          "lineText": "test('the scan reads the two trees and skips only build output and test shapes'",
+          "holds": "the scan is asserted to read every source file the guard names and to skip only the test shapes and the build output, so a file cannot escape the scan by where it is put"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E3",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "The absence of a page protocol is proved by a guard that can redden, because zero grep hits is evidence of nothing on the day the first one is added.",
+          "suite": "scripts/panel-services-guard.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/panel-services-guard.test.mjs",
+      "artefact": "scripts/panel-services-guard.test.mjs (test \"no surface calls window.confirm, window.alert or a page protocol message\" at line 532; edge [\"E3\"] of the intent's own coverage: E3 boundary criterion SC2: The absence of a page protocol is proved by a guard that can redden, because zero grep hits is evidence of nothing on the day the first one is added.; the suite carries 8 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E3\"] and the 3 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "4 test declaration citation(s) over 1 suite(s) hold SC2 through the edge row(s) [\"E3\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "node --test scripts/panel-services-guard.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "Toast, tooltip and clipboard each have exactly one definition, reachable from a surface, and a mutant that copies one reddens naming both definitions — including the clipboard's own unavailable case, which reports `cannot-tell` rather than success or an exception.",
+      "criterionCharacters": 264,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"Toast, tooltip and clipboard each have exactly one definition, reachable from a surface, and a mutant that copies one reddens naming both definitions — including the clipboard's own unavailable case, which reports `cannot-tell` rather than success or an exception.\" - a fact about this repository's own panel sources, the suites that drive them and the guard that holds them to one definition each, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say what a component resolves, which answer a promise settled on or how many definitions of one behaviour a tree carries, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E4\",\"E5\"] the intent itself assigns the criterion, each held by [\"apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts\",\"scripts/panel-services-guard.test.mjs\"] as the plan's own held-out mapping states, and the 17 test declaration(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/panel-services-guard.test.mjs",
+      "test": "each of the four behaviours has exactly one definition, in the file this milestone names",
+      "citations": [
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "each of the four behaviours has exactly one definition, in the file this milestone names",
+          "line": 655,
+          "lineText": "test('each of the four behaviours has exactly one definition, in the file this milestone names'",
+          "holds": "toast, tooltip, clipboard and the confirm gate each have exactly one definition site, and each site is the file this milestone names, so one behaviour is one definition rather than one per surface"
+        },
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "a definition copied into a second file reddens naming both definitions, file and line",
+          "line": 671,
+          "lineText": "test('a definition copied into a second file reddens naming both definitions, file and line'",
+          "holds": "a copy of each of the four definitions into a second file reddens naming the service and both definitions by file and line, which is the mutant the criterion names"
+        },
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "a definition duplicated inside its own file reddens naming the service that lost its single definition",
+          "line": 719,
+          "lineText": "test('a definition duplicated inside its own file reddens naming the service that lost its single definition'",
+          "holds": "a definition duplicated inside the file that already holds it reddens naming the service and both of its lines, so a scan by file alone cannot miss a second definition where the first one lives"
+        },
+        {
+          "suite": "scripts/panel-services-guard.test.mjs",
+          "test": "a native title attribute used as a tooltip reddens, so the directive is the only tooltip",
+          "line": 766,
+          "lineText": "test('a native title attribute used as a tooltip reddens, so the directive is the only tooltip'",
+          "holds": "a component that carries a native title attribute as its tooltip reddens, so the directive is the only tooltip and the browser’s own is not a second implementation beside it"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+          "test": "draws the message a surface raised, once, in the one live region",
+          "line": 47,
+          "lineText": "it('draws the message a surface raised, once, in the one live region'",
+          "holds": "the message a surface raised is drawn once, in the one live region, so the toast is a single outlet rather than one region per surface"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+          "test": "replaces the message on a second call rather than stacking a queue",
+          "line": 61,
+          "lineText": "it('replaces the message on a second call rather than stacking a queue'",
+          "holds": "a second message replaces the first rather than joining a queue, so one toast is one message at a time"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+          "test": "dismisses the message when the reader asks, and draws nothing afterwards",
+          "line": 78,
+          "lineText": "it('dismisses the message when the reader asks, and draws nothing afterwards'",
+          "holds": "the message is dismissed on the reader’s answer and nothing is drawn afterwards, so the one live region is emptied rather than left behind"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+          "test": "shows the one tooltip on focus and removes it on blur",
+          "line": 62,
+          "lineText": "it('shows the one tooltip on focus and removes it on blur'",
+          "holds": "the tooltip is shown on focus and removed on blur, through the directive, so the browser’s own native tooltip is not the thing that renders"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+          "test": "shows the one tooltip on hover and removes it when the pointer leaves",
+          "line": 84,
+          "lineText": "it('shows the one tooltip on hover and removes it when the pointer leaves'",
+          "holds": "the same one tooltip is shown on hover and removed when the pointer leaves, so the pointer path and the focus path reach one element rather than two"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+          "test": "never draws a second tooltip element when both ways in overlap",
+          "line": 96,
+          "lineText": "it('never draws a second tooltip element when both ways in overlap'",
+          "holds": "focus and hover overlapping never draw a second tooltip element, so the count of tooltips is one whatever order the two ways in arrive"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+          "test": "answers cannot-tell with its reason when navigator.clipboard is absent, never copied and never a throw",
+          "line": 62,
+          "lineText": "it('answers cannot-tell with its reason when navigator.clipboard is absent, never copied and never a throw'",
+          "holds": "with navigator.clipboard removed the service answers cannot-tell carrying clipboard-unavailable, and the answer is asserted neither to be copied nor to throw, so the unavailable case is an answer rather than a failure"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+          "test": "answers copied only after the write resolved",
+          "line": 81,
+          "lineText": "it('answers copied only after the write resolved'",
+          "holds": "copied is answered only once the write promise resolved, so the service never claims a write it did not observe"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+          "test": "reports a rejected write as cannot-tell, never as a copy it did not observe",
+          "line": 108,
+          "lineText": "it('reports a rejected write as cannot-tell, never as a copy it did not observe'",
+          "holds": "a rejected write is reported as cannot-tell with write-rejected beside it, so a failure to copy is never rendered as a success"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+          "test": "raises the one toast through PanelToastService and draws it in the one outlet",
+          "line": 80,
+          "lineText": "it('raises the one toast through PanelToastService and draws it in the one outlet'",
+          "holds": "the shell raises its toast through the one service and draws it in the one outlet, so the surface uses the definition rather than carrying one of its own"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+          "test": "carries the tooltip on its control and shows it on focus",
+          "line": 96,
+          "lineText": "it('carries the tooltip on its control and shows it on focus'",
+          "holds": "the shell carries the tooltip through the directive on its own control, so the tooltip is reachable from the surface and is not re-implemented there"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+          "test": "reports the clipboard’s cannot-tell answer through the toast, never a copied claim",
+          "line": 114,
+          "lineText": "it('reports the clipboard’s cannot-tell answer through the toast, never a copied claim'",
+          "holds": "the shell renders the clipboard’s cannot-tell answer through the toast and never claims a copy, so the absence reaches a surface as the reading it is"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+          "test": "reports an observed copy through the toast as copied",
+          "line": 129,
+          "lineText": "it('reports an observed copy through the toast as copied'",
+          "holds": "an observed copy is reported as copied, so the two clipboard answers are distinguishable at the surface that renders them"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E4",
+          "category": "empty",
+          "disposition": "criterion SC3",
+          "detail": "`navigator.clipboard` is absent outside a secure context; the service reports `cannot-tell` with the reason, never a success it cannot observe.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts"
+        },
+        {
+          "edge": "E5",
+          "category": "boundary",
+          "disposition": "criterion SC3",
+          "detail": "Two definitions of one service is the failure this milestone exists to prevent; the mutant copies one and the assertion names both, so the message is the remedy.",
+          "suite": "scripts/panel-services-guard.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/panel-services-guard.test.mjs",
+      "artefact": "scripts/panel-services-guard.test.mjs (test \"each of the four behaviours has exactly one definition, in the file this milestone names\" at line 655; edge [\"E4\",\"E5\"] of the intent's own coverage: E4 empty criterion SC3: `navigator.clipboard` is absent outside a secure context; the service reports `cannot-tell` with the reason, never a success it cannot observe.; E5 boundary criterion SC3: Two definitions of one service is the failure this milestone exists to prevent; the mutant copies one and the assertion names both, so the message is the remedy.; the suite carries 8 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E4\",\"E5\"] and the 16 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "17 test declaration citation(s) over 5 suite(s) hold SC3 through the edge row(s) [\"E4\",\"E5\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "node --test scripts/panel-services-guard.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "npx nx run angular-ai-devtools:test",
+        "npx nx run angular-ai-devtools:test",
+        "npx nx run angular-ai-devtools:test",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "precision",
+      "disposition": "criterion SC1",
+      "detail": "Accept and dismiss are the two answers of one gate; both are driven, because a gate that only ever resolves one of them is indistinguishable from a constant.",
+      "claim": "Accept and dismiss are the two answers of one gate and both are driven, because a gate that only ever resolves one of them is indistinguishable from a constant.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+      "test": "resolves true when the dialog is accepted and false when it is dismissed",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "line": 105,
+          "lineText": "const accepted = service.confirm(REQUEST);",
+          "holds": "the accepted branch is opened through the service the panel injects, so the reading is taken from the gate the surface calls rather than from a dialog constructed for the test"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "line": 109,
+          "lineText": "await expect(accepted).resolves.toBe(true);",
+          "holds": "the accept answer resolves the promise true, which is one of the two answers the criterion names"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "line": 118,
+          "lineText": "await expect(dismissed).resolves.toBe(false);",
+          "holds": "the dismiss answer resolves the same promise false on the same test, so both branches are driven and neither is inferred from the other"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.ts",
+          "line": 23,
+          "lineText": "return result === true;",
+          "holds": "the answer is the dialog’s own close value read strictly against true, so the two branches are the dialog’s and the service adds no default"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "node --test scripts/panel-confirm-gate.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "boundary",
+      "disposition": "criterion SC1",
+      "detail": "Dismissal arrives as an explicit answer (Escape or the dialog's own dismiss path), not as a hang; a promise that never settles in a panel blocks the surface that awaited it.",
+      "claim": "Dismissal arrives as an explicit answer through the dialog’s own dismiss path, not as a hang: the promise settles false and leaves nothing pending behind it.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+      "test": "dismissal arrives as an answer: Escape settles the gate false and nothing is left pending",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "line": 141,
+          "lineText": "container.dispatchEvent(escape);",
+          "holds": "an Escape keydown is dispatched at the open dialog container, which is the dismissal arriving as an event rather than as a call to a resolver"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "line": 145,
+          "lineText": "await expect(dismissed).resolves.toBe(false);",
+          "holds": "the promise that the dismissal is the answer to resolves false, so the dismissal settles the gate rather than leaving it open"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+          "line": 150,
+          "lineText": "const next = service.confirm(REQUEST);",
+          "holds": "the next caller opens the gate after the dismissal, so nothing is left pending behind it and the gate is not stuck shut"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.ts",
+          "line": 22,
+          "lineText": "const result = await firstValueFrom(ref.closed);",
+          "holds": "the service awaits the dialog’s closed stream, which is the one place a dismissal and an accept both arrive, so neither answer is a timeout"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "The absence of a page protocol is proved by a guard that can redden, because zero grep hits is evidence of nothing on the day the first one is added.",
+      "claim": "The absence of a page protocol is proved by a guard that can redden: a planted call is caught by line, and a member call of the panel’s own service is not mistaken for one.",
+      "suite": "scripts/panel-services-guard.test.mjs",
+      "test": "a page protocol call added to a source file reddens naming the file and the line",
+      "citations": [
+        {
+          "file": "scripts/panel-services-guard.test.mjs",
+          "line": 546,
+          "lineText": "assertNoPageProtocolCalls(files);",
+          "holds": "the guard is read green on the tree as it sits on disk before any mutant is planted, so the red below is the planted call rather than a guard that always fails"
+        },
+        {
+          "file": "scripts/panel-services-guard.test.mjs",
+          "line": 551,
+          "lineText": "window.confirm('the mutant asks the page');",
+          "holds": "the planted call is one of the three spellings the criterion names, written into a source file in memory so no committed file moves"
+        },
+        {
+          "file": "scripts/panel-services-guard.test.mjs",
+          "line": 581,
+          "lineText": "String(error.message).includes(`${SHELL}:${applied.line}`)",
+          "holds": "the refusal must name the file and the line the call was written on, so the guard reports where the protocol came back rather than only that one did"
+        },
+        {
+          "file": "scripts/panel-services-guard.test.mjs",
+          "line": 588,
+          "lineText": "includes('this.confirm.confirm(')",
+          "holds": "a member call of the panel’s own confirm service is asserted present and is not read as a page protocol, so the guard distinguishes the page’s global from the panel’s method"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "node --test scripts/panel-services-guard.test.mjs"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC3",
+      "category": "empty",
+      "disposition": "criterion SC3",
+      "detail": "`navigator.clipboard` is absent outside a secure context; the service reports `cannot-tell` with the reason, never a success it cannot observe.",
+      "claim": "`navigator.clipboard` is absent outside a secure context, and the service reports `cannot-tell` with the reason rather than a success it cannot observe or a throw a caller has to catch.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+      "test": "answers cannot-tell with its reason when navigator.clipboard is absent, never copied and never a throw",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.ts",
+          "line": 46,
+          "lineText": "return (globalThis.navigator as Navigator | undefined)?.clipboard;",
+          "holds": "the clipboard is read as possibly absent at the one place it is reached, so the service asks rather than assumes the API is there"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.ts",
+          "line": 61,
+          "lineText": "if (clipboard === null || clipboard === undefined) {",
+          "holds": "the absent case is a branch of the one copy method rather than an exception, so the caller receives an answer"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.ts",
+          "line": 62,
+          "lineText": "return { state: 'cannot-tell', reason: 'clipboard-unavailable' };",
+          "holds": "the absent case returns cannot-tell carrying its own reason token, which is the reading the criterion asks for"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+          "line": 65,
+          "lineText": "expect(globalThis.navigator.clipboard).toBeUndefined();",
+          "holds": "the document under test is asserted to carry no clipboard at all, so the empty case is measured rather than stubbed"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+          "line": 76,
+          "lineText": "expect(answer.state).not.toBe('copied');",
+          "holds": "the answer is asserted not to be the success word, so an absent API can never be rendered as a copy"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "criterion SC3",
+      "detail": "Two definitions of one service is the failure this milestone exists to prevent; the mutant copies one and the assertion names both, so the message is the remedy.",
+      "claim": "Two definitions of one service is the failure this milestone exists to prevent, and the mutant copies one so the assertion names both definitions by file and line.",
+      "suite": "scripts/panel-services-guard.test.mjs",
+      "test": "a definition copied into a second file reddens naming both definitions, file and line",
+      "citations": [
+        {
+          "file": "scripts/panel-services-guard.test.mjs",
+          "line": 301,
+          "lineText": "export const DEFINITIONS = [",
+          "holds": "the four behaviours and the file each one is defined in are one exported list, so the scan and the claims census read the same statement of what one definition is"
+        },
+        {
+          "file": "scripts/panel-services-guard.test.mjs",
+          "line": 705,
+          "lineText": "message.includes(definition.service) &&",
+          "holds": "the refusal must name the service whose definition was copied, so a reader is told which single definition was lost"
+        },
+        {
+          "file": "scripts/panel-services-guard.test.mjs",
+          "line": 706,
+          "lineText": "message.includes(`${definition.file}:${sites[0].line}`) &&",
+          "holds": "the refusal must name the original definition by file and line, so the message says where the one definition is rather than only that there are two"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.ts",
+          "line": 2,
+          "lineText": "The panel's one clipboard writer — SC3 (M072 T003), E4, N3.",
+          "holds": "the clipboard service states in its own module that it is the milestone’s one writer, so the single definition is named where it lives rather than only in the guard"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m072-verdict-claims.test.mjs",
+        "node --test scripts/panel-services-guard.test.mjs"
+      ]
+    }
+  ]
+}

@@ -25,7 +25,7 @@
     "inlineSentences": 34,
     "inlineLabels": 195,
     "inlineWords": 7,
-    "citations": 576
+    "citations": 581
   },
   "surfaces": [
     {
@@ -4952,6 +4952,36 @@
       "line": 1,
       "lineText": "import { describe, expect, it } from 'vitest';",
       "why": "a vitest spec, not a surface: it holds the join's answers to the lines this pane writes and carries the four mutants that prove those pins can fail. It matches `panel-*.ts` but renders nothing, so it is named here rather than counted as a surface."
+    },
+    {
+      "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+      "line": 18,
+      "lineText": "import { afterEach, describe, expect, it } from 'vitest';",
+      "why": "a vitest spec, not a surface, and one of the five M072 T002 and T003 shipped with their surfaces: it drives the one clipboard writer over the three answers it can give — the observed `copied`, the absent API and the rejected write — and it renders no copy of its own. It matches `panel-*.ts` but is a spec, so the coverage pin counts it here rather than as a surface, exactly as M062's and M063's specs are named."
+    },
+    {
+      "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+      "line": 26,
+      "lineText": "import { afterEach, describe, expect, it } from 'vitest';",
+      "why": "a vitest spec, not a surface, and one of the five M072 T002 and T003 shipped with their surfaces: it drives the one confirm gate through the panel's dialog, holding each of the four refusal paths to the single dialog the service opens, and it renders no copy of its own. It matches `panel-*.ts` but is a spec, so the coverage pin counts it here rather than as a surface, exactly as M062's and M063's specs are named."
+    },
+    {
+      "file": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+      "line": 16,
+      "lineText": "import { afterEach, describe, expect, it } from 'vitest';",
+      "why": "a vitest spec, not a surface, and one of the five M072 T002 and T003 shipped with their surfaces: it renders the one shell and holds its four controls to the one toast, the one clipboard write and the one confirm gate they reach, and it renders no copy of its own. It matches `panel-*.ts` but is a spec, so the coverage pin counts it here rather than as a surface, exactly as M062's and M063's specs are named."
+    },
+    {
+      "file": "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+      "line": 15,
+      "lineText": "import { afterEach, describe, expect, it } from 'vitest';",
+      "why": "a vitest spec, not a surface, and one of the five M072 T002 and T003 shipped with their surfaces: it drives the one toast through the rendered outlet and holds a second call to replacing the message rather than stacking behind it, and it renders no copy of its own. It matches `panel-*.ts` but is a spec, so the coverage pin counts it here rather than as a surface, exactly as M062's and M063's specs are named."
+    },
+    {
+      "file": "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+      "line": 15,
+      "lineText": "import { afterEach, describe, expect, it } from 'vitest';",
+      "why": "a vitest spec, not a surface, and one of the five M072 T002 and T003 shipped with their surfaces: it renders a host under the one tooltip directive and holds the element it draws, the text it carries and the `aria-describedby` it sets to that element's own id, and it renders no copy of its own. It matches `panel-*.ts` but is a spec, so the coverage pin counts it here rather than as a surface, exactly as M062's and M063's specs are named."
     }
   ],
   "measurements": [

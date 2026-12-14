@@ -1,0 +1,5 @@
+head: 00056e7c17960b3756d258396307ad53da06f0d9 at 2026-12-14T11:47:02.641Z
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run npx
+npm notice run prettier --check research/raw/m072-ds-services-measurement.json

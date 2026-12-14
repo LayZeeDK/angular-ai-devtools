@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: recordings-manifest-truth
+milestone: ds-services
 phase: shipped
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
-branch: gsd-path/M071
-archive: .project/archive/071-recordings-manifest-truth
+branch: gsd-path/M072
+archive: .project/archive/072-ds-services
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1507,6 +1507,21 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — build — the plan does not own the claims schema, the docs audit or the teardown map
 - 2026-12-14 — plan — build plan repair requested
 - 2026-12-14 — plan — build recovery: {"base": "a3b866c1eea38db39cc00d49f15fce4f15b2045c", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-14 — build — build done
+- 2026-12-14 — ship — build done; final review pending
+- 2026-12-14 — shipped — archive preflight passed; shipment recorded
+- 2026-12-14 — inspect — Promoted M072 ds-services to gsd-path/M072 from shipped M071 recordings-manifest-truth; base 6a15ff2f3e29140fa8cf227c276bd057f67158e1; integration 6a15ff2f3e29140fa8cf227c276bd057f67158e1
+- 2026-12-14 — inspect — inspection artifacts passed
+- 2026-12-14 — define — definition started
+- 2026-12-14 — define — milestone intent approved
+- 2026-12-14 — plan — planning started
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-14 — build — build blocked: the project verify is red on seven failures that are collateral of T001-T003 with causes outside T005's declared paths - the copy record names none of the six new panel surfaces, scripts/panel-bundle-budget.test.mjs instructs a cache skip, the m072 measurement states no byte total in prose, and m054-style-read cites project.json:75 for the line T002 pushed to :76
+- 2026-12-14 — plan — build plan repair requested
+- 2026-12-14 — plan — build recovery: {"base": "602d5c46afc02bb4912c01b86e122faa8584c183", "branch": "gsd-path/M072", "kind": "plan", "source": "build"}
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
 - 2026-12-14 — build — build done
