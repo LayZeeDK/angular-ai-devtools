@@ -52,6 +52,7 @@ files:
   - scripts/teardown-leak.test.mjs
   - research/raw/m048-surface-copy.json
   - research/raw/m061-surface.json
+  - scripts/panel-copy.test.mjs
 ---
 
 # T005 — Re-derive the two gate records, then run the project verify
@@ -142,3 +143,4 @@ node --test scripts/gate-integrity.test.mjs scripts/gate-stability-record.test.m
 - 2026-12-14: task reset to pending — copy-check and teardown-leak-shapes read it and it is stale; no task in this plan owns it, and the killed run advanced past its base
 - 2026-12-14: task reset to pending — plan-files names scripts/teardown-leak.test.mjs as reading research/raw/m059-record-shapes.json, so it is declared beside the record it opens
 - 2026-12-14: task reset to pending — the project verify is red on scripts/copy-check.test.mjs's coverage pin: M073 T002 shipped apps/angular-ai-devtools/src/app/panel-harnesses.ts and panel-shell.harness.ts with no copy-record row, and panel-shell.harness.spec.ts with no excluded row, so both records the pin reads are declared here and carry the rows the pin requires
+- 2026-12-14: task reset to pending — plan-files names scripts/panel-copy.test.mjs as reading both copy records this task repairs, so the reader is declared beside the records it opens
