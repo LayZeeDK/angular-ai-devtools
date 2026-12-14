@@ -1,0 +1,283 @@
+head: a952dff9edaeb026362aa231b9a0a85171bde8be at 2026-12-14T16:11:23.716Z
+navigation-narrator measurement: 16 classes; terminals NavigationEnd/NavigationCancel/NavigationError/NavigationSkipped; held 2 events with no terminal; abandoned load end 1756.3 ms (1192.1 ms after its own cancel, 314.8 ms before the successor at 2071.1 ms); warm intervals claim 15.6 ms, list 37.6 ms; three absences with verdict cannot-tell
+navigation-narrator guarded: {"state":"open","absence":null,"navigations":[{"id":2,"state":"open","url":"/complaint/list","urlAfterRedirects":null,"terminal":null,"code":null,"reason":null,"error":null,"stage":"route-config-load","lastEvent":"RouteConfigLoadStart","holder":{"state":"cannot-tell","absence":"no-holder-recorded"},"absence":null,"matched":null,"loads":[{"route":"complaint","startedAt":199.4,"endedAt":null,"durationMs":null,"open":true}],"guards":null,"resolve":null}],"unattributed":[],"skipped":[]}
+E1 non-vacuous:
+  M1 every terminal is reported as NavigationEnd -> E1 each terminal is the class the record carries
+  M2 a terminal reports a code its own class never carried -> E1 only the fields the terminal class recorded are reported
+E2 non-vacuous:
+  M3 the end route is filled from the heading route -> E2 the end route is named only where the terminal event carried it
+E3 non-vacuous:
+  M4 the stage is presented as the reason the navigation is open -> E3 the stage is never presented as the reason the navigation is open
+  M5 an empty record answers a zero rather than the absence -> E3 a record carrying no navigation answers the absence
+E4 non-vacuous:
+  M6 the stage is derived from a receipt time instead of an event class -> E4 the stage is the class of the last recorded event
+  M7 a stage word is minted that no event names -> E4 every stage word the join answers is one the record names
+E5 non-vacuous:
+  M8 a held navigation is given a holder -> E5 the holder carries the verdict and the named absence and nothing else
+E6 non-vacuous:
+  M9 a guard refusal is presented as the reason -> E6 a wildcard match is reported as the match and never as a guard refusal
+E7 non-vacuous:
+  M10 the guard answer is attributed to a named guard -> E7 the guard answer carries the aggregate and no guard name
+  M11 the resolve stage names a resolver -> E7 the resolve stage answers the named absence and names no resolver
+E8 non-vacuous:
+  M12 a completed navigation with a loaded route is reported open and held -> E8 a record whose navigation ended answers ended
+  M13 a measured zero is reported as a missing interval -> E8 a measured zero stays a measured zero
+E9 non-vacuous:
+  M14 a route-config load end is attributed by position instead of route -> E9 the late load end closes the load its own start opened
+  M15 an id-less load start acquires the id of the navigation in flight -> E9 a route-config load carries no id at all
+E7/E8 non-vacuous:
+  M16 the narrator drops a terminal whose id has already ended -> E7 the finding names the id, the url and the word for the class, and no cause the entry does not carry: []
+  M17 the finding names a cause the entry does not carry -> E7 the finding names the id, the url and the word for the class, and no cause the entry does not carry: [{"id":3,"url":"/claim/list","terminal":"NavigationSkipped","reason":"navigation was skipped because the URL was unchanged"}]
+E8 reordered recording: E7 an ended id carries the skipped terminal the recording names; the answer reported [{"id":3,"url":"/contract/list","terminal":"NavigationEnd"}]
+E8 rebuilt list: E7 an ended id carries the skipped terminal the recording names; the answer reported [{"id":3,"url":"/nowhere","terminal":"NavigationSkipped"}]
+research/raw/m072-verdict-claims.json at load and after the run: 42306 bytes, sha256 5eb8394d77bf28e5d404f84aa638d24b53aae1da3aef7fa7c9e1d7465a00ec29
+research/raw/m072-verdict-claims.json is owned by scripts/m072-verdict-claims.test.mjs (M072_CAPTURE), so this file holds it to its quote, citation and edge rules and not to a second derivation
+research/raw/m072-verdict-claims.json: 3 criterion(a) ruled, 0 required, 3 not-required; artefacts ["apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts","scripts/panel-services-guard.test.mjs","scripts/panel-services-guard.test.mjs"]
+quote mutant: SC3 -> SC3 must quote the intent character for character
+.project/plan/PLAN.md maps E1 -> apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts, E2 -> apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts, E3 -> scripts/panel-services-guard.test.mjs, E4 -> apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts, E5 -> scripts/panel-services-guard.test.mjs (5 held-out row(s)); 5 edge row(s) read as five columns
+held-out read: 5 row(s) of 5 written on the plan this test drives; unread row -> the plan's ## Held-out checks writes 5 row(s) and the reader returned 4: a row it does not read is an edge that falls back to the suite a task happened to add, not to the suite the plan assigned; deleted E5 row -> SC3 cites apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts on the milestone's own census against scripts/panel-services-guard.test.mjs the plan assigns E5 (a different suite, so the deleted row moved the citation); moved task -> the plan assigns E1 to T999, and its ## Intent coverage table must assign T999 to SC1: a held-out row and a coverage row that disagree put the same edge in two tasks; absent suite -> the plan assigns E1 to scripts/absent-held-out-suite.test.mjs, which this checkout does not carry
+six-column mutant: the intent's edge-coverage table carries 6 column(s); the ruling's grammar is 5 columns, so a table with 6 is a different shape and the count is what this reading refuses
+held-out refusal: the plan's "## Held-out checks" section carries no | E… | row and no separator row to seed one behind, so it carries no seedable table row: the held-out mutant cannot be planted on this plan, and the section must carry the three-column Edge | Task | Test table a row is seeded into
+held-out seed: SC1 cites scripts/absent-held-out-suite.test.mjs, which this checkout does not carry
+▶ measurement
+  ✔ the recording carries the classes, terminals, ordering and absences the pins rest on (2.052ms)
+✔ measurement (2.8137ms)
+▶ purity
+  ✔ loads bare, publishes the join and the vocabulary, and answers with every host global a trap (2.2682ms)
+✔ purity (2.3581ms)
+▶ E1 — each terminal class renders as itself and only with its own fields
+  ✔ reports the class the record carries and no cause beyond it (4.7528ms)
+✔ E1 — each terminal class renders as itself and only with its own fields (4.858ms)
+▶ E2 — the end route is named only where the terminal event carried it
+  ✔ names the terminal own urlAfterRedirects and no end route for a cancel or an error (2.3305ms)
+✔ E2 — the end route is named only where the terminal event carried it (2.4155ms)
+▶ E3 — an open navigation sits at its stage and an empty record answers the absence
+  ✔ names the stage, never the reason, and never a zero for an empty record (2.7207ms)
+✔ E3 — an open navigation sits at its stage and an empty record answers the absence (2.8551ms)
+▶ E4 — every stage word is the class of an event the record contains
+  ✔ derives each stage from its own event class and never invents a word (3.4769ms)
+✔ E4 — every stage word is the class of an event the record contains (3.5894ms)
+▶ E5 — an open navigation’s holder is cannot-tell with no-holder-recorded
+  ✔ names the absence and no guard, chunk, task or resolver (2.4186ms)
+✔ E5 — an open navigation’s holder is cannot-tell with no-holder-recorded (2.4957ms)
+▶ E6 — a wildcard match is reported as the match and never as a guard refusal
+  ✔ reports the wildcard chain and the same answer for a refusal and an unmatched URL (3.161ms)
+✔ E6 — a wildcard match is reported as the match and never as a guard refusal (3.2305ms)
+▶ E7 — the guard aggregate is an aggregate and the resolver stage is an absence
+  ✔ reports shouldActivate as it is and answers no-resolver-configured (3.7019ms)
+✔ E7 — the guard aggregate is an aggregate and the resolver stage is an absence (3.7912ms)
+▶ E8 — a completed navigation is never reported open or held
+  ✔ answers ended with its measured interval, a measured zero included (3.3447ms)
+✔ E8 — a completed navigation is never reported open or held (3.42ms)
+▶ E9 — a load is attributed by its own route and its own start, never by arrival
+  ✔ closes the abandoned navigation’s load on itself and never on its successor (6.2388ms)
+✔ E9 — a load is attributed by its own route and its own start, never by arrival (6.3161ms)
+▶ E7/E8 — a terminal for an id that already ended is a finding, and a normal end is one terminal
+  ✔ names the skipped navigation, and keeps the ended navigation’s single terminal (3.1799ms)
+  ✔ is fed the recording, so a reordered recording or a rebuilt list reddens it (0.9567ms)
+✔ E7/E8 — a terminal for an id that already ended is a finding, and a normal end is one terminal (4.2265ms)
+▶ the module
+  ✔ carries no import, no DOM, no clock, no console and no network (0.2016ms)
+  ✔ answers the same record twice byte-identically and holds no state between calls (0.5164ms)
+  ✔ republishes in place on a second run in the same world (0.3022ms)
+✔ the module (1.0935ms)
+▶ the claim list
+  ✔ is a read: a default run hashes the list the same before and after (0.3935ms)
+  ✔ is exactly the list this head derives, or the list the census that owns it pins (0.5342ms)
+  ✔ rules every criterion the intent declares, quotes it, and cites an artefact that carries its reading (1.3034ms)
+  ✔ reddens when a row cites an artefact that is not there (0.5419ms)
+  ✔ reddens by claim id when a row no longer quotes the criterion it names (0.9313ms)
+  ✔ reads the intent's five-column edge table and the plan's held-out mapping (5.135ms)
+  ✔ reads the plan's held-out rows in the form this plan writes, and reddens on a dropped row, a moved task or an absent suite (7.7591ms)
+  ✔ reddens a six-column edge table by naming its column count (0.8173ms)
+  ✔ refuses a held-out test this checkout does not carry (0.6514ms)
+  ✔ refuses a held-out test this checkout does not carry, seeding a row where the plan carries a table (0.9935ms)
+  ✔ reddens when a row names prose where an edge id belongs (0.5761ms)
+✔ the claim list (19.9346ms)
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (11.6031ms)
+  ✔ refuses an empty manifest (0.229ms)
+  ✔ refuses a manifest with the m068 row dropped (6.8814ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (7.777ms)
+✔ recordings-manifest (27.4434ms)
+▶ recordings-manifest reverse
+  ✔ every capture-backed record on disk has a row stating its derived suite and arm (25.8219ms)
+✔ recordings-manifest reverse (25.9547ms)
+✔ the recording is the canonical serialisation of its own record (1.5138ms)
+✔ the recording names the commit it was measured at, and that commit is behind this HEAD (77.2509ms)
+ℹ head a952dff9 is a commit this checkout carries, captured at 2026-11-22T00:27:11.118Z
+✔ the digest section states the NG0205 entry verbatim, with the digest’s own hash (1.0197ms)
+ℹ digest 22.2.x: 64 entries, 64 codes, sha256 426a5be1f4e344c87e4b70817ac10da3de0f9c8a172325e704b3235953a01c35, 61577 bytes
+ℹ NG0205 — title “Injector has already been destroyed”; the build prints “NG0205: Injector has already been destroyed.”
+✔ the message section names the fields a joined message carries, and where the stack goes (1.2036ms)
+ℹ console join: text/code/title/reason/carriedCode, stack survives in text; lint join: state/construct/code/message, stack dropped by bodyOf
+ℹ the capture carries code/location/order/text/type and its location carries column/columnNumber/line/lineNumber/url; 1 of 4 messages carry a frame
+✔ the producible verdict states what was driven and, producing nothing, the observable it lacks (30.4663ms)
+ℹ producible: not-produced — 4 portal routes/38 lines, 2 fixture routes/4 lines, 0 NG0205
+ℹ research/raw: 20 occurrences in 4 record(s), 0 of them the digest enumeration, 0 on a page
+✔ the absences section states the handle record as an absence with its counts (0.5568ms)
+ℹ handle record: 0 handleRecord and 0 postDestroy occurrences over 50 extension modules, 177 suites and 176 records
+ℹ teardown sites (3, 2 the agent’s own): uninstallRouterEvents at extension/agent-main.js:1858; uninstallStability at extension/agent-main.js:2435; CURRENCY at scripts/stability-measure.test.mjs:315
+✔ every citation is the line its own number names, found by searching the file it quotes (4.058ms)
+ℹ extension/error-digest.json: 2 citation(s) re-resolved
+ℹ spikes/ng222-app/node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs: 4 citation(s) re-resolved
+ℹ extension/console-join.js: 8 citation(s) re-resolved
+ℹ extension/lint-core.js: 7 citation(s) re-resolved
+ℹ research/raw/m032-console-diagnostics.json: 2 citation(s) re-resolved
+ℹ extension/agent-main.js: 7 citation(s) re-resolved
+ℹ research/raw/m045-console-shapes.json: 2 citation(s) re-resolved
+ℹ spikes/ng222-app/src/app/stale-view-fixture.ts: 3 citation(s) re-resolved
+ℹ D:/projects/github/LayZeeDK/HaasStefan__ng-journal-insurance-portal-ai-devtools/libs/shared/ui-directives/src/lib/button-action.directive.ts: 1 citation(s) re-resolved
+ℹ D:/projects/github/LayZeeDK/HaasStefan__ng-journal-insurance-portal-ai-devtools/libs/contract/feature-list/src/lib/list.component.ts: 1 citation(s) re-resolved
+✔ every citation a section names is one the record makes, and no line is cited for nothing (0.5454ms)
+✔ the record names no subscription, effect or timer as the owner (D6) (1.1203ms)
+✔ the recording is what this head derives, field by field (27.5031ms)
+ℹ the digest is 61577 bytes and carries NG0205 “Injector has already been destroyed” and the installed build prints “NG0205: Injector has already been destroyed.”; a joined console message carries 5 fields with the stack kept inside `text` and 4 with it dropped, and neither join carries the capture's `location` or `component`; driving the portal over 4 routes (38 console lines) and spikes/ng222-app over 2 routes (4 console lines) produced 0 NG0205; and 0+0+0 handleRecord and 0+0+0 postDestroy occurrences across 50 extension modules, 177 suites and 176 records (the 4 files this milestone adds are excluded from the count); so not-produced and handle-record-not-held are the two answers the milestone can ship.
+ℹ 12 section(s) re-derived, 37 citation(s), 0 NG0205 produced
+✔ a mutated copy of the record reddens naming its defect, and the untouched record passes first (231.0588ms)
+ℹ mutant a-digest-code-the-file-does-not-carry -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): digest.entry.code: "NG9999" -> "NG0205"
+ℹ mutant a-title-with-a-full-stop -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): digest.entry.title: "Injector has already been destroyed." -> "Injector has already been destroyed"
+ℹ mutant a-message-field-the-join-does-not-declare -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): message.joins.consoleJoin.findingFields: 6 row(s) -> 5 row(s)
+ℹ mutant a-stack-that-survives-the-lint-join -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): message.joins.lintJoin.stackSurvives: true -> false
+ℹ mutant a-route-that-is-not-a-string -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.targets.portal.routesTried[0]: 42 -> "/contract/list"; producible.targets.portal.routesTried[0] is the route it tried, as a string
+ℹ mutant a-verdict-with-nothing-missing -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.missing: "" -> "the diagnostic was not produced on either target, and what is missing is a page action rather than a read: NG0205 is thrown by Injector.get on a destroyed injector, and neither driven page leaves a callback that performs such a lookup after its own destroy. Each target states the observable it lacks in `targets.<target>.missing`."; producible.missing must say what is missing when nothing was produced
+ℹ mutant a-handle-record-that-exists -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): absences.handle-record-not-held.occurrences: 1 -> 0; absences.handle-record-not-held.occurrences: 1 -> 0: the handle record does not exist
+ℹ mutant a-handle-named-as-the-cause -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.missing: "the leaked subscription wrote after teardown" -> "the diagnostic was not produced on either target, and what is missing is a page action rather than a read: NG0205 is thrown by Injector.get on a destroyed injector, and neither driven page leaves a callback that performs such a lookup after its own destroy. Each target states the observable it lacks in `targets.<target>.missing`."; producible.missing names a leaked handle: "the leaked subscription wrote after teardown"
+✔ nothing was built (0.3405ms)
+✔ held-out E9: the record is read-only and no capture runs on a default run (24.5713ms)
+ℹ research/raw/m059-record-shapes.json at load: 59302 bytes, sha256 412ee23cce0e214c8b8978c799670b2ba27aadcd2976f79bdd3c938bb2415da3
+ℹ after the run: 59302 bytes, sha256 412ee23cce0e214c8b8978c799670b2ba27aadcd2976f79bdd3c938bb2415da3
+ℹ E9 idempotence: sha256 412ee23cce0e214c8b8978c799670b2ba27aadcd2976f79bdd3c938bb2415da3 unchanged after the run
+T002 finding: finding NG0205 "NG0205: Injector has already been destroyed." owner null, absences ["owner-not-in-the-message","handle-record-not-held"], claims ["code","message","digest","absence","absence"]
+T002 purity: bare context, 19 reaches scanned and absent, 5 claims, no page read
+T002 sequence: the sequence it read is release-then-diagnostic: 1 release record is ordered before the diagnostic at order 1 and none after it, so the release ran first and no handle is named as the cause of the diagnostic; the absences it renders are 2 states and never one line: owner-not-in-the-message beside handle-record-not-held
+T002 finding: {"state":"finding","code":"NG0205","message":"NG0205: Injector has already been destroyed.","owner":null,"absences":["owner-not-in-the-message","handle-record-not-held"],"claims":5}
+T002 absent: {"state":"absent","code":"NG0205","message":null,"owner":null,"absences":["handle-record-not-held"],"claims":2}
+T002 cannot-tell: {"state":"cannot-tell","code":null,"message":null,"owner":null,"absences":["handle-record-not-held"],"claims":2}
+T002 empty: {"state":"empty","code":null,"message":null,"owner":null,"absences":["handle-record-not-held"],"claims":0}
+held-out E2: absent, code NG0205, 7 console messages read, absences ["handle-record-not-held"]
+held-out E5: ["owner-not-in-the-message","handle-record-not-held"] as two entries of one finding
+✔ T002 — the join is a bare-context module with the contract’s four states and two absences (2.1815ms)
+✔ T002 — the citations this suite rests on state what it claims, at this head (0.2841ms)
+✔ T002 — SC1: a record carrying NG0205 names the code and the body, and the owner it does not carry (2.4636ms)
+✔ T002 — SC1: the fields the capture carries that no join reads change nothing the answer says (0.7831ms)
+✔ T002 — SC2: the join reads only its records argument, and no page, no clock and no DOM (1.2081ms)
+✔ T002 — SC3: a release before the diagnostic renders the sequence and names no handle as the cause (0.9898ms)
+✔ T002 — SC4: every answer carries handle-record-not-held and no answer names a handle (0.9954ms)
+✔ T002 — SC5: every field is present in every state and every claim carries an artefactPath (1.1544ms)
+✔ held-out E2: a record with no NG0205 is a named absence, not "no leak found" (0.927ms)
+✔ held-out E5: the two absences stay two states (0.7577ms)
+✔ T002 mutants — every anchor is one place in the shipped module and really changes it (0.2774ms)
+✔ T002 mutant M1 — a suppressed code match reddens the pin that names the diagnostic (3.0955ms)
+ℹ M1: the finding must carry the code the record carries — NG0205 — and it carries no other
+✔ T002 mutant M2 — a message attributed to the last component seen reddens the owner pin (SC1, N1) (1.7121ms)
+ℹ M2: a message carrying `component` still names no owner, so the finding must carry no owner: the capture’s `component` is the focused element’s and is never substituted for the message’s own
+✔ T002 mutant M3 — a released handle rendered as a leaked subscription reddens the sequence pin (SC3) (1.5783ms)
+ℹ M3: a released handle is never rendered as a leak: the record states the release ran before the diagnostic, so the answer names the sequence and no handle as the cause
+✔ T002 mutant M4 — a required field dropped from the returned object reddens the shape pin (SC5) (2.7088ms)
+ℹ M4: every state carries the seven fields (absences, claims, code, detail, message, owner, state) and the finding answer does not: absences, claims, code, detail, message, state
+✔ T002 mutant M5 — a live page value read reddens the purity pin (SC2, N2) (2.0034ms)
+ℹ M5: the join must read the records it was handed and no page value and no clock: a getter it touched is a value it read
+✔ T002 mutant M6 — the two absences folded into one entry redden the two-state pin (E5, SC3) (1.7828ms)
+ℹ M6: the two absences stay two states, in the contract’s order, and are never folded into one
+✔ T002 mutant M7 — the body read from `message` instead of `text` reddens the body pin (C3) (2.0714ms)
+ℹ M7: the message body the record carries in `text` must be the answer’s `message`, with the stack frames dropped and no frame text carried
+T002 index: 10 row(s), 9 naming a criterion whose record states an artefact path, 1 naming one whose record states none
+T002 records: 38 verdict-claims records, 60 claim(s) answered with their own claims[].artefactPath, 22 record(s) rendered as no-artefact-named
+T002 census mutant: research/raw/m901-verdict-claims.json is present and is not named outside the map by any recording, so the map must measure it: T001 measured 38 verdict-claims record(s) and the maps name 12 outside themselves (research/raw/m055-verdict-claims.json, research/raw/m055-surface.json, research/raw/m057-surface.json, research/raw/m057-verdict-claims.json, research/raw/m058-surface.json, research/raw/m058-verdict-claims.json, research/raw/m059-surface.json, research/raw/m059-verdict-claims.json, research/raw/m060-surface.json, research/raw/m060-verdict-claims.json, research/raw/m061-surface.json, research/raw/m061-verdict-claims.json) || dropped M061 row -> research/raw/m061-verdict-claims.json is present and is not named outside the map by any recording, so the map must measure it: T001 measured 38 verdict-claims record(s) and the maps name 10 outside themselves (research/raw/m055-verdict-claims.json, research/raw/m055-surface.json, research/raw/m057-surface.json, research/raw/m057-verdict-claims.json, research/raw/m058-surface.json, research/raw/m058-verdict-claims.json, research/raw/m059-surface.json, research/raw/m059-verdict-claims.json, research/raw/m060-surface.json, research/raw/m060-verdict-claims.json)
+T006 maps: M055 names 2 outside itself, M057 names 2 outside itself, M058 names 2 outside itself, M059 names 2 outside itself, M060 names 2 outside itself, M061 names 2 outside itself, the subtraction is 12 path(s) and the census reads 38 record(s)
+T006 mutants M057: third path -> M057's own map names research/raw/m901-verdict-claims.json outside itself, and the records M057 owes are research/raw/m057-surface.json, research/raw/m057-verdict-claims.json: a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording and a record another map measures is never subtracted here || unmeasured record -> research/raw/m057-verdict-claims.json is M057's own record and is present, and M057's map measures it nowhere and names it nowhere outside itself: the census below reads it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m057-verdict-claims.json in its inventory.outsideTheMap or measure it
+T006 mutants M058: third path -> M058's own map names research/raw/m901-verdict-claims.json outside itself, and the records M058 owes are research/raw/m058-surface.json, research/raw/m058-verdict-claims.json: a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording and a record another map measures is never subtracted here || unmeasured record -> research/raw/m058-verdict-claims.json is M058's own record and is present, and M058's map measures it nowhere and names it nowhere outside itself: the census below reads it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m058-verdict-claims.json in its inventory.outsideTheMap or measure it
+T002 mutants: row-carries-a-path: row {"question":"which check refuses a test that resolves a milestone path its own archive move deletes?","criterion":"SC1","milestone":"M044","artefactPath":"research/raw/m044-gate-shapes.json"} is two facts in three fields — question, criterion, milestone — and no path, no value and no answer text (N5) || row-carries-a-value: row {"question":"which check refuses a test that resolves a milestone path its own archive move deletes?","criterion":"SC1","milestone":"M044","value":"a recording of the gate shapes"} is two facts in three fields — question, criterion, milestone — and no path, no value and no answer text (N5) || row-carries-an-answer: row {"question":"which check refuses a test that resolves a milestone path its own archive move deletes?","criterion":"SC1","milestone":"M044","answer":"The gate refuses that test."} is two facts in three fields — question, criterion, milestone — and no path, no value and no answer text (N5) || row-names-a-criterion-no-record-holds: every criterion id the index names is one the named record's own claims[].criterion fields carry, and M044 carries no SC9 (N4) — row {"question":"does the ship gate run the archive-path and fix-record checks, rather than print them as advice?","criterion":"SC9","milestone":"M044"} || row-question-carries-a-path: the index spells no path: its code and its rows carry no slash, and this text does — research/raw/m044-gate-shapes.json (N5) || artefact-hard-coded: the answer renders the record's own claims[].artefactPath, verbatim — never a hard-coded constant, never a path assembled from the record's prose, and never one composed by a path convention: the record states "research/raw/fixture-recording.json" and the answer rendered ["scripts/copy-check.test.mjs"] || answer-from-prose: the answer renders the record's own claims[].artefactPath, verbatim — never a hard-coded constant, never a path assembled from the record's prose, and never one composed by a path convention: the record states "research/raw/fixture-recording.json" and the answer rendered ["research/raw/decoy-template-prose.json"] || path-from-convention: the answer renders the record's own claims[].artefactPath, verbatim — never a hard-coded constant, never a path assembled from the record's prose, and never one composed by a path convention: the record states "research/raw/fixture-recording.json" and the answer rendered ["scripts/sc1.test.mjs"] || path-renormalised: each path is rendered as the record spells it — never re-rooted, normalised or shortened to make the render match: the record states ["research/raw/fixture-recording.json","scripts/fixture-suite.test.mjs"] and the answer rendered ["./fixture-recording.json","./fixture-suite.test.mjs"] || missing-field-answered: a record that carries the criterion but states no claims[].artefactPath renders no-artefact-named — never an answer with a composed path in it — and the join said "answered" for research/raw/fixture-m904-verdict-claims.json || missing-file-as-unanswered: held-out E4: every rendered path is read through the injected reader at answer time, so a record that states a file which is not where the record says it lives answers missing-artefact, naming the record and the missing path — and never no-matching-criterion. The join said "no-matching-criterion" || reader-ignored: held-out E4: every rendered path is read through the injected reader at answer time, so a record that states a file which is not where the record says it lives answers missing-artefact, naming the record and the missing path — and never no-matching-criterion. The join said "answered" || criterion-not-carried: the criterion rendered is the record's own claims[].criterion for the claim that carries it, and an id the record does not carry for the question is never rendered (N4): the row named SC2, the record carries SC2, and the answer rendered "SC1" || milestone-from-id: the milestone rendered is the answering record's own milestone field, verbatim: the record states "M046 copy-to-agent" and the answer rendered "M046" — a milestone composed from the record's path or from the id the row named is not the record's field || absences-folded: the absence "no row of the mapping carries the question" names which absence holds, among the three absences the surface renders distinctly: nothing answered here || always-refuses: the record research/raw/m023-verdict-claims.json states no claims[].artefactPath for SC2, so the answer is no-artefact-named — naming the field that is missing, and never a path composed from the record's prose — and a surface that always refuses is not a surface: the join said "no-matching-criterion" || unanswered-as-answer: an unanswered question is unanswered, with nothing beside it: the join said "answered" for a question no row carries || second-call-differs: a second answer to the same question over the same records names the same artefact, milestone and criterion — purity, and the answer is stable across calls: the first named ["research/raw/fixture-recording.json"] and the second named []
+T005 self-held: m063-verdict-claims.json and m063-record-shapes.json are each held by their own capture command
+✔ T002 — the index is two facts in three fields, and every criterion id is one the record on disk carries (3.9713ms)
+✔ T002 — a criterion id no record carries is refused by the join rather than rendered (N4) (0.8649ms)
+✔ T002 — the join answers every claim that carries the field and renders the 22 records that carry none as the absence (C4) (9.2561ms)
+✔ T002 — a record present and not named outside the map still reddens the census (36.9513ms)
+✔ T006 — every map is read, and each may name outside itself only the record its own milestone owes (0.3212ms)
+✔ T006 — a third path named outside a map reddens, and a record no map names reddens naming it (0.3776ms)
+✔ T002 — the shipped index answers over the real records with a real reader, one row at a time (1.3213ms)
+✔ T002 — held-out E4: the dead-path state is constructed, because the recording measures no dead path (2.3378ms)
+✔ T002 — E1: a recording and a suite render through the same read, both answers carrying the same three fields (0.5269ms)
+✔ T002 — E2: one criterion whose record states more than one path renders each as the record spells it (0.4838ms)
+✔ T002 — E5: a second answer names the same artefact, milestone and criterion (0.503ms)
+✔ T002 — the join is pure: no import, no filesystem, no network, no DOM, no clock, no prose field (1.0185ms)
+✔ T002 mutants — every anchor is one place in the shipped file and really changes it (0.2285ms)
+✔ T002 mutants — each defect reddens its pin, and the failure names the defect by string (22.0586ms)
+✔ T005 — both records M063 earns are held by their own capture command, each through its own flag (0.7285ms)
+mutant: doctored citation -> records[research/raw/m023-verdict-claims.json].fields.criterionText (claim F3): cites research/raw/m023-verdict-claims.json:7 and searching the file for the quoted line finds it at 6 — the number is not where the line it quotes sits
+mutant: invented field -> records[research/raw/m023-verdict-claims.json].fields.artefactPath (claim F4): count is 4 and this head measures 0
+mutant: hidden field -> records[research/raw/m054-verdict-claims.json].fields.criterionText (claim F3): count is 0 and this head measures 3
+mutant: unmeasured record -> the table carries one entry per record present and no entry for a record that is not there, the records the maps name outside themselves excepted
+mutant: new unlisted record -> the map measures every surface record present, the records the maps name outside themselves excepted: the tree holds 16, and the maps name 13 outside themselves (research/raw/m055-verdict-claims.json, research/raw/m055-surface.json, research/raw/m057-surface.json, research/raw/m057-verdict-claims.json, research/raw/m058-surface.json, research/raw/m058-verdict-claims.json, research/raw/m059-surface.json, research/raw/m059-verdict-claims.json, research/raw/m060-surface.json, research/raw/m060-verdict-claims.json, research/raw/m061-surface.json, research/raw/m061-verdict-claims.json, research/raw/m063-verdict-claims.json)
+mutant research/raw/m057-record-shapes.json: third path -> research/raw/m901-surface.json is named outside research/raw/m057-record-shapes.json and is not one of the two records this milestone owes (research/raw/m057-surface.json, research/raw/m057-verdict-claims.json): a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording || owed record -> research/raw/m057-surface.json is this milestone's record and is present, and research/raw/m057-record-shapes.json measures it nowhere and names it nowhere outside itself: the two inventories would read it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m057-surface.json in its inventory.outsideTheMap or measure it
+mutant research/raw/m058-record-shapes.json: third path -> research/raw/m901-surface.json is named outside research/raw/m058-record-shapes.json and is not one of the two records this milestone owes (research/raw/m058-surface.json, research/raw/m058-verdict-claims.json): a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording || owed record -> research/raw/m058-surface.json is this milestone's record and is present, and research/raw/m058-record-shapes.json measures it nowhere and names it nowhere outside itself: the two inventories would read it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m058-surface.json in its inventory.outsideTheMap or measure it
+mutant research/raw/m059-record-shapes.json: third path -> research/raw/m901-surface.json is named outside research/raw/m059-record-shapes.json and is not one of the two records this milestone owes (research/raw/m059-surface.json, research/raw/m059-verdict-claims.json): a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording || owed record -> research/raw/m059-surface.json is this milestone's record and is present, and research/raw/m059-record-shapes.json measures it nowhere and names it nowhere outside itself: the two inventories would read it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m059-surface.json in its inventory.outsideTheMap or measure it
+mutant research/raw/m060-record-shapes.json: third path -> research/raw/m901-surface.json is named outside research/raw/m060-record-shapes.json and is not one of the two records this milestone owes (research/raw/m060-surface.json, research/raw/m060-verdict-claims.json): a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording || owed record -> research/raw/m060-surface.json is this milestone's record and is present, and research/raw/m060-record-shapes.json measures it nowhere and names it nowhere outside itself: the two inventories would read it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m060-surface.json in its inventory.outsideTheMap or measure it
+mutant research/raw/m061-record-shapes.json: third path -> research/raw/m901-surface.json is named outside research/raw/m061-record-shapes.json and is not one of the two records this milestone owes (research/raw/m061-surface.json, research/raw/m061-verdict-claims.json): a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording || owed record -> research/raw/m061-surface.json is this milestone's record and is present, and research/raw/m061-record-shapes.json measures it nowhere and names it nowhere outside itself: the two inventories would read it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m061-surface.json in its inventory.outsideTheMap or measure it
+mutant research/raw/m063-record-shapes.json: third path -> research/raw/m901-surface.json is named outside research/raw/m063-record-shapes.json and is not one of the two records this milestone owes (research/raw/m063-surface.json, research/raw/m063-verdict-claims.json): a map may excuse only its own record, so a third record cannot be excused by naming it outside a recording || owed record -> research/raw/m063-surface.json is this milestone's record and is present, and research/raw/m063-record-shapes.json measures it nowhere and names it nowhere outside itself: the two inventories would read it as an unmeasured record, which is the refusal M055's T004 hit twice — the recording names what it measured, so name research/raw/m063-surface.json in its inventory.outsideTheMap or measure it
+mutant: unmeasured record -> research/raw/m055-record-shapes.json is not what this head derives: research/raw/m066-verdict-claims.json is a verdict-claims record this head measures and research/raw/m055-record-shapes.json does not carry it
+mutant: armed refusal -> armed capture refused: the bytes it would write fail this suite's own pin, so the derivation does not derive through the pin its reader holds: the table carries one entry per record present and no entry for a record that is not there, the records the maps name outside themselves excepted || armed capture refused: the bytes it would write are not the fixed point of this suite's own pin — re-deriving the candidate at the head it names moves it, so the writer would emit bytes its own next run rewrites. Nothing was written.
+✔ the recording is the shape map this head measures (149.2901ms)
+ℹ 47 record(s), 648 citation(s), 60 artefact path(s)
+ℹ the map: milestone 38/38+9/9, criterion 38/38+0/9, criterionText 38/38+0/9, artefactPath 16/38+0/9, recordings 13/38+0/9, suitePath 15/38+0/9, captureRecords 16/38+0/9
+✔ every citation is the line its own number names, found by searching the file it quotes (13.4077ms)
+ℹ 648 citation(s) re-resolved by search; the longest line quoted is in research/raw/m056-verdict-claims.json
+✔ every record present is measured and every record measured is present (21.4304ms)
+ℹ 38 verdict-claims and 9 surface record(s) measured; 66 present, 2 named outside M055's map at T004 and 2 outside M057's map and 2 outside M058's map and 2 outside M059's map and 2 outside M060's map and 2 outside M061's map and 1 outside M063's map
+✔ the per-file per-field table states its own absences, and they are the absences this head holds (5.2865ms)
+ℹ artefactPath: absent from 31 record(s), each one stating the shape it uses instead
+ℹ recordings: absent from 34 record(s), each one stating the shape it uses instead
+ℹ suitePath: absent from 32 record(s), each one stating the shape it uses instead
+ℹ captureRecords: absent from 31 record(s), each one stating the shape it uses instead
+ℹ criterion: absent from 9 record(s), each one stating the shape it uses instead
+ℹ criterionText: absent from 9 record(s), each one stating the shape it uses instead
+✔ every artefact path a record names resolves at this head, and the recording states which do not (9.04ms)
+ℹ 60 of 60 artefact path(s) resolve over 24 distinct file(s); 0 do not
+ℹ the missing-artefact state E4 renders has no live instance among them, and the index may never paper over a path that stops resolving
+ℹ m022-verdict-claims.json SC1 names .project/build/verify/sc1-overlay-rect/verdict.json, which is not there: verdictPath, not an artefact path
+ℹ m022-verdict-claims.json SC2 names .project/build/verify/sc2-picker-descriptor/verdict.json, which is not there: verdictPath, not an artefact path
+✔ no record carries an end-user question mapped to a criterion (22.3587ms)
+ℹ 38 verdict-claims record(s) carry 0 question-shaped key(s)
+ℹ m046-surface.json asks which surfaces the panel declares, which loader serves each one, and what the hand-off join states
+ℹ m047-surface.json asks which route renders the components surface, which LOADERS key serves it, which four states it renders, and which record field each state reads
+ℹ m048-surface.json asks which route renders the copy-check surface, its LOADERS key, its three states, and which answer field each state reads
+ℹ m049-surface.json asks which route renders the interaction-story surface, its two states, and the fifth answer field beside the four the contract names
+ℹ m050-surface.json asks which route renders the dead-click surface, its three states, and the fifth answer field beside the four the contract names
+ℹ m051-surface.json asks which route renders the what-changed surface, its three states, and how the pair is bound by the inspected tab rather than by a field of either record
+ℹ m052-surface.json asks which route reaches the webmcp surface, which LOADERS key resolves it, and what each of its three states reads off the reading the model context answered
+ℹ m053-surface.json asks which route reaches the webmcp-rehearsal surface, which LOADERS key resolves it, and what each of its four states reads off the record the join answered
+ℹ m054-surface.json asks which route reaches the visual-qa surface, which LOADERS key resolves it, and what each of its four states reads off the record the join answered
+✔ the C3 trap is quoted as a ruling, not repaired (19.657ms)
+ℹ reason: 50 row(s) in 14 record(s), 1 template
+ℹ proves/capture: 58 row(s) in 16 record(s) cite scripts/navigation-blocking.test.mjs, and 0 record(s) name it in evidence.suites
+ℹ rulings: 2 required, 170 not-required
+✔ a doctored citation reddens naming the claim it belongs to (85.4743ms)
+✔ a record that claims a field it does not carry reddens naming the claim (73.413ms)
+✔ a record that hides a field it carries reddens naming the claim (72.9979ms)
+✔ a record the map does not measure reddens naming the record (66.5035ms)
+✔ a record present and not named outside the map reddens naming the record (6.2218ms)
+✔ every map read beside M055’s is its own statement, and the subtraction is what they state (13.0482ms)
+ℹ M057's map at research/raw/m057-record-shapes.json names 2 record(s) outside itself and measures 0
+ℹ M058's map at research/raw/m058-record-shapes.json names 2 record(s) outside itself and measures 0
+ℹ M059's map at research/raw/m059-record-shapes.json names 2 record(s) outside itself and measures 0
+ℹ M060's map at research/raw/m060-record-shapes.json names 2 record(s) outside itself and measures 0
+ℹ M061's map at research/raw/m061-record-shapes.json names 2 record(s) outside itself and measures 0
+ℹ M063's map at research/raw/m063-record-shapes.json names 1 record(s) outside itself and measures 0
+ℹ the maps name 13 record(s) between them (research/raw/m055-verdict-claims.json, research/raw/m055-surface.json, research/raw/m057-surface.json, research/raw/m057-verdict-claims.json, research/raw/m058-surface.json, research/raw/m058-verdict-claims.json, research/raw/m059-surface.json, research/raw/m059-verdict-claims.json, research/raw/m060-surface.json, research/raw/m060-verdict-claims.json, research/raw/m061-surface.json, research/raw/m061-verdict-claims.json, research/raw/m063-verdict-claims.json)
+✔ each later map may name only its own records, and a record it neither measures nor names reddens naming it (6.0199ms)
+✔ the recording is a read: it names its head and a default run writes nothing (57.1366ms)
+ℹ head a952dff9 is a commit this checkout carries, and the suite resolves it through git rev-parse HEAD
+✔ the map is the one this head derives, and a record that moved is named (87.5926ms)
+✔ the armed writer refuses a candidate that is not the fixed point of its own pin, and writes nothing (331.0833ms)
+✔ the armed run writes only what moved, and a second armed run changes no byte (0.37ms)
+ℹ default run: nothing written; the armed run is the only writer this suite has
+✔ git was reachable, so the head check above measured something (32.5222ms)
+ℹ tests 97
+ℹ suites 16
+ℹ pass 97
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1274.8836
