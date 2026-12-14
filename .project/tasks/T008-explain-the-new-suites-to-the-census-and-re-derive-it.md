@@ -3,7 +3,7 @@ id: T008
 title: Explain the new suites to the census and re-derive the census and the stability record
 wave: 5
 status: pending
-deps: [T007]
+deps: [T006]
 agent: null
 base: null
 worktree: null

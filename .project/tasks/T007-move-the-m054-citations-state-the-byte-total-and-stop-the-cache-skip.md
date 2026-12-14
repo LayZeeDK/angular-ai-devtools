@@ -3,7 +3,7 @@ id: T007
 title: Move the m054 citations, state the measurement's byte total and stop the budget message instructing a cache skip
 wave: 5
 status: pending
-deps: [T006]
+deps: []
 agent: null
 base: null
 worktree: null
@@ -49,10 +49,13 @@ files:
 
 ## Context
 
-This task is the second half of the collateral T006 opens: T006 writes the copy records the copy pin
-reads, and this task corrects the two records whose prose and citations drifted and the one suite
-whose rebuild message tells a reader to do something the build policy forbids. It owns no criterion
-and changes no number: two citations move, one sentence is added, one instruction is reworded.
+This task is the first of the wave's two repair tasks and lands before T006, which is blocked on an
+owner ruling about the copy pin's own file-shape assertion: this task corrects the two records whose
+prose and citations drifted and the one suite whose rebuild message tells a reader to do something the
+build policy forbids. It owns no criterion and changes no number: two citations move, one sentence is
+added, one instruction is reworded. `scripts/copy-check.test.mjs` is declared here because it names
+`research/raw/m054-style-read.json` and is one of that record's readers, and it is not run by this
+task's Verify — its coverage pin is T006's to satisfy.
 
 `research/raw/m054-style-read.json` cites `apps/angular-ai-devtools/project.json` line 75 twice, in
 `claims[13].citations[1]` and `claims[15].citations[7]`, quoting
@@ -134,15 +137,16 @@ None
    unchanged, and its budget reading against the built panel still passes.
 5. `PRE_MILESTONE_INITIAL_KB`, `MILESTONE_INITIAL_KB` and `EXPECTED_INITIAL_BUDGET` are unchanged in
    this landing's diff, so no ceiling, tolerance or budget moved to make a message green.
-6. The three suites this task and T006 exist for are green at this head together —
-   `scripts/copy-check.test.mjs`, `scripts/recording-consistency.test.mjs` and
-   `scripts/visual-qa-style-read.test.mjs` — beside `scripts/nx-config-policy.test.mjs`, so the four
-   failures the milestone's project verify carried are closed by the wave and not by the verify.
+6. The three failures this task closes are closed at this head together —
+   `scripts/recording-consistency.test.mjs`'s byte-total scan, `scripts/visual-qa-style-read.test.mjs`
+   with its three mutants, and `scripts/nx-config-policy.test.mjs`'s live-source assertion — beside
+   `scripts/visual-qa-style.test.mjs` and `scripts/panel-bundle-budget.test.mjs`, so five of the
+   milestone's seven collateral failures are closed by this landing and not by the verify.
 
 ## Verify
 
 ```bash
-node --experimental-strip-types --test scripts/copy-check.test.mjs scripts/nx-config-policy.test.mjs scripts/panel-bundle-budget.test.mjs scripts/recording-consistency.test.mjs scripts/visual-qa-style-read.test.mjs scripts/visual-qa-style.test.mjs
+node --experimental-strip-types --test scripts/nx-config-policy.test.mjs scripts/panel-bundle-budget.test.mjs scripts/recording-consistency.test.mjs scripts/visual-qa-style-read.test.mjs scripts/visual-qa-style.test.mjs
 ```
 
 ## Log

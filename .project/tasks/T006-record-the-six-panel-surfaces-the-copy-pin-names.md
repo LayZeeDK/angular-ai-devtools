@@ -3,7 +3,7 @@ id: T006
 title: Record the six panel surfaces the copy pin names and the five specs it counts
 wave: 5
 status: pending
-deps: []
+deps: [T007]
 agent: null
 base: null
 worktree: null
@@ -134,3 +134,4 @@ node --experimental-strip-types --test scripts/copy-check.test.mjs scripts/panel
 ## Log
 
 - pending — added in the M072 build repair, wave 5, to land before T005
+- 2026-12-14: task reset to pending — blocked on an owner ruling before it can land: the coverage pin's own shape assertion refuses every copy record that names the five dotted files T002 and T003 shipped - apps/angular-ai-devtools/src/app/panel-shell.component.ts, panel-clipboard.service.ts, panel-confirm.service.ts, panel-confirm-dialog.component.ts and panel-toast.service.ts are rejected by panel-[a-z0-9-]+.ts at scripts/copy-check.test.mjs:768 (and panel-[a-z-]+.ts at :259 for the older record), so the six rows and five excluded rows were written, proved everything else green, and then reverted rather than widened. Only panel-tooltip.ts satisfies the pattern. The owner must either admit the dotted naming convention in those two patterns or rename the files; this task resumes with the rows once ruled
