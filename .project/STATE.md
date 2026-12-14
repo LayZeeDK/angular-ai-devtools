@@ -5,7 +5,7 @@ milestone: recordings-manifest-truth
 phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: blocked
 branch: gsd-path/M071
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1499,3 +1499,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — plan — build recovery: {"base": "bbee887f6347be4d9872f380682ebdcfddca1639", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
+- 2026-12-14 — build — build blocked: the project verify is red in four suites the plan does not own - m059's citations into m044 move with T004's own re-derivation, T001's measurement document is uncovered by the docs audit, and the bound claims record is not what guard-verdict-claims and m067 read

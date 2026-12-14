@@ -73,6 +73,14 @@ than merely green.
 
 Re-derive in the order the helpers enforce, and run the project verify last:
 
+0. Re-pin the second site the branch rebind to gsd-path/M071 moved, before any record is derived:
+   `scripts/tutor-answer.test.mjs` states by hand the claim lists their own censuses excuse, and the
+   census M044 introduced derives the bound branch's path, so at this head the excused record is M071's
+   and M070's is measured — the reversal `scripts/tutor-record-shapes.test.mjs` was pinned for in T005,
+   at its own site. Replace that one entry and the comment above it, in place, so no line of the file
+   moves: the same seven records are excused, one of them exchanged for the record the same rule derives
+   at this head. Nothing widens: `heldByItsOwnCensus` is untouched, no entry is added and no tolerance
+   is loosened. This is the last suite edit, and it is why this task re-derives the census after it.
 1. Read the census's own list of unexplained suites. If it names a suite this milestone added, append that
    suite's `SUITE_DIFF_REASONS` row after the last line the M044 recording pins — the row is a reading of
    the suite's own diff, never a name admitted to the list, and no existing row is weakened.
@@ -106,6 +114,9 @@ Re-derive in the order the helpers enforce, and run the project verify last:
    extended is green in the same run.
 5. The project verify exits 0, its command is exactly the `Project verify:` line, and its output at this
    head shows the census, both re-derived records and the widened manifest green in the same run.
+6. `scripts/tutor-answer.test.mjs` excuses the same seven claim lists it excused before, with the bound
+   milestone's exchanged for the record the same rule derives at this head — no entry added, no rule
+   widened, not one line of the file added or removed — and its default run is green.
 
 ## Files
 
@@ -143,7 +154,9 @@ declared because the verify this task runs opens the bound milestone's claims li
 requires the task that runs the project verify to declare that path. The rest are declared because the
 plan gate refuses a task that changes a file a suite names as a literal:
 `scripts/gate-integrity.test.mjs` is named by five suites and each of those by the next, so the set above
-is the closure and not a wish list. None of them is edited here.
+is the closure and not a wish list. One of them is edited here: `scripts/tutor-answer.test.mjs`, whose
+hand-stated list of self-held claim lists this task re-pins at this head (Approach step 0) by exchanging
+one entry for the record the same rule derives, with no line of the file moved and no rule widened.
 
 `scripts/recordings-manifest.test.mjs` belongs to that closure and is declared with it: it names
 `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`,
@@ -181,3 +194,5 @@ node --test scripts/gate-stability-record.test.mjs && node scripts/ensure-sideca
 
 - pending
 - 2026-12-14: task reset to pending — resuming after the T005 census repair; the attempt never landed and its dispatch record is concluded blocked
+- 2026-12-14: step 0 — `scripts/tutor-answer.test.mjs` re-pinned at this head: its hand-stated self-held list excused M070's claims record and the rule derives M071's, so the one entry and the comment above it were exchanged in place (12 lines replaced, 12 inserted, no line added or removed) and the suite runs 15/15; the census is re-derived after this edit, not before it
+- 2026-12-14: task reset to pending — the project verify is red in four suites the plan does not own: m059's citations into m044 move with T004's own re-derivation, T001's measurement document is uncovered by the docs audit, and the bound claims record's schema is not what guard-verdict-claims and m067 read
