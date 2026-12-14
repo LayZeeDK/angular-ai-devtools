@@ -1378,21 +1378,21 @@ test('T002 — a record present and not named outside the map still reddens the 
   // The claim lists each milestone gave a census of its own are excused by that census naming their
   // path literally, and M069's is excused the same way — by
   // `scripts/m069-verdict-claims.test.mjs`, which names its own path and reads its own
-  // `M069_CAPTURE` flag. M070's is excused by the template rather than by its own name:
+  // `M069_CAPTURE` flag. M071's is excused by the template rather than by its own name:
   // `scripts/m067-verdict-claims.test.mjs` spells the record it writes as
   // `research/raw/${MILESTONE.toLowerCase()}-verdict-claims.json` and reads `M067_CAPTURE`, so the
-  // path it captures is the one the bound branch derives, and this head binds M070. The older five
+  // path it captures is the one the bound branch derives, and this head binds M071. The older five
   // are M062's, M063's, M064's, M067's and M068's, each named by
   // `scripts/outlet-verdict-claims.test.mjs`, `scripts/guard-verdict-claims.test.mjs`,
   // `scripts/chunk-failure-claims.test.mjs`, `scripts/m067-verdict-claims.test.mjs` and
-  // `scripts/m068-verdict-claims.test.mjs`. M066's is excused by neither any more: the
-  // census M044 introduced derives `research/raw/<the bound milestone>-verdict-claims.json` from the
-  // bound branch, and the branch moved from gsd-path/M066 to gsd-path/M067 after M066's record landed,
-  // so the record that template derives at this head is M067's and no other milestone's. That is the
-  // reading the map was re-derived from and the reason `research/raw/m066-verdict-claims.json` is
-  // measured by M055's map rather than left excused by nothing. The list is stated rather than derived
-  // because it is the reading that must not grow unnoticed: a record excused by anything else reddens
-  // here.
+  // `scripts/m068-verdict-claims.test.mjs`. M070's is excused by neither any more: the census M044
+  // introduced derives `research/raw/<the bound milestone>-verdict-claims.json` from the bound branch,
+  // and the branch moved from gsd-path/M070 to gsd-path/M071 after M070's record landed, so the
+  // record that template derives at this head is M071's and no other milestone's — the same reversal
+  // that un-excused M066's at the last pin, and the reason `research/raw/m070-verdict-claims.json` is
+  // measured by M055's map rather than left excused by nothing. The list is stated rather than
+  // derived because it is the reading that must not grow unnoticed: a record excused by anything
+  // else reddens here.
   assert.deepEqual(
     selfHeld.map((entry) => entry.path),
     [
@@ -1402,9 +1402,9 @@ test('T002 — a record present and not named outside the map still reddens the 
       `${RECORD_DIR}/m067-verdict-claims.json`,
       `${RECORD_DIR}/m068-verdict-claims.json`,
       `${RECORD_DIR}/m069-verdict-claims.json`,
-      `${RECORD_DIR}/m070-verdict-claims.json`,
+      `${RECORD_DIR}/m071-verdict-claims.json`,
     ],
-    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006, M069 T005 and M070 T005 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
+    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006, M069 T005 and M071 T006 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
   );
   assert.ok(
     selfHeld.every(

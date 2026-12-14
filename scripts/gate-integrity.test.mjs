@@ -3611,7 +3611,7 @@ const SUITE_DIFF_REASONS = {
   'scripts/docs-audit-disposition.test.mjs':
     'the live audit path is resolved at read time instead of bound once at load, so the suite reads whichever copy the checkout carries; no assertion line was removed',
   'scripts/navigation-blocking.test.mjs':
-    'the navigation pin named in SC6: the answer key set gained `skipped`, the E3 message counts five fields, and the E7/E8 pins for an ended id were added — the one edited assertion SC6 permits',
+    'the navigation pin named in SC6: the answer key set gained `skipped`, the E3 message counts five fields, and the E7/E8 pins for an ended id were added — the one edited assertion SC6 permits; M071 T006 added the citation list and the intent’s own edge rows to the claim row this census writes, with the `testTitles` reader they are derived through, and re-spelled the two commands it records into the shape the claims readers parse while keeping the cmd.exe spelling beside them, adding lines and removing none',
   'scripts/navigation-capture.test.mjs':
     'the live intent path is asked of `verdict-claims-intent.mjs` rather than spelled, so the suite decides nothing about the archive move itself; one assertion line was re-cut to the resolver’s answer with its call and its subject unchanged, and none was dropped',
   'scripts/panel-typecheck-scope.test.mjs':

@@ -2,11 +2,11 @@
 id: T004
 title: Re-derive the census after the last suite edit
 wave: 4
-status: pending
+status: done
 deps:
 - T003
-agent: null
-base: null
+agent: build_T004
+base: 82fa2cff0ccc8090e3655540220ec05549a23713
 worktree: null
 task_branch: null
 files:
@@ -217,3 +217,4 @@ node --test scripts/gate-integrity.test.mjs scripts/gate-stability-record.test.m
 - 2026-12-14: task reset to pending — the project verify is red in four suites the plan does not own: m059's citations into m044 move with T004's own re-derivation, T001's measurement document is uncovered by the docs audit, and the bound claims record's schema is not what guard-verdict-claims and m067 read
 - 2026-12-14: task reset to pending — attempt-2 recorded blocked; the repair cycle re-dispatches T004
 - 2026-12-14: task reset to pending — the project verify and the teardown map this task staled are T007's: the plan gate refuses a fourth recording in one task, so the map lands one landing after this one and the verify runs at that head
+- Landed paths: `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `research/raw/m044-gate-shapes.json`, `research/raw/m056-gate-stability.json`, `scripts/answer-record-shape.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/gate-stability-record.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/recordings.json`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
