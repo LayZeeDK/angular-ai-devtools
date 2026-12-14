@@ -47,6 +47,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/verdict-claims-intent.mjs
+  - apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts
 ---
 
 # T004 — Add the declaration mutants and write this milestone's claims census
@@ -136,3 +137,4 @@ M073_CAPTURE=1 node --test scripts/m073-verdict-claims.test.mjs && npx nx run an
 ## Log
 
 - pending — sliced by the planner at M073's plan gate
+- 2026-12-14: task reset to pending — plan-files: it reads scripts/recordings.json, which T004 changes
