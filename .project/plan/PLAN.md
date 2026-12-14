@@ -87,15 +87,14 @@ Review depth: full
 | SC4 | T003 | AC3 |
 | SC4 | T004 | AC1 |
 | SC4 | T005 | AC1 |
-| SC3 | T006 | AC2 |
+| SC1 | T006 | AC2 |
 | SC3 | T006 | AC3 |
 | SC2 | T006 | AC1 |
-| SC1 | T006 | AC4 |
+| SC4 | T006 | AC4 |
 
 | SC2 | T007 | AC1 |
 | SC3 | T007 | AC2 |
 | SC4 | T007 | AC3 |
-| SC1 | T007 | AC5 |
 
 | SC1 | T008 | AC1 |
 | SC2 | T008 | AC2 |
@@ -103,7 +102,7 @@ Review depth: full
 
 ## Surface contract
 
-### design system — T001, T003, T006
+### panel — T006
 
 Entry: `apps/angular-ai-devtools/src/app/n1-update-cause.component.ts`, `n2-signal-provenance.component.ts`,
 `n3-di-doctor.component.ts`, `error-explainer.component.ts`, `interop.component.ts`, `stale-view.component.ts` — the six
