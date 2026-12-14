@@ -8,8 +8,8 @@
   "archiveReferences": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps",
     "suiteSelection": "a tracked file under scripts/, extension/ or apps/ whose basename carries `.test.` or `.spec.` before its extension",
-    "filesExamined": 392,
-    "suitesExamined": 207,
+    "filesExamined": 406,
+    "suitesExamined": 215,
     "examined": 238,
     "movedSubtrees": [
       "build",
@@ -21,7 +21,7 @@
     ],
     "movedSubtreesDerivedFrom": {
       "command": "readdir .project\\archive/<NNN>-<slug>",
-      "archivesExamined": 70,
+      "archivesExamined": 71,
       "rule": "every directory name any archived milestone directory carries is a subtree the archive move relocates; a file the archive writes there (MANIFEST.md) is not"
     },
     "counts": {
@@ -2271,6 +2271,7 @@
           ".project/archive/068-head-state/research/SYNTHESIS.md",
           ".project/archive/069-ds-tokens/research/SYNTHESIS.md",
           ".project/archive/070-ds-explainer-shell/research/SYNTHESIS.md",
+          ".project/archive/071-recordings-manifest-truth/research/SYNTHESIS.md",
           "research/SYNTHESIS.md"
         ],
         "presentInTheTree": true
@@ -2511,8 +2512,8 @@
       "named": "d94502d1",
       "commit": "d94502d174aff31b0b1ebbab200d5e47939dec39"
     },
-    "examined": 237,
-    "filesListed": 567,
+    "examined": 245,
+    "filesListed": 581,
     "differing": [
       {
         "file": "apps/angular-ai-devtools/src/app/answer-block.component.spec.ts",
@@ -2578,6 +2579,32 @@
         "droppedAssertionLines": 0,
         "recutAssertions": [],
         "reason": "the picker suite’s lazy-path list gained the `console` surface M045 T003 appends last, so a route appended without registering still reddens here; the comment above it says so, and no assertion line was removed; M047 T003 appends `components` to both lists and moves the pinned count to twenty-seven, and no assertion line was removed; M048 T003 appends `copy-check` to both lists and moves the pinned count to twenty-eight, and no assertion line was removed; M049 T003 appends `interaction-story` to both lists and moves the pinned count to twenty-nine, and no assertion line was removed"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 121,
+        "removedLines": 0,
+        "addedAssertionLines": 10,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T003 drives the one clipboard writer through the three answers it gives — `copied` only after `writeText` resolved, `cannot-tell` with `clipboard-unavailable` when the document has no `navigator.clipboard`, and `cannot-tell` with `write-rejected` when the API is there and the write rejects — so the absence is an answer rather than a throw and a success is an observation rather than a claim; the mutants are a writer that answers `copied` without awaiting the platform promise, one that throws where E4 asks for the reason word, and one that falls back to `execCommand`, and each reddens the pin that names it; it reads the service and a stubbed document and refuses a second write path, a success nobody observed and a reason invented for a write that resolved. A reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 157,
+        "removedLines": 0,
+        "addedAssertionLines": 14,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T002 drives the one awaitable confirm gate through the real CDK dialog in both directions — the dialog the gate opens carries the request’s own title, body and two answer labels, an accept resolves the promise true and a dismissal resolves it false rather than leaving it pending, and a second open after either answer opens a second dialog instead of reusing a closed one — with a constant mutant whose gate answers the same value for both branches, so the pin reddens naming the branch it collapsed; it reads the gate and the dialog it opens and nothing else, and it refuses a gate that reports an answer it did not observe, a dismissal that hangs, and an answer carried by anything but the promise the gate returns. A reading the measured commit carries no file to edit"
       },
       {
         "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
@@ -2789,6 +2816,45 @@
         "droppedAssertionLines": 0,
         "recutAssertions": [],
         "reason": "wholly added at this head: M062 T003 pins the display half of the same milestone, `outletPanel(answer)` in `apps/angular-ai-devtools/src/app/panel-outlet.ts` — the state, the request, the matched name and the route’s own path each under its own label, one line per absence the answer carries with the absence’s own path and reason on lines of their own, no line at all for a field the answer carries as null, the empty path rendered as its own value because a componentless route’s path is a path, and an answer that is no answer or names a state nobody wrote rendered as the bare word it was given; every line is held to the pane’s own label table and to a value the answer carries, so a seventh field renders nothing and no remedy, cause or schematic can appear; the file also scans the pane’s code with its comments stripped and refuses a sentence-shaped literal, a page read and a runtime import, and four mutants — a remedy sentence, a page read, a seventh label and a label with no value behind it — each redden the pin that names the defect by string, the assertion lines are all additions and none was removed, a reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 145,
+        "removedLines": 0,
+        "addedAssertionLines": 10,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T002 and T003 mount the shell beside the router outlet and hold its four controls to the three services behind them — the confirm control prints `accepted` and `dismissed` for the two answers and prints the reason word and not an answer for a gate that could not open, the toast control raises the one message through the one outlet, and the clipboard control writes the summary and reports what the writer answered through the same toast; the panel behind the dialog stays the surface it was, so the control adds a dialog rather than a route; the mutants are a shell that prints an answer it was not given and one that composes a sentence at the call site instead of reading the constant, and each reddens the pin that names it. A reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 99,
+        "removedLines": 0,
+        "addedAssertionLines": 10,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T003 drives the one toast through the one outlet — `show` replaces the message rather than queueing behind it, `dismiss` leaves the outlet drawing nothing, the outlet is the only element that draws a message and carries `role=\"status\"` beside its own dismissal control, and a second call through the rendered outlet replaces what a person sees; the mutants are a service that appends to a list, an outlet that draws a paragraph of its own, and a timer that clears a message nobody dismissed, and each reddens the pin that names it; it reads the service and the rendered outlet and refuses a second render, a timer and a message a surface composed. A reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 109,
+        "removedLines": 0,
+        "addedAssertionLines": 12,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T003 drives the one tooltip from focus and from hover and holds the one-element rule — `show` twice leaves one element, `hide` removes it and the `aria-describedby` it set, a host that leaves the document takes its tooltip with it, and the text drawn is the attribute value and nothing else; the mutants are a second element drawn beside the first, a stale `aria-describedby` outliving its tooltip, and a tooltip whose text is composed rather than read, and each reddens the pin that names it; it reads the directive and the element it creates and refuses a native `title`, a second tooltip element and a description that describes nothing. A reading the measured commit carries no file to edit"
       },
       {
         "file": "extension/manifest.test.mjs",
@@ -3148,7 +3214,7 @@
         "file": "scripts/gate-integrity.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 6040,
+        "addedLines": 6063,
         "removedLines": 0,
         "addedAssertionLines": 348,
         "removedAssertionLines": 0,
@@ -3213,9 +3279,9 @@
         "file": "scripts/guard-verdict-claims.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1953,
+        "addedLines": 1981,
         "removedLines": 0,
-        "addedAssertionLines": 120,
+        "addedAssertionLines": 121,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3366,10 +3432,23 @@
         "reason": "wholly added at this head: M069 T005 writes the milestone’s claim list, `research/raw/m069-verdict-claims.json`, behind its own armed flag `M069_CAPTURE=1` and reads it back unarmed — one claim per criterion the intent declares, each quoting that criterion character for character with the number of characters quoted, and one claim per edge of the intent’s own five-column table carrying that row’s category, disposition and detail verbatim, so a claim cannot state an edge the intent does not bind it to; the suite each edge is proved by is stated in this census and held to the intent’s own rows — one suite per edge, each one of the four suites this milestone ships, and the table copied into the record as `evidence.plan.edgeSuites` so the readers that resolve an edge can read the milestone’s own assignment instead of inferring one from a task’s `files:` list — and a plan that writes a `## Held-out checks` row is refused by name rather than resolved a second way, because this plan states that every edge is proved by the suite of the task that owns it; every citation is re-resolved on every run by opening the file it names and reading the line it states, a criterion’s citation is held to the line that declares the test title it names, and each claim’s artefact states the edge ids it is ruled on as `edge [\"E1\",\"E2\"]`, the shape the censuses read; the milestone is derived from the branch the state file binds and a branch naming another milestone is refused (`refuseUnlessOwn`), so a census that ran on cannot capture one milestone’s record under another’s name, and the intent is asked of `scripts/verdict-claims-intent.mjs` so the archive move is that resolver’s decision rather than a second one taken here, with the record stating the document locations it was captured at (`atRecordedDocumentLocations`) so a ship that moves them is not a value that moved; the plan’s cross-table disagreements are derived and recorded under `evidence.plan.disagreements`, and an edge recorded as an absence is refused because this head carries an instance of every edge the intent declares; seven mutants — a quote reworded, a citation whose line slid or whose test no suite declares, a claim that drops the suite its edge names, an edge claim naming another suite, edge cells that are not the intent’s, a dropped disagreements list, and a measured instance replaced by an absence — each redden the pin that names the claim, the edge or the field that moved; the armed writer is one `writeFileSync` behind one `if (ARMED)` gate, derives through the recorded document, refuses a candidate that is not the fixed point of its own default pin, writes only when a value moved, and a second armed run is byte-identical while a default run asserts its own bytes did not move; the assertion lines are all additions and none was removed, a reading the measured commit carries no file to edit"
       },
       {
+        "file": "scripts/m072-verdict-claims.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 2474,
+        "removedLines": 0,
+        "addedAssertionLines": 170,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T004 writes the milestone’s claim list, `research/raw/m072-verdict-claims.json`, behind its own armed flag `M072_CAPTURE=1` and reads it back unarmed — one claim per criterion the intent declares, each quoting that criterion character for character with the number of characters quoted, and one claim per edge of the intent’s own five-column table carrying that row’s category, disposition and detail verbatim, so a claim cannot state an edge the intent does not bind it to; the suite each edge is proved by is read from the plan’s held-out mapping and held to the tree, every citation is re-resolved on every run by opening the file it names and reading the line it states, and the milestone is derived from the branch the state file binds rather than from a literal; the mutants are a quote reworded, a citation whose line slid, an edge claim naming another suite and a claim dropped, and each reddens the pin that names it; the armed writer writes only when a value moved, a second armed run is byte-identical and a default run asserts its own bytes did not move, and it refuses a claim that offers a repair or an absence where this head carries an instance. A reading the measured commit carries no file to edit"
+      },
+      {
         "file": "scripts/navigation-blocking.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 2326,
+        "addedLines": 2340,
         "removedLines": 4,
         "addedAssertionLines": 129,
         "removedAssertionLines": 0,
@@ -3449,9 +3528,9 @@
         "file": "scripts/outlet-verdict-claims.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1860,
+        "addedLines": 1888,
         "removedLines": 0,
-        "addedAssertionLines": 116,
+        "addedAssertionLines": 117,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3462,7 +3541,7 @@
         "file": "scripts/panel-bundle-budget.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 252,
+        "addedLines": 260,
         "removedLines": 11,
         "addedAssertionLines": 12,
         "removedAssertionLines": 0,
@@ -3470,6 +3549,19 @@
         "droppedAssertionLines": 0,
         "recutAssertions": [],
         "reason": "the suite gained the freshness rule M050 T005 added: a present extension/panel build older than the newest source file the panel build reads is refused by name, with the rebuild command in the message, instead of being compared as current — proven in both directions by doctoring the build index.html mtime and restoring it; the baseline constant, the synthetic measurement and the real comparison are untouched and the five added assertion lines are all additions, none removed"
+      },
+      {
+        "file": "scripts/panel-confirm-gate.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 467,
+        "removedLines": 0,
+        "addedAssertionLines": 37,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T002 pins the source-level facts the driven spec cannot read cheaply — `@angular/cdk` is the one package the milestone adds, at the `~22.1.0` minor the workspace already installs and in both `package.json` and the lockfile’s root manifest, with the whole dependency set pinned so a second control library cannot enter behind it; the `build-extension` target’s `styles` list carries the CDK overlay stylesheet ahead of the token sheet, so a dialog rendered inside the panel is styled rather than transparent; and the dialog is a panel component whose two answers are its only exits; the mutants are a second control library, a range floated in the lockfile, a stylesheet list without the CDK sheet and an answer that closes nothing, and each reddens the pin that names it; it reads those four files and refuses a dependency, a range or a stylesheet list it did not measure. A reading the measured commit carries no file to edit"
       },
       {
         "file": "scripts/panel-copy.test.mjs",
@@ -3501,6 +3593,19 @@
           "assert.ok("
         ],
         "reason": "the surface list gained `console-read`, so E1 checks that route and E2 exports it; E4 gained a mutant that drops its LOADERS key and E1 gained one that deletes its route entry, and no existing assertion was removed; M047 T003 appends `components` to the same list and adds its E2 export, its E3 direct-call guard and the E1/E4 mutants that delete its route entry and drop its LOADERS key, and every earlier assertion still runs; M048 T003 appends `copy-check` to the same list with its E2 export, its E3 direct-call guard and the E1/E4 mutants that delete its route entry and drop its LOADERS key, and every earlier assertion still runs; M049 T003 appends `interaction-story` to the same list with its E2 export, its E3 direct-call guard and the E1/E4 mutants that delete its route entry and drop its LOADERS key, and every earlier assertion still runs; M050 T005 replaced the twenty-one per-surface route literals with the PANEL_SURFACES list and one literal mapped over it, so E1 now reads the list, the single literal and the absence of any spelled-out surface route, its per-surface mutants drop a name from that list, the own-closure and second-definition mutants and every E2/E3/E4 assertion are carried unchanged, `console` joins the per-surface list it was missing from, and no assertion line was removed"
+      },
+      {
+        "file": "scripts/panel-services-guard.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 824,
+        "removedLines": 0,
+        "addedAssertionLines": 41,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M072 T003 carries the two guards that make SC2 and SC3 prevention rather than assurance — one walks every `.ts` and `.js` file under the panel’s application tree and the extension tree, skips the shapes the builds treat as tests, and reddens naming the file and the line when `window.confirm`, `window.alert` or a bare `confirm(` appears outside a spec, so the zero the measurement recorded is a rule that can fail rather than a reading that would read the same on the day it stopped being true; the other finds the toast, the tooltip and the clipboard and reddens naming both definitions when a second one is copied beside them, with a per-service ceiling that stands at one; the mutants are a page-protocol call added to a file, a second definition in a new file, and a definition renamed rather than duplicated, and each reddens the pin that names it; it reads the two trees and the three definitions and refuses a page protocol call, a second definition and a guard that cannot say which one it found. A reading the measured commit carries no file to edit"
       },
       {
         "file": "scripts/panel-styles.test.mjs",
@@ -3855,32 +3960,32 @@
       }
     ],
     "counts": {
-      "differing": 87,
+      "differing": 95,
       "edited": 19,
-      "added": 68,
+      "added": 76,
       "removedAssertionLines": 203,
       "recutAssertionLines": 203,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 9488
+      "addedAssertionLines": 9794
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
   "wholeTree": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps src .claude/skills .commandcode/skills",
-    "examined": 237,
-    "filesListed": 567,
+    "examined": 245,
+    "filesListed": 581,
     "suites": {
-      "scripts": 158,
+      "scripts": 161,
       "extension": 11,
-      "apps": 38,
+      "apps": 43,
       "src": 2,
       "skills": 28,
-      "total": 237
+      "total": 245
     },
     "declarations": {
-      "tests": 3144,
-      "describes": 430,
-      "total": 3574
+      "tests": 3192,
+      "describes": 437,
+      "total": 3629
     },
     "rule": "a suite is a file under one of the named roots whose basename carries `.test.` or `.spec.` before its extension; a declaration is a line whose first token is `test(`, `it(` or `describe(`",
     "run": {
@@ -3954,6 +4059,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-12-14T08:40:30.270Z"
+    "at": "2026-12-14T16:04:13.580Z"
   }
 }

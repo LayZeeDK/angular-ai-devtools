@@ -2,10 +2,10 @@
 id: T008
 title: Explain the new suites to the census and re-derive the census and the stability record
 wave: 5
-status: pending
+status: done
 deps: [T007]
-agent: null
-base: null
+agent: build_T008
+base: 99861948f3aeac0b0802317d1b4dc43767fd1ff3
 worktree: null
 task_branch: null
 files:
@@ -112,3 +112,4 @@ node --experimental-strip-types --test scripts/gate-integrity.test.mjs scripts/g
 ## Log
 
 - pending — added in the M072 build repair, wave 5, to land before T009 and T005
+- Landed paths: `research/raw/m044-gate-shapes.json`, `research/raw/m056-gate-stability.json`, `scripts/gate-integrity.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-stability-record.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/m072-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
