@@ -2,10 +2,10 @@
 id: T001
 title: Measure which suite writes each record, and which records carry an armed capture with no row
 wave: 1
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T001
+base: acbbe4c91ceb262115828baf81943a9d11a1be84
 worktree: null
 task_branch: null
 files:
@@ -104,3 +104,4 @@ node -e "const fs=require('node:fs');const t=fs.readFileSync(process.argv[1],'ut
 ## Log
 
 - pending
+- Landed paths: `research/m071-manifest-measurement.md` — each is read from this tree, ready.
