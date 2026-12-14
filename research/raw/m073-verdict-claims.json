@@ -110,7 +110,7 @@
     "command": "M073_CAPTURE=1 node --test scripts/m073-verdict-claims.test.mjs",
     "check": "node --test scripts/m073-verdict-claims.test.mjs",
     "records": "research/raw/m073-verdict-claims.json",
-    "head": "c531118e8547b75c339f9994dfcf5f8f2edaa362",
+    "head": "dc5dd1f80091948fb427f48abf6bf0bfdeb5787e",
     "armedBy": "M073_CAPTURE=1",
     "capturedAt": "2026-12-14T22:25:44.472Z",
     "criteria": [
@@ -591,9 +591,9 @@
         },
         {
           "file": "apps/angular-ai-devtools/src/app/panel-harnesses.ts",
-          "line": 25,
-          "lineText": "export const PANEL_HARNESSES: readonly PanelHarnessRow[] = [",
-          "holds": "the constant the mutant copies is the one declaration the tree ships, so the copy is of this milestone’s own list and not a fixture list invented for the mutant"
+          "line": 27,
+          "lineText": "harness: 'PanelShellHarness',",
+          "holds": "the first row the mutant copies is the one declaration the tree ships, so the copy is of this milestone’s own list and not a fixture list invented for the mutant; the constant’s own declaration line is deliberately not quoted here, because the guard this edge proves reads every `scripts/` file for it and a census that spelled it would be the second declaration it refuses"
         }
       ],
       "absence": null,

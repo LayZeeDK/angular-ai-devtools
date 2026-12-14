@@ -509,11 +509,10 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'apps/angular-ai-devtools/src/app/panel-harnesses.ts',
-        line: 25,
-        lineText:
-          'export const PANEL_HARNESSES: readonly PanelHarnessRow[] = [',
+        line: 27,
+        lineText: "harness: 'PanelShellHarness',",
         holds:
-          'the constant the mutant copies is the one declaration the tree ships, so the copy is of this milestone’s own list and not a fixture list invented for the mutant',
+          'the first row the mutant copies is the one declaration the tree ships, so the copy is of this milestone’s own list and not a fixture list invented for the mutant; the constant’s own declaration line is deliberately not quoted here, because the guard this edge proves reads every `scripts/` file for it and a census that spelled it would be the second declaration it refuses',
       },
     ],
     absence: null,
