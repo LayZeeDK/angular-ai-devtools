@@ -1,0 +1,214 @@
+{
+  "schema": "m071-verdict-claims/v1",
+  "milestone": "M071",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(CLAIM_ROOT, \"M071\"))",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 4 criteria it declares are [\"SC1\",\"SC2\",\"SC3\",\"SC4\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from .project/intent/INTENT.md's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the test-to-edge mapping from .project/plan/PLAN.md's ## Held-out checks section, which this path reads as 0 row(s) of edge -> task -> test in either form a plan writes it - the three-column Edge | Task | Test table, or the bullet '- E.. -> T.. -> test' - so a row cites the suite the milestone's own plan assigns its edges rather than one this file chose: 4 edge row(s) over the criteria [\"SC1\",\"SC2\",\"SC3\",\"SC4\"] and the suites [\"scripts/recordings-manifest.test.mjs\",\"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\"]"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 4,
+    "why": [
+      "No row is required, and the list therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext - with the required rows together citing drawnRect, descriptor and noDevContext. Every fact the 4 criteria this milestone declares is written about is a reading of this repository's own gate: 4 edge row(s) held by [\"scripts/recordings-manifest.test.mjs\",\"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\"], against 12 stage(s) of the check chain. None of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the gate.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each row cites the suite the milestone itself assigned its criterion, the reading that suite carries and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": []
+    },
+    "edges": {
+      "rows": 4,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4"
+      ]
+    },
+    "suites": [
+      {
+        "path": "scripts/recordings-manifest.test.mjs",
+        "tests": 5,
+        "groups": 2
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+        "tests": 13,
+        "groups": 4
+      }
+    ],
+    "recordings": []
+  },
+  "capture": {
+    "command": "M044_CAPTURE=1 node --test scripts/navigation-blocking.test.mjs",
+    "windowsCommand": "set \"M044_CAPTURE=1\"&& node --experimental-strip-types --test \"scripts/navigation-blocking.test.mjs\"",
+    "check": "node --test scripts/navigation-blocking.test.mjs",
+    "records": "research/raw/m071-verdict-claims.json",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3",
+      "SC4"
+    ],
+    "reading": "an armed run re-derives the list from the intent this checkout binds, the five-column edge coverage that intent declares and the suites the plan assigns each criterion, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "A row naming a suite that does not write its record reddens with all three sides named: the row, the suite the record's capture arm runs, and the fact that the named suite never mentions the record.",
+      "criterionCharacters": 198,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"A row naming a suite that does not write its record reddens with all three sides named: the row, the suite the record's capture arm runs, and the fact that the named suite never mentions the record.\" - a fact about this repository's own gate, its recordings and the tests that hold them, which no route of any page produces. The gate's one `control-ai-browsers run` driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say what a stage examines, what a range is derived from or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The portal is named because the clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\"] the intent itself assigns the criterion, held by [\"scripts/recordings-manifest.test.mjs\"] and recorded as [\"criterion SC1\"].",
+      "artefactPath": "scripts/recordings-manifest.test.mjs",
+      "suites": [
+        "scripts/recordings-manifest.test.mjs"
+      ],
+      "suite": "scripts/recordings-manifest.test.mjs",
+      "test": "every row satisfies the four sides",
+      "citations": [
+        {
+          "suite": "scripts/recordings-manifest.test.mjs",
+          "test": "every row satisfies the four sides",
+          "holds": "the suite the plan assigns the E1 edge(s) of SC1 to, read at this head: it declares 5 test title(s) in 2 group(s), and the first is the title this citation names"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "A row and the suite it names are two records of one fact; the assertion reads both and reddens when they disagree, naming the row and the suite whose arm actually writes the record.",
+          "suite": "scripts/recordings-manifest.test.mjs"
+        }
+      ],
+      "artefact": "scripts/recordings-manifest.test.mjs (edge [\"E1\"] of the intent's own coverage: E1 boundary criterion SC1: A row and the suite it names are two records of one fact; the assertion reads both and reddens when they disagree, naming the row and the suite whose arm actually writes the record.; the suite carries 5 test declaration(s) in 2 group(s)) -> package.json:7 (\"check\": 12 stage(s), [\"npm run gate:verification\",\"npm run gate:archive-paths\",\"npm run gate:fix-record\",\"npm run format:check\"] last, with \"npm run gate:archive-paths\" and \"npm run gate:fix-record\" among them)",
+      "reading": "5 test declaration(s) in scripts/recordings-manifest.test.mjs hold SC1 through the 1 boundary edge row(s) the intent assigns it, [\"E1\"], so the criterion is proved by a test this repository runs rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/navigation-blocking.test.mjs",
+        "node --experimental-strip-types --test \"scripts/recordings-manifest.test.mjs\"",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "The m068 row is asserted present and passing, so a stub or empty manifest cannot pass vacuously.",
+      "criterionCharacters": 96,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"The m068 row is asserted present and passing, so a stub or empty manifest cannot pass vacuously.\" - a fact about this repository's own gate, its recordings and the tests that hold them, which no route of any page produces. The gate's one `control-ai-browsers run` driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say what a stage examines, what a range is derived from or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The portal is named because the clause is answered rather than dodged: the evidence is the edge row(s) [\"E2\"] the intent itself assigns the criterion, held by [\"scripts/recordings-manifest.test.mjs\"] and recorded as [\"criterion SC2\"].",
+      "artefactPath": "scripts/recordings-manifest.test.mjs",
+      "suites": [
+        "scripts/recordings-manifest.test.mjs"
+      ],
+      "suite": "scripts/recordings-manifest.test.mjs",
+      "test": "every row satisfies the four sides",
+      "citations": [
+        {
+          "suite": "scripts/recordings-manifest.test.mjs",
+          "test": "every row satisfies the four sides",
+          "holds": "the suite the plan assigns the E2 edge(s) of SC2 to, read at this head: it declares 5 test title(s) in 2 group(s), and the first is the title this citation names"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E2",
+          "category": "empty",
+          "disposition": "criterion SC2",
+          "detail": "An absent or empty manifest is the degenerate case; the m068 row is asserted present and passing so that absence cannot read as agreement.",
+          "suite": "scripts/recordings-manifest.test.mjs"
+        }
+      ],
+      "artefact": "scripts/recordings-manifest.test.mjs (edge [\"E2\"] of the intent's own coverage: E2 empty criterion SC2: An absent or empty manifest is the degenerate case; the m068 row is asserted present and passing so that absence cannot read as agreement.; the suite carries 5 test declaration(s) in 2 group(s)) -> package.json:7 (\"check\": 12 stage(s), [\"npm run gate:verification\",\"npm run gate:archive-paths\",\"npm run gate:fix-record\",\"npm run format:check\"] last, with \"npm run gate:archive-paths\" and \"npm run gate:fix-record\" among them)",
+      "reading": "5 test declaration(s) in scripts/recordings-manifest.test.mjs hold SC2 through the 1 empty edge row(s) the intent assigns it, [\"E2\"], so the criterion is proved by a test this repository runs rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/navigation-blocking.test.mjs",
+        "node --experimental-strip-types --test \"scripts/recordings-manifest.test.mjs\"",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "`m057-record-shapes.json` is produced by an armed run, and a second armed run moves no byte; a mutant that makes the derivation non-deterministic reddens naming the field that moved.",
+      "criterionCharacters": 182,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"`m057-record-shapes.json` is produced by an armed run, and a second armed run moves no byte; a mutant that makes the derivation non-deterministic reddens naming the field that moved.\" - a fact about this repository's own gate, its recordings and the tests that hold them, which no route of any page produces. The gate's one `control-ai-browsers run` driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say what a stage examines, what a range is derived from or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The portal is named because the clause is answered rather than dodged: the evidence is the edge row(s) [\"E3\"] the intent itself assigns the criterion, held by [\"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\"] and recorded as [\"criterion SC3\"].",
+      "artefactPath": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+      "suites": [
+        "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts"
+      ],
+      "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+      "test": "reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "test": "reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML",
+          "holds": "the suite the plan assigns the E3 edge(s) of SC3 to, read at this head: it declares 13 test title(s) in 4 group(s), and the first is the title this citation names"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E3",
+          "category": "ordering",
+          "disposition": "criterion SC3",
+          "detail": "The armed writer runs twice in order and the bytes are compared, so a derivation that depends on time, order or a path reddens rather than settling.",
+          "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts"
+        }
+      ],
+      "artefact": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts (edge [\"E3\"] of the intent's own coverage: E3 ordering criterion SC3: The armed writer runs twice in order and the bytes are compared, so a derivation that depends on time, order or a path reddens rather than settling.; the suite carries 13 test declaration(s) in 4 group(s)) -> package.json:7 (\"check\": 12 stage(s), [\"npm run gate:verification\",\"npm run gate:archive-paths\",\"npm run gate:fix-record\",\"npm run format:check\"] last, with \"npm run gate:archive-paths\" and \"npm run gate:fix-record\" among them)",
+      "reading": "13 test declaration(s) in apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts hold SC3 through the 1 ordering edge row(s) the intent assigns it, [\"E3\"], so the criterion is proved by a test this repository runs rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/navigation-blocking.test.mjs",
+        "node --experimental-strip-types --test \"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\"",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC4",
+      "criterionText": "The census is re-derived last, after every suite edit, and its default run is green.",
+      "criterionCharacters": 84,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC4 is \"The census is re-derived last, after every suite edit, and its default run is green.\" - a fact about this repository's own gate, its recordings and the tests that hold them, which no route of any page produces. The gate's one `control-ai-browsers run` driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say what a stage examines, what a range is derived from or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The portal is named because the clause is answered rather than dodged: the evidence is the edge row(s) [\"E4\"] the intent itself assigns the criterion, held by [\"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\"] and recorded as [\"criterion SC4\"].",
+      "artefactPath": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+      "suites": [
+        "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts"
+      ],
+      "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+      "test": "reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "test": "reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML",
+          "holds": "the suite the plan assigns the E4 edge(s) of SC4 to, read at this head: it declares 13 test title(s) in 4 group(s), and the first is the title this citation names"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E4",
+          "category": "ordering",
+          "disposition": "criterion SC4",
+          "detail": "The census is re-derived after the last edit that changes what a suite counts, because deriving it earlier would record a tree that no longer exists.",
+          "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts"
+        }
+      ],
+      "artefact": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts (edge [\"E4\"] of the intent's own coverage: E4 ordering criterion SC4: The census is re-derived after the last edit that changes what a suite counts, because deriving it earlier would record a tree that no longer exists.; the suite carries 13 test declaration(s) in 4 group(s)) -> package.json:7 (\"check\": 12 stage(s), [\"npm run gate:verification\",\"npm run gate:archive-paths\",\"npm run gate:fix-record\",\"npm run format:check\"] last, with \"npm run gate:archive-paths\" and \"npm run gate:fix-record\" among them)",
+      "reading": "13 test declaration(s) in apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts hold SC4 through the 1 ordering edge row(s) the intent assigns it, [\"E4\"], so the criterion is proved by a test this repository runs rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/navigation-blocking.test.mjs",
+        "node --experimental-strip-types --test \"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\"",
+        "npm run check"
+      ]
+    }
+  ]
+}

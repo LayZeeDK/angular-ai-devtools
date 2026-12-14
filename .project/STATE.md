@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: ds-explainer-shell
+milestone: recordings-manifest-truth
 phase: shipped
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
-branch: gsd-path/M070
-archive: .project/archive/070-ds-explainer-shell
+branch: gsd-path/M071
+archive: .project/archive/071-recordings-manifest-truth
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1477,6 +1477,36 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-13 — ship — build done; final review pending
 - 2026-12-14 — ship — ship blocked: render-manifest refused — plan Intent coverage mis-assigned T006 AC2 and AC4
 - 2026-12-14 — plan — patch plan reopened
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-14 — build — build done
+- 2026-12-14 — ship — build done; final review pending
+- 2026-12-14 — shipped — archive preflight passed; shipment recorded
+- 2026-12-14 — inspect — next milestone bound at base 4f919ebeb8ea075584cf13736181a09b9a056bcd integration 4f919ebeb8ea075584cf13736181a09b9a056bcd
+- 2026-12-14 — inspect — inspect closed by measured delta: 8 documents changed, 845 code paths covered by their own milestones
+- 2026-12-14 — define — inspect closed; intent written and measured
+- 2026-12-14 — define — intent written; premise confirmed by measurement (m055 row names a suite with zero mentions)
+- 2026-12-14 — plan — planning started
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-14 — build — build blocked
+- 2026-12-14 — plan — build plan repair requested
+- 2026-12-14 — plan — build recovery: {"base": "6ad89835bf51785858ff2e6fb0f397a5f65fbbce", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-14 — build — build blocked: the plan gate refused the pinned-file closure T004 and T005 must declare, so the plan needs a repair approval
+- 2026-12-14 — plan — build plan repair requested
+- 2026-12-14 — plan — build recovery: {"base": "bbee887f6347be4d9872f380682ebdcfddca1639", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-14 — build — build blocked: the project verify is red in four suites the plan does not own - m059's citations into m044 move with T004's own re-derivation, T001's measurement document is uncovered by the docs audit, and the bound claims record is not what guard-verdict-claims and m067 read
+- 2026-12-14 — plan — build plan repair requested
+- 2026-12-14 — plan — build recovery: {"base": "c4efe0494eab430ad092179b4e35cb29737af68b", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-14 — build — the plan does not own the claims schema, the docs audit or the teardown map
+- 2026-12-14 — plan — build plan repair requested
+- 2026-12-14 — plan — build recovery: {"base": "a3b866c1eea38db39cc00d49f15fce4f15b2045c", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
 - 2026-12-14 — build — build done

@@ -8,7 +8,7 @@ Alignment mode: no
 
 | Verdict | Count |
 |---------|-------|
-| verified | 491 |
+| verified | 496 |
 | stale | 61 |
 | aspirational | 0 |
 | unverifiable | 200 |
@@ -1255,6 +1255,16 @@ Alignment mode: no
 | `up <name> --no-ai-features` is a real subcommand form | command | verified | `.commandcode/skills/control-ai-browsers/SKILL.md:271` documents `up <name> [--backend=gpu\|cpu] [--extension=<dir>] [--no-ai-features]` (`research/20-built-in-ai-without-flags.md:19`, `:72`). |
 | "Filing draft: `docs/filing-ledger.md` item 11" | feature | verified | draft 11 is at `docs/filing-ledger.md:265` (`research/20-built-in-ai-without-flags.md:53`). |
 | the per-context availability matrix, the worker runs, the renderer crash and the Crashpad reports | feature | unverifiable | need the four browsers with their models and no flags (`research/20-built-in-ai-without-flags.md:30`, `:44`, `:53`). |
+
+## Doc: research/m071-manifest-measurement.md
+
+| Claim | Type | Verdict | Evidence |
+|-------|------|---------|----------|
+| the manifest carried eight rows at the head this measurement names, and the table lists those eight | structure | verified | `git show baf5ac64:scripts/recordings.json` is an eight-row array - `m044-gate-shapes`, `m056-gate-stability`, `m064-verdict-claims`, `m055-record-shapes`, `m068-head-record`, `m069-token-baseline`, `m069-verdict-claims`, `m070-answer-blocks` - which is the table at `research/m071-manifest-measurement.md:22-31`; the manifest has grown since by the rows the later tasks added, which its own `## Moves` section states. |
+| a row is true only when all four sides hold: the row, the suite path, the suite's own text naming the record, and the arm the record's own command states | structure | verified | `research/m071-manifest-measurement.md:5-16` states the predicate and the reverse join; the same four sides are asserted over every row by `scripts/recordings-manifest.test.mjs`, which opens `scripts/recordings.json` and each suite it names. |
+| the m055 row's named suite mentions the record zero times, and the record's own command names another suite that mentions it four | structure | verified | `findstr /c:"m055-record-shapes" scripts/guard-record-shapes.test.mjs` matches 0 lines and `findstr /c:"M055_CAPTURE" scripts/guard-record-shapes.test.mjs` matches 0, while `scripts/tutor-record-shapes.test.mjs` matches 4 and 6 - the disagreement `research/m071-manifest-measurement.md:27` and `:45` record, and `scripts/recordings.json` carries the corrected suite. |
+| `research/raw/m044-verdict-claims.json`'s own command names a suite that derives the record path from the bound branch instead of naming it | structure | verified | `scripts/navigation-blocking.test.mjs` derives `research/raw/${...}-verdict-claims.json` from `boundMilestone()` and carries no literal `m044-verdict-claims`, which is the non-join `research/m071-manifest-measurement.md:53-57` states. |
+| the m070 record's command names its spec through an nx `--include` glob, and that spec names the record and reads the arm | command | verified | `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts` matches `m070-answer-blocks` twice and `M070_CAPTURE` twice, so the correction `research/m071-manifest-measurement.md:63` states holds. |
 
 ## Doc: research/spikes/README.md
 

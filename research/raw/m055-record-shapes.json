@@ -4,7 +4,7 @@
   "task": "T001",
   "title": "Measure what the records carry and what only a mapping can answer",
   "question": "which field of a record names the milestone, which names a criterion, which names the artefact file, and which side of an answer does no record name at all?",
-  "head": "3fe51101aade8d7cfaf5a6d0c10d5effb44f731b",
+  "head": "a1a071c5a3c66075612ce6e3c8a401cf4af3dadc",
   "headCommand": "git rev-parse HEAD",
   "measuredAt": "static: every citation below was read out of the file it names at the head above, and every one is re-resolved by searching its file for the exact line it quotes rather than by trusting a typed number. No browser was opened for this record, no page was read, and no build or test of the app was run: the measurement is a read of research/raw and of the files those records name.",
   "capture": {
@@ -13,7 +13,7 @@
     "windowsCommand": "set \"M055_CAPTURE=1\"&& node --test scripts/tutor-record-shapes.test.mjs",
     "check": "node --test scripts/tutor-record-shapes.test.mjs",
     "records": "research/raw/m055-record-shapes.json",
-    "head": "3fe51101aade8d7cfaf5a6d0c10d5effb44f731b",
+    "head": "a1a071c5a3c66075612ce6e3c8a401cf4af3dadc",
     "reading": "an armed run re-derives the whole map from the records on disk at the head it runs at — every measured record, its key lists, the line each of the seven fields is carried on, the artefact paths and what they resolve to, the milestone spelling, the negative measurement and the C3 trap — writes it only when a value moved, and writes nothing on a default run. The prose it cannot measure carries over from the file, so a re-derivation moves the readings and keeps the sentences."
   },
   "instrument": {
@@ -25,7 +25,7 @@
   },
   "inventory": {
     "verdictClaims": {
-      "count": 36,
+      "count": 37,
       "paths": [
         "research/raw/m022-verdict-claims.json",
         "research/raw/m023-verdict-claims.json",
@@ -62,7 +62,8 @@
         "research/raw/m054-verdict-claims.json",
         "research/raw/m056-verdict-claims.json",
         "research/raw/m065-verdict-claims.json",
-        "research/raw/m066-verdict-claims.json"
+        "research/raw/m066-verdict-claims.json",
+        "research/raw/m070-verdict-claims.json"
       ]
     },
     "surface": {
@@ -130,15 +131,16 @@
       "M054",
       "M056",
       "M065",
-      "M066"
+      "M066",
+      "M070"
     ],
-    "claims": 164,
+    "claims": 168,
     "note": "every verdict-claims record present at this head is measured: 34 records holding 156 claim rows between them; no M055 record exists yet"
   },
   "milestoneField": {
     "field": "milestone",
     "note": "the id is spelled two ways: every verdict-claims record carries the bare id, every surface record carries the id and the milestone’s name in the same string, so a reader that compares the value to an id has to read the verdict-claims records or strip the name",
-    "idOnly": 36,
+    "idOnly": 37,
     "idAndName": 9,
     "rows": [
       {
@@ -466,6 +468,15 @@
         "startsWithOwnId": true
       },
       {
+        "path": "research/raw/m070-verdict-claims.json",
+        "kind": "verdict-claims",
+        "value": "M070",
+        "line": 3,
+        "text": "\"milestone\": \"M070\",",
+        "idOnly": true,
+        "startsWithOwnId": true
+      },
+      {
         "path": "research/raw/m046-surface.json",
         "kind": "surface",
         "value": "M046 copy-to-agent",
@@ -555,7 +566,7 @@
         "field": "milestone",
         "names": "the milestone the record belongs to",
         "claim": "F1",
-        "verdictClaims": 36,
+        "verdictClaims": 37,
         "surface": 9,
         "holds": true,
         "spelling": "spelled as the bare id in every verdict-claims record, and as the id followed by the milestone name in every surface record"
@@ -564,7 +575,7 @@
         "field": "criterion",
         "names": "the criterion an answer states, by id",
         "claim": "F2",
-        "verdictClaims": 36,
+        "verdictClaims": 37,
         "surface": 0,
         "holds": true
       },
@@ -572,7 +583,7 @@
         "field": "criterionText",
         "names": "that criterion in the intent’s own words",
         "claim": "F3",
-        "verdictClaims": 36,
+        "verdictClaims": 37,
         "surface": 0,
         "holds": true
       },
@@ -580,7 +591,7 @@
         "field": "artefactPath",
         "names": "the artefact file that answers the criterion",
         "claim": "F4",
-        "verdictClaims": 14,
+        "verdictClaims": 15,
         "surface": 0,
         "holds": false
       },
@@ -596,7 +607,7 @@
         "field": "suitePath",
         "names": "the suites that hold the criterion",
         "claim": "F6",
-        "verdictClaims": 13,
+        "verdictClaims": 14,
         "surface": 0,
         "holds": false
       },
@@ -604,7 +615,7 @@
         "field": "captureRecords",
         "names": "the record the capture command writes",
         "claim": "F7",
-        "verdictClaims": 14,
+        "verdictClaims": 15,
         "surface": 0,
         "holds": false
       }
@@ -3537,6 +3548,103 @@
       }
     },
     {
+      "path": "research/raw/m070-verdict-claims.json",
+      "kind": "verdict-claims",
+      "milestone": "M070",
+      "claims": 4,
+      "topKeys": [
+        "schema",
+        "milestone",
+        "quotes",
+        "ruling",
+        "evidence",
+        "capture",
+        "claims"
+      ],
+      "claimKeys": [
+        "artefact",
+        "artefactPath",
+        "citations",
+        "criterion",
+        "criterionCharacters",
+        "criterionText",
+        "edges",
+        "proves",
+        "reading",
+        "reason",
+        "ruling",
+        "suite",
+        "test"
+      ],
+      "evidenceKeys": [
+        "intent",
+        "plan",
+        "edges",
+        "suites",
+        "records"
+      ],
+      "captureKeys": [
+        "command",
+        "check",
+        "records",
+        "criteria",
+        "reading"
+      ],
+      "absentFields": [
+        "recordings"
+      ],
+      "fields": {
+        "milestone": {
+          "present": true,
+          "claim": "F1",
+          "count": 1,
+          "line": 3,
+          "text": "\"milestone\": \"M070\","
+        },
+        "criterion": {
+          "present": true,
+          "claim": "F2",
+          "count": 4,
+          "line": 107,
+          "text": "\"criterion\": \"SC1\","
+        },
+        "criterionText": {
+          "present": true,
+          "claim": "F3",
+          "count": 4,
+          "line": 108,
+          "text": "\"criterionText\": \"All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface.\","
+        },
+        "artefactPath": {
+          "present": true,
+          "claim": "F4",
+          "count": 4,
+          "line": 130,
+          "text": "\"artefactPath\": \"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\","
+        },
+        "recordings": {
+          "present": false,
+          "claim": "F5",
+          "count": 0,
+          "instead": "no `recordings` field at this head: the record's top-level keys are schema, milestone, quotes, ruling, evidence, capture, claims"
+        },
+        "suitePath": {
+          "present": true,
+          "claim": "F6",
+          "count": 2,
+          "line": 79,
+          "text": "\"path\": \"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\","
+        },
+        "captureRecords": {
+          "present": true,
+          "claim": "F7",
+          "count": 1,
+          "line": 96,
+          "text": "\"records\": \"research/raw/m070-verdict-claims.json\","
+        }
+      }
+    },
+    {
       "path": "research/raw/m046-surface.json",
       "kind": "surface",
       "milestone": "M046 copy-to-agent",
@@ -4273,13 +4381,15 @@
   ],
   "artefactPaths": {
     "field": "claims[].artefactPath",
-    "claimsCarryingIt": 52,
-    "recordsCarryingIt": 14,
-    "distinctPaths": 21,
+    "claimsCarryingIt": 56,
+    "recordsCarryingIt": 15,
+    "distinctPaths": 23,
     "distinct": [
       "apps/angular-ai-devtools/src/app/app.spec.ts",
+      "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
       "package.json",
       "research/raw/m044-gate-shapes.json",
+      "scripts/answer-block.test.mjs",
       "scripts/component-search.test.mjs",
       "scripts/console-join.test.mjs",
       "scripts/console-panel-render.test.mjs",
@@ -4299,7 +4409,7 @@
       "scripts/webmcp-rehearsal.test.mjs",
       "scripts/what-changed.test.mjs"
     ],
-    "resolved": 52,
+    "resolved": 56,
     "unresolved": [],
     "note": "all 44 artefact paths resolve to a file that exists at this head, so the missing-artefact state E4 renders has no live instance among them: the surface must still render it, and this record states that the index may never paper over a path that stops resolving",
     "present": [
@@ -4718,6 +4828,38 @@
         "text": "\"artefactPath\": \"scripts/gate-stability-record.test.mjs\",",
         "named": "scripts/gate-stability-record.test.mjs",
         "resolves": true
+      },
+      {
+        "record": "research/raw/m070-verdict-claims.json",
+        "criterion": "SC1",
+        "line": 130,
+        "text": "\"artefactPath\": \"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\",",
+        "named": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+        "resolves": true
+      },
+      {
+        "record": "research/raw/m070-verdict-claims.json",
+        "criterion": "SC2",
+        "line": 163,
+        "text": "\"artefactPath\": \"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts\",",
+        "named": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+        "resolves": true
+      },
+      {
+        "record": "research/raw/m070-verdict-claims.json",
+        "criterion": "SC3",
+        "line": 196,
+        "text": "\"artefactPath\": \"scripts/answer-block.test.mjs\",",
+        "named": "scripts/answer-block.test.mjs",
+        "resolves": true
+      },
+      {
+        "record": "research/raw/m070-verdict-claims.json",
+        "criterion": "SC4",
+        "line": 229,
+        "text": "\"artefactPath\": \"scripts/answer-block.test.mjs\",",
+        "named": "scripts/answer-block.test.mjs",
+        "resolves": true
       }
     ]
   },
@@ -4754,7 +4896,7 @@
     "claim": "no record carries end-user question vocabulary mapped to a criterion, so the question-to-criterion side is the one authored mapping this milestone owns",
     "holds": true,
     "verdictClaims": {
-      "records": 36,
+      "records": 37,
       "keyPattern": "/question|query|prompt/i and /^(?:ask|asks|asked)$/i",
       "questionShapedKeys": [],
       "nearMatches": [
@@ -5128,8 +5270,8 @@
     },
     "artefactField": {
       "field": "artefact",
-      "rows": 70,
-      "rowsStartingWithTheArtefactPath": 52,
+      "rows": 74,
+      "rowsStartingWithTheArtefactPath": 56,
       "citations": [
         {
           "path": "research/raw/m041-verdict-claims.json",
@@ -5146,7 +5288,7 @@
     },
     "readingField": {
       "field": "reading",
-      "rows": 52,
+      "rows": 56,
       "citations": [
         {
           "path": "research/raw/m054-verdict-claims.json",
@@ -5161,14 +5303,15 @@
       "suiteExistsAtThisHead": true,
       "shapes": {
         "string": 18,
-        "array": 52
+        "array": 56
       },
-      "recordsCarryingProves": 17,
+      "recordsCarryingProves": 18,
       "recordsCitingTheSuite": 15,
       "rowsCitingTheSuite": 54,
       "recordsCarryingProvesButNotCitingIt": [
         "research/raw/m042-verdict-claims.json",
-        "research/raw/m043-verdict-claims.json"
+        "research/raw/m043-verdict-claims.json",
+        "research/raw/m070-verdict-claims.json"
       ],
       "evidenceSuitesNamingIt": 0,
       "captureCommandsCitingIt": 14,
@@ -5240,9 +5383,9 @@
       "measured": "the suite exists at this head, and no record’s `evidence.suites` names it (0 of 35 records), while 14 records cite it in `proves` over 50 claim rows and 13 records carry it in their own `capture.command` under M044_CAPTURE — M044’s switch, which is not the milestone those commands claim to capture"
     },
     "rulings": {
-      "rows": 164,
+      "rows": 168,
       "required": 2,
-      "notRequired": 162,
+      "notRequired": 166,
       "recordsWithARequiredRow": [
         "research/raw/m022-verdict-claims.json"
       ],
@@ -5714,7 +5857,7 @@
         "measured": "34 of 34 verdict-claims records carry `milestone`; 9 of 9 surface records do"
       },
       "counts": {
-        "verdictClaims": 36,
+        "verdictClaims": 37,
         "surface": 9
       },
       "absentFrom": [],
@@ -5900,7 +6043,7 @@
         "measured": "34 of 34 verdict-claims records carry `criterion`; 0 of 9 surface records do"
       },
       "counts": {
-        "verdictClaims": 36,
+        "verdictClaims": 37,
         "surface": 0
       },
       "absentFrom": [
@@ -6096,7 +6239,7 @@
         "measured": "34 of 34 verdict-claims records carry `criterionText`; 0 of 9 surface records do"
       },
       "counts": {
-        "verdictClaims": 36,
+        "verdictClaims": 37,
         "surface": 0
       },
       "absentFrom": [
@@ -6182,7 +6325,7 @@
         "measured": "12 of 34 verdict-claims records carry `artefactPath`; 0 of 9 surface records do"
       },
       "counts": {
-        "verdictClaims": 14,
+        "verdictClaims": 15,
         "surface": 0
       },
       "absentFrom": [
@@ -6312,6 +6455,7 @@
         "research/raw/m042-verdict-claims.json",
         "research/raw/m043-verdict-claims.json",
         "research/raw/m044-verdict-claims.json",
+        "research/raw/m070-verdict-claims.json",
         "research/raw/m046-surface.json",
         "research/raw/m047-surface.json",
         "research/raw/m048-surface.json",
@@ -6389,7 +6533,7 @@
         "measured": "11 of 34 verdict-claims records carry `suitePath`; 0 of 9 surface records do"
       },
       "counts": {
-        "verdictClaims": 13,
+        "verdictClaims": 14,
         "surface": 0
       },
       "absentFrom": [
@@ -6498,7 +6642,7 @@
         "measured": "12 of 34 verdict-claims records carry `captureRecords`; 0 of 9 surface records do"
       },
       "counts": {
-        "verdictClaims": 14,
+        "verdictClaims": 15,
         "surface": 0
       },
       "absentFrom": [
@@ -7191,6 +7335,6 @@
     "whether the template prose was ever meant to be one sentence per milestone: only that it is word for word the same sentence across 38 rows is measured, and the derivation is not repaired here",
     "what the two records this milestone captures at T004 will carry: `research/raw/m055-verdict-claims.json` and `research/raw/m055-surface.json` do not exist at this head, which is why they are named outside this map",
     "which field an answer should read a milestone from when a surface record is the record named: the surface records carry `milestone` too, but they carry no criterion and no artefact path, so the map holds for verdict-claims records only and the surface column is recorded rather than relied on",
-    "re-derived at 3fe51101aade8d7cfaf5a6d0c10d5effb44f731b: 36 verdict-claims and 9 surface records are measured at this head, and the record a map names outside itself or a census of its own holds is not one of them. Every number in this map was read from the tree here; the sentences around them are the author's, carried over, so a count that moved and the sentence that quotes it can disagree until a reader re-authors the sentence."
+    "re-derived at a1a071c5a3c66075612ce6e3c8a401cf4af3dadc: 37 verdict-claims and 9 surface records are measured at this head, and the record a map names outside itself or a census of its own holds is not one of them. Every number in this map was read from the tree here; the sentences around them are the author's, carried over, so a count that moved and the sentence that quotes it can disagree until a reader re-authors the sentence."
   ]
 }

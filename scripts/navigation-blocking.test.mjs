@@ -2460,9 +2460,19 @@ const CLAIMS_MILESTONE = boundMilestone();
 const CLAIMS_REL = `research/raw/${CLAIMS_MILESTONE.toLowerCase()}-verdict-claims.json`;
 const CLAIMS_PATH = join(CLAIM_ROOT, CLAIMS_REL);
 
-/** The commands this list is held to, recorded in it so a reader runs what produced it. */
-const CLAIM_CHECK = `node --experimental-strip-types --test "${SUITE_REL}"`;
-const CLAIM_CAPTURE = `set "M044_CAPTURE=1"&& ${CLAIM_CHECK}`;
+/**
+ * The commands this list is held to, recorded in it so a reader runs what produced it.
+ *
+ * `command` and `check` are written in the one spelling every claims reader derives — an `M0NN_CAPTURE=1`
+ * arm, `node --test`, and the suite path — because those readers pair a record's `check` with the suite
+ * its `command` names, and the Windows spelling this suite is armed with on cmd.exe is not that shape. The
+ * Windows spelling is recorded beside them under `windowsCommand` rather than in place of them, the way
+ * `research/raw/m059-record-shapes.json` records its own pair, so a reader on either shell runs what
+ * produced the list and a reader in code parses one shape.
+ */
+const CLAIM_CHECK = `node --test ${SUITE_REL}`;
+const CLAIM_CAPTURE = `M044_CAPTURE=1 ${CLAIM_CHECK}`;
+const CLAIM_WINDOWS_CAPTURE = `set "M044_CAPTURE=1"&& node --experimental-strip-types --test "${SUITE_REL}"`;
 const GATE_SUITE_CHECK =
   'node --experimental-strip-types --test "scripts/gate-integrity.test.mjs"';
 const OVERLAY_SUITE_CHECK =
@@ -2931,6 +2941,25 @@ function declarationsIn(source) {
 }
 
 /**
+ * The test titles a suite declares, read from the one line that declares each, in the order the file
+ * declares them. The claims readers that pair a row with a test (`scripts/m067-verdict-claims.test.mjs`
+ * and `scripts/guard-verdict-claims.test.mjs`) read the title the same way, so the first title here is
+ * the title those readers require the suite a row cites to carry.
+ *
+ * @param {string} source a suite's own text
+ * @returns {string[]}
+ */
+function testTitles(source) {
+  /** @type {string[]} */
+  const titles = [];
+  for (const line of source.split(/\r?\n/)) {
+    const declared = /^[ \t]*(?:it|test)\(\s*(['"`])(.*?)\1/.exec(line);
+    if (declared !== null) titles.push(declared[2] ?? '');
+  }
+  return titles;
+}
+
+/**
  * The edge ids a row's artefact claims, read from the `edge ["E8"]` list the artefact string carries.
  * A row that names none is a citation of a file rather than of a test.
  *
@@ -3081,6 +3110,36 @@ function derivedClaimsFrom(intentSource, planSource, intentPath, planPath) {
     );
     const { tests, groups } = declarationsIn(suiteText);
     const named = JSON.stringify(held.map((edge) => edge.edge));
+    // The citation list the claims readers derive from a row: one entry per suite the plan assigns an
+    // edge of this criterion to, each naming a test title that suite declares at this head and saying
+    // which part of the criterion that suite holds. The title is the first the suite declares, because
+    // this milestone's plan assigns each edge to a suite and no plan here assigns it to a title; the
+    // entry says so rather than leaving a reader to guess where the title came from.
+    const citations = holders.map((holder) => {
+      const holderText = claimText(
+        join(CLAIM_ROOT, holder),
+        `${criterion}'s plan assigns it ${holder} as the suite that holds one of its edges`,
+      );
+      const holderTitles = testTitles(holderText);
+      assert.ok(
+        holderTitles.length > 0,
+        `${criterion} cites ${holder} as the suite that holds its edge, and that suite declares no test title at this head`,
+      );
+      return {
+        suite: holder,
+        test: holderTitles[0] ?? '',
+        holds: `the suite the plan assigns the ${held.map((edge) => edge.edge).join(', ')} edge(s) of ${criterion} to, read at this head: it declares ${String(holderTitles.length)} test title(s) in ${String(declarationsIn(holderText).groups)} group(s), and the first is the title this citation names`,
+      };
+    });
+    // The edge rows the same readers require: the intent's own five-column cells for every edge the
+    // criterion is held by, in the intent's order, each naming the suite the plan assigns that edge to.
+    const edgeRows = held.map((edge) => ({
+      edge: edge.edge,
+      category: edge.category,
+      disposition: edge.disposition,
+      detail: edge.detail,
+      suite: suiteForEdge(edge, heldOut, coverage, tasksDir),
+    }));
     const varied = held
       .map(
         (edge) =>
@@ -3098,6 +3157,10 @@ function derivedClaimsFrom(intentSource, planSource, intentPath, planPath) {
       reason: `The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. ${criterion} is ${JSON.stringify(criterionText)} - a fact about this repository's own gate, its recordings and the tests that hold them, which no route of any page produces. The gate's one \`control-ai-browsers run\` driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say what a stage examines, what a range is derived from or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The portal is named because the clause is answered rather than dodged: the evidence is the edge row(s) ${named} the intent itself assigns the criterion, held by ${JSON.stringify(holders)} and recorded as ${dispositions}.`,
       artefactPath: suiteRel,
       suites: holders,
+      suite: suiteRel,
+      test: citations[0]?.test ?? '',
+      citations,
+      edges: edgeRows,
       artefact: `${suiteRel}${holders.length > 1 ? ` and ${JSON.stringify(holders.slice(1))}` : ''} (edge ${named} of the intent's own coverage: ${varied}; the suite carries ${String(tests)} test declaration(s) in ${String(groups)} group(s)) -> ${chainReading}`,
       reading: `${String(tests)} test declaration(s) in ${suiteRel} hold ${criterion} through the ${String(held.length)} ${held[0]?.category ?? ''} edge row(s) the intent assigns it, ${named}, so the criterion is proved by a test this repository runs rather than by a drive no driver here performs`,
       proves: [
@@ -3165,6 +3228,7 @@ function derivedClaimsFrom(intentSource, planSource, intentPath, planPath) {
     },
     capture: {
       command: CLAIM_CAPTURE,
+      windowsCommand: CLAIM_WINDOWS_CAPTURE,
       check: CLAIM_CHECK,
       records: CLAIMS_REL,
       criteria: rows.map((row) => row.criterion),

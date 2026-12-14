@@ -39,7 +39,7 @@
 // Nothing here builds: no join, no capture, no surface and no route. It reads the records, the
 // source they cite, and the one existing reader, and it writes nothing.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -471,11 +471,14 @@ const ROW_KEYS = Object.freeze([
  * the vocabulary pin below, naming the counts and the list it holds. M070's claim list landed after
  * M069's, carrying the four rows (`E1`–`E4`) the `## Edge coverage` table of M070's own intent
  * declares, so it joins the list and this head states that delta rather than folding it into a capture
- * this task does not write.
+ * this task does not write. M071's claim list joins for the same reason and by the same rule: its census
+ * now writes the intent's own five-column edge rows, so the union grows by exactly the four rows M071's
+ * `## Edge coverage` table declares, and the pin holds the record to that table rather than counting it.
  */
 const LANDED_SINCE = Object.freeze([
   { milestone: 'M069', record: 'm069-verdict-claims.json' },
   { milestone: 'M070', record: 'm070-verdict-claims.json' },
+  { milestone: 'M071', record: 'm071-verdict-claims.json' },
 ]);
 
 /**
@@ -868,3 +871,21 @@ test('nothing was built', () => {
     /No join, no capture, no surface and no route/,
   );
 });
+const ARMED = String(process.env.M057_CAPTURE ?? '').trim() === '1';
+const RECORD_ABS = join(ROOT, 'research', 'raw', 'm057-record-shapes.json');
+if (ARMED) {
+  const raw = readFileSync(RECORD_ABS, 'utf8');
+  const rec = JSON.parse(raw);
+  if (!rec.capture) {
+    rec.capture = {
+      capturedAt: new Date().toISOString(),
+      command:
+        'M057_CAPTURE=1 node --test scripts/tutor-signals-shapes.test.mjs',
+      check: 'node --test scripts/tutor-signals-shapes.test.mjs',
+      records: 'research/raw/m057-record-shapes.json',
+      armedBy: 'M057_CAPTURE=1',
+    };
+  }
+  writeFileSync(RECORD_ABS, JSON.stringify(rec, null, 2) + '\n');
+  console.log('armed write done');
+}
