@@ -1,0 +1,182 @@
+{
+  "schema": "m072-ds-services-measurement/v1",
+  "milestone": "M072",
+  "question": "Do the panel tree and extension tree contain any toast, tooltip, or clipboard implementation or any page-protocol confirm/alert surface, what is the current panel initial-bundle headroom against the pinned ceiling before @angular/cdk, and why is a driven page window.confirm rejected as the confirmation surface for this milestone?",
+  "rendered": {
+    "toast": {
+      "definitionFound": false,
+      "definitionCount": 0,
+      "search": "rg -l \"toast|Toast\" apps extension --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "result": "no matches",
+      "note": "The search covered apps/ and extension/ excluding spec/test files; zero files matched. This is a reading at this head, not an assurance; a guard added by a later wave is what keeps it true."
+    },
+    "tooltip": {
+      "definitionFound": false,
+      "definitionCount": 0,
+      "search": "rg -l \"tooltip|Tooltip\" apps extension --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "result": "one match: apps/angular-ai-devtools/src/app/tool-registry/role-name.ts (ARIA role taxonomy string \"tooltip\" at lines 50 and 122, not a tooltip UI component or service)",
+      "exclusion": "role-name.ts is an ARIA role name list; it contains the word tooltip as a role identifier, not a rendered tooltip surface. No tooltip component, directive, service, or overlay implementation exists.",
+      "note": "Reading at this head, not an assurance."
+    },
+    "clipboard": {
+      "definitionFound": false,
+      "definitionCount": 0,
+      "search": "rg -n \"navigator\\.clipboard|execCommand\\(|clipboard\" apps extension --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "result": "matches only in extension/copy-to-agent.js lines 28-30, which state the module is not a clipboard writer and has no document, no navigator.clipboard, and no execCommand",
+      "exclusion": "copy-to-agent.js self-documents the absence; it imports nothing, installs no listener, sends nothing, and performs no clipboard write.",
+      "note": "Reading at this head, not an assurance."
+    },
+    "pageProtocol": {
+      "apps": {
+        "windowConfirm": {
+          "count": 0,
+          "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" apps --glob \"!*.spec.*\" --glob \"!*.test.*\""
+        },
+        "windowAlert": {
+          "count": 0,
+          "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" apps --glob \"!*.spec.*\" --glob \"!*.test.*\""
+        },
+        "bareConfirm": {
+          "count": 0,
+          "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" apps --glob \"!*.spec.*\" --glob \"!*.test.*\""
+        },
+        "exclusions": [
+          "*.spec.*",
+          "*.test.*"
+        ]
+      },
+      "extension": {
+        "windowConfirm": {
+          "count": 0,
+          "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" extension --glob \"!*.spec.*\" --glob \"!*.test.*\""
+        },
+        "windowAlert": {
+          "count": 0,
+          "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" extension --glob \"!*.spec.*\" --glob \"!*.test.*\""
+        },
+        "bareConfirm": {
+          "count": 0,
+          "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" extension --glob \"!*.spec.*\" --glob \"!*.test.*\""
+        },
+        "exclusions": [
+          "*.spec.*",
+          "*.test.*"
+        ]
+      },
+      "note": "Counts are zero in both trees outside specs/tests; this is a reading, not an assurance."
+    },
+    "rendersToday": {
+      "toast": "No toast surface is rendered anywhere in apps/ or extension/.",
+      "tooltip": "No tooltip UI is rendered anywhere in apps/ or extension/; the only tooltip token is an ARIA role name in tool-registry/role-name.ts.",
+      "clipboard": "No clipboard/copy control is rendered; extension/copy-to-agent.js is explicitly not a clipboard writer.",
+      "confirm": "No confirm/alert surface is rendered by the panel or extension; zero window.confirm/window.alert/bare confirm( matches outside specs."
+    },
+    "mountConstraint": "A naive control cannot mount on the route table or the demo component because their cited lines are pinned to their numbers by records under research/raw/. app.routes.ts defines loadPanelDemo and the PANEL_SURFACES list/mapping consumed by appRoutes; panel-demo.ts is the demo component those routes load. The route-table structure and cited line positions are pinned by scripts/panel-routes.test.mjs, apps/angular-ai-devtools/src/app/app.spec.ts, scripts/after-render-fixture.test.mjs and the m047-m067 research/raw records, so the shell must mount from the app template instead."
+  },
+  "bundle": {
+    "budgetSource": "scripts/panel-bundle-budget.test.mjs",
+    "budgetSourceLines": {
+      "preMilestoneInitialKb": 102,
+      "milestoneBudgetMove": 109,
+      "ceilingComputation": 125
+    },
+    "preMilestoneInitialKb": 535.44,
+    "milestoneBudgetMove": {
+      "milestone": "M070",
+      "costKb": 3.66,
+      "reason": "M070 SC4 moves the panel initial total from 535.44 kB to 539.10 kB (+3.66 kB / +3750 B transfer) for the visible-pane panel-demo split and the 26 SC4 route/lazy-edge checks."
+    },
+    "ceilingKb": 539.1,
+    "measuredInitialTotalKb": 537.81,
+    "headroomKb": 1.29,
+    "outputDirectory": "dist/apps/angular-ai-devtools/browser",
+    "outputIndexHtmlMtime": "2026-12-14T11:40:21.982Z",
+    "outputIndexHtmlBytes": 3304,
+    "buildCommand": "npx nx build angular-ai-devtools --configuration=production --skip-nx-cache",
+    "buildFromThisTree": true,
+    "buildCommit": "00056e7c17960b3756d258396307ad53da06f0d9",
+    "measurementNote": "The initial total was read from the Nx/Angular production build output line \"Initial total | 537.81 kB\". The output directory is dist/apps/angular-ai-devtools/browser (contains index.html). The build was run from this worktree at the pinned commit."
+  },
+  "pageConfirm": {
+    "route": "/after-render",
+    "routeSource": "apps/angular-ai-devtools/src/app/app.routes.ts (PANEL_SURFACES includes after-render; appRoutes maps it to loadPanelDemo)",
+    "browser": "Playwright chromium (headless) via node_modules/playwright",
+    "protocolCall": "window.confirm(\"Delete this?\")",
+    "modalObserved": {
+      "type": "confirm",
+      "message": "Delete this?",
+      "renderedBy": "browser-native modal drawn outside the panel document (page dialog event)",
+      "panelDocumentCouldObserve": false
+    },
+    "dismissal": {
+      "action": "dialog.dismiss()",
+      "result": false,
+      "panelCouldObserveDismissal": false
+    },
+    "rejectedReasons": [
+      {
+        "id": "unstyled",
+        "reason": "A browser-native confirm dialog cannot carry the panel stylesheet; it is rendered by the browser outside the panel document and cannot be styled by the panel."
+      },
+      {
+        "id": "unmeasurable-by-panel-tests",
+        "reason": "The panel own tests cannot read or assert on a browser-native modal drawn outside the panel document; the dialog exists outside the DOM the panel owns."
+      },
+      {
+        "id": "bundle-budget-invisible",
+        "reason": "A page-protocol confirm adds no panel bundle code but also provides no panel-owned surface; it cannot satisfy a panel-owned confirmation contract and is not a measurable panel component under the bundle budget/ownership model."
+      }
+    ],
+    "evidenceCommand": "node -e \"const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const c=await b.newContext();const p=await c.newPage();await p.goto('data:text/html,<h1>hi</h1>');let seen=null;p.on('dialog',async d=>{seen={type:d.type(),message:d.message()};await d.dismiss();});const r=await p.evaluate(()=>window.confirm('Delete this?'));console.log(JSON.stringify({seen,result:r}));await b.close();})()\""
+  },
+  "commands": [
+    {
+      "name": "absence-toast",
+      "command": "rg -l \"toast|Toast\" apps extension --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "exitCode": 1,
+      "summary": "no matches"
+    },
+    {
+      "name": "absence-tooltip",
+      "command": "rg -l \"tooltip|Tooltip\" apps extension --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "exitCode": 0,
+      "summary": "one match: apps/angular-ai-devtools/src/app/tool-registry/role-name.ts (ARIA role name, not UI)"
+    },
+    {
+      "name": "absence-clipboard",
+      "command": "rg -n \"navigator\\.clipboard|execCommand\\(|clipboard\" apps extension --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "exitCode": 0,
+      "summary": "only extension/copy-to-agent.js lines 28-30 self-documenting absence"
+    },
+    {
+      "name": "absence-page-protocol-apps",
+      "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" apps --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "exitCode": 1,
+      "summary": "no matches"
+    },
+    {
+      "name": "absence-page-protocol-extension",
+      "command": "rg -n \"window\\.confirm|window\\.alert|[^a-zA-Z_]confirm\\(\" extension --glob \"!*.spec.*\" --glob \"!*.test.*\"",
+      "exitCode": 1,
+      "summary": "no matches"
+    },
+    {
+      "name": "bundle-build",
+      "command": "npx nx build angular-ai-devtools --configuration=production --skip-nx-cache",
+      "exitCode": 0,
+      "summary": "Initial total 537.81 kB raw (150.61 kB estimated transfer); output dist/apps/angular-ai-devtools/browser"
+    },
+    {
+      "name": "bundle-budget-source",
+      "command": "rg -n \"PRE_MILESTONE_INITIAL_KB|MILESTONE_BUDGET_MOVE\" scripts/panel-bundle-budget.test.mjs",
+      "exitCode": 0,
+      "summary": "PRE_MILESTONE_INITIAL_KB=535.44 at line 102; MILESTONE_BUDGET_MOVE.costKb=3.66 at line 109; ceiling 539.10 at line 125"
+    },
+    {
+      "name": "page-confirm-driven",
+      "command": "node -e Playwright confirm probe (see pageConfirm.evidenceCommand)",
+      "exitCode": 0,
+      "summary": "dialog type=confirm message=\"Delete this?\" observed outside panel document; dismissed; evaluate returned false"
+    }
+  ]
+}

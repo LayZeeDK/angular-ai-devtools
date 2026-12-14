@@ -3,9 +3,9 @@ id: T001
 title: Measure the three services' absence, the bundle headroom and a driven page confirm
 wave: 1
 deps: []
-status: pending
-agent: null
-base: null
+status: done
+agent: build_T001
+base: 96173a8f918a7c41e9f415cc44e0bde4536ca43e
 worktree: null
 task_branch: null
 files:
@@ -103,3 +103,4 @@ node -e "const r=JSON.parse(require('node:fs').readFileSync(process.argv[1],'utf
 ## Log
 
 - pending — sliced by the planner at M072's plan gate
+- Landed paths: `research/raw/m072-ds-services-measurement.json` — each is read from this tree, ready.
