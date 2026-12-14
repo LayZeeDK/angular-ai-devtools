@@ -3,7 +3,7 @@ id: T006
 title: Record the six panel surfaces the copy pin names and the five specs it counts
 wave: 5
 status: pending
-deps: [T007]
+deps: [T007, T008, T009]
 agent: null
 base: null
 worktree: null

@@ -84,6 +84,14 @@ prose and the m054 citations — is closed by T007's landing.
    owns is a plan defect and goes back to the plan, not into a hand-edited record or a widened
    assertion.
 
+## Interface contract
+
+None
+
+## Intent coverage
+
+- None
+
 ## Acceptance criteria
 
 1. `research/raw/m044-gate-shapes.json` is re-derived at this head by its own armed command after the
