@@ -2,7 +2,7 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: recordings-manifest-truth
-phase: inspect
+phase: define
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
@@ -1484,3 +1484,5 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — shipped — archive preflight passed; shipment recorded
 - 2026-12-14 — inspect — next milestone bound at base 4f919ebeb8ea075584cf13736181a09b9a056bcd integration 4f919ebeb8ea075584cf13736181a09b9a056bcd
 - 2026-12-14 — inspect — inspect closed by measured delta: 8 documents changed, 845 code paths covered by their own milestones
+- 2026-12-14 — define — inspect closed; intent written and measured
+- 2026-12-14 — define — intent written; premise confirmed by measurement (m055 row names a suite with zero mentions)
