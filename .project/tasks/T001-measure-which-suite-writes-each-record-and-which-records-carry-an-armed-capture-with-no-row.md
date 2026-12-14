@@ -9,7 +9,7 @@ base: null
 worktree: null
 task_branch: null
 files:
-- .project/research/m071-manifest-measurement.md
+- research/m071-manifest-measurement.md
 ---
 
 # T001 — Measure which suite writes each record, and which records carry an armed capture with no row
@@ -57,7 +57,7 @@ Then the reverse reading over every record under `research/raw`:
 Finally, what the later tasks must re-derive: which suites and records this milestone will add, and
 which records under `research/raw` count files and therefore move when those land.
 
-The record is written at `.project/research/m071-manifest-measurement.md` with four sections: a
+The record is written at `research/m071-manifest-measurement.md` with four sections: a
 `## Predicate` section stating the write rule as four checkable sides; a `## Rows` section with one row
 per manifest row; a `## Reverse` section with one row per record whose own content states an arm of its
 own milestone, each with the file its command names and whether that file names it back and reads the
@@ -89,7 +89,7 @@ read-only, and the record states the head it was taken at.
 
 Every path this task may touch, and nothing else:
 
-- `.project/research/m071-manifest-measurement.md`
+- `research/m071-manifest-measurement.md`
 
 ## Interface contract
 
@@ -98,7 +98,7 @@ None
 ## Verify
 
 ```bash
-node -e "const fs=require('node:fs');const t=fs.readFileSync(process.argv[1],'utf8');for(const h of ['## Predicate','## Rows','## Reverse','## Moves'])if(!t.includes(h))throw new Error('the measurement omits '+h);console.log(t.length+' bytes read')" .project/research/m071-manifest-measurement.md && git diff --quiet -- scripts/recordings.json
+node -e "const fs=require('node:fs');const t=fs.readFileSync(process.argv[1],'utf8');for(const h of ['## Predicate','## Rows','## Reverse','## Moves'])if(!t.includes(h))throw new Error('the measurement omits '+h);console.log(t.length+' bytes read')" research/m071-manifest-measurement.md && git diff --quiet -- scripts/recordings.json
 ```
 
 ## Log
