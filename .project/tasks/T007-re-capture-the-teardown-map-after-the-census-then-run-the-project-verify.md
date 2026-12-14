@@ -2,11 +2,11 @@
 id: T007
 title: Re-capture the teardown map after the census, then run the project verify
 wave: 7
-status: pending
+status: done
 deps:
 - T004
-agent: null
-base: null
+agent: build_T007
+base: b07c187fd596688daa0f122dca6b4fa711b49aaf
 worktree: null
 task_branch: null
 files:
@@ -149,3 +149,4 @@ node --test scripts/teardown-leak-shapes.test.mjs && node scripts/ensure-sidecar
 ## Log
 
 - pending
+- Landed paths: `research/raw/m059-record-shapes.json`, `research/raw/m071-verdict-claims.json`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `scripts/chunk-failure-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/teardown-leak.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
