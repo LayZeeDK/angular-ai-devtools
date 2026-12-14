@@ -1329,7 +1329,7 @@ FACTS['field-binder'] = {
     expected: {
       read: false,
       reason:
-        'the control the policyNumber field\'s record expects was not read: the one page reading this record derives from (research/raw/m066-schema-record.json) carries the 10 keys ["boundFields","disabled","disabledType","element","field","fieldDisabled","formText","hidden","id","nameAttr"] for a field and none of them names a control a field expects; this task read no page of its own, and package.json declares 30 packages of which 0 is @angular/material or @angular/cdk, so no control library in this tree names one either - recorded as an absence, never inferred from the field\'s label',
+        'the control the policyNumber field\'s record expects was not read: the one page reading this record derives from (research/raw/m066-schema-record.json) carries the 10 keys ["boundFields","disabled","disabledType","element","field","fieldDisabled","formText","hidden","id","nameAttr"] for a field and none of them names a control a field expects; this task read no page of its own, and package.json declares 31 packages of which 1 is @angular/material or @angular/cdk, so no control library in this tree names one either - recorded as an absence, never inferred from the field\'s label',
     },
     componentsField: null,
   },

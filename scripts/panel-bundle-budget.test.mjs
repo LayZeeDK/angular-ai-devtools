@@ -107,16 +107,17 @@ export const PRE_MILESTONE_INITIAL_KB = 535.44;
  * carries what every milestone since the measurement declared, and each milestone's share is stated, so
  * the next reader can still see an unexplained jump against the bytes this one bought. */
 export const MILESTONE_BUDGET_MOVE = {
-  milestone: 'M070',
-  costKb: 3.66,
+  milestone: 'M072',
+  costKb: 65.1,
   reason:
-    'M070’s compiled answer block: the standalone AnswerBlockComponent and its paragraph are compiled ' +
-    'into the eager main chunk instead of being a runtime string, which measured 850 B — the total ' +
-    'moved from 538.25 kB to 539.10 kB — and that growth is intended, because the compiled form is what ' +
-    'keeps the data-testid, the class and the encapsulation attribute the pre-move record pins; the ' +
-    '2.81 kB already declared for M069’s token layer is unchanged, so this ceiling is 535.44 kB plus ' +
-    'both moves: the measurement is 539,098 B of the 539,100 B the ceiling allows, so two added bytes ' +
-    'already redden it',
+    'M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css ' +
+    'stylesheet in the build-extension styles list so the panel confirm dialog is styled rather than ' +
+    'transparent; measured after `npx nx run angular-ai-devtools:build-extension --skip-nx-cache` the ' +
+    'extension/panel initial total is 600,537 B (600.54 kB) versus the 535.44 kB pre-milestone baseline ' +
+    '(+65,097 B, 65.10 kB). The previous cumulative move was M069 token layer 2.81 kB plus M070 compiled ' +
+    'answer block 0.85 kB (3.66 kB total, ceiling 539.10 kB). This M072 move replaces that cumulative ' +
+    'ceiling with the measured post-CDK total: 535.44 kB + 65.10 kB = 600.54 kB. EXPECTED_INITIAL_BUDGET ' +
+    'warning/error remain 520kb/1mb unchanged.',
 };
 
 /** The initial total this milestone holds itself to: the measurement plus the declared cost. A later

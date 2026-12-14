@@ -4,10 +4,10 @@ title: Add the CDK, the awaitable confirm gate and the shell that reaches it
 wave: 2
 deps:
 - T001
-status: in-progress
+status: done
 agent: build_T002
-base: c270ea2743463d62de84b2496941e8421e20decd
-worktree: D:\projects\sandbox\angular-ai-devtools
+base: 44eb9896f9d85ad2e1f25f83f0374fdcbcf81eb9
+worktree: null
 task_branch: null
 files:
   - apps/angular-ai-devtools/project.json
