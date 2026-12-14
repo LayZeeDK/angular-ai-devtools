@@ -5,7 +5,7 @@ milestone: recordings-manifest-truth
 phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: blocked
 branch: gsd-path/M071
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1504,3 +1504,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — plan — build recovery: {"base": "c4efe0494eab430ad092179b4e35cb29737af68b", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
+- 2026-12-14 — build — the plan does not own the claims schema, the docs audit or the teardown map
