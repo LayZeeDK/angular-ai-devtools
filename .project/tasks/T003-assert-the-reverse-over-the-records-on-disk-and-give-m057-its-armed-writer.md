@@ -2,11 +2,11 @@
 id: T003
 title: Assert the reverse over the records on disk, and give m057 its armed writer
 wave: 3
-status: pending
+status: done
 deps:
 - T002
-agent: null
-base: null
+agent: build_T003
+base: 44bb8a9df665b4940145d539d5c46963ff7e35d3
 worktree: null
 task_branch: null
 files:
@@ -197,3 +197,4 @@ node --test scripts/recordings-manifest.test.mjs scripts/tutor-signals-shapes.te
 ## Log
 
 - pending
+- Landed paths: `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `research/raw/m057-record-shapes.json`, `research/raw/m059-record-shapes.json`, `scripts/answer-record-shape.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/recordings.json`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/teardown-leak.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `scripts/tutor-signals.test.mjs` — each is read from this tree, ready.

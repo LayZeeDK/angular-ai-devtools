@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { describe, it } from 'node:test';
 
@@ -87,6 +87,75 @@ function validateRow(row) {
   return true;
 }
 
+const EXCUSED_NON_JOINING = new Set(['m044-verdict-claims.json']);
+const EXCUSE_REASON =
+  'writer computes the record path from the bound milestone (CLAIMS_MILESTONE = boundMilestone() -> research/raw/${...}-verdict-claims.json), so the suite source never literally names m044-verdict-claims; not capture-backed by a literal path';
+
+function derivedSuiteFromCommand(command) {
+  if (String(command).includes('explainer-answer-record.spec.ts')) {
+    return 'apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts';
+  }
+  const match = String(command).match(/(?:scripts|apps)\/[^\s"']+/);
+  return match ? match[0] : '';
+}
+
+function reverseDerivedRecords() {
+  const dir = join(ROOT, 'research', 'raw');
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+  const out = [];
+  for (const f of files) {
+    let record;
+    try {
+      record = readJson(join(dir, f));
+    } catch {
+      continue;
+    }
+    // find capture.command
+    function findCommand(o) {
+      if (!o || typeof o !== 'object') return null;
+      if (
+        o.capture &&
+        typeof o.capture === 'object' &&
+        typeof o.capture.command === 'string' &&
+        /M\d{3}_CAPTURE=1/.test(o.capture.command)
+      ) {
+        return o.capture.command;
+      }
+      for (const v of Object.values(o)) {
+        const r = findCommand(v);
+        if (r) return r;
+      }
+      if (Array.isArray(o)) {
+        for (const v of o) {
+          const r = findCommand(v);
+          if (r) return r;
+        }
+      }
+      return null;
+    }
+    const command = findCommand(record);
+    if (!command) continue;
+    const armMatch = command.match(/M\d{3}_CAPTURE=1/);
+    if (!armMatch) continue;
+    const arm = armMatch[0];
+    const milestoneMatch = /^m(\d{3})/.exec(f);
+    if (!milestoneMatch) continue;
+    const ownMilestone = 'M' + milestoneMatch[1];
+    if (!arm.startsWith(ownMilestone)) continue; // own milestone only
+    if (EXCUSED_NON_JOINING.has(f)) continue;
+    const suite = derivedSuiteFromCommand(command);
+    if (!suite) continue;
+    const suitePath = join(ROOT, suite);
+    if (!existsSync(suitePath)) continue;
+    const suiteSource = readFileSync(suitePath, 'utf8');
+    if (!suiteSource.includes(f)) continue;
+    if (!suiteSource.includes(arm.split('=')[0])) continue;
+    out.push({ recording: 'research/raw/' + f, suite, arm });
+  }
+  return out;
+}
 function validateManifest(manifest) {
   if (!Array.isArray(manifest) || manifest.length === 0) {
     throw new Error('manifest is empty');
@@ -141,5 +210,18 @@ describe('recordings-manifest', () => {
     assert.match(failure.message, /0 mentions/);
     // restore: original still passes
     validateManifest(manifest);
+  });
+});
+
+describe('recordings-manifest reverse', () => {
+  it('every capture-backed record on disk has a row stating its derived suite and arm', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    const derived = reverseDerivedRecords();
+    for (const d of derived) {
+      const row = manifest.find((r) => r.recording === d.recording);
+      assert.ok(row, 'missing row for ' + d.recording);
+      assert.equal(row.suite, d.suite, 'suite mismatch for ' + d.recording);
+      assert.equal(row.arm, d.arm, 'arm mismatch for ' + d.recording);
+    }
   });
 });

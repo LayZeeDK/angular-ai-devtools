@@ -38,5 +38,80 @@
     "recording": "research/raw/m070-answer-blocks.json",
     "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
     "arm": "M070_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m039-render-phase.json",
+    "suite": "scripts/render-phase-capture.test.mjs",
+    "arm": "M039_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m041-navigation.json",
+    "suite": "scripts/navigation-capture.test.mjs",
+    "arm": "M041_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m045-console-panel.json",
+    "suite": "scripts/console-panel-record.test.mjs",
+    "arm": "M045_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m058-record-shapes.json",
+    "suite": "scripts/tutor-routing-shapes.test.mjs",
+    "arm": "M058_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m059-record-shapes.json",
+    "suite": "scripts/teardown-leak-shapes.test.mjs",
+    "arm": "M059_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m062-record-shapes.json",
+    "suite": "scripts/outlet-record-shapes.test.mjs",
+    "arm": "M062_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m062-verdict-claims.json",
+    "suite": "scripts/outlet-verdict-claims.test.mjs",
+    "arm": "M062_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m063-record-shapes.json",
+    "suite": "scripts/guard-record-shapes.test.mjs",
+    "arm": "M063_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m063-verdict-claims.json",
+    "suite": "scripts/guard-verdict-claims.test.mjs",
+    "arm": "M063_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m064-import-failure.json",
+    "suite": "scripts/import-failure.test.mjs",
+    "arm": "M064_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m064-portal-capture.json",
+    "suite": "scripts/chunk-failure-capture.test.mjs",
+    "arm": "M064_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m067-field-binder.json",
+    "suite": "scripts/field-binder-record.test.mjs",
+    "arm": "M067_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m067-verdict-claims.json",
+    "suite": "scripts/m067-verdict-claims.test.mjs",
+    "arm": "M067_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m068-verdict-claims.json",
+    "suite": "scripts/m068-verdict-claims.test.mjs",
+    "arm": "M068_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m057-record-shapes.json",
+    "suite": "scripts/tutor-signals-shapes.test.mjs",
+    "arm": "M057_CAPTURE=1"
   }
 ]

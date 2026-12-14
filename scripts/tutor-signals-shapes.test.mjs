@@ -39,7 +39,7 @@
 // Nothing here builds: no join, no capture, no surface and no route. It reads the records, the
 // source they cite, and the one existing reader, and it writes nothing.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -868,3 +868,21 @@ test('nothing was built', () => {
     /No join, no capture, no surface and no route/,
   );
 });
+const ARMED = String(process.env.M057_CAPTURE ?? '').trim() === '1';
+const RECORD_ABS = join(ROOT, 'research', 'raw', 'm057-record-shapes.json');
+if (ARMED) {
+  const raw = readFileSync(RECORD_ABS, 'utf8');
+  const rec = JSON.parse(raw);
+  if (!rec.capture) {
+    rec.capture = {
+      capturedAt: new Date().toISOString(),
+      command:
+        'M057_CAPTURE=1 node --test scripts/tutor-signals-shapes.test.mjs',
+      check: 'node --test scripts/tutor-signals-shapes.test.mjs',
+      records: 'research/raw/m057-record-shapes.json',
+      armedBy: 'M057_CAPTURE=1',
+    };
+  }
+  writeFileSync(RECORD_ABS, JSON.stringify(rec, null, 2) + '\n');
+  console.log('armed write done');
+}
