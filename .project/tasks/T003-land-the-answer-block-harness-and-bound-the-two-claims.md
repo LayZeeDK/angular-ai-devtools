@@ -4,9 +4,9 @@ title: Land the answer-block harness and bound the two claims
 wave: 3
 deps:
   - T002
-status: pending
-agent: null
-base: null
+status: done
+agent: build_T003
+base: c59ce4f0c04c80abca9dacb82ac3abb68da20584
 worktree: null
 task_branch: null
 files:
@@ -146,3 +146,4 @@ npx nx run angular-ai-devtools:test && node --test scripts/panel-harness-claims.
 ## Log
 
 - pending — sliced by the planner at M073's plan gate
+- Landed paths: `apps/angular-ai-devtools/src/app/answer-block.harness.ts`, `apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts`, `scripts/copy-check.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/m072-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/panel-harness-claims.test.mjs`, `scripts/panel-typecheck-scope.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
