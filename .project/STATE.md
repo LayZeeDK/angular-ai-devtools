@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: recordings-manifest-truth
-phase: build
+phase: plan
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: blocked
+status: done
 branch: gsd-path/M071
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1505,3 +1505,6 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
 - 2026-12-14 — build — the plan does not own the claims schema, the docs audit or the teardown map
+- 2026-12-14 — plan — build plan repair requested
+- 2026-12-14 — plan — build recovery: {"base": "a3b866c1eea38db39cc00d49f15fce4f15b2045c", "branch": "gsd-path/M071", "kind": "plan", "source": "build"}
+- 2026-12-14 — plan — plan approved

@@ -29,20 +29,25 @@ file-count map `m059-record-shapes.json` is re-derived in T003 — after the las
 and the last record it creates — while the census records are re-derived in T004, where nothing new
 lands.
 
-The repair the build blocked on adds three tasks and one record to that slicing. T006 owns the claim-list
-schema the two claims readers derive and were red on: the census M044 introduced writes no `citations`
-and no `edges`, and `scripts/m067-verdict-claims.test.mjs` and `scripts/guard-verdict-claims.test.mjs`
-require both from a record they do not own, so the fix belongs in what the census writes rather than in
-a reader. T007 owns the one document this milestone added that the carried docs audit does not cover:
-`research/m071-manifest-measurement.md` is tracked Markdown under the repository root, so the audit's
-inventory and its `## Doc:` sections must agree on it. Both land before T004, because T004's census is
-derived over the tree they leave behind.
+The repair the build blocked on adds two tasks and one record to that slicing, and pays one red as
+bookkeeping. T006 owns the claim-list schema the two claims readers derive and were red on: the census
+M044 introduced writes no `citations` and no `edges`, and `scripts/m067-verdict-claims.test.mjs` and
+`scripts/guard-verdict-claims.test.mjs` require both from a record they do not own, so the fix belongs in
+what the census writes rather than in a reader. T006 lands before T004, because T004's census is derived
+over the tree it leaves behind.
+
+The docs-audit red is not a task's, and that is a gate rule rather than a preference: `check_task_briefs.py`
+refuses a task whose `files:` names a path under `.project/`, and the missing audit section is a
+`.project/research/DOCS-AUDIT.md` section, so no task can declare the file it edits. The section is added
+with this repair as bookkeeping — `research/m071-manifest-measurement.md` is tracked Markdown under the
+repository root, so the audit's `## Doc:` sections and its `## Summary` must cover it, and the
+docs-audit suite T007's verify runs reads it from there.
 
 `research/raw/m059-record-shapes.json` is the fourth recording this milestone's derivation chain moves, and
-T008 owns it. Its only citation into another record is a line of
+T007 owns it. Its only citation into another record is a line of
 `research/raw/m044-gate-shapes.json`, so it can be re-captured only after T004 has re-derived that record;
 but the plan gate counts the recordings a task authors and refuses a fourth, and T004 already authors the
-shape record, the stability record, the suite it edits and the Log, so the map cannot be T004's. T008 is
+shape record, the stability record, the suite it edits and the Log, so the map cannot be T004's. T007 is
 therefore the landing after the census: the map's own armed run, then the project verify, which is the
 second thing this task owns and the reason the verify is not in T004's `## Verify` — at T004's head the
 map is stale by that task's own derivation, and a verify that runs there would be red by design rather
@@ -79,8 +84,8 @@ Review depth: full
 
 Goal: The census carries a reason row for the one suite this milestone adds and reads the one suite T006
 extended, and the shape record and then the stability record are re-derived in that order at this head by
-their own armed commands, byte-stable on a second run each — the derivation the map T008 re-captures and
-the project verify T008 runs both wait on.
+their own armed commands, byte-stable on a second run each — the derivation the map T007 re-captures and
+the project verify T007 runs both wait on.
 Review depth: full
 
 ## Wave 5 — T005: re-pin the verdict-claims census at the head the rebind derived
@@ -101,16 +106,7 @@ the arm and the suite in the spelling those readers parse, keeps its cmd.exe spe
 re-derived by its own armed writer at this head, and moves no byte on a second armed run.
 Review depth: full
 
-## Wave 7 — T007: audit the milestone measurement document in the carried docs audit
-
-Goal: The measurement document this milestone added is covered by the carried docs audit —
-one `## Doc:` section whose claim rows are each decided by a command or a commit and a `## Summary`
-whose `verified` count is the number of those rows — so the docs-audit suite's derived inventory and the
-audit's covered documents are one set and the gate exits 0 over the head audit with the queue it already
-carried.
-Review depth: verify-only
-
-## Wave 8 — T008: re-capture the teardown map after the census, then run the project verify
+## Wave 7 — T007: re-capture the teardown map after the census, then run the project verify
 
 Goal: The teardown map's citation into the shape record is the line its own number names at the head T004
 landed — re-captured by its own armed writer, byte-stable on a second armed run, and green unarmed — and
@@ -130,18 +126,15 @@ Review depth: full
 | SC4 | T004 | AC2 |
 | SC4 | T005 | AC1 |
 | SC4 | T006 | AC3 |
-| SC4 | T007 | AC1 |
-| SC4 | T008 | AC4 |
+| SC4 | T007 | AC4 |
 
 T001 owns SC1 because it establishes the predicate SC1 is asserted against — the four sides of "this
 suite writes this record" — and proves no row: it measures, and its measurement is what the two later
 suites read. T002 owns SC1 forward and SC2; T003 owns SC1 in the reverse reading and SC3; T004 owns
 SC4, and T005 owns the census re-pin the rebind to `gsd-path/M071` forced: the measured count its
 armed writer re-derives after the edit. T006 owns SC4 because the claim list it fills is the census SC4
-says is re-derived last; T007 owns SC4 because the docs audit is one of the suites that prove the
-census's own default run, and T008 owns SC4 because it re-captures the map the census moved and then runs
-the project verify at the head where every record is current. T006 and T007 land before T004; T008 lands
-after it.
+says is re-derived last, and T007 owns SC4 because it re-captures the map the census moved and then runs
+the project verify at the head where every record is current. T006 lands before T004; T007 lands after it.
 
 ## Surface contract
 

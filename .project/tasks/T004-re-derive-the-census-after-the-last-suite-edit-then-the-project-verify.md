@@ -55,7 +55,7 @@ capturing the two in the wrong order.
 and it is not this task's: its `citations` hold a `{path, line, text}` entry pinned into
 `research/raw/m044-gate-shapes.json` at line 3594, which is the `reason` of the
 `scripts/navigation-blocking.test.mjs` suite-diff row, and step 2 inserts the
-`scripts/recordings-manifest.test.mjs` row above it. Re-capturing it belongs to T008, which lands after
+`scripts/recordings-manifest.test.mjs` row above it. Re-capturing it belongs to T007, which lands after
 this one and runs the project verify, because the plan gate counts the recordings a task authors and
 refuses a fourth: this task already authors the shape record, the stability record and the declaration of
 the bound claim list the project verify opens, and the map would be the fourth.
@@ -70,9 +70,9 @@ that spec, `scripts/guard-record-shapes.test.mjs` and `scripts/head-record.test.
 plan gate's pinned-file rule requires it beside the paths it pins. It already exists at this base, so the
 declaration is a read rather than a write, and the project verify runs it with every other suite.
 
-`research/raw/m071-verdict-claims.json` is not declared here any more: it is T006's record and T008
+`research/raw/m071-verdict-claims.json` is not declared here any more: it is T006's record and T007
 registers it as the claim list the project verify opens, because the plan gate requires the task that runs
-that verify to declare the path it reads, and that task is T008 now. This task neither writes it nor
+that verify to declare the path it reads, and that task is T007 now. This task neither writes it nor
 opens it.
 
 This task lands nothing new: no suite is added, no record is created. Everything it writes is derived from
@@ -104,7 +104,7 @@ Re-derive in the order the helpers enforce, and run the project verify last:
 4. Run each suite that reads the manifest's rows against the widened manifest, so the rows T003 derived are
    read by the suites that open the file rather than only by the suite that wrote them.
 5. Stop there: this task does not run the project verify, because the teardown map step 2 staled is
-   re-captured by T008, which lands after this one and runs the verify on a tree where every record is
+   re-captured by T007, which lands after this one and runs the verify on a tree where every record is
    current. Landing this task on the project verify would land it on a tree that is red by design.
 
 ## Intent coverage
@@ -132,7 +132,7 @@ Re-derive in the order the helpers enforce, and run the project verify last:
    that states the citation and edge lists T006 added to that suite, edited in the string it already is, so
    the file's line count is unchanged and no reference the M044 recording pins moves.
 7. The project verify is not run here and is not claimed here: the teardown map this task stales is
-   re-captured by T008, which runs the `Project verify:` line at a head where every record is current.
+   re-captured by T007, which runs the `Project verify:` line at a head where every record is current.
 
 ## Files
 
@@ -173,8 +173,8 @@ head (Approach step 0) by exchanging one entry for the record the same rule deri
 file moved and no rule widened.
 
 `research/raw/m059-record-shapes.json` is the record this task's derivations move and deliberately not
-declare: the map is T008's, whose `files:` carries it beside the claim list, because the plan gate counts
-the recordings a task authors and refuses a fourth. This task stales that map in step 2 and says so; T008
+declare: the map is T007's, whose `files:` carries it beside the claim list, because the plan gate counts
+the recordings a task authors and refuses a fourth. This task stales that map in step 2 and says so; T007
 lands the re-capture after this landing, and runs the project verify on the tree where it is current.
 
 `scripts/recordings-manifest.test.mjs` belongs to that closure and is declared with it: it names
@@ -216,4 +216,4 @@ node --test scripts/gate-integrity.test.mjs scripts/gate-stability-record.test.m
 - 2026-12-14: step 0 — `scripts/tutor-answer.test.mjs` re-pinned at this head: its hand-stated self-held list excused M070's claims record and the rule derives M071's, so the one entry and the comment above it were exchanged in place (12 lines replaced, 12 inserted, no line added or removed) and the suite runs 15/15; the census is re-derived after this edit, not before it
 - 2026-12-14: task reset to pending — the project verify is red in four suites the plan does not own: m059's citations into m044 move with T004's own re-derivation, T001's measurement document is uncovered by the docs audit, and the bound claims record's schema is not what guard-verdict-claims and m067 read
 - 2026-12-14: task reset to pending — attempt-2 recorded blocked; the repair cycle re-dispatches T004
-- 2026-12-14: task reset to pending — the project verify and the teardown map this task staled are T008's: the plan gate refuses a fourth recording in one task, so the map lands one landing after this one and the verify runs at that head
+- 2026-12-14: task reset to pending — the project verify and the teardown map this task staled are T007's: the plan gate refuses a fourth recording in one task, so the map lands one landing after this one and the verify runs at that head

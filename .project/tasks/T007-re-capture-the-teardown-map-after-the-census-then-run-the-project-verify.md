@@ -1,7 +1,7 @@
 ---
-id: T008
+id: T007
 title: Re-capture the teardown map after the census, then run the project verify
-wave: 8
+wave: 7
 status: pending
 deps:
 - T004
@@ -35,7 +35,7 @@ files:
 - scripts/tutor-signals-shapes.test.mjs
 ---
 
-# T008 — Re-capture the teardown map after the census, then run the project verify
+# T007 — Re-capture the teardown map after the census, then run the project verify
 
 ## Context
 
