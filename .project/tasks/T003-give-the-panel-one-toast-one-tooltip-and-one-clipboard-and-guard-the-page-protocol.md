@@ -4,10 +4,10 @@ title: Give the panel one toast, one tooltip and one clipboard, and guard the pa
 wave: 3
 deps:
 - T002
-status: in-progress
+status: done
 agent: build_T003
-base: f2b10b3da02a70af794f8f93354e61e51e6391e3
-worktree: D:\projects\sandbox\angular-ai-devtools
+base: ffca62186a1fabacc6d5fe98c7c7a59c7789a376
+worktree: null
 task_branch: null
 files:
   - apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts
