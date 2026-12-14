@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-services
-phase: build
+phase: plan
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: blocked
+status: done
 branch: gsd-path/M072
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1520,3 +1520,6 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
 - 2026-12-14 — build — build blocked: the project verify is red on seven failures that are collateral of T001-T003 with causes outside T005's declared paths - the copy record names none of the six new panel surfaces, scripts/panel-bundle-budget.test.mjs instructs a cache skip, the m072 measurement states no byte total in prose, and m054-style-read cites project.json:75 for the line T002 pushed to :76
+- 2026-12-14 — plan — build plan repair requested
+- 2026-12-14 — plan — build recovery: {"base": "602d5c46afc02bb4912c01b86e122faa8584c183", "branch": "gsd-path/M072", "kind": "plan", "source": "build"}
+- 2026-12-14 — plan — plan approved
