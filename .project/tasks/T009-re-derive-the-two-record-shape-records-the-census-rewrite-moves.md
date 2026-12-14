@@ -2,10 +2,10 @@
 id: T009
 title: Re-derive the two record-shape records the census rewrite moves
 wave: 5
-status: pending
+status: done
 deps: [T008]
-agent: null
-base: null
+agent: build_T009
+base: 8b78a02f8884e6278600d89aebf4d9c80b6e445b
 worktree: null
 task_branch: null
 files:
