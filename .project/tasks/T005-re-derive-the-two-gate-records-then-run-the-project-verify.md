@@ -47,6 +47,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - scripts/m073-verdict-claims.test.mjs
 ---
 
 # T005 — Re-derive the two gate records, then run the project verify
@@ -125,3 +126,4 @@ node --test scripts/gate-integrity.test.mjs scripts/gate-stability-record.test.m
 ## Log
 
 - pending — sliced by the planner at M073's plan gate. This Log is written before the two armed captures run, and it states the panel's measured initial total against the 603.72 kB ceiling, whether it moved, and whether `extension/panel/index.html` was restored with `git checkout -- extension/panel/index.html` or committed with its reason.
+- 2026-12-14: task reset to pending — research/raw/m073-verdict-claims.json is declared here because the project verify's npm test leg opens it, and scripts/m073-verdict-claims.test.mjs is the suite that reads it; plan-files requires the reader declared beside the record it opens
