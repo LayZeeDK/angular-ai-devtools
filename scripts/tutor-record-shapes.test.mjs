@@ -2439,14 +2439,15 @@ test('every record present is measured and every record measured is present', (t
   t.diagnostic(
     `${mapped.verdictClaims.length} verdict-claims and ${mapped.surface.length} surface record(s) measured; ${present.verdictClaims.length + present.surface.length} present, ${outsideTheMapOf(RECORDING).length} named outside M055's map at T004 and ${LATER.map((entry) => `${outsideTheMapOf(entry.map).length} outside ${String(entry.map.milestone)}'s map`).join(' and ')}`,
   );
-  // The two counts M055's T001 pinned, re-derived rather than retuned: the map measures 36
-  // verdict-claims records at this head because `research/raw/m066-verdict-claims.json` is no longer
+  // The two counts M055's T001 pinned, re-derived rather than retuned: the map measures 37
+  // verdict-claims records at this head because `research/raw/m070-verdict-claims.json` is no longer
   // held by a census of its own. The census M044 introduced derives
   // `research/raw/<the bound milestone>-verdict-claims.json` from the bound branch, and the branch
-  // moved from gsd-path/M065 to gsd-path/M067 after M066's record was landed: the record it derives
-  // at this head is M067's, so M066's is measured by this map instead of being excused by nothing.
+  // moved from gsd-path/M070 to gsd-path/M071 after M070's record was landed: the record it derives
+  // at this head is M071's, so M070's is measured by this map instead of being excused by nothing -
+  // the same reversal that un-excused M066's record at the previous pin.
   for (const expected of [
-    ['verdict-claims', 36],
+    ['verdict-claims', 37],
     ['surface', 9],
   ]) {
     const [kind, count] = expected;

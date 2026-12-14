@@ -2,10 +2,10 @@
 id: T005
 title: Re-pin the verdict-claims census at the head the rebind derived
 wave: 5
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T005
+base: 6cf7ba6c048952795dd3438b5d97ebd01af89662
 worktree: null
 task_branch: null
 files:
@@ -117,3 +117,4 @@ node --test scripts/tutor-record-shapes.test.mjs
 ## Log
 
 - pending
+- Landed paths: `scripts/tutor-record-shapes.test.mjs`, `research/raw/m055-record-shapes.json`, `scripts/chunk-failure-claims.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
