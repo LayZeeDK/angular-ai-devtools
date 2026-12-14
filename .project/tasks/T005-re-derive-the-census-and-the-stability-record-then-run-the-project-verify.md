@@ -33,6 +33,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - scripts/m072-verdict-claims.test.mjs
 ---
 
 # T005 — Re-derive the census and the stability record, then run the project verify
@@ -108,3 +109,4 @@ node --test scripts/gate-integrity.test.mjs scripts/gate-stability-record.test.m
 ## Log
 
 - pending — sliced by the planner at M072's plan gate
+- 2026-12-14: task reset to pending — plan-files: T005 declares research/raw/m072-verdict-claims.json but not the suite that reads it; the m069 archive precedent declares both
