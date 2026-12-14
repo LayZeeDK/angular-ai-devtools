@@ -328,6 +328,48 @@
       "id": "head-state",
       "file": "apps/angular-ai-devtools/src/app/panel-head-state.ts",
       "declares": "inline-only"
+    },
+    {
+      "id": "shell",
+      "file": "apps/angular-ai-devtools/src/app/panel-shell.component.ts",
+      "declares": "constants",
+      "sentences": 1,
+      "statement": "the ninth surface recorded by this file, and M072 T003’s own shell, recorded by M072 T006: it declares one sentence in a module constant — `PANEL_SUMMARY`, the line its toast control raises and its clipboard control writes — and every other line it renders is written inline, in its template (`Confirm action`, `Show toast`, `Copy summary`, the tooltip text it hands the directive, the confirm request it opens) or in the two messages its own functions raise. It is recorded here rather than in the M048 copy record for the reason the eight entries above are: that record is T001’s measurement of the surfaces that existed at M048, its surface rows carry the map each surface declares its sentences in, and a component whose copy is a template and two function literals has no such row to write. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record; the file’s name carries Angular’s own `.component` suffix, which is why the pin’s name filter was widened rather than the file renamed."
+    },
+    {
+      "id": "clipboard",
+      "file": "apps/angular-ai-devtools/src/app/panel-clipboard.service.ts",
+      "declares": "nothing",
+      "sentences": 0,
+      "statement": "the tenth surface recorded by this file, and M072 T003’s one clipboard writer, recorded by M072 T006: it declares no sentence at all. Every literal it carries is a single token — the two states `copied` and `cannot-tell` and the two reasons `clipboard-unavailable` and `write-rejected` — so there is no prose for the copy digest to explain and no template literal to build a line from; what it renders is the reading it returns, and the shell that calls it composes the sentence. It is recorded here rather than in the M048 copy record for the reason the nine entries above are: that record measures the copy each surface declares for itself, and a service that declares no copy has nothing to add to it. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record; the file’s name carries Angular’s own `.service` suffix, which is why the pin’s name filter was widened rather than the file renamed."
+    },
+    {
+      "id": "confirm",
+      "file": "apps/angular-ai-devtools/src/app/panel-confirm.service.ts",
+      "declares": "nothing",
+      "sentences": 0,
+      "statement": "the eleventh surface recorded by this file, and M072 T003’s one confirm gate, recorded by M072 T006: it declares no sentence and carries no string literal of its own — the title, the body and the two button labels are the request its caller hands it, and it passes that request to the one dialog the panel opens. There is nothing here for the copy digest to explain and nothing the copy join could compare. It is recorded here rather than in the M048 copy record for the reason the ten entries above are: that record measures the copy each surface declares for itself, and a service that declares no copy has nothing to add to it. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record; the file’s name carries Angular’s own `.service` suffix, which is why the pin’s name filter was widened rather than the file renamed."
+    },
+    {
+      "id": "confirm-dialog",
+      "file": "apps/angular-ai-devtools/src/app/panel-confirm-dialog.component.ts",
+      "declares": "nothing",
+      "sentences": 0,
+      "statement": "the twelfth surface recorded by this file, and M072 T003’s one confirm dialog, recorded by M072 T006: it declares no sentence of its own. Its template renders the four fields the request carries — the title, the body, the dismiss label and the accept label — through interpolation, so the words on screen are the caller’s and the dialog owns none of them; its remaining literals are class names and button types, every one a single token. It is recorded here rather than in the M048 copy record for the reason the eleven entries above are: that record measures the copy each surface declares for itself, and a component that declares only the fields it was handed has nothing to add to it. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record; the file’s name carries Angular’s own `.component` suffix, which is why the pin’s name filter was widened rather than the file renamed."
+    },
+    {
+      "id": "toast",
+      "file": "apps/angular-ai-devtools/src/app/panel-toast.service.ts",
+      "declares": "inline-only",
+      "sentences": 0,
+      "statement": "the thirteenth surface recorded by this file, and M072 T003’s one toast, recorded by M072 T006: it declares no sentence in a map and no constant, and the one sentence it writes — `Dismiss message`, on the button its template draws beside the message — is written inline in that template, so this row records the surface and the digest gains no row for it. Its state is the message a surface raised, and its render is the one outlet the shell mounts, so the prose a reader sees is the caller’s sentence rather than the component’s. It is recorded here rather than in the M048 copy record for the reason the twelve entries above are: that record measures the copy each surface declares for itself, and this component declares its copy in its own template. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record; the file’s name carries Angular’s own `.service` suffix, which is why the pin’s name filter was widened rather than the file renamed."
+    },
+    {
+      "id": "tooltip",
+      "file": "apps/angular-ai-devtools/src/app/panel-tooltip.ts",
+      "declares": "nothing",
+      "sentences": 0,
+      "statement": "the fourteenth surface recorded by this file, M072 T003’s one tooltip directive, recorded by M072 T006: it declares no sentence at all, and it is the one surface here whose name carries no kind suffix — `panel-tooltip.ts` is the shape the pin’s filter already admitted. The text it draws is the value of the `[appPanelTooltip]` attribute its host writes, so the directive owns no prose of its own: every literal it carries is a class name, an attribute name or a single word (`span`, `role`, `tooltip`, `id`, `textContent`, `aria-describedby`). It is recorded here rather than in the M048 copy record for the reason the thirteen entries above are: that record measures the copy each surface declares for itself, and a directive that renders the string it was handed declares none. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record."
     }
   ],
   "fieldsAt": {

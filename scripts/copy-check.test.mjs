@@ -27,6 +27,40 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const RECORD = 'research/raw/m048-surface-copy.json';
 const APP = 'apps/angular-ai-devtools/src/app';
 
+/**
+ * The name filter both copy-record pins hold a surface's `file` to, and the one predicate they share.
+ *
+ * A panel surface is a `panel-*.ts` file under `src/app/`, and this tree names one in either of two
+ * conventions. The first is a bare stem — `panel-tooltip.ts`. The second is Angular's own kind
+ * suffix on that stem — `panel-shell.component.ts`, `panel-clipboard.service.ts`,
+ * `panel-confirm.service.ts`, `panel-confirm-dialog.component.ts`, `panel-toast.service.ts` — which
+ * is what the framework's own file naming says a component and a service are called.
+ *
+ * The filter admitted the first convention only (`panel-[a-z0-9-]+\.ts` at the coverage pin below,
+ * `panel-[a-z-]+\.ts` in `assertSurface`) and that was the defect, not the measurement: five of the
+ * six surfaces M072 T002 and T003 shipped carry the suffix, so no copy record could name them and
+ * the pin that holds the two records to the tree was red on a tree that was right. The ambiguity was
+ * FIVE files against ONE regex, and the owner's ruling is that the regex is the wrong half of the
+ * pair: the pin's invariant is that every panel surface on disk is named by a copy record and that
+ * only specs and artefacts are excluded, so this pattern is a name filter and the filter is what
+ * moves. The six files are not renamed: `scripts/panel-services-guard.test.mjs`,
+ * `scripts/panel-confirm-gate.test.mjs` and `scripts/m072-verdict-claims.test.mjs` pin those names.
+ *
+ * The exclusion is part of the filter and is not relaxed with it. A kind suffix is admitted only when
+ * it is a lowercase word other than `spec` or `test`, so `panel-*.spec.ts` and `panel-*.test.ts` stay
+ * out of the surface set by name rather than by luck, and the anchored prefix keeps every path
+ * outside `src/app/` out of it. The coverage pin proves both halves: a record row that names a spec
+ * reddens there by that spec's path, a record that drops a dotted surface reddens there by that
+ * surface's path, and the same read with the kind-exclusion removed admits the spec — which is what
+ * makes the lookahead load-bearing rather than decorative.
+ */
+const PANEL_SURFACE_FILE =
+  /^apps\/angular-ai-devtools\/src\/app\/panel-[a-z0-9-]+(?:\.(?!spec\.|test\.)[a-z]+)?\.ts$/;
+
+/** The same filter with its kind-exclusion removed, so the spec refusals below can be shown to bite. */
+const PANEL_SURFACE_FILE_ANY_KIND =
+  /^apps\/angular-ai-devtools\/src\/app\/panel-[a-z0-9-]+(?:\.[a-z]+)?\.ts$/;
+
 /** The four ways a surface can, or cannot, declare the copy it renders. */
 const DECLARES = ['map', 'constants', 'inline-only', 'nothing'];
 
@@ -256,7 +290,7 @@ function assertSurface(surface, where) {
   assert.ok(surface.id.trim().length > 0, `${where}.id names the surface`);
   assert.match(
     surface.file,
-    /^apps\/angular-ai-devtools\/src\/app\/panel-[a-z-]+\.ts$/,
+    PANEL_SURFACE_FILE,
     `${where}.file is a panel surface`,
   );
   assert.equal(
@@ -767,7 +801,7 @@ function assertSurfaceCoverage(copyRecord, later) {
   for (const file of laterFiles)
     assert.match(
       file,
-      /^apps\/angular-ai-devtools\/src\/app\/panel-[a-z0-9-]+\.ts$/,
+      PANEL_SURFACE_FILE,
       `${file} is a panel surface and not a spec or an artefact`,
     );
   assert.deepEqual(
@@ -832,6 +866,122 @@ test('every surface on disk is in a copy record, and the specs are named as excl
     () => assertSurfaceCoverage(record, doubled),
     /each surface is measured by one copy record and not by two/,
     'a surface recorded by two copy records must fail the coverage pin naming the double row',
+  );
+
+  // Mutant (T006): the five dotted surfaces M072 T002 and T003 shipped, dropped from the record that
+  // names them. Each is on disk, each is a surface and not a spec, and the pin must redden naming the
+  // one it lost — which is the failure the narrow name filter used to produce for all five at once.
+  const dotted = [
+    `${APP}/panel-shell.component.ts`,
+    `${APP}/panel-clipboard.service.ts`,
+    `${APP}/panel-confirm.service.ts`,
+    `${APP}/panel-confirm-dialog.component.ts`,
+    `${APP}/panel-toast.service.ts`,
+  ];
+  for (const file of dotted) {
+    const withoutDotted = laterCopyRecords().map((entry) => ({
+      ...entry,
+      surfaces: entry.surfaces.filter((surface) => surface.file !== file),
+    }));
+    assert.notDeepEqual(
+      withoutDotted,
+      laterCopyRecords(),
+      `the dropped-${file} mutant must change the later record`,
+    );
+    assert.throws(
+      () => assertSurfaceCoverage(record, withoutDotted),
+      (err) =>
+        err instanceof assert.AssertionError &&
+        String(err.message).includes(file),
+      `a dotted surface recorded by no copy record must fail the coverage pin naming ${file}, and ${file} was left out without a failure naming it`,
+    );
+  }
+
+  // Mutant (T006): a copy record re-admits a spec as a surface. The spec is on disk and matches
+  // `panel-*.ts`, which is why the record's `excluded` list exists; a row that names it as a surface
+  // is the exclusion being loosened, and the pin must redden naming the spec rather than count it.
+  const reAdmitted = laterCopyRecords().map((entry) => ({
+    ...entry,
+    surfaces: [
+      ...entry.surfaces,
+      { id: 'tooltip', file: `${APP}/panel-tooltip.spec.ts` },
+    ],
+  }));
+  assert.notDeepEqual(
+    reAdmitted,
+    laterCopyRecords(),
+    'the re-admitted-spec mutant must change the later record',
+  );
+  assert.throws(
+    () => assertSurfaceCoverage(record, reAdmitted),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes('panel-tooltip.spec.ts'),
+    'a spec re-admitted as a surface must fail the coverage pin naming the spec it admitted',
+  );
+});
+
+test('T006 — the surface filter admits both naming conventions and still refuses specs and artefacts', () => {
+  // The two conventions, read through the one predicate the pins above hold a surface's `file` to:
+  // a bare stem and Angular's kind suffix. Every one of these is a surface this tree carries.
+  const admitted = [
+    `${APP}/panel-tooltip.ts`,
+    `${APP}/panel-context.ts`,
+    `${APP}/panel-fields.ts`,
+    `${APP}/panel-shell.component.ts`,
+    `${APP}/panel-clipboard.service.ts`,
+    `${APP}/panel-confirm.service.ts`,
+    `${APP}/panel-confirm-dialog.component.ts`,
+    `${APP}/panel-toast.service.ts`,
+  ];
+  for (const file of admitted)
+    assert.match(
+      file,
+      PANEL_SURFACE_FILE,
+      `${file} is a panel surface and the filter must admit it`,
+    );
+
+  // The exclusion, which the widening must not have relaxed: a spec, a test file, a spec of a dotted
+  // surface, and a path outside `src/app/`. Each reddens by its own path, because the message the pin
+  // passes names the file — so the failure a reader gets says which file it refused.
+  const refused = [
+    `${APP}/panel-tooltip.spec.ts`,
+    `${APP}/panel-clipboard.service.spec.ts`,
+    `${APP}/panel-shell.component.spec.ts`,
+    `${APP}/panel-thing.test.ts`,
+    `${APP}/panel-shell.component.test.ts`,
+    'apps/angular-ai-devtools/src/app/components/panel-tooltip.ts',
+    'apps/other/src/app/panel-tooltip.ts',
+    'extension/panel-tooltip.ts',
+  ];
+  for (const file of refused)
+    assert.throws(
+      () =>
+        assert.match(
+          file,
+          PANEL_SURFACE_FILE,
+          `${file} is a panel surface and not a spec or an artefact`,
+        ),
+      (err) =>
+        err instanceof assert.AssertionError &&
+        String(err.message).includes(file),
+      `${file} is not a panel surface and the filter must refuse it naming it`,
+    );
+
+  // The control, and the reason the lookahead above is load-bearing rather than decorative: the same
+  // read with the kind-exclusion removed admits the spec, so the refusal is the exclusion and not the
+  // `excluded` list happening to be right today.
+  for (const file of [
+    `${APP}/panel-tooltip.spec.ts`,
+    `${APP}/panel-thing.test.ts`,
+  ])
+    assert.match(
+      file,
+      PANEL_SURFACE_FILE_ANY_KIND,
+      `the kind-exclusion is what refuses ${file}: without it the filter admits a spec or a test, so a widened filter with no exclusion would have moved the failure rather than fixed it`,
+    );
+  console.log(
+    `T006 filter: ${admitted.length} surfaces admitted in both conventions, ${refused.length} paths refused, and the exclusion-less filter admits a spec`,
   );
 });
 
