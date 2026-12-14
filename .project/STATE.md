@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: recordings-manifest-truth
-phase: plan
+phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: done
+status: active
 branch: gsd-path/M071
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1488,3 +1488,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — define — intent written; premise confirmed by measurement (m055 row names a suite with zero mentions)
 - 2026-12-14 — plan — planning started
 - 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
