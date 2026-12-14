@@ -2,7 +2,7 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-harnesses
-phase: inspect
+phase: define
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: active
@@ -1528,3 +1528,5 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — ship — build done; final review pending
 - 2026-12-14 — shipped — archive preflight passed; shipment recorded
 - 2026-12-14 — inspect — Promoted M073 ds-harnesses to gsd-path/M073 from shipped M072 ds-services; base c25567fba46fb74c8c6aaee4a3c8ba7150fb309a; integration c25567fba46fb74c8c6aaee4a3c8ba7150fb309a
+- 2026-12-14 — inspect — inspection artifacts passed
+- 2026-12-14 — define — definition started
