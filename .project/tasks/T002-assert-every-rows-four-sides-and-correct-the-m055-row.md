@@ -2,11 +2,11 @@
 id: T002
 title: Assert every row's four sides, and correct the m055 row
 wave: 2
-status: pending
+status: done
 deps:
 - T001
-agent: null
-base: null
+agent: build_T002
+base: 2412c3588da11c10509dd02087163de04b50e2eb
 worktree: null
 task_branch: null
 files:
@@ -177,3 +177,4 @@ node --test scripts/recordings-manifest.test.mjs
 ## Log
 
 - pending
+- Landed paths: `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `research/raw/m071-verdict-claims.json`, `scripts/answer-record-shape.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/recordings.json`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.

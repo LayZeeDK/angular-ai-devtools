@@ -16,7 +16,7 @@
   },
   {
     "recording": "research/raw/m055-record-shapes.json",
-    "suite": "scripts/guard-record-shapes.test.mjs",
+    "suite": "scripts/tutor-record-shapes.test.mjs",
     "arm": "M055_CAPTURE=1"
   },
   {

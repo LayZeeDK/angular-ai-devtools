@@ -1,0 +1,145 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { describe, it } from 'node:test';
+
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(fileURLToPath(import.meta.url), '..', '..');
+const MANIFEST_PATH = join(ROOT, 'scripts', 'recordings.json');
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function armEnv(arm) {
+  return String(arm).split('=')[0];
+}
+
+function countOccurrences(text, needle) {
+  if (needle === '') return 0;
+  let count = 0;
+  let index = 0;
+  while ((index = text.indexOf(needle, index)) !== -1) {
+    count += 1;
+    index += needle.length;
+  }
+  return count;
+}
+
+function actualSuiteFromCommand(command) {
+  const match = String(command).match(/(?:scripts|apps)\/[^\s"']+/);
+  return match ? match[0] : '';
+}
+
+function actualArmFromCommand(command) {
+  const match = String(command).match(/M\d{3}_CAPTURE=1/);
+  return match ? match[0] : '';
+}
+
+function validateRow(row) {
+  const recording = row.recording;
+  const suite = row.suite;
+  const arm = row.arm;
+  const basenameRecord = basename(recording);
+  const recordPath = join(ROOT, recording);
+
+  // side 1: row exists (given)
+  // side 2: suite path exists
+  const suitePath = join(ROOT, suite);
+  const suiteExists = existsSync(suitePath);
+
+  let suiteSource = '';
+  if (suiteExists) suiteSource = readFileSync(suitePath, 'utf8');
+
+  // side 3: suite source mentions record file name
+  const mentions = suiteExists
+    ? countOccurrences(suiteSource, basenameRecord)
+    : 0;
+  // side 3b: suite source reads arm env
+  const readsArm = suiteExists && suiteSource.includes(armEnv(arm));
+
+  // side 4: record's own capture.command names suite and arm
+  const record = readJson(recordPath);
+  const command = String(record?.capture?.command ?? '');
+  const commandSuite = actualSuiteFromCommand(command);
+  const commandArm = actualArmFromCommand(command);
+  const commandNamesSuite =
+    command.includes(suite) || command.includes(basename(suite));
+  const commandNamesArm =
+    command.includes(arm) || command.includes(armEnv(arm));
+
+  const all =
+    suiteExists &&
+    mentions > 0 &&
+    readsArm &&
+    commandNamesSuite &&
+    commandNamesArm;
+
+  if (!all) {
+    const actualSuite = commandSuite || '(unknown)';
+    const actualArm = commandArm || '(unknown)';
+    throw new Error(
+      `row ${recording}: named suite ${suite} never mentions ${basenameRecord} (${mentions} mentions); ` +
+        `the record's capture.command runs ${actualSuite} with ${actualArm}`,
+    );
+  }
+  return true;
+}
+
+function validateManifest(manifest) {
+  if (!Array.isArray(manifest) || manifest.length === 0) {
+    throw new Error('manifest is empty');
+  }
+  for (const row of manifest) validateRow(row);
+  // m068 present
+  const m068 = manifest.find(
+    (r) => r.recording === 'research/raw/m068-head-record.json',
+  );
+  if (!m068) throw new Error('m068-head-record row is missing');
+  if (m068.suite !== 'scripts/head-record.test.mjs')
+    throw new Error('m068 suite wrong');
+  if (m068.arm !== 'M068_CAPTURE=1') throw new Error('m068 arm wrong');
+  validateRow(m068);
+  return true;
+}
+
+describe('recordings-manifest', () => {
+  it('every row satisfies the four sides', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    validateManifest(manifest);
+  });
+
+  it('refuses an empty manifest', () => {
+    assert.throws(() => validateManifest([]), /empty/);
+  });
+
+  it('refuses a manifest with the m068 row dropped', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    const without = manifest.filter(
+      (r) => r.recording !== 'research/raw/m068-head-record.json',
+    );
+    assert.throws(() => validateManifest(without), /m068/);
+  });
+
+  it('mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    const mutated = manifest.map((r) =>
+      r.recording === 'research/raw/m055-record-shapes.json'
+        ? { ...r, suite: 'scripts/guard-record-shapes.test.mjs' }
+        : r,
+    );
+    let failure = null;
+    try {
+      validateManifest(mutated);
+    } catch (e) {
+      failure = e;
+    }
+    assert.ok(failure instanceof Error, 'mutant must redden');
+    assert.match(failure.message, /m055-record-shapes/);
+    assert.match(failure.message, /guard-record-shapes/);
+    assert.match(failure.message, /0 mentions/);
+    // restore: original still passes
+    validateManifest(manifest);
+  });
+});

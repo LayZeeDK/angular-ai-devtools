@@ -6030,3 +6030,11 @@ Object.assign(SUITE_DIFF_REASONS, {
   'apps/angular-ai-devtools/src/app/answer-block.component.spec.ts':
     'wholly added at this head: M070 T006 proves the shared block by rendering it — the five classed sites and the four unclassed ones carry the two shapes the record measured and no third, an empty answer renders no element at all rather than an empty paragraph, and an answer carrying `<` or `&` renders as those characters; the compiler’s content attribute is asserted present, because being compiled in place is what the move is for and an `[innerHTML]` string would carry neither it nor the `data-testid`; no second element is allowed between the host and the paragraph, which is the part rendering can show; a reading the measured commit carries no file to edit',
 });
+
+// T002 — the suite this task adds. Appended after the last line the M044 recording pins in this file
+// for the same reason every block above does: a row added above one of those pinned references would
+// stale it by moving it.
+Object.assign(SUITE_DIFF_REASONS, {
+  'scripts/recordings-manifest.test.mjs':
+    'wholly added at this head: T002 asserts every row of scripts/recordings.json on all four sides, so a row whose suite does not write its record reddens naming the row, the suite the record runs, and the zero mentions; the m068 row is held present and passing so an empty or stub manifest cannot pass vacuously, and a mutant built from the corrected m055 row reddens naming the row, the record and the zero mentions before the row is restored; a reading the measured commit carries no file to edit',
+});
