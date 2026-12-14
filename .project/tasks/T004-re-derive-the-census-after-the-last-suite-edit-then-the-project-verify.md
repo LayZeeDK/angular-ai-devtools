@@ -1,0 +1,178 @@
+---
+id: T004
+title: Re-derive the census after the last suite edit, then the project verify
+wave: 4
+status: pending
+deps:
+- T003
+agent: null
+base: null
+worktree: null
+task_branch: null
+files:
+- apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts
+- research/raw/m044-gate-shapes.json
+- research/raw/m056-gate-stability.json
+- research/raw/m071-verdict-claims.json
+- scripts/answer-record-shape.test.mjs
+- scripts/chunk-failure-claims.test.mjs
+- scripts/ds-tokens.test.mjs
+- scripts/gate-integrity-default-tasks.test.mjs
+- scripts/gate-integrity.test.mjs
+- scripts/gate-stability-record.test.mjs
+- scripts/guard-record-shapes.test.mjs
+- scripts/guard-verdict-claims.test.mjs
+- scripts/head-record.test.mjs
+- scripts/m067-verdict-claims.test.mjs
+- scripts/m068-verdict-claims.test.mjs
+- scripts/m069-verdict-claims.test.mjs
+- scripts/navigation-blocking.test.mjs
+- scripts/outlet-record-shapes.test.mjs
+- scripts/outlet-verdict-claims.test.mjs
+- scripts/recordings.json
+- scripts/teardown-leak-shapes.test.mjs
+- scripts/token-baseline.test.mjs
+- scripts/tutor-answer.test.mjs
+- scripts/tutor-record-shapes.test.mjs
+- scripts/tutor-signals-shapes.test.mjs
+---
+
+# T004 — Re-derive the census after the last suite edit, then the project verify
+
+## Context
+
+The census is `scripts/gate-integrity.test.mjs`: it holds the `SUITE_DIFF_REASONS` map, and its
+`M044_CAPTURE=1` run writes `research/raw/m044-gate-shapes.json` — the suite diff, the whole-tree totals
+and the reference line numbers the file records. Every suite added after the head that recording measured
+owes the map a row, and each block of rows is appended after the last line the recording pins, because a
+row inserted above one of those references moves it and stales the recording by a line.
+
+`research/raw/m056-gate-stability.json` reads the census: it spawns the census suite and records the run
+it got, so it is re-derived after the shape record, never before, and M069 lost a full verify cycle to
+capturing the two in the wrong order.
+
+Five suites this task declares read the manifest's rows or the records it names, and each is green only
+when the manifest and the tree agree: `scripts/head-record.test.mjs`, `scripts/token-baseline.test.mjs`,
+`scripts/answer-record-shape.test.mjs`, `scripts/m068-verdict-claims.test.mjs` and
+`apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`. The suite T002 added and T003
+extended is the sixth, and this task's files list deliberately omits its name: it is new at this base, so
+a declaration would count as a fourth authored artefact beside the Log and the plan gate would refuse the
+task. This task changes no file that suite names, so nothing here moves its reading, and the project
+verify runs it with every other suite.
+
+`research/raw/m071-verdict-claims.json` is declared for the same gate from the other side: the project
+verify's first leg opens the bound milestone's claims list, and the plan gate requires the task that runs
+that verify to declare the path it reads. T002 creates it; this task does not change it.
+
+This task lands nothing new: no suite is added, no record is created. Everything it writes is derived from
+the tree the previous three tasks built, which is the only position from which a derivation is true rather
+than merely green.
+
+## Approach
+
+Re-derive in the order the helpers enforce, and run the project verify last:
+
+1. Read the census's own list of unexplained suites. If it names a suite this milestone added, append that
+   suite's `SUITE_DIFF_REASONS` row after the last line the M044 recording pins — the row is a reading of
+   the suite's own diff, never a name admitted to the list, and no existing row is weakened.
+2. `M044_CAPTURE=1 node --experimental-strip-types --test "scripts/gate-integrity.test.mjs"`, then its
+   default run, which must name no unexplained suite and must carry the same suite diff the tree yields.
+3. `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs`, then its default run, because the
+   stability record reads the census that step 2 re-derived.
+4. Run each suite that reads the manifest's rows against the widened manifest, so the rows T003 derived are
+   read by the suites that open the file rather than only by the suite that wrote them.
+5. The project verify, after the last write under the project directory, so nothing it measures moves
+   underneath it. Its command is the `Project verify:` line of `## Config`, character for character, and
+   its exit is recorded with its output rather than claimed.
+
+## Intent coverage
+
+- SC4
+
+## Acceptance criteria
+
+1. `scripts/gate-integrity.test.mjs` carries a `SUITE_DIFF_REASONS` row for every suite this milestone
+   added, each appended after the last line the M044 recording pins, with no existing row weakened, and
+   its default run names no unexplained suite.
+2. `research/raw/m044-gate-shapes.json` is re-derived at this head by its own armed command, after the last
+   census edit, and its default run is green.
+3. `research/raw/m056-gate-stability.json` is re-derived after the shape record, because it reads the
+   census, and its default run is green.
+4. Every suite the manifest's rows are read through that this task declares is green at this head:
+   `scripts/head-record.test.mjs`, `scripts/token-baseline.test.mjs`,
+   `scripts/answer-record-shape.test.mjs`, `scripts/m068-verdict-claims.test.mjs` and
+   `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts` — and the suite T002 added and T003
+   extended is green in the same run.
+5. The project verify exits 0, its command is exactly the `Project verify:` line, and its output at this
+   head shows the census, both re-derived records and the widened manifest green in the same run.
+
+## Files
+
+Every path this task may touch, and nothing else:
+
+- `scripts/gate-integrity.test.mjs`
+- `scripts/gate-stability-record.test.mjs`
+- `research/raw/m044-gate-shapes.json`
+- `research/raw/m056-gate-stability.json`
+- `research/raw/m071-verdict-claims.json`
+- `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`
+- `scripts/answer-record-shape.test.mjs`
+- `scripts/chunk-failure-claims.test.mjs`
+- `scripts/ds-tokens.test.mjs`
+- `scripts/gate-integrity-default-tasks.test.mjs`
+- `scripts/guard-record-shapes.test.mjs`
+- `scripts/guard-verdict-claims.test.mjs`
+- `scripts/head-record.test.mjs`
+- `scripts/m067-verdict-claims.test.mjs`
+- `scripts/m068-verdict-claims.test.mjs`
+- `scripts/m069-verdict-claims.test.mjs`
+- `scripts/navigation-blocking.test.mjs`
+- `scripts/outlet-record-shapes.test.mjs`
+- `scripts/outlet-verdict-claims.test.mjs`
+- `scripts/recordings.json`
+- `scripts/teardown-leak-shapes.test.mjs`
+- `scripts/token-baseline.test.mjs`
+- `scripts/tutor-answer.test.mjs`
+- `scripts/tutor-record-shapes.test.mjs`
+- `scripts/tutor-signals-shapes.test.mjs`
+
+The first four are the files this task writes: the census and its two derived records. The fifth is
+declared because the verify this task runs opens the bound milestone's claims list, and the plan gate
+requires the task that runs the project verify to declare that path. The rest are declared because the
+plan gate refuses a task that changes a file a suite names as a literal:
+`scripts/gate-integrity.test.mjs` is named by five suites and each of those by the next, so the set above
+is the closure and not a wish list. None of them is edited here.
+
+One suite that reads the manifest's rows is deliberately absent: `scripts/recordings-manifest.test.mjs`. It
+is new at this base, so a declaration would count as a fourth authored artefact beside the Log and the
+plan gate would refuse the task; this task changes none of the files that suite names, so nothing it does
+moves that suite's reading.
+
+## Interface contract
+
+Read as data, never re-typed:
+
+- `scripts/recordings.json` is a JSON array whose objects carry exactly `recording`, `suite` and `arm`.
+- `recording` is a repository-relative path under `research/raw`.
+- `suite` is the repository-relative path of the file whose armed run writes that record.
+- `arm` is the literal `M0NN_CAPTURE=1` the suite reads, spelled as the record's own command spells it.
+
+One predicate, read in both directions:
+
+1. the suite path exists in this repository;
+2. the suite's own source contains the record's file name;
+3. the suite's own source contains the arm's environment name;
+4. the record's own capture command states that arm and names that suite.
+
+A row is true when all four hold. The forward reading takes the row and requires sides 1 to 4; the
+reverse reading derives `suite` and `arm` from side 4 and requires the row to state them.
+
+## Verify
+
+```bash
+node --test scripts/gate-stability-record.test.mjs && node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test
+```
+
+## Log
+
+- pending
