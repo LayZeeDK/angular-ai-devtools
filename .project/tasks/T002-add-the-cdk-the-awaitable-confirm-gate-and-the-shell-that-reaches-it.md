@@ -4,10 +4,10 @@ title: Add the CDK, the awaitable confirm gate and the shell that reaches it
 wave: 2
 deps:
 - T001
-status: pending
-agent: null
-base: null
-worktree: null
+status: in-progress
+agent: build_T002
+base: c270ea2743463d62de84b2496941e8421e20decd
+worktree: D:\projects\sandbox\angular-ai-devtools
 task_branch: null
 files:
   - apps/angular-ai-devtools/project.json
@@ -19,6 +19,7 @@ files:
   - apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts
   - apps/angular-ai-devtools/src/app/panel-confirm.service.ts
   - apps/angular-ai-devtools/src/app/panel-demo.spec.ts
+  - apps/angular-ai-devtools/src/app/panel-demo.ts
   - apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts
   - apps/angular-ai-devtools/src/app/panel-shell.component.ts
   - package-lock.json
@@ -50,6 +51,7 @@ files:
   - scripts/m068-verdict-claims.test.mjs
   - scripts/m069-verdict-claims.test.mjs
   - scripts/navigation-blocking.test.mjs
+  - scripts/navigation-capture.test.mjs
   - scripts/navigation-measure.test.mjs
   - scripts/ng-context-dev-build.test.mjs
   - scripts/npm-test-guard.test.mjs
@@ -187,3 +189,5 @@ node --test scripts/panel-confirm-gate.test.mjs scripts/field-binder-record.test
 ## Log
 
 - pending — sliced by the planner at M072's plan gate
+- F1 fixed at the spec's driving, never the timeout: CDK 22's overlay keyboard dispatcher subscribes to keydown on body (`renderer.listen('body','keydown')`) and `DialogRef` compares the legacy `keyCode` against Escape, so the old dispatch on `document` carrying `key` alone never reached the dialog. Both factors were isolated on the tree: `document` + keyCode 27 stayed pending, `body` + key alone stayed pending, and `.cdk-dialog-container` + keyCode 27 settled false with the container gone; `panel-confirm.service.spec.ts` now carries the two edges PLAN.md names — `resolves true when the dialog is accepted and false when it is dismissed` (accept control, then the dismiss control) and `dismissal arrives as an answer: Escape settles the gate false and nothing is left pending` (Escape dispatched on the focused container with `keyCode` 27, asserted to carry it, then a fresh gate opened and answered to prove nothing is pending). F2 is the re-derived record, not the code: `research/raw/m067-field-binder.json` moved `expected.reason` in all four rows from "package.json declares 30 packages of which 0 is @angular/material or @angular/cdk" to "declares 31 packages of which 1 is @angular/material or @angular/cdk", and `FACTS['field-binder'].observed.expected.reason` in `apps/angular-ai-devtools/src/app/panel-demo.ts` (line 1332, same line and layout, no line added) now carries the re-derived sentence, so the pin in `panel-demo.spec.ts` is unrelaxed. files: gains `apps/angular-ai-devtools/src/app/panel-demo.ts` and `scripts/navigation-capture.test.mjs` (the latter from `lars-gsd plan-files`, which flags it as a suite reading the declared package.json); `apps/angular-ai-devtools/src/app/panel-demo.spec.ts` was already declared. `scripts/panel-confirm-gate.test.mjs` arrived empty (0 bytes, 0 tests) and now holds the five source facts AC2/AC7 name — the dependency and its range in both manifests, the overlay sheet ahead of the token sheet in build-extension's styles, the shell as the one mount, the two-branch mapping with no timer and no default, and the constant-mapping mutant that reddens naming the branch it collapsed (true collapses the dismiss branch, false the accept branch). Verify at this head: `node --test scripts/panel-confirm-gate.test.mjs scripts/field-binder-record.test.mjs` 21 pass, `npx prettier --check` clean on the nine files, `npx nx run angular-ai-devtools:test` 433 passed (0 failed), `npm run check` exit 0 — ready
+- Landed paths: `apps/angular-ai-devtools/project.json`, `apps/angular-ai-devtools/src/app/app.html`, `apps/angular-ai-devtools/src/app/app.spec.ts`, `apps/angular-ai-devtools/src/app/app.ts`, `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `apps/angular-ai-devtools/src/app/panel-confirm-dialog.component.ts`, `apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts`, `apps/angular-ai-devtools/src/app/panel-confirm.service.ts`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `apps/angular-ai-devtools/src/app/panel-demo.ts`, `apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts`, `apps/angular-ai-devtools/src/app/panel-shell.component.ts`, `package-lock.json`, `package.json`, `packages/ai-devtools-companion/test/facade.test.mjs`, `research/raw/m067-field-binder.json`, `scripts/after-render-fixture.test.mjs`, `scripts/answer-record-shape.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/docs-correction.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/error-boundary-capture.test.mjs`, `scripts/error-boundary-measure.test.mjs`, `scripts/facade-dev-build.test.mjs`, `scripts/field-binder-record.test.mjs`, `scripts/field-binder.test.mjs`, `scripts/field-state-capture.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/held-out-nested-run.test.mjs`, `scripts/image-budget.test.mjs`, `scripts/legacy-diagnostic-capture.test.mjs`, `scripts/linked-state-capture.test.mjs`, `scripts/lint-observability.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/navigation-capture.test.mjs`, `scripts/navigation-measure.test.mjs`, `scripts/ng-context-dev-build.test.mjs`, `scripts/npm-test-guard.test.mjs`, `scripts/nx-config-policy.test.mjs`, `scripts/onpush-metadata-capture.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/panel-bundle-budget.test.mjs`, `scripts/panel-confirm-gate.test.mjs`, `scripts/panel-routes.test.mjs`, `scripts/panel-styles.test.mjs`, `scripts/panel-typecheck-scope.test.mjs`, `scripts/performance-capture.test.mjs`, `scripts/performance-measure.test.mjs`, `scripts/recording-consistency.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/render-phase-capture.test.mjs`, `scripts/render-phase-measure.test.mjs`, `scripts/resource-graph-capture.test.mjs`, `scripts/router-config-capture.test.mjs`, `scripts/router-diagnostic-capture.test.mjs`, `scripts/sanitizer-bypass.test.mjs`, `scripts/sidecar-deps-bridge.test.mjs`, `scripts/stability-measure.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `tests/held-out/fixture-rebuild-idempotent.test.mjs` — each is read from this tree, ready.
