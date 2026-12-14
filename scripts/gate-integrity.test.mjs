@@ -1,4 +1,4 @@
-// @ts-check
+﻿// @ts-check
 //
 // M044 T001 - the three gate shapes, measured at this head and published as one record
 // (INTENT.md SC1, SC2, SC4; T001's AC1, AC2, AC3, AC4).
@@ -6069,4 +6069,15 @@ Object.assign(SUITE_DIFF_REASONS, {
 Object.assign(SUITE_DIFF_REASONS, {
   'apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts':
     'wholly added at this head: M073 T001 proves the milestone’s hinge inside the app’s own nx/vitest run — that `TestbedHarnessEnvironment.loader(fixture)`, imported from `@angular/cdk/testing/testbed`, resolves for a mounted fixture and answers an object with `getHarness` and `getAllHarnesses`, asserted once against what the call produced so a loader that answered neither reddens the assertion rather than passing over it — and then records what it answered in `research/raw/m073-harness-measurement.json` behind `M073_CAPTURE=1`: the loader’s own constructor name, the constructor name of the `TestElement` its harness read answered, the elements it can see at the root of two fixtures, the shell’s `.panel-shell` element with its three control class names and a sibling beside it proved outside that element, `app.html`’s mount line read from the tree, the six explainer templates that carry `<app-answer>` found by scanning the app directory with their lines and sources re-read on every run, the class a site passes derived from those templates, and the rendered `<p data-testid="ai-answer">` beside the absence an emptied answer renders — zero paragraphs and zero child elements, not an empty one; the armed writer writes only when a value moved and refuses a candidate that is not a fixed point of its own default read, a second armed run is byte-identical, a default run asserts the record’s own bytes did not move, and it refuses to write until the run has proved it can resolve a loader and write a file under `research/raw/`; six mutants — a loader value the call did not produce, a record naming one template, one naming no environment kind, one claiming the sibling is inside the shell element, one moved byte in a recorded markup, and an unproven loader read — each redden the pin that names its defect. A reading the measured commit carries no file to edit',
+});
+
+// The reason for the two suites M073 T002 adds. Appended after the last line the M044 recording pins
+// in this file, for the same reason every block above does: a row added above one of those pinned
+// references would stale it by moving it. Each is a reading of the suite's own diff — what the suite
+// is, what it reads and what it refuses — rather than a name admitted to the list.
+Object.assign(SUITE_DIFF_REASONS, {
+  'apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts':
+    "wholly added at this head: M073 T002 drives the shell harness (PanelShellHarness, hostSelector 'section.panel-shell' read from PANEL_HARNESSES) through TestbedHarnessEnvironment.loader(fixture) in the app's own nx/vitest run — no browser, no Insurance Portal page — and reads rendered DOM inside the shell: the toast control click is proved by the toast message the outlet drew, the copy control is read after the awaited answer lands so E4's synchronous-read ordering reddens, the confirm control resolves to the rendered true/false answer, and a sibling mounted beside the shell stays outside the harness reading (E2); the spec reads its claim from PANEL_HARNESSES rather than spelling HAR-1 and asserts the declared mount is the element the mounted component renders; a reading the measured commit carries no file to edit",
+  'scripts/panel-harness-declaration.test.mjs':
+    'wholly added at this head: M073 T002 pins the one-declaration rule (SC3) by reading PANEL_HARNESSES out of apps/angular-ai-devtools/src/app/panel-harnesses.ts and refusing a second declaration or a second harness-row array in apps/ or scripts/ (E7), an emptied/shortened row list (E8), a missing harness file or mount not rendered by the tree, and any spec/script that spells both claim ids as its own literals instead of reading the declaration; claim ids are derived from the declaration under test so the suite does not restate them; a reading the measured commit carries no file to edit',
 });
