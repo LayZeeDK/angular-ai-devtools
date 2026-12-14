@@ -1,0 +1,64 @@
+head: 1a36f4bad3ec7ffffcb5b11635e66b9011ed906f at 2026-11-26T01:20:08.998Z
+apps/angular-ai-devtools/src/app/answer-block.component.ts: selector: 'app-answer' | readonly value = input.required<string>(); | readonly className = input<string>(''); | ':host { display: contents; }'; paragraph: <p [class]="className()" data-testid="ai-answer">{{ value() }}</p>
+host-rule mutant: defect: the host-rule-dropping copy carries no host rule that adds no box — ':host { display: contents; }' — and every answer site this milestone moves is written against exactly that interface; a component that names it differently is a second block rather than the one shared block
+empty-value mutant: defect: the unguarded copy constructs the paragraph outside an @if (value()) guard, so an empty value renders <p data-testid="ai-answer"></p> — an empty paragraph where the record measured none; an empty or nullish answer must render nothing at all, which is what @if (answer()) does at every one of the nine sites today
+paragraph-shape mutant: defect: the fixed-class copy's template is "@if (value()) { <p class=\"ai-answer\" data-testid=\"ai-answer\">{{ value() }}</p> }", and the paragraph the interface contract pins for every answer site is exactly <p [class]="className()" data-testid="ai-answer">{{ value() }}</p> — a class bound any other way, or a test id retyped instead of data-testid="ai-answer" which the record names for all nine sites, is a paragraph the record does not hold
+no picker and no chain in apps/angular-ai-devtools/src/app/answer-block.component.ts; pickers: n1-update-cause, n2-signal-provenance, n3-di-doctor; chains: n1-update-cause, n2-signal-provenance
+picker mutant: the picker-carrying copy carries picker markup (<select), and n1-update-cause, n2-signal-provenance, n3-di-doctor own their own picker — a block that rendered one would replace the picker of n1-update-cause, which is the shell this milestone refuses
+chain mutant: the chain-carrying copy carries chain markup (class="chain"), and n1-update-cause, n2-signal-provenance own their own chain — a block that rendered one would replace the chain of n1-update-cause, which is the shell this milestone refuses
+one definition in apps/angular-ai-devtools/src/app/answer-block.component.ts; T003 has yet to move these: error-explainer.component.ts, interop.component.ts, n1-update-cause.component.ts, n2-signal-provenance.component.ts, n3-di-doctor.component.ts, stale-view.component.ts
+the six surfaces, named: n1-update-cause (n1-update-cause.component.ts): 3, n2-signal-provenance (n2-signal-provenance.component.ts): 2, n3-di-doctor (n3-di-doctor.component.ts): 1, error-explainer (error-explainer.component.ts): 1, interop (interop.component.ts): 1, stale-view (stale-view.component.ts): 1
+the six surfaces: n1-update-cause, n2-signal-provenance, n3-di-doctor, error-explainer, interop, stale-view; 9 site(s); ceiling 9 of 9
+second-definition mutant: refused in all six surfaces — n1-update-cause, n2-signal-provenance, n3-di-doctor, error-explainer, interop, stale-view
+restored-module mutant: defect: apps/angular-ai-devtools/src/app/answer-block.ts constructs 1 answer paragraph(s) beside apps/angular-ai-devtools/src/app/answer-block.component.ts, which already defines the one block — a restored second definition of the paragraph is exactly what SC3 forbids, because only one of the two can be the paragraph the six surfaces render
+new-file mutant: defect: app.ts constructs 1 answer paragraph(s) and app.ts carries none at this head, so this is a second definition — apps/angular-ai-devtools/src/app/answer-block.component.ts already defines the one block, the compiled component every answer site renders. At this head the local literals are still carried by n1-update-cause.component.ts (3), n2-signal-provenance.component.ts (2), n3-di-doctor.component.ts (1), error-explainer.component.ts (1), interop.component.ts (1), stale-view.component.ts (1), and a copy added beside them is the second definition this suite refuses
+▶ the interface the answer sites are written against
+  ✔ declares the selector, the two inputs, the host rule and the paragraph exactly (1.6322ms)
+  ✔ reddens naming the host rule when a copy lets the compiled host add a box (0.5922ms)
+  ✔ reddens naming the empty value when the guard is cut out of the component (0.3241ms)
+  ✔ reddens naming the paragraph when a copy binds the class some other way (0.2572ms)
+  ✔ carries no picker and no chain, and names the surfaces that own them (1.3181ms)
+  ✔ reddens naming the surface whose own picker it would replace (0.4228ms)
+  ✔ reddens naming the surface whose own chain it would replace (0.3808ms)
+✔ the interface the answer sites are written against (5.8685ms)
+▶ the one definition
+  ✔ constructs the paragraph in answer-block.component.ts, above the copies this head still carries (25.415ms)
+  ✔ has deleted answer-block.ts, so one definition of the paragraph exists (0.2103ms)
+  ✔ names the six surfaces and the nine sites the record holds, and counts them the same way (0.5783ms)
+  ✔ reddens naming the surface and the definition when the paragraph is written into a component template (66.9325ms)
+  ✔ reddens naming both files when answer-block.ts is restored as a second definition (21.1344ms)
+  ✔ reddens naming a file that carried none when a copy is added there (12.1781ms)
+✔ the one definition (127.4839ms)
+ℹ tests 13
+ℹ suites 2
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 265.7069
+
+[2m> [22m[2mnx run[22m angular-ai-devtools:test --include=**/answer-block.component.spec.ts
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation complete. [2.491 seconds] - 2026-11-26T01:20:04.717Z
+[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/projects/sandbox/angular-ai-devtools[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 02:20:05
+[2m   Duration [22m 1.21s[2m (transform 36ms, setup 182ms, import 14ms, tests 52ms, environment 315ms)[22m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest[22m for project angular-ai-devtools[39m
+
+
+  Run duration:      5.6s
+  Cache:             0/1 hit (0%)
+  Critical path:     5.5s (1 task)
+  Recoverable time:  <1ms
+npm notice run npx
+npm notice run nx run angular-ai-devtools:test --include=**/answer-block.component.spec.ts

@@ -1,0 +1,19 @@
+head: 5d15233e05c55b7d9524da9846ae352e1bad159a at 2026-11-26T01:31:18.178Z
+✔ fixture explainers unchanged: pinned files hash to base (2.506ms)
+✔ pin is live: removing an explainer fails naming that file (1.4839ms)
+✔ pin is live: altering one byte fails naming that file (1.497ms)
+✔ N1 "Why did this update?" answers on the fixture through its route (639.1296ms)
+✔ N2 "Signal Provenance" answers on the fixture through its route (338.6357ms)
+✔ N3 "DI Doctor" answers on the fixture through its route (349.4382ms)
+✔ the Error Explainer answers on the fixture through its route (384.1443ms)
+✔ the Error Explainer answers a code with no digest entry without asking its model (377.2052ms)
+✔ mutant: removing an explainer from the route table reddens the suite naming it (354.1948ms)
+✔ the panel sources and toolchain this suite drives are present, so their absence fails rather than skips (0.7083ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3333.1672

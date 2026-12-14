@@ -1,0 +1,174 @@
+head: 805601e2641cd6939a8f276f417348994a4dac7e at 2026-11-26T02:45:51.799Z
+M070: 4 criteria, 4 edge row(s), 0 held-out row(s), 4 agreeing, 0 disagreement(s) []
+research/raw/m070-verdict-claims.json at load and after the run: 19925 characters, sha256 26ec97969b4a0531b95ef6b7753a74b697e1f07f4523b58849ba6e6128c07800
+research/raw/m070-verdict-claims.json is owned by scripts/m067-verdict-claims.test.mjs (M067_CAPTURE), so this file holds it to the ownership chain and not to a second derivation
+research/raw/m070-verdict-claims.json: 4 criterion(a) ruled, 0 required; suites ["apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","scripts/answer-block.test.mjs","scripts/answer-block.test.mjs"]; tests ["reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","declares the selector, the two inputs, the host rule and the paragraph exactly","declares the selector, the two inputs, the host rule and the paragraph exactly"]
+quote mutant: SC1 must quote the intent character for character: claims[0].criterionText is "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface. (reworded here)" and the intent states "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface."
+stale-criterion mutant (record side; the derivation is scripts/m067-verdict-claims.test.mjs's): SC1 must quote the intent character for character: claims[0].criterionText is "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface." and the intent states "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface. (edited after the capture)"
+missing-test mutant: SC1 cites apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts for the test "a test no suite in this checkout declares", and that suite declares no such test at this head: it declares ["reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","writes one file under research/raw/ from a spec this project runs","re-derives, writes only what moved, and a second run changes no byte","is a read: a default run leaves the record byte-identical","is exactly what this head renders: all nine sites re-driven and compared","is serialized as the capture writes it, so a re-capture would move no byte","is named in the manifest of recordings, with the suite and the arm that write it","five rows instead of nine reddens the record pin, naming a site it lost","a skipped explain() drive reddens the site read, naming the site and the search","a markup that omits the class it claims reddens the record pin, naming the site","takes the compiled content attribute as the whole difference, and absorbs nothing else","one moved byte in a recorded markup reddens the live pin, naming the site and the attribute","an unproven markup read reddens the writer, naming the fact the run is missing"] | absent suite: SC2 cites scripts/absent-claims-suite.test.mjs, which this checkout does not carry
+plan disagreements: 0 at this head ([]); the moved-row check derives 1
+edge-mapping mutant: E4 deleted from a scratch plan -> the plan M070 binds maps ["E4"] to no suite: every edge the intent declares must be held by a row of the plan's ## Held-out checks or resolved through its ## Intent coverage
+▶ measurement
+  ✔ the intent, the plan and this checkout carry the criteria, edges, suites and tests the claims rest on (241.1628ms)
+✔ measurement (241.9999ms)
+▶ the claim list
+  ✔ is a read: a default run hashes the list the same before and after (0.5072ms)
+  ✔ is exactly the list this head derives, and a value that moved is named (0.5644ms)
+  ✔ rules every criterion the intent declares, quotes it verbatim, and names the suite and test that prove it (3.8788ms)
+  ✔ reddens by claim id when a row quotes its criterion in its own words (1.9773ms)
+  ✔ reddens naming the field that moved when the intent is edited after the capture (1.2201ms)
+  ✔ reddens naming the missing test when a claim names a test this head does not declare (6.1873ms)
+  ✔ records the plan’s cross-table disagreements rather than refusing to derive (0.9252ms)
+✔ the claim list (15.7531ms)
+▶ the edge mapping, read from the plan
+  ✔ reddens naming the edge a mapping row was deleted for, and reads the committed plan (206.1628ms)
+✔ the edge mapping, read from the plan (206.3033ms)
+panel-bundle-budget: build-extension initial budget {"maximumWarning":"520kb","maximumError":"1mb"} into extension/panel
+panel-bundle-budget: recorded pre-milestone baseline is 535.44 kB
+panel-bundle-budget: M070 declares 3.66 kB over the 535.44 kB measurement — M070’s compiled answer block: the standalone AnswerBlockComponent and its paragraph are compiled into the eager main chunk instead of being a runtime string, which measured 850 B — the total moved from 538.25 kB to 539.10 kB — and that growth is intended, because the compiled form is what keeps the data-testid, the class and the encapsulation attribute the pre-move record pins; the 2.81 kB already declared for M069’s token layer is unchanged, so this ceiling is 535.44 kB plus both moves: the measurement is 539,098 B of the 539,100 B the ceiling allows, so two added bytes already redden it
+panel-bundle-budget: synthetic output measured 3.11 kB from 4 eager files, ignoring the icon and the lazy chunk
+panel-bundle-budget: extension/panel/index.html is current — written at 2026-11-26T02:42:20.063Z, after apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts, the newest source the build reads (2026-11-26T01:34:49.595Z)
+panel-bundle-budget: measured initial total 539.10 kB (539098 B over 10 eager files) against the 535.44 kB baseline
+panel-bundle-budget: freshness reddens a copy of the build's index.html made older than apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts and passes a current one
+image-budget: measured initial total 539.10 kB (539098 B over 10 eager files) against the 539.10 kB ceiling (535.44 kB measured + M070's declared move); margin 0.00 kB
+image-budget: eager files: chunk-B8BF8DsE.js 326561 B, chunk-BnQXArNS.js 645 B, chunk-C9RC8o4w.js 8948 B, chunk-CWnn2n5L.js 4706 B, chunk-CaJSHJIv.js 655 B, chunk-DJVAsKa_.js 464 B, chunk-Di8Zy6Ss.js 2600 B, chunk-FCeS4p_v.js 88104 B, main.js 100880 B, styles.css 5535 B
+✔ build-extension keeps the initial budget at 520kb warning and 1mb error (3.8475ms)
+✔ the pre-milestone baseline is recorded as a named constant of 535.44 kB (0.4913ms)
+✔ a budget move is declared with its milestone and its measured cost (0.3105ms)
+✔ the initial total counts every eagerly loaded file and excludes the lazy ones (10.3211ms)
+✔ the measured initial total does not exceed the 535.44 kB baseline (6.9748ms)
+✔ a present build older than the newest source file it must carry is refused as stale (12.6797ms)
+✔ empty state when no finding is recorded (0.2813ms)
+✔ loading state shows the fact list being assembled (0.1196ms)
+✔ unknown code renders the unknown state, naming the code (0.1633ms)
+✔ held-out E5: an unknown code renders unknown rather than invented text (0.1449ms)
+✔ success renders finding, code, binding and fix from the digest entry (0.1246ms)
+✔ success fix comes from the digest entry, not invented (mutant) (0.0868ms)
+✔ alias export works (0.0516ms)
+✔ unknown when digest lacks the code even with a finding (0.0508ms)
+✔ image-budget: the initial total stays inside the declared ceiling (0.7859ms)
+✔ image-budget: the budget assertion reddens when the total exceeds the ceiling (0.1828ms)
+M070: 4 criteria, 4 edge row(s), 0 held-out row(s), 17 coverage row(s), suites ["SC1 -> apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","SC2 -> apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","SC3 -> scripts/answer-block.test.mjs","SC4 -> scripts/answer-block.test.mjs"]
+M070: held to .project/intent/INTENT.md and .project/plan/PLAN.md; the join extension/field-binder.js, the surface apps/angular-ai-devtools/src/app/panel-field-binder.ts and the record research/raw/m067-field-binder.json are here
+research/raw/m070-verdict-claims.json at load and after the run: 19925 characters, sha256 26ec97969b4a0531b95ef6b7753a74b697e1f07f4523b58849ba6e6128c07800
+research/raw/m070-verdict-claims.json is exactly what this head derives: 4 claim(s) over 2 suite(s)
+research/raw/m070-verdict-claims.json: [["SC1",155,["E1"]],["SC2",197,["E2"]],["SC3",92,["E3"]],["SC4",148,["E4"]]]
+research/raw/m070-verdict-claims.json: tests ["reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","declares the selector, the two inputs, the host rule and the paragraph exactly","declares the selector, the two inputs, the host rule and the paragraph exactly"]
+research/raw/m070-verdict-claims.json: plan disagreements []; resolved ["SC1 apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","SC2 apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","SC3 scripts/answer-block.test.mjs","SC4 scripts/answer-block.test.mjs"]
+quote mutant: SC1 must quote the intent character for character: claims[0].criterionText is "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface. (reworded here)" and the intent states "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface."
+missing-test mutant: SC1 cites apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts for the test "a test no suite in this checkout declares", and that suite declares no such test at this head: it declares ["reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","writes one file under research/raw/ from a spec this project runs","re-derives, writes only what moved, and a second run changes no byte","is a read: a default run leaves the record byte-identical","is exactly what this head renders: all nine sites re-driven and compared","is serialized as the capture writes it, so a re-capture would move no byte","is named in the manifest of recordings, with the suite and the arm that write it","five rows instead of nine reddens the record pin, naming a site it lost","a skipped explain() drive reddens the site read, naming the site and the search","a markup that omits the class it claims reddens the record pin, naming the site","takes the compiled content attribute as the whole difference, and absorbs nothing else","one moved byte in a recorded markup reddens the live pin, naming the site and the attribute","an unproven markup read reddens the writer, naming the fact the run is missing"] | absent suite: SC2 cites scripts/absent-claims-suite.test.mjs, which this checkout does not carry
+dropped-plan-suite mutant: SC1 is resolved by the plan to apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts, and the claim cites ["scripts/verdict-claims-intent.mjs"]: the suite the milestone's own plan assigns the criterion must be among its citations
+edge-detail mutant: SC1's E1 must carry the detail the intent's edge row states: it carries "a detail this record wrote for itself" and the intent states "A surface whose answer is null renders no answer block at all, so the shell renders an absence rather than an empty paragraph."
+research/raw/m070-verdict-claims.json: 6 pins hold the committed record at once
+writer: one write behind M067_CAPTURE, deriving through the recorded document and the pin
+▶ measurement
+  ✔ reads the criteria, the edge rows, the plan’s coverage and the suites the plan resolves, and every cited file is here (214.6766ms)
+  ✔ the documents this census reads belong to the milestone the branch binds (0.3626ms)
+✔ measurement (215.9525ms)
+▶ the claim record
+  ✔ is a read: a default run hashes the record the same before and after (0.3586ms)
+  ✔ is exactly what this head derives, and a value that moved is named (1.4445ms)
+  ✔ rules every criterion the intent declares, quotes it verbatim, and carries the edges it is held by (0.5575ms)
+  ✔ names a suite and a test this head declares for every citation, and refuses a claim whose test is missing (2.6028ms)
+  ✔ cites the suite the plan resolves for every criterion, and states the plan evidence it read (0.7651ms)
+✔ the claim record (6.0442ms)
+▶ the mutants
+  ✔ a claim quoting its criterion in its own words reddens naming the claim and the field (1.5288ms)
+  ✔ a claim naming a test this head does not declare reddens naming the test and the suite (6.4433ms)
+  ✔ a claim that drops the suite the plan resolves reddens naming the criterion and both suites (0.7705ms)
+  ✔ a claim whose edge cells are not the intent’s reddens naming the criterion and the edge (0.6003ms)
+  ✔ the four mutants are four different defects, and each is proved against the same record (2.342ms)
+✔ the mutants (11.972ms)
+▶ the writer
+  ✔ writes only behind its own arm, and derives the candidate through the recorded document (0.5225ms)
+✔ the writer (0.5982ms)
+M070: 4 criteria, 4 edge row(s), 0 held-out row(s), 4 agreeing, 0 disagreement(s) []
+research/raw/m070-verdict-claims.json at load and after the run: 19925 characters, sha256 26ec97969b4a0531b95ef6b7753a74b697e1f07f4523b58849ba6e6128c07800
+research/raw/m070-verdict-claims.json is owned by scripts/m067-verdict-claims.test.mjs (M067_CAPTURE), so this file holds it to the ownership chain and not to a second derivation
+research/raw/m070-verdict-claims.json: 4 criterion(a) ruled, 0 required; suites ["apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","scripts/answer-block.test.mjs","scripts/answer-block.test.mjs"]; tests ["reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","declares the selector, the two inputs, the host rule and the paragraph exactly","declares the selector, the two inputs, the host rule and the paragraph exactly"]
+quote mutant: SC1 must quote the intent character for character: claims[0].criterionText is "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface. (reworded here)" and the intent states "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface."
+stale-criterion mutant (record side; the derivation is scripts/m067-verdict-claims.test.mjs's): SC1 must quote the intent character for character: claims[0].criterionText is "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface." and the intent states "All six surfaces render their answer through one shell, and a mutant that reintroduces a local answer block in any one of them reddens naming that surface. (edited after the capture)"
+missing-test mutant: SC1 cites apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts for the test "a test no suite in this checkout declares", and that suite declares no such test at this head: it declares ["reads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML","writes one file under research/raw/ from a spec this project runs","re-derives, writes only what moved, and a second run changes no byte","is a read: a default run leaves the record byte-identical","is exactly what this head renders: all nine sites re-driven and compared","is serialized as the capture writes it, so a re-capture would move no byte","is named in the manifest of recordings, with the suite and the arm that write it","five rows instead of nine reddens the record pin, naming a site it lost","a skipped explain() drive reddens the site read, naming the site and the search","a markup that omits the class it claims reddens the record pin, naming the site","takes the compiled content attribute as the whole difference, and absorbs nothing else","one moved byte in a recorded markup reddens the live pin, naming the site and the attribute","an unproven markup read reddens the writer, naming the fact the run is missing"] | absent suite: SC2 cites scripts/absent-claims-suite.test.mjs, which this checkout does not carry
+plan disagreements: 0 at this head ([]); the moved-row check derives 1
+edge-mapping mutant: E4 deleted from a scratch plan -> the plan M070 binds maps ["E4"] to no suite: every edge the intent declares must be held by a row of the plan's ## Held-out checks or resolved through its ## Intent coverage
+▶ measurement
+  ✔ the intent, the plan and this checkout carry the criteria, edges, suites and tests the claims rest on (241.9799ms)
+✔ measurement (242.8561ms)
+▶ the claim list
+  ✔ is a read: a default run hashes the list the same before and after (0.5297ms)
+  ✔ is exactly the list this head derives, and a value that moved is named (0.6631ms)
+  ✔ rules every criterion the intent declares, quotes it verbatim, and names the suite and test that prove it (191.0521ms)
+  ✔ reddens by claim id when a row quotes its criterion in its own words (2.3398ms)
+  ✔ reddens naming the field that moved when the intent is edited after the capture (1.0599ms)
+  ✔ reddens naming the missing test when a claim names a test this head does not declare (6.6834ms)
+  ✔ records the plan’s cross-table disagreements rather than refusing to derive (0.9415ms)
+✔ the claim list (203.7485ms)
+▶ the edge mapping, read from the plan
+  ✔ reddens naming the edge a mapping row was deleted for, and reads the committed plan (149.8397ms)
+✔ the edge mapping, read from the plan (149.9685ms)
+panel-bundle-budget: build-extension initial budget {"maximumWarning":"520kb","maximumError":"1mb"} into extension/panel
+panel-bundle-budget: recorded pre-milestone baseline is 535.44 kB
+panel-bundle-budget: M070 declares 3.66 kB over the 535.44 kB measurement — M070’s compiled answer block: the standalone AnswerBlockComponent and its paragraph are compiled into the eager main chunk instead of being a runtime string, which measured 850 B — the total moved from 538.25 kB to 539.10 kB — and that growth is intended, because the compiled form is what keeps the data-testid, the class and the encapsulation attribute the pre-move record pins; the 2.81 kB already declared for M069’s token layer is unchanged, so this ceiling is 535.44 kB plus both moves: the measurement is 539,098 B of the 539,100 B the ceiling allows, so two added bytes already redden it
+panel-bundle-budget: synthetic output measured 3.11 kB from 4 eager files, ignoring the icon and the lazy chunk
+panel-bundle-budget: extension/panel/index.html is current — written at 2026-11-26T02:42:20.063Z, after apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts, the newest source the build reads (2026-11-26T01:34:49.595Z)
+panel-bundle-budget: measured initial total 539.10 kB (539098 B over 10 eager files) against the 535.44 kB baseline
+panel-bundle-budget: freshness reddens a copy of the build's index.html made older than apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts and passes a current one
+✔ build-extension keeps the initial budget at 520kb warning and 1mb error (2.5457ms)
+✔ the pre-milestone baseline is recorded as a named constant of 535.44 kB (0.6915ms)
+✔ a budget move is declared with its milestone and its measured cost (0.4622ms)
+✔ the initial total counts every eagerly loaded file and excludes the lazy ones (8.2655ms)
+✔ the measured initial total does not exceed the 535.44 kB baseline (5.8953ms)
+✔ a present build older than the newest source file it must carry is refused as stale (13.4608ms)
+✔ the recording is the canonical serialisation of its own record (4.3747ms)
+✔ the recording names the commit it was measured at, and that commit is behind this HEAD (150.183ms)
+ℹ head 805601e2 is a commit this checkout carries, captured at 2026-11-22T00:27:11.118Z
+✔ the digest section states the NG0205 entry verbatim, with the digest’s own hash (1.4142ms)
+ℹ digest 22.2.x: 64 entries, 64 codes, sha256 426a5be1f4e344c87e4b70817ac10da3de0f9c8a172325e704b3235953a01c35, 61577 bytes
+ℹ NG0205 — title “Injector has already been destroyed”; the build prints “NG0205: Injector has already been destroyed.”
+✔ the message section names the fields a joined message carries, and where the stack goes (1.5488ms)
+ℹ console join: text/code/title/reason/carriedCode, stack survives in text; lint join: state/construct/code/message, stack dropped by bodyOf
+ℹ the capture carries code/location/order/text/type and its location carries column/columnNumber/line/lineNumber/url; 1 of 4 messages carry a frame
+✔ the producible verdict states what was driven and, producing nothing, the observable it lacks (32.2795ms)
+ℹ producible: not-produced — 4 portal routes/38 lines, 2 fixture routes/4 lines, 0 NG0205
+ℹ research/raw: 20 occurrences in 4 record(s), 0 of them the digest enumeration, 0 on a page
+✔ the absences section states the handle record as an absence with its counts (0.6611ms)
+ℹ handle record: 0 handleRecord and 0 postDestroy occurrences over 50 extension modules, 173 suites and 173 records
+ℹ teardown sites (3, 2 the agent’s own): uninstallRouterEvents at extension/agent-main.js:1858; uninstallStability at extension/agent-main.js:2435; CURRENCY at scripts/stability-measure.test.mjs:315
+✔ every citation is the line its own number names, found by searching the file it quotes (5.0098ms)
+ℹ extension/error-digest.json: 2 citation(s) re-resolved
+ℹ spikes/ng222-app/node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs: 4 citation(s) re-resolved
+ℹ extension/console-join.js: 8 citation(s) re-resolved
+ℹ extension/lint-core.js: 7 citation(s) re-resolved
+ℹ research/raw/m032-console-diagnostics.json: 2 citation(s) re-resolved
+ℹ extension/agent-main.js: 7 citation(s) re-resolved
+ℹ research/raw/m045-console-shapes.json: 2 citation(s) re-resolved
+ℹ spikes/ng222-app/src/app/stale-view-fixture.ts: 3 citation(s) re-resolved
+ℹ D:/projects/github/LayZeeDK/HaasStefan__ng-journal-insurance-portal-ai-devtools/libs/shared/ui-directives/src/lib/button-action.directive.ts: 1 citation(s) re-resolved
+ℹ D:/projects/github/LayZeeDK/HaasStefan__ng-journal-insurance-portal-ai-devtools/libs/contract/feature-list/src/lib/list.component.ts: 1 citation(s) re-resolved
+✔ every citation a section names is one the record makes, and no line is cited for nothing (1.2448ms)
+✔ the record names no subscription, effect or timer as the owner (D6) (1.3728ms)
+✔ the recording is what this head derives, field by field (32.6543ms)
+ℹ the digest is 61577 bytes and carries NG0205 “Injector has already been destroyed” and the installed build prints “NG0205: Injector has already been destroyed.”; a joined console message carries 5 fields with the stack kept inside `text` and 4 with it dropped, and neither join carries the capture's `location` or `component`; driving the portal over 4 routes (38 console lines) and spikes/ng222-app over 2 routes (4 console lines) produced 0 NG0205; and 0+0+0 handleRecord and 0+0+0 postDestroy occurrences across 50 extension modules, 173 suites and 173 records (the 4 files this milestone adds are excluded from the count); so not-produced and handle-record-not-held are the two answers the milestone can ship.
+ℹ 12 section(s) re-derived, 37 citation(s), 0 NG0205 produced
+✔ a mutated copy of the record reddens naming its defect, and the untouched record passes first (280.0975ms)
+ℹ mutant a-digest-code-the-file-does-not-carry -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): digest.entry.code: "NG9999" -> "NG0205"
+ℹ mutant a-title-with-a-full-stop -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): digest.entry.title: "Injector has already been destroyed." -> "Injector has already been destroyed"
+ℹ mutant a-message-field-the-join-does-not-declare -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): message.joins.consoleJoin.findingFields: 6 row(s) -> 5 row(s)
+ℹ mutant a-stack-that-survives-the-lint-join -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): message.joins.lintJoin.stackSurvives: true -> false
+ℹ mutant a-route-that-is-not-a-string -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.targets.portal.routesTried[0]: 42 -> "/contract/list"; producible.targets.portal.routesTried[0] is the route it tried, as a string
+ℹ mutant a-verdict-with-nothing-missing -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.missing: "" -> "the diagnostic was not produced on either target, and what is missing is a page action rather than a read: NG0205 is thrown by Injector.get on a destroyed injector, and neither driven page leaves a callback that performs such a lookup after its own destroy. Each target states the observable it lacks in `targets.<target>.missing`."; producible.missing must say what is missing when nothing was produced
+ℹ mutant a-handle-record-that-exists -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): absences.handle-record-not-held.occurrences: 1 -> 0; absences.handle-record-not-held.occurrences: 1 -> 0: the handle record does not exist
+ℹ mutant a-handle-named-as-the-cause -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.missing: "the leaked subscription wrote after teardown" -> "the diagnostic was not produced on either target, and what is missing is a page action rather than a read: NG0205 is thrown by Injector.get on a destroyed injector, and neither driven page leaves a callback that performs such a lookup after its own destroy. Each target states the observable it lacks in `targets.<target>.missing`."; producible.missing names a leaked handle: "the leaked subscription wrote after teardown"
+✔ nothing was built (0.5233ms)
+✔ held-out E9: the record is read-only and no capture runs on a default run (23.9655ms)
+ℹ research/raw/m059-record-shapes.json at load: 59302 bytes, sha256 1f5b2d50a625f37dad4fc56422597ddb786949e117e4b5ef497db21b1970e385
+ℹ after the run: 59302 bytes, sha256 1f5b2d50a625f37dad4fc56422597ddb786949e117e4b5ef497db21b1970e385
+ℹ E9 idempotence: sha256 1f5b2d50a625f37dad4fc56422597ddb786949e117e4b5ef497db21b1970e385 unchanged after the run
+ℹ tests 66
+ℹ suites 10
+ℹ pass 66
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 894.9438

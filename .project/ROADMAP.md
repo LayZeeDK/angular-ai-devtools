@@ -2410,8 +2410,8 @@ Open questions
 Depends on: [M069]
 Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/070-ds-explainer-shell
 Integrated: null
 
 Goal: The panel renders its six explainer surfaces through one shared shell — picker, chain display, explain button, answer block, and the empty, loading and error states — instead of six copies.
