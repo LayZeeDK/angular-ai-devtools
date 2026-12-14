@@ -49,6 +49,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/m073-verdict-claims.test.mjs
   - research/raw/m059-record-shapes.json
+  - scripts/teardown-leak.test.mjs
 ---
 
 # T005 — Re-derive the two gate records, then run the project verify
@@ -137,3 +138,4 @@ node --test scripts/gate-integrity.test.mjs scripts/gate-stability-record.test.m
   - The plan's verify line is run last, at the head where every record it reads is current, and it must exit 0. Its own exit code and tail are recorded in this task's report and in the verify ledger rather than in this Log, because a measurement taken inside the run cannot report the run — the same reading `wholeTree.run` records in `research/raw/m044-gate-shapes.json`.
   - Nothing was weakened to get there: no suite, tolerance, timeout, budget or pin was widened, no record was hand-edited, and the diff this task lands is the two re-derived records, this Log, and the two activation-settled pins named above.
 - 2026-12-14: task reset to pending — copy-check and teardown-leak-shapes read it and it is stale; no task in this plan owns it, and the killed run advanced past its base
+- 2026-12-14: task reset to pending — plan-files names scripts/teardown-leak.test.mjs as reading research/raw/m059-record-shapes.json, so it is declared beside the record it opens
