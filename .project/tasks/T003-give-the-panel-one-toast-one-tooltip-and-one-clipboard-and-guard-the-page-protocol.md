@@ -4,10 +4,10 @@ title: Give the panel one toast, one tooltip and one clipboard, and guard the pa
 wave: 3
 deps:
 - T002
-status: pending
-agent: null
-base: null
-worktree: null
+status: in-progress
+agent: build_T003
+base: f2b10b3da02a70af794f8f93354e61e51e6391e3
+worktree: D:\projects\sandbox\angular-ai-devtools
 task_branch: null
 files:
   - apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts
@@ -18,6 +18,7 @@ files:
   - apps/angular-ai-devtools/src/app/panel-toast.service.ts
   - apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts
   - apps/angular-ai-devtools/src/app/panel-tooltip.ts
+  - scripts/panel-bundle-budget.test.mjs
   - scripts/panel-confirm-gate.test.mjs
   - scripts/panel-services-guard.test.mjs
 ---
@@ -117,3 +118,4 @@ node --test scripts/panel-services-guard.test.mjs && npx prettier --check apps/a
 ## Log
 
 - pending — sliced by the planner at M072's plan gate
+- Landed paths: `apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts`, `apps/angular-ai-devtools/src/app/panel-clipboard.service.ts`, `apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts`, `apps/angular-ai-devtools/src/app/panel-shell.component.ts`, `apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts`, `apps/angular-ai-devtools/src/app/panel-toast.service.ts`, `apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts`, `apps/angular-ai-devtools/src/app/panel-tooltip.ts`, `scripts/panel-bundle-budget.test.mjs`, `scripts/panel-confirm-gate.test.mjs`, `scripts/panel-services-guard.test.mjs` — each is read from this tree, ready.
