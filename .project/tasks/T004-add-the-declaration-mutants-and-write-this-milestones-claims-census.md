@@ -4,9 +4,9 @@ title: Add the declaration mutants and write this milestone's claims census
 wave: 4
 deps:
   - T003
-status: pending
-agent: null
-base: null
+status: done
+agent: build_T004
+base: d415a7d01f677ba774cbba6517dc9a96d43b835c
 worktree: null
 task_branch: null
 files:
@@ -138,3 +138,4 @@ M073_CAPTURE=1 node --test scripts/m073-verdict-claims.test.mjs && npx nx run an
 
 - pending — sliced by the planner at M073's plan gate
 - 2026-12-14: task reset to pending — plan-files: it reads scripts/recordings.json, which T004 changes
+- Landed paths: `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `research/raw/m073-verdict-claims.json`, `scripts/answer-record-shape.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/console-panel-record.test.mjs`, `scripts/console-panel-render.test.mjs`, `scripts/copy-check.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/error-boundary-capture.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/m072-verdict-claims.test.mjs`, `scripts/m073-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/navigation-capture.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/overlay-verdict-claims.test.mjs`, `scripts/panel-harness-declaration.test.mjs`, `scripts/performance-capture.test.mjs`, `scripts/recording-consistency.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/recordings.json`, `scripts/stability-capture.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `scripts/verdict-claims-intent.mjs`, `apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts` — each is read from this tree, ready.

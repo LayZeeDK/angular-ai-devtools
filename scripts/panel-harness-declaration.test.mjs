@@ -17,6 +17,7 @@
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 
@@ -239,4 +240,212 @@ test('panel harness declaration (SC3)', async (t) => {
       );
     },
   );
+});
+
+// ------------------------------------------------------------ the two mutants ----
+//
+// M073 T004 — SC3's two proofs are mutants, and a mutant applied to the tree is not a proof: it
+// leaves a byte behind if the run dies between the plant and the restore. Both are applied to
+// COPIES under `os.tmpdir()` that stand in for the tree these guards read, so neither leaves a byte
+// in the tree, and each is exercised through the same reading the tests above apply to `ROOT`.
+//
+// E7 (precision) and E8 (empty) are the two shapes a claim about *identity* can fail in. A second
+// copy that agrees word for word is still a second copy, so the E7 mutant copies the declaration
+// verbatim and asserts the refusal names both paths; an empty declaration would let every claim walk
+// a list of nothing, so the E8 mutant empties the list and asserts the refusal names the number of
+// rows it found — not a count mismatch, and not silence.
+
+/** The extensions the guard enumerates, matching the scan the tests above run. */
+const SCAN_EXTENSIONS = ['.ts', '.mts', '.mjs', '.js'];
+
+/**
+ * Every file under one root's `apps/` and `scripts/` that declares `PANEL_HARNESSES`, as
+ * root-relative POSIX paths with the number of declarations each carries. Takes the root as an
+ * argument so the same reading can be pointed at a copy of the tree.
+ * @param {string} rootDir
+ * @returns {string[]}
+ */
+function declarationsUnder(rootDir) {
+  /** @type {string[]} */
+  const out = [];
+  for (const dir of ['apps', 'scripts']) {
+    for (const rel of listUnder(rootDir, dir, SCAN_EXTENSIONS)) {
+      const text = fs.readFileSync(path.join(rootDir, rel), 'utf8');
+      const count = (
+        text.match(/(?:export\s+)?const\s+PANEL_HARNESSES\b/g) ?? []
+      ).length;
+      if (count > 0) {
+        out.push(`${rel.replace(/\\/g, '/')} (${count} declaration(s))`);
+      }
+    }
+  }
+  return out.sort();
+}
+
+/**
+ * Every file under one root-relative directory matching one of the extensions.
+ * @param {string} rootDir @param {string} relDir @param {string[]} exts
+ * @returns {string[]}
+ */
+function listUnder(rootDir, relDir, exts) {
+  /** @type {string[]} */
+  const out = [];
+  const abs = path.join(rootDir, relDir);
+  for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
+    const rel = path.join(relDir, entry.name);
+    if (entry.isDirectory()) out.push(...listUnder(rootDir, rel, exts));
+    else if (exts.some((e) => entry.name.endsWith(e))) out.push(rel);
+  }
+  return out.sort();
+}
+
+/**
+ * The refusal for a declaration that exists in more than one file, naming every path it was found
+ * in, or `null` where the declaration is the one copy this tree ships.
+ * @param {string[]} found @param {string} declRel
+ * @returns {string | null}
+ */
+function duplicateRefusal(found, declRel) {
+  if (found.length <= 1) return null;
+  return `E7 duplicate-declaration mutant: PANEL_HARNESSES is declared in ${found.length} file(s) - ${found.join(', ')} - where the declaration lives only in ${declRel}; a second copy that agrees with the original word for word is still a second copy`;
+}
+
+/**
+ * The refusal for a declaration carrying no row, naming the number of rows it found, or `null`
+ * where the list carries a row.
+ * @param {Array<unknown>} rows @param {string} declRel
+ * @returns {string | null}
+ */
+function emptinessRefusal(rows, declRel) {
+  if (rows.length > 0) return null;
+  return `E8 emptied-declaration mutant: ${declRel} carries ${rows.length} harness row(s) - an empty declaration is refused by name rather than walked as agreement, because every claim over a list of nothing passes for the wrong reason`;
+}
+
+/** A fresh fixture root under `os.tmpdir()`, so nothing is written into the tree. */
+function fixtureRoot(label) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), `m073-${label}`));
+  assert.equal(
+    root.startsWith(os.tmpdir()),
+    true,
+    `a fixture must live under os.tmpdir(): ${root}`,
+  );
+  return root;
+}
+
+test('E7: a second copy of the declaration reddens naming both', () => {
+  const original = read(DECL_REL);
+  // The reading passes on the tree as it stands, so the red below is the copy and not the reader.
+  assert.deepEqual(declarationsUnder(ROOT), [`${DECL_REL} (1 declaration(s))`]);
+  assert.equal(duplicateRefusal(declarationsUnder(ROOT), DECL_REL), null);
+
+  const fixture = fixtureRoot('e7-');
+  try {
+    const kept = path.join(fixture, DECL_REL);
+    fs.mkdirSync(path.dirname(kept), { recursive: true });
+    fs.writeFileSync(kept, original);
+    const copyRel = 'scripts/panel-harnesses-copy.ts';
+    fs.mkdirSync(path.dirname(path.join(fixture, copyRel)), {
+      recursive: true,
+    });
+    fs.writeFileSync(path.join(fixture, copyRel), original);
+
+    // The copy agrees with the original word for word before the refusal is asked for.
+    assert.equal(
+      fs.readFileSync(path.join(fixture, copyRel), 'utf8'),
+      original,
+    );
+    assert.equal(fs.readFileSync(kept, 'utf8'), original);
+    assert.equal(
+      (original.match(/(?:export\s+)?const\s+PANEL_HARNESSES\b/g) ?? []).length,
+      1,
+      'the copy is one declaration, so the red is the second file and not a second statement',
+    );
+
+    const found = declarationsUnder(fixture);
+    assert.equal(
+      found.length,
+      2,
+      `the mutant tree declares it twice: ${found}`,
+    );
+    const refusal = duplicateRefusal(found, DECL_REL);
+    assert.ok(
+      refusal !== null,
+      `a second copy of the declaration must be refused: ${found.join(', ')}`,
+    );
+    assert.ok(
+      refusal.includes(DECL_REL),
+      `the refusal must name the declaration it found: ${refusal}`,
+    );
+    assert.ok(
+      refusal.includes(copyRel),
+      `the refusal must name the second copy: ${refusal}`,
+    );
+    // The same reading over the untouched tree still passes, so the red is the copy.
+    assert.equal(duplicateRefusal(declarationsUnder(ROOT), DECL_REL), null);
+    console.log(`E7 mutant: ${refusal}`);
+  } finally {
+    fs.rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
+test('E8: an empty declaration reddens naming the zero rows', () => {
+  const original = read(DECL_REL);
+  const full = parseDeclaration(original);
+  assert.equal(
+    full.rows.length,
+    2,
+    'the declaration carries its rows to empty',
+  );
+  assert.equal(emptinessRefusal(full.rows, DECL_REL), null);
+
+  // The list emptied, with the constant still declared: a list of nothing, not a deleted file.
+  const emptied = original.replace(
+    /\{\s*harness:\s*'[^']+'[\s\S]*?claim:\s*'[^']+'[\s\S]*?\}/g,
+    '',
+  );
+  assert.notEqual(
+    emptied,
+    original,
+    'the emptied copy must differ from the original',
+  );
+  assert.equal(
+    (emptied.match(/(?:export\s+)?const\s+PANEL_HARNESSES\b/g) ?? []).length,
+    1,
+    'the emptied copy still declares PANEL_HARNESSES once',
+  );
+
+  const fixture = fixtureRoot('e8-');
+  try {
+    const kept = path.join(fixture, DECL_REL);
+    fs.mkdirSync(path.dirname(kept), { recursive: true });
+    fs.writeFileSync(kept, emptied);
+
+    const emptyRows = parseDeclaration(fs.readFileSync(kept, 'utf8')).rows;
+    assert.equal(
+      emptyRows.length,
+      0,
+      `the emptied declaration must carry no row and it carries ${emptyRows.length}`,
+    );
+    const refusal = emptinessRefusal(emptyRows, DECL_REL);
+    assert.ok(
+      refusal !== null,
+      'an emptied declaration must be refused by name rather than walked',
+    );
+    assert.ok(
+      refusal.includes('0 harness row(s)'),
+      `the refusal must name the number of rows it found: ${refusal}`,
+    );
+    assert.ok(
+      refusal.includes(DECL_REL),
+      `the refusal must name the declaration it found empty: ${refusal}`,
+    );
+    // The same reading over the untouched declaration still passes.
+    assert.equal(
+      emptinessRefusal(parseDeclaration(read(DECL_REL)).rows, DECL_REL),
+      null,
+    );
+    console.log(`E8 mutant: ${refusal}`);
+  } finally {
+    fs.rmSync(fixture, { recursive: true, force: true });
+  }
 });

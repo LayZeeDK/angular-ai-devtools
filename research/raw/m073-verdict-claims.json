@@ -1,0 +1,653 @@
+{
+  "schema": "m073-verdict-claims/v1",
+  "milestone": "M073",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M073\"))",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 3 criteria it declares are [\"SC1\",\"SC2\",\"SC3\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read from the plan's ## Held-out checks bullets (8 row(s), 8 written) rather than stated by this census: [\"E1 -> apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts\",\"E2 -> apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts\",\"E3 -> apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts\",\"E4 -> apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts\",\"E5 -> scripts/panel-harness-claims.test.mjs\",\"E6 -> scripts/panel-harness-claims.test.mjs\",\"E7 -> scripts/panel-harness-declaration.test.mjs\",\"E8 -> scripts/panel-harness-declaration.test.mjs\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 0 row(s) [], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 10 test-declaration citation(s) over [\"apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts\",\"apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts\",\"scripts/panel-harness-claims.test.mjs\",\"scripts/panel-harness-declaration.test.mjs\"], each opened at the line it states and each held to the test title that line declares, and 33 further line citation(s) over the 8 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 3,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 3 criteria this milestone declares is written about is a fact about the panel's own harnesses, the rendered DOM they read and the guard that holds the declaration to one copy; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the panel's own files.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "coverage": [
+        "SC1 T002 AC4",
+        "SC1 T003 AC3",
+        "SC1 T003 AC8",
+        "SC2 T003 AC5",
+        "SC3 T002 AC5",
+        "SC3 T004 AC1",
+        "SC3 T004 AC2"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "missingTasks": [],
+      "disagreements": [],
+      "edgeSuites": [
+        "E1 apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+        "E2 apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+        "E3 apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+        "E4 apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+        "E5 scripts/panel-harness-claims.test.mjs",
+        "E6 scripts/panel-harness-claims.test.mjs",
+        "E7 scripts/panel-harness-declaration.test.mjs",
+        "E8 scripts/panel-harness-declaration.test.mjs"
+      ]
+    },
+    "edges": {
+      "rows": 8,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+        "tests": 6,
+        "groups": 1
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+        "tests": 4,
+        "groups": 1
+      },
+      {
+        "path": "scripts/panel-harness-claims.test.mjs",
+        "tests": 1,
+        "groups": 0
+      },
+      {
+        "path": "scripts/panel-harness-declaration.test.mjs",
+        "tests": 3,
+        "groups": 0
+      }
+    ],
+    "recordings": [
+      "research/raw/m073-harness-measurement.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M073_CAPTURE=1 node --test scripts/m073-verdict-claims.test.mjs",
+    "check": "node --test scripts/m073-verdict-claims.test.mjs",
+    "records": "research/raw/m073-verdict-claims.json",
+    "head": "c531118e8547b75c339f9994dfcf5f8f2edaa362",
+    "armedBy": "M073_CAPTURE=1",
+    "capturedAt": "2026-12-14T22:25:44.472Z",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin. capture.head and capture.capturedAt are inputs: the armed capture takes them from the tree and from the record it replaces, and a default run takes both from the record it is holding to, so the head the record states is the head it was captured at rather than whatever commit is checking it."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "Each of the two claimed harnesses loads through `TestbedHarnessEnvironment` against the surface it claims and drives that surface's rendered output: the shell harness clicks the confirm, toast and copy controls that `app.html:1` mounts and reads the answer and the toast message the DOM renders, and the answer-block harness writes an answer into a mounted `app-answer` and reads the paragraph it renders. Each harness resolves its subject from the mount the tree ships rather than from a selector it invented, and a mutant that points either harness at the other's surface reddens naming the harness, the surface it was pointed at, and the surface it claims.",
+      "criterionCharacters": 659,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"Each of the two claimed harnesses loads through `TestbedHarnessEnvironment` against the surface it claims and drives that surface's rendered output: the shell harness clicks the confirm, toast and copy controls that `app.html:1` mounts and reads the answer and the toast message the DOM renders, and the answer-block harness writes an answer into a mounted `app-answer` and reads the paragraph it renders. Each harness resolves its subject from the mount the tree ships rather than from a selector it invented, and a mutant that points either harness at the other's surface reddens naming the harness, the surface it was pointed at, and the surface it claims.\" - a fact about this repository's own panel sources, the two CDK harnesses that drive the surfaces and the guards that hold the declaration to one copy, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say which harness resolved which mounted element, which paragraph an answer rendered, or how many copies of a declaration a tree carries, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\"] the intent itself assigns the criterion, each held by [\"apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts\",\"apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts\"] as the plan's own held-out mapping states, and the 6 test declaration(s) below name the file and the line that carry each part of them.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+      "test": "drives the toast control through the harness and reads the message the outlet drew inside section.panel-shell",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "test": "drives the toast control through the harness and reads the message the outlet drew inside section.panel-shell",
+          "line": 83,
+          "lineText": "it('drives the toast control through the harness and reads the message the outlet drew inside section.panel-shell'",
+          "holds": "the shell harness is obtained through `TestbedHarnessEnvironment.loader(fixture)`, clicks the toast control and reads the message the one outlet drew inside `section.panel-shell`, so a click is proved by the rendered output that followed it rather than by the click"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "test": "drives the copy control and reads the copied toast AFTER the awaited answer lands (E4 ordering)",
+          "line": 105,
+          "lineText": "drives the copy control and reads the copied toast AFTER the awaited answer lands (E4 ordering)",
+          "holds": "the copy control is driven through the harness and its toast is read after the awaited answer lands, which is the ordering E4 names: a synchronous read would see the pre-click state and pass on a shell that never wrote its answer"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "test": "confines its reading to section.panel-shell: a sibling beside the shell is outside the harness (E2 boundary)",
+          "line": 184,
+          "lineText": "confines its reading to section.panel-shell: a sibling beside the shell is outside the harness (E2 boundary)",
+          "holds": "a sibling mounted beside the shell the way `app.html` puts the router outlet beside it stays outside the harness reading, so the boundary is the shell element and not the fixture root"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "test": "drives an answer into a mounted app-answer through the host and reads the rendered paragraph (text + class)",
+          "line": 99,
+          "lineText": "drives an answer into a mounted app-answer through the host and reads the rendered paragraph (text + class)",
+          "holds": "an answer written into a mounted `app-answer` through the host is read back by the answer-block harness as the paragraph the DOM rendered — its text and the class the site passed — rather than from component state"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "test": "reports an empty answer as a named absence (no paragraph, not an empty one) and reports the paragraph again when an answer returns (E3)",
+          "line": 127,
+          "lineText": "reports an empty answer as a named absence (no paragraph, not an empty one) and reports the paragraph again when an answer returns (E3)",
+          "holds": "an empty answer renders no paragraph at all and the harness reports that as a named absence naming the selector and the zero elements it examined, so the empty case is a reading rather than an empty match"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "test": "points each harness at the other surface and fails naming the harness, the surface it was pointed at, and the surface it claims (E1 wrong-surface mutant)",
+          "line": 165,
+          "lineText": "points each harness at the other surface and fails naming the harness, the surface it was pointed at, and the surface it claims (E1 wrong-surface mutant)",
+          "holds": "each harness pointed at the other surface reddens naming the harness, the surface it was pointed at and the surface it claims, which is why the two subjects are two rather than one component named twice"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "precision",
+          "disposition": "criterion SC1",
+          "detail": "\"Wrong surface\" is the failure SC1 exists for, and it is reachable: the shell is mounted by `app.html:1` and the answer block by six templates, so a harness that resolves its subject from a selector of its own choosing still finds *a* component and still passes. The mutant swaps the two pointers and the red must carry all three names.",
+          "suite": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts"
+        },
+        {
+          "edge": "E2",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "`app.html:1-2` mounts the shell immediately above `<router-outlet>`, so the routed surface renders beside the harness's subject. The boundary is the shell's own `.panel-shell` section and the routed surface's text is outside it; a harness that reads the whole fixture passes on a panel whose toast outlet drew nothing.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts"
+        },
+        {
+          "edge": "E3",
+          "category": "empty",
+          "disposition": "criterion SC1",
+          "detail": "`answer-block.component.ts:50-52` renders no paragraph at all when `value` is empty, so the answer-block harness's first case is a named absence and not an empty match — the shape HAR-2 established at `tests/held-out/fixture-harness-predicate.test.mjs:1-8`.",
+          "suite": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts"
+        },
+        {
+          "edge": "E4",
+          "category": "ordering",
+          "disposition": "criterion SC1",
+          "detail": "The copy control's answer lands a turn after the click, which is why `panel-shell.component.spec.ts:123` and `:137` await `tick()` before reading the toast. A harness that reads the DOM synchronously after the click reads the pre-click state and passes against a shell that never wrote its answer.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts"
+        }
+      ],
+      "artefactPath": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+      "artefact": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts (test \"drives the toast control through the harness and reads the message the outlet drew inside section.panel-shell\" at line 83; edge [\"E1\",\"E2\",\"E3\",\"E4\"] of the intent's own coverage: E1 precision criterion SC1: \"Wrong surface\" is the failure SC1 exists for, and it is reachable: the shell is mounted by `app.html:1` and the answer block by six templates, so a harness that resolves its subject from a selector of its own choosing still finds *a* component and still passes. The mutant swaps the two pointers and the red must carry all three names.; E2 boundary criterion SC1: `app.html:1-2` mounts the shell immediately above `<router-outlet>`, so the routed surface renders beside the harness's subject. The boundary is the shell's own `.panel-shell` section and the routed surface's text is outside it; a harness that reads the whole fixture passes on a panel whose toast outlet drew nothing.; E3 empty criterion SC1: `answer-block.component.ts:50-52` renders no paragraph at all when `value` is empty, so the answer-block harness's first case is a named absence and not an empty match — the shape HAR-2 established at `tests/held-out/fixture-harness-predicate.test.mjs:1-8`.; E4 ordering criterion SC1: The copy control's answer lands a turn after the click, which is why `panel-shell.component.spec.ts:123` and `:137` await `tick()` before reading the toast. A harness that reads the DOM synchronously after the click reads the pre-click state and passes against a shell that never wrote its answer.; the suite carries 6 test declaration(s) in 1 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\",\"E3\",\"E4\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 2 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "npx nx run angular-ai-devtools:test",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "No harness claims HAR-3 or HAR-4, and the declaration carries exactly HAR-1 and HAR-2. The absence is bounded three ways: the search space is the one declaration together with every `@angular/cdk/testing` import under `apps/`, the check reads both sides, and the absent result is a declaration naming two harnesses and two claims with no import under `apps/` that no row names. A mutant that adds a HAR-3 or HAR-4 claim reddens naming the claim and the harness that made it, and a mutant that adds a harness no row declares reddens naming the file.",
+      "criterionCharacters": 548,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"No harness claims HAR-3 or HAR-4, and the declaration carries exactly HAR-1 and HAR-2. The absence is bounded three ways: the search space is the one declaration together with every `@angular/cdk/testing` import under `apps/`, the check reads both sides, and the absent result is a declaration naming two harnesses and two claims with no import under `apps/` that no row names. A mutant that adds a HAR-3 or HAR-4 claim reddens naming the claim and the harness that made it, and a mutant that adds a harness no row declares reddens naming the file.\" - a fact about this repository's own panel sources, the two CDK harnesses that drive the surfaces and the guards that hold the declaration to one copy, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say which harness resolved which mounted element, which paragraph an answer rendered, or how many copies of a declaration a tree carries, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E5\",\"E6\"] the intent itself assigns the criterion, each held by [\"scripts/panel-harness-claims.test.mjs\",\"scripts/panel-harness-claims.test.mjs\"] as the plan's own held-out mapping states, and the 1 test declaration(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/panel-harness-claims.test.mjs",
+      "test": "panel harness claims are bounded to HAR-1 and HAR-2 (SC2)",
+      "citations": [
+        {
+          "suite": "scripts/panel-harness-claims.test.mjs",
+          "test": "panel harness claims are bounded to HAR-1 and HAR-2 (SC2)",
+          "line": 197,
+          "lineText": "test('panel harness claims are bounded to HAR-1 and HAR-2 (SC2)', async (t) => {",
+          "holds": "the guard reads both sides on every run — the one declaration, which must carry exactly the two allowed claims, and every `@angular/cdk/testing` import under `apps/`, each harness class of which must be named by a row — prints the search space it examined and refuses a search space of zero files, so the absent result is a reading rather than a vacuous pass"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E5",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "An absence is only provable with a bound, so the search space is stated: the declaration, which must carry two claims, and every `apps/` import of the harness family, which must carry none unnamed. The mutants add a claim to the declaration and a second harness file to `apps/` in turn, and each reddens naming what it added.",
+          "suite": "scripts/panel-harness-claims.test.mjs"
+        },
+        {
+          "edge": "E6",
+          "category": "adjacency",
+          "disposition": "criterion SC2",
+          "detail": "HAR-2 (a predicate that matches nothing) and HAR-3 (two hosts both matching) are one attribute apart in the fixture, which is exactly how the ambiguity case could be mistaken for the no-match case. The mutant relabels the ambiguity case as the declaration's no-match claim and the red must name the claim rather than a count.",
+          "suite": "scripts/panel-harness-claims.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/panel-harness-claims.test.mjs",
+      "artefact": "scripts/panel-harness-claims.test.mjs (test \"panel harness claims are bounded to HAR-1 and HAR-2 (SC2)\" at line 197; edge [\"E5\",\"E6\"] of the intent's own coverage: E5 boundary criterion SC2: An absence is only provable with a bound, so the search space is stated: the declaration, which must carry two claims, and every `apps/` import of the harness family, which must carry none unnamed. The mutants add a claim to the declaration and a second harness file to `apps/` in turn, and each reddens naming what it added.; E6 adjacency criterion SC2: HAR-2 (a predicate that matches nothing) and HAR-3 (two hosts both matching) are one attribute apart in the fixture, which is exactly how the ambiguity case could be mistaken for the no-match case. The mutant relabels the ambiguity case as the declaration's no-match claim and the red must name the claim rather than a count.; the suite carries 1 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E5\",\"E6\"] and the 0 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "1 test declaration citation(s) over 1 suite(s) hold SC2 through the edge row(s) [\"E5\",\"E6\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "node --test scripts/panel-harness-claims.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "The harness list is one declaration, read by the suite rather than restated: one source constant naming each harness, the component it drives and the HAR claim it carries, with every other reader — the suite, the documents — reading that constant. A mutant that duplicates the declaration — a second constant, a second table, or the suite spelling the two claims itself — reddens naming both copies, and a declaration carrying zero harnesses reddens naming the emptiness rather than passing as agreement.",
+      "criterionCharacters": 504,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"The harness list is one declaration, read by the suite rather than restated: one source constant naming each harness, the component it drives and the HAR claim it carries, with every other reader — the suite, the documents — reading that constant. A mutant that duplicates the declaration — a second constant, a second table, or the suite spelling the two claims itself — reddens naming both copies, and a declaration carrying zero harnesses reddens naming the emptiness rather than passing as agreement.\" - a fact about this repository's own panel sources, the two CDK harnesses that drive the surfaces and the guards that hold the declaration to one copy, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say which harness resolved which mounted element, which paragraph an answer rendered, or how many copies of a declaration a tree carries, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E7\",\"E8\"] the intent itself assigns the criterion, each held by [\"scripts/panel-harness-declaration.test.mjs\",\"scripts/panel-harness-declaration.test.mjs\"] as the plan's own held-out mapping states, and the 3 test declaration(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/panel-harness-declaration.test.mjs",
+      "test": "panel harness declaration (SC3)",
+      "citations": [
+        {
+          "suite": "scripts/panel-harness-declaration.test.mjs",
+          "test": "panel harness declaration (SC3)",
+          "line": 60,
+          "lineText": "test('panel harness declaration (SC3)', async (t) => {",
+          "holds": "the one-declaration guard reads `PANEL_HARNESSES` out of `apps/angular-ai-devtools/src/app/panel-harnesses.ts` and refuses a second declaration or a second harness-row array in `apps/` or `scripts/`, a row list that is not two rows, a missing harness file or mount, and any suite spelling both claim ids itself"
+        },
+        {
+          "suite": "scripts/panel-harness-declaration.test.mjs",
+          "test": "E7: a second copy of the declaration reddens naming both",
+          "line": 335,
+          "lineText": "E7: a second copy of the declaration reddens naming both",
+          "holds": "a copy of the declaration written verbatim into a second file of a tree that stands in for the tree the guard reads reddens naming both paths, and the copy is asserted to agree with the original word for word before it does, so a second copy is a second copy even where it says the same thing"
+        },
+        {
+          "suite": "scripts/panel-harness-declaration.test.mjs",
+          "test": "E8: an empty declaration reddens naming the zero rows",
+          "line": 391,
+          "lineText": "E8: an empty declaration reddens naming the zero rows",
+          "holds": "the declaration emptied in a copy of the tree reddens naming the number of rows it found — zero — rather than passing as agreement over a list of nothing, and the constant is asserted still declared so the emptiness is an empty list and not a deleted file"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E7",
+          "category": "precision",
+          "disposition": "criterion SC3",
+          "detail": "\"One declaration\" is a claim about identity, so a second copy that agrees word for word is still a second copy. The mutant copies the constant verbatim into a second file and the red names both paths, which is what `scripts/panel-routes.test.mjs:100-125` already does for `PANEL_SURFACES`.",
+          "suite": "scripts/panel-harness-declaration.test.mjs"
+        },
+        {
+          "edge": "E8",
+          "category": "empty",
+          "disposition": "criterion SC3",
+          "detail": "An empty declaration would make SC2's bound vacuous and would let a suite walk a list of nothing, which `scripts/held-out-corpus.mjs:15-17` names as the defect its runner exists to remove: \"An empty corpus is an error, never a pass\". The mutant empties the list and the red names the emptiness.",
+          "suite": "scripts/panel-harness-declaration.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/panel-harness-declaration.test.mjs",
+      "artefact": "scripts/panel-harness-declaration.test.mjs (test \"panel harness declaration (SC3)\" at line 60; edge [\"E7\",\"E8\"] of the intent's own coverage: E7 precision criterion SC3: \"One declaration\" is a claim about identity, so a second copy that agrees word for word is still a second copy. The mutant copies the constant verbatim into a second file and the red names both paths, which is what `scripts/panel-routes.test.mjs:100-125` already does for `PANEL_SURFACES`.; E8 empty criterion SC3: An empty declaration would make SC2's bound vacuous and would let a suite walk a list of nothing, which `scripts/held-out-corpus.mjs:15-17` names as the defect its runner exists to remove: \"An empty corpus is an error, never a pass\". The mutant empties the list and the red names the emptiness.; the suite carries 3 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E7\",\"E8\"] and the 2 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "3 test declaration citation(s) over 1 suite(s) hold SC3 through the edge row(s) [\"E7\",\"E8\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "node --test scripts/panel-harness-declaration.test.mjs",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "precision",
+      "disposition": "criterion SC1",
+      "detail": "\"Wrong surface\" is the failure SC1 exists for, and it is reachable: the shell is mounted by `app.html:1` and the answer block by six templates, so a harness that resolves its subject from a selector of its own choosing still finds *a* component and still passes. The mutant swaps the two pointers and the red must carry all three names.",
+      "claim": "A harness that resolves its subject from the mount the tree ships is proved by pointing it at the other surface: the wrong surface still finds a component, so only a red naming all three — harness, surface pointed at, surface claimed — shows the two subjects are two.",
+      "suite": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+      "test": "points each harness at the other surface and fails naming the harness, the surface it was pointed at, and the surface it claims (E1 wrong-surface mutant)",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "line": 184,
+          "lineText": "static override hostSelector = ANSWER_ROW.mount;",
+          "holds": "the shell harness is pointed at the answer block’s declared mount through an in-memory subclass, so the mutant is applied to a copy of the row and the declaration itself is never edited"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "line": 216,
+          "lineText": "static override hostSelector = SHELL_ROW.mount;",
+          "holds": "the answer-block harness is pointed at the shell’s declared mount in the other direction, on the same fixture, so the two surfaces are proved distinct in both directions rather than one"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "line": 210,
+          "lineText": "expect(shellNamed).toContain(SHELL_ROW.harness);",
+          "holds": "the failure is held to the three names the criterion asks for, the harness first, so a mutant that resolved the wrong surface without saying which harness reddens here"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-harnesses.ts",
+          "line": 29,
+          "lineText": "mount: 'section.panel-shell',",
+          "holds": "the mount the shell harness claims is the element the tree ships, read from the one declaration rather than spelled by the spec that points away from it"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/panel-harness-declaration.test.mjs"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "boundary",
+      "disposition": "criterion SC1",
+      "detail": "`app.html:1-2` mounts the shell immediately above `<router-outlet>`, so the routed surface renders beside the harness's subject. The boundary is the shell's own `.panel-shell` section and the routed surface's text is outside it; a harness that reads the whole fixture passes on a panel whose toast outlet drew nothing.",
+      "claim": "The routed surface sits immediately beside the shell, so the boundary is the shell’s own section: content inside `section.panel-shell` is read and a sibling mounted beside it is not, which a harness reading the whole fixture could not distinguish.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+      "test": "confines its reading to section.panel-shell: a sibling beside the shell is outside the harness (E2 boundary)",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "line": 58,
+          "lineText": "class=\"outside-shell-sibling\"",
+          "holds": "the host the boundary is proved on mounts a paragraph beside `<app-panel-shell>` the way `app.html` mounts the router outlet beside it, so the sibling is the routed surface rather than a fixture invented for the test"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "line": 202,
+          "lineText": "const sibling = host.querySelector('.outside-shell-sibling');",
+          "holds": "the sibling is asserted present in the fixture, so the boundary red below cannot pass by the sibling being absent rather than outside the shell"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "line": 207,
+          "lineText": "expect(section?.contains(sibling as Node)).toBe(false);",
+          "holds": "the sibling is asserted outside the shell section the harness reads, which is the boundary the criterion names rather than a claim about the fixture"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "line": 225,
+          "lineText": "expect(sibling?.querySelector('.panel-toast-message')).toBeNull();",
+          "holds": "the toast the harness drew is asserted to have landed inside the shell section and not on the sibling, so the reading is confined to the subject and the routed surface gained nothing"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC1",
+      "category": "empty",
+      "disposition": "criterion SC1",
+      "detail": "`answer-block.component.ts:50-52` renders no paragraph at all when `value` is empty, so the answer-block harness's first case is a named absence and not an empty match — the shape HAR-2 established at `tests/held-out/fixture-harness-predicate.test.mjs:1-8`.",
+      "claim": "An empty answer renders no paragraph at all, so the answer-block harness’s empty case is a named absence — the selector it looked for and the zero elements it examined — and not an empty match that would pass on a block that rendered nothing at any value.",
+      "suite": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+      "test": "reports an empty answer as a named absence (no paragraph, not an empty one) and reports the paragraph again when an answer returns (E3)",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/answer-block.component.ts",
+          "line": 50,
+          "lineText": "@if (value()) {",
+          "holds": "the component renders its paragraph behind an `@if (value())` guard, so an empty value produces no element rather than an empty one — the shape the absence is measured against"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "line": 139,
+          "lineText": "expect(await harness.renderedParagraph()).toBeNull();",
+          "holds": "the harness answers null for an empty answer, so the absence reaches the caller as an answer rather than as a paragraph whose text happens to be empty"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "line": 145,
+          "lineText": "expect(host?.querySelectorAll('p').length).toBe(0);",
+          "holds": "zero paragraphs are asserted in the mounted block, which is the reading that separates an empty answer from an empty paragraph"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+          "line": 151,
+          "lineText": "expect(report).toContain('examined 0 element(s)');",
+          "holds": "the absence report names the selector it looked for and the zero elements it examined, so the absence is a measurement a reader can repeat rather than silence"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC1",
+      "category": "ordering",
+      "disposition": "criterion SC1",
+      "detail": "The copy control's answer lands a turn after the click, which is why `panel-shell.component.spec.ts:123` and `:137` await `tick()` before reading the toast. A harness that reads the DOM synchronously after the click reads the pre-click state and passes against a shell that never wrote its answer.",
+      "claim": "The copy control’s answer lands a turn after the click, so the toast is read after the awaited answer rather than synchronously: a synchronous read sees the pre-click state and passes against a shell that never wrote its answer.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+      "test": "drives the copy control and reads the copied toast AFTER the awaited answer lands (E4 ordering)",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "line": 118,
+          "lineText": "await harness.clickCopySummary();",
+          "holds": "the copy control is clicked through the harness, so the drive is the surface’s own control rather than a service call the test substitutes for it"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "line": 121,
+          "lineText": "await tick();",
+          "holds": "one turn is awaited so the writer’s answer has landed, which is the ordering the criterion names; the read below is taken after it and not before"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+          "line": 124,
+          "lineText": "expect(await harness.toastMessageText()).toBe('Copied to the clipboard');",
+          "holds": "the toast the outlet drew is the copied message, read from the rendered DOM inside the shell after the await, so the shell wrote its answer and the harness read it"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "An absence is only provable with a bound, so the search space is stated: the declaration, which must carry two claims, and every `apps/` import of the harness family, which must carry none unnamed. The mutants add a claim to the declaration and a second harness file to `apps/` in turn, and each reddens naming what it added.",
+      "claim": "An absence is only provable with a bound, so the search space is stated: the one declaration, which must carry two claims, and every `apps/` import of the CDK harness family, which must carry no harness class unnamed by a row — and the search space itself is refused when it is empty.",
+      "suite": "scripts/panel-harness-claims.test.mjs",
+      "test": "panel harness claims are bounded to HAR-1 and HAR-2 (SC2)",
+      "citations": [
+        {
+          "file": "scripts/panel-harness-claims.test.mjs",
+          "line": 132,
+          "lineText": "if (!CDK_HARNESS_IMPORT.test(text)) continue;",
+          "holds": "every file under `apps/` is enumerated and read, and the ones importing the harness family are collected, so the second half of the bound is the tree rather than a list of known files"
+        },
+        {
+          "file": "scripts/panel-harness-claims.test.mjs",
+          "line": 160,
+          "lineText": "undeclared harness file ${rel} exports ${declaredClass} but no row in ${DECL_REL} declares that harness",
+          "holds": "a harness file under `apps/` that no row declares is refused naming the file and the class it exports, which is the second half of the bound biting"
+        },
+        {
+          "file": "scripts/panel-harness-claims.test.mjs",
+          "line": 88,
+          "lineText": "forbidden claim ${row.claim} declared by row",
+          "holds": "a forbidden claim is refused naming the claim and the row that made it, so the first half of the bound reports what it found rather than only that the set was wrong"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-harnesses.ts",
+          "line": 30,
+          "lineText": "claim: 'HAR-1',",
+          "holds": "the claim the first row carries is read from the declaration the guard bounds, so the guard and the record it writes are held to one statement of which claim exists"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "node --test scripts/panel-harness-claims.test.mjs",
+        "node --test scripts/panel-harness-declaration.test.mjs"
+      ]
+    },
+    {
+      "edge": "E6",
+      "criterion": "SC2",
+      "category": "adjacency",
+      "disposition": "criterion SC2",
+      "detail": "HAR-2 (a predicate that matches nothing) and HAR-3 (two hosts both matching) are one attribute apart in the fixture, which is exactly how the ambiguity case could be mistaken for the no-match case. The mutant relabels the ambiguity case as the declaration's no-match claim and the red must name the claim rather than a count.",
+      "claim": "HAR-2 (a predicate that matches nothing) and HAR-3 (two hosts both matching) are one attribute apart in M023’s fixture, so a relabelled ambiguity case must redden naming the claim it names rather than as a count of rows: the claim is the defect, not the arithmetic.",
+      "suite": "scripts/panel-harness-claims.test.mjs",
+      "test": "panel harness claims are bounded to HAR-1 and HAR-2 (SC2)",
+      "citations": [
+        {
+          "file": "scripts/panel-harness-claims.test.mjs",
+          "line": 86,
+          "lineText": "if (FORBIDDEN_CLAIMS.includes(row.claim)) {",
+          "holds": "the forbidden claim is found by the claim id it carries, so the reading is an adjacency between two claim ids and not a position in a list"
+        },
+        {
+          "file": "scripts/panel-harness-claims.test.mjs",
+          "line": 307,
+          "lineText": "E5/E6 mutant: a HAR-3 claim added to the declaration is refused naming the claim and the row (in-memory, never the tree)",
+          "holds": "the mutant adds an ambiguity harness carrying HAR-3 to an in-memory copy of the declaration, so the relabelled case is planted without a byte of the tree moving"
+        },
+        {
+          "file": "scripts/panel-harness-claims.test.mjs",
+          "line": 316,
+          "lineText": "claim: 'HAR-3',",
+          "holds": "the plant is the claim id itself, so what the refusal must name is the claim rather than a count of rows"
+        },
+        {
+          "file": "scripts/panel-harness-claims.test.mjs",
+          "line": 355,
+          "lineText": "E6: relabelled ambiguity claim must be refused naming the claim (HAR-3) and the row, not a count",
+          "holds": "the assertion states in its own words that the refusal names the claim and the row and not a count, which is what separates the adjacency case from a set comparison"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "node --test scripts/panel-harness-claims.test.mjs"
+      ]
+    },
+    {
+      "edge": "E7",
+      "criterion": "SC3",
+      "category": "precision",
+      "disposition": "criterion SC3",
+      "detail": "\"One declaration\" is a claim about identity, so a second copy that agrees word for word is still a second copy. The mutant copies the constant verbatim into a second file and the red names both paths, which is what `scripts/panel-routes.test.mjs:100-125` already does for `PANEL_SURFACES`.",
+      "claim": "One declaration is a claim about identity, so a second copy that agrees word for word is still a second copy: the mutant copies the constant verbatim into a second file of a tree that stands in for the one the guard reads, and the refusal names both paths.",
+      "suite": "scripts/panel-harness-declaration.test.mjs",
+      "test": "E7: a second copy of the declaration reddens naming both",
+      "citations": [
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 335,
+          "lineText": "E7: a second copy of the declaration reddens naming both",
+          "holds": "the mutant is its own test declaration in the guard suite, so the proof the criterion asks for runs wherever the suite runs rather than living in a comment"
+        },
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 308,
+          "lineText": "function duplicateRefusal(found, declRel) {",
+          "holds": "the refusal is one function over the paths it found, so the same reading is applied to the tree and to the copy and cannot say different things to each"
+        },
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 376,
+          "lineText": "refusal.includes(DECL_REL),",
+          "holds": "the refusal is asserted to name the declaration itself, which is the first of the two paths the criterion requires"
+        },
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 380,
+          "lineText": "refusal.includes(copyRel),",
+          "holds": "the refusal is asserted to name the second copy, which is the second path — the copy is named where it is rather than only counted"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-harnesses.ts",
+          "line": 25,
+          "lineText": "export const PANEL_HARNESSES: readonly PanelHarnessRow[] = [",
+          "holds": "the constant the mutant copies is the one declaration the tree ships, so the copy is of this milestone’s own list and not a fixture list invented for the mutant"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "node --test scripts/panel-harness-declaration.test.mjs"
+      ]
+    },
+    {
+      "edge": "E8",
+      "criterion": "SC3",
+      "category": "empty",
+      "disposition": "criterion SC3",
+      "detail": "An empty declaration would make SC2's bound vacuous and would let a suite walk a list of nothing, which `scripts/held-out-corpus.mjs:15-17` names as the defect its runner exists to remove: \"An empty corpus is an error, never a pass\". The mutant empties the list and the red names the emptiness.",
+      "claim": "An empty declaration would make SC2’s bound vacuous and would let every claim walk a list of nothing, so the emptied list is refused by name with the number of rows it found rather than passing as agreement.",
+      "suite": "scripts/panel-harness-declaration.test.mjs",
+      "test": "E8: an empty declaration reddens naming the zero rows",
+      "citations": [
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 391,
+          "lineText": "E8: an empty declaration reddens naming the zero rows",
+          "holds": "the emptied-declaration mutant is its own test declaration in the guard suite, so the empty case is proved where the one-declaration rule is proved"
+        },
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 319,
+          "lineText": "function emptinessRefusal(rows, declRel) {",
+          "holds": "the refusal is one function over the rows it found, so the emptiness is read from a list rather than from the absence of a file"
+        },
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 402,
+          "lineText": "const emptied = original.replace(",
+          "holds": "the emptied copy is made in memory from the declaration this tree carries, so the mutant empties this milestone’s own list rather than a fixture written beside it"
+        },
+        {
+          "file": "scripts/panel-harness-declaration.test.mjs",
+          "line": 435,
+          "lineText": "refusal.includes('0 harness row(s)'),",
+          "holds": "the refusal is asserted to name the number of rows it found, which is the emptiness the criterion asks to be named rather than a count mismatch"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-harnesses.ts",
+          "line": 36,
+          "lineText": "claim: 'HAR-2',",
+          "holds": "the last row of the list is a real claim the emptied copy loses, so the emptiness names what the tree would stop declaring rather than nothing at all"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m073-verdict-claims.test.mjs",
+        "node --test scripts/panel-harness-declaration.test.mjs"
+      ]
+    }
+  ]
+}

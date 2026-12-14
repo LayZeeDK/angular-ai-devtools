@@ -123,5 +123,10 @@
     "recording": "research/raw/m073-harness-measurement.json",
     "suite": "apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
     "arm": "M073_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m073-verdict-claims.json",
+    "suite": "scripts/m073-verdict-claims.test.mjs",
+    "arm": "M073_CAPTURE=1"
   }
 ]
