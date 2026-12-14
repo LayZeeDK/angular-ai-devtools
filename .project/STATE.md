@@ -5,7 +5,7 @@ milestone: ds-services
 phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: done
 branch: gsd-path/M072
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1524,3 +1524,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — plan — build recovery: {"base": "602d5c46afc02bb4912c01b86e122faa8584c183", "branch": "gsd-path/M072", "kind": "plan", "source": "build"}
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
+- 2026-12-14 — build — build done
