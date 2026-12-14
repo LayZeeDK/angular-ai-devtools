@@ -2,12 +2,12 @@
 id: T004
 title: Re-derive the census after the last suite edit, then the project verify
 wave: 4
-status: in-progress
+status: pending
 deps:
 - T003
-agent: build_T004
-base: 2daad34a1afecfe8d1447eb40737339c6e4c70ea
-worktree: D:\projects\sandbox\angular-ai-devtools
+agent: null
+base: null
+worktree: null
 task_branch: null
 files:
 - apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts
@@ -176,3 +176,4 @@ node --test scripts/gate-stability-record.test.mjs && node scripts/ensure-sideca
 ## Log
 
 - pending
+- 2026-12-14: task reset to pending — resuming after the T005 census repair; the attempt never landed and its dispatch record is concluded blocked
