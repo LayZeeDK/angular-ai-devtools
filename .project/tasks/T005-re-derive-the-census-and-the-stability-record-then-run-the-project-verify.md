@@ -39,62 +39,67 @@ files:
 
 ## Context
 
-This task is the last landing of wave 5 and the milestone's project verify. It is the head at which
-every record the milestone moved is current — T006, T007, T008 and T009 each re-derive one group of
-them, in the order that works — so it owns the run and not the re-derivations: a record re-captured
-here would have to be re-captured again after the Log line this landing writes, which is the loop the
-wave exists to end.
+This task is the last landing of wave 5: it re-derives the two records that read the tree after the
+last suite edit this wave makes, and then runs the milestone's project verify at the head where every
+record it reads is current. It owns no criterion and authors no new record: the census and the
+stability record are re-derived by their own armed writers, and the two record-shape records
+`research/raw/m055-record-shapes.json` and `research/raw/m059-record-shapes.json` are re-derived by
+T009 immediately before this landing because they cite line numbers inside the census.
 
-The order those four tasks keep, and why it cannot be reordered: the census
-`research/raw/m044-gate-shapes.json` is derived from the suites the tree carries, so it follows the
-last suite edit (T008's `SUITE_DIFF_REASONS` rows) and precedes
-`research/raw/m056-gate-stability.json`, which spawns that census suite and records the run it got; and
-the two record-shape records `research/raw/m055-record-shapes.json` and
-`research/raw/m059-record-shapes.json` re-resolve `path:line` citations inside that census, so they
-follow it (T009). `research/raw/m072-verdict-claims.json` is derived from the bound intent, which
-T004 landed and nothing in this wave edits.
+Two suites this milestone added are explained by T008, which landed: `scripts/gate-integrity.test.mjs`
+carries a `SUITE_DIFF_REASONS` row for each of the eight suites M072 shipped, and the census it derives
+was current at that landing. What moves it again is T009's landing, which restated the record counts in
+`scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-answer.test.mjs` and
+`scripts/tutor-signals-shapes.test.mjs` — a suite edit, and the census measures every suite's diff — so
+the census is re-derived here, after the last suite edit, and the stability record after it.
 
 `research/raw/m072-verdict-claims.json` is declared here for one reason and one only: the plan gate
 requires the task that runs the project verify to declare the bound milestone's claim list, because
 `npm test`'s first leg opens it. T004 re-derives it and this task does not change it — a re-capture at
 this head would move no byte, and the suite that owns it asserts exactly that.
 
-The project verify is this task's whole content: `npm test`'s four collateral failures at this
-milestone's earlier heads — the copy record, the bundle-budget message, the measurement's prose and the
-m054 citation — are what T006, T007, T008 and T009 landed, so a red run here is a defect in this wave
-and not in the tree it inherited.
+The project verify is this task's second half and the reason the two re-derivations live here: it is
+the first head in the milestone at which every record it reads is current. One failure is expected to
+remain and is not this task's to close: the copy-record coverage pin T006 owns, which is blocked on an
+owner ruling because its own shape assertion refuses the five dotted panel files T002 and T003 shipped
+(see T006's Log). Everything else the milestone reddened — the bundle-budget message, the measurement's
+prose and the m054 citations — is closed by T007's landing.
 
 ## Approach
 
-1. Run the census suite, the stability suite and the copy suites' default runs as this task's first
-   step, so the head is proven current before the expensive half: each of them asserts the committed
-   bytes are what this head derives, and a record T006 to T009 left stale reddens there by name.
-2. Then the project verify, character for character as PLAN.md states it — install, build, check,
-   test — in the background if it exceeds a turn, and record its exit code with its output in the Log.
-3. Read a failure as a defect in the wave: a suite that reddens names the record or the path it
-   could not reconcile, and the answer is the owning task's re-derivation, not an edit to the
-   assertion or to the record by hand.
-4. Land only on a green verify at the head being landed. A re-capture after any further edit is a
-   re-run of the owning task, and a record whose `capture.head` is not that head is a record of a
-   different tree.
-5. Deliberately not done here: no record is authored, no suite is edited and no assertion, budget or
-   tolerance moves. This task's diff is its own Log line.
-
-## Interface contract
-
-None
-
-## Intent coverage
-
-- None
+1. Re-derive `research/raw/m044-gate-shapes.json` with its own armed command
+   (`M044_CAPTURE=1 node --experimental-strip-types --test scripts/gate-integrity.test.mjs`), then run
+   the default run again: it must name no unexplained suite and must carry the suite diff the tree
+   yields, and a second armed run must move no byte.
+2. Re-derive `research/raw/m056-gate-stability.json` with its own armed command
+   (`M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs`), then its default run, because
+   the stability record reads the census the previous step re-derived.
+3. Run the suites that read the records this wave moved, so the records are read by the suites that
+   open them: the copy suites, the record-shape pair and the manifest suite.
+4. Then the project verify, character for character as PLAN.md states it — install, build, check,
+   test — and record its exit code with its output in the Log. A record whose `capture.head` is not
+   the landing head is a record of a different tree: a re-capture after any further edit is a re-run of
+   steps 1 to 4, never an amendment of a record by hand.
+5. Land only on a green verify at the head being landed. A red run that names a path no landed task
+   owns is a plan defect and goes back to the plan, not into a hand-edited record or a widened
+   assertion.
 
 ## Acceptance criteria
 
-1. `scripts/gate-integrity.test.mjs` and `scripts/gate-stability-record.test.mjs` are green at this head, so the census and the stability record T008 re-derived are still the records this tree derives and no record the wave wrote is stale at the landing head.
-2. `scripts/copy-check.test.mjs`, `scripts/recording-consistency.test.mjs` and `scripts/visual-qa-style-read.test.mjs` — the three suites the four collateral failures lived in — are green in the same run, so the wave's repairs are proven at the head that lands and not only at the heads that wrote them.
-3. `research/raw/m072-verdict-claims.json` is declared here and unchanged by this task: its own suite's default run is green in the same verify, and a re-capture at this head would move no byte.
-4. No record is authored and no suite is edited by this task: `git diff --stat` over this landing names no record and no suite, and its only path is this task's own Log.
-5. The project verify exits 0 with the command PLAN.md's `Project verify:` line states, run at this head, and its exit code is recorded with its output in the Log — not claimed from a build that ran against an older tree.
+1. `research/raw/m044-gate-shapes.json` is re-derived at this head by its own armed command after the
+   last suite edit, its default run is green, and a second armed run moves no byte.
+2. `research/raw/m056-gate-stability.json` is re-derived after the shape record by its own armed
+   command, because it reads the census, and its default run is green.
+3. `research/raw/m072-verdict-claims.json` is declared here and unchanged by this task: its own
+   suite's default run is green in the same verify, and a re-capture at this head would move no byte.
+4. The record-shape pair T009 landed is still green at this head, so the census this task re-derived
+   did not move the citations those two records make into it.
+5. No record is edited by hand and no suite is edited: this landing's diff names the two re-derived
+   records and this task's own Log.
+6. The project verify runs at this head with the command PLAN.md's `Project verify:` line states, and
+   its exit code is recorded with its output in the Log — not claimed from a build that ran against an
+   older tree. A failure it reports that names a task still pending is named in the Log as that task's
+   and not closed by weakening anything here.
 
 ## Verify
 
