@@ -95,7 +95,7 @@
     "buildCommand": "npx nx build angular-ai-devtools --configuration=production --skip-nx-cache",
     "buildFromThisTree": true,
     "buildCommit": "00056e7c17960b3756d258396307ad53da06f0d9",
-    "measurementNote": "The initial total was read from the Nx/Angular production build output line \"Initial total | 537.81 kB\". The output directory is dist/apps/angular-ai-devtools/browser (contains index.html). The build was run from this worktree at the pinned commit."
+    "measurementNote": "The initial total was read from the Nx/Angular production build output line \"Initial total | 537.81 kB\". The output directory is dist/apps/angular-ai-devtools/browser (contains index.html). The build was run from this worktree at the pinned commit. The index.html that build emitted in that directory (`dist/apps/angular-ai-devtools/browser/index.html`) is 3304 bytes."
   },
   "pageConfirm": {
     "route": "/after-render",

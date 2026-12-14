@@ -31,8 +31,9 @@
  *    way. An output that is present but older than the newest source file the panel build reads is
  *    therefore refused by name, with the rebuild command in the message, rather than compared.
  *    Both directions are proven: an `index.html` made old enough reddens, and the freshly built
- *    output does not. The rebuild the refusal names skips the Nx cache, because a task replayed
- *    from cache restores the output it recorded without refreshing its timestamp.
+ *    output does not. The rebuild the refusal names is a plain re-run of the target, which is the
+ *    whole rebuild: `build-extension` is uncacheable (`"cache": false`, pinned by
+ *    `scripts/nx-config-policy.test.mjs`), so no replayed output with an old timestamp can answer it.
  *
  * The measured total is compared in decimal kB (1000 bytes) because that is the unit the build
  * reports: the emitted `chunk-DweK769i.js` is 326,974 bytes and the build prints 326.97 kB. Summed
@@ -112,7 +113,8 @@ export const MILESTONE_BUDGET_MOVE = {
   reason:
     'M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css ' +
     'stylesheet in the build-extension styles list so the panel confirm dialog is styled rather than ' +
-    'transparent; measured after `npx nx run angular-ai-devtools:build-extension --skip-nx-cache` the ' +
+    'transparent; measured after a plain `npx nx run angular-ai-devtools:build-extension`, whose ' +
+    'target is uncacheable, the ' +
     'extension/panel initial total is 603,713 B (603.71 kB) versus the 535.44 kB pre-milestone baseline. ' +
     'This figure carries T002’s CDK share and T003’s three presentational services: PanelToastService ' +
     'with its one outlet, PanelTooltipDirective and PanelClipboardService, plus the three controls the ' +
@@ -340,9 +342,10 @@ export function newestSourceFile(sourcePaths = PANEL_SOURCE_PATHS) {
  * `none`, so a stale build persists and reads like a current one; refused here, it names itself
  * stale and says to rebuild, rather than being compared as if it were this tree's.
  *
- * The rebuild the message asks for skips the Nx cache on purpose: a task replayed from cache restores
- * the output it recorded and does not refresh its timestamp, so a plain re-run of the target can
- * answer from cache and leave the age it is being judged on exactly where it was.
+ * The rebuild the message asks for is the plain command, and it is enough: `build-extension` is
+ * uncacheable, so the target always runs and always rewrites the output the age is judged on. A
+ * cacheable target would be the opposite — a replayed output that does not refresh its timestamp —
+ * which is why `scripts/nx-config-policy.test.mjs` pins `"cache": false` on it.
  *
  * Returns the reading, or `null` when there is no output to judge — the same absent case the
  * measurement skips for, so a fresh checkout is never asked to have built anything.

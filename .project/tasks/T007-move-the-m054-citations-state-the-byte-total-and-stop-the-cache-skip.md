@@ -2,10 +2,10 @@
 id: T007
 title: Move the m054 citations, state the measurement's byte total and stop the budget message instructing a cache skip
 wave: 5
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T007
+base: 44313ca274524ddb52e19ef11ae62b9c7003e5ec
 worktree: null
 task_branch: null
 files:
@@ -152,3 +152,4 @@ node --experimental-strip-types --test scripts/nx-config-policy.test.mjs scripts
 ## Log
 
 - pending — added in the M072 build repair, wave 5, to land before T005
+- Landed paths: `research/raw/m054-style-read.json`, `research/raw/m072-ds-services-measurement.json`, `scripts/panel-bundle-budget.test.mjs`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts`, `apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts`, `scripts/chunk-failure-claims.test.mjs`, `scripts/copy-check.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/image-budget.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/m072-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/nx-config-policy.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/panel-services-guard.test.mjs`, `scripts/panel-styles.test.mjs`, `scripts/recording-consistency.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `scripts/visual-qa-style-read.test.mjs`, `scripts/visual-qa-style.test.mjs` — each is read from this tree, ready.
