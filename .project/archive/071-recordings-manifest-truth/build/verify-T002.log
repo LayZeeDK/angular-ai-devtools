@@ -1,0 +1,15 @@
+head: d74cd05fab08acef25f9b60242bd8b325fedab81 at 2026-12-14T05:27:30.913Z
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (6.8189ms)
+  ✔ refuses an empty manifest (0.2414ms)
+  ✔ refuses a manifest with the m068 row dropped (3.903ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (4.7472ms)
+✔ recordings-manifest (16.6535ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 128.2261

@@ -1,0 +1,87 @@
+head: f43702e2a219c56082e1dd564c8a2ff60395aec2 at 2026-12-14T05:46:36.179Z
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (10.1966ms)
+  ✔ refuses an empty manifest (0.2408ms)
+  ✔ refuses a manifest with the m068 row dropped (5.9713ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (7.9293ms)
+✔ recordings-manifest (25.2657ms)
+▶ recordings-manifest reverse
+  ✔ every capture-backed record on disk has a row stating its derived suite and arm (22.9229ms)
+✔ recordings-manifest reverse (23.0537ms)
+✔ the recording is the canonical serialisation of its own record (1.5611ms)
+✔ the recording names the commit it was measured at, and that commit is behind this HEAD (72.9424ms)
+ℹ head f43702e2 is a commit this checkout carries, captured at 2026-11-22T00:27:11.118Z
+✔ the digest section states the NG0205 entry verbatim, with the digest’s own hash (0.7576ms)
+ℹ digest 22.2.x: 64 entries, 64 codes, sha256 426a5be1f4e344c87e4b70817ac10da3de0f9c8a172325e704b3235953a01c35, 61577 bytes
+ℹ NG0205 — title “Injector has already been destroyed”; the build prints “NG0205: Injector has already been destroyed.”
+✔ the message section names the fields a joined message carries, and where the stack goes (1.145ms)
+ℹ console join: text/code/title/reason/carriedCode, stack survives in text; lint join: state/construct/code/message, stack dropped by bodyOf
+ℹ the capture carries code/location/order/text/type and its location carries column/columnNumber/line/lineNumber/url; 1 of 4 messages carry a frame
+✔ the producible verdict states what was driven and, producing nothing, the observable it lacks (27.4359ms)
+ℹ producible: not-produced — 4 portal routes/38 lines, 2 fixture routes/4 lines, 0 NG0205
+ℹ research/raw: 20 occurrences in 4 record(s), 0 of them the digest enumeration, 0 on a page
+✔ the absences section states the handle record as an absence with its counts (0.4199ms)
+ℹ handle record: 0 handleRecord and 0 postDestroy occurrences over 50 extension modules, 174 suites and 174 records
+ℹ teardown sites (3, 2 the agent’s own): uninstallRouterEvents at extension/agent-main.js:1858; uninstallStability at extension/agent-main.js:2435; CURRENCY at scripts/stability-measure.test.mjs:315
+✔ every citation is the line its own number names, found by searching the file it quotes (3.5201ms)
+ℹ extension/error-digest.json: 2 citation(s) re-resolved
+ℹ spikes/ng222-app/node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs: 4 citation(s) re-resolved
+ℹ extension/console-join.js: 8 citation(s) re-resolved
+ℹ extension/lint-core.js: 7 citation(s) re-resolved
+ℹ research/raw/m032-console-diagnostics.json: 2 citation(s) re-resolved
+ℹ extension/agent-main.js: 7 citation(s) re-resolved
+ℹ research/raw/m045-console-shapes.json: 2 citation(s) re-resolved
+ℹ spikes/ng222-app/src/app/stale-view-fixture.ts: 3 citation(s) re-resolved
+ℹ D:/projects/github/LayZeeDK/HaasStefan__ng-journal-insurance-portal-ai-devtools/libs/shared/ui-directives/src/lib/button-action.directive.ts: 1 citation(s) re-resolved
+ℹ D:/projects/github/LayZeeDK/HaasStefan__ng-journal-insurance-portal-ai-devtools/libs/contract/feature-list/src/lib/list.component.ts: 1 citation(s) re-resolved
+✔ every citation a section names is one the record makes, and no line is cited for nothing (0.6523ms)
+✔ the record names no subscription, effect or timer as the owner (D6) (0.9915ms)
+✔ the recording is what this head derives, field by field (27.7175ms)
+ℹ the digest is 61577 bytes and carries NG0205 “Injector has already been destroyed” and the installed build prints “NG0205: Injector has already been destroyed.”; a joined console message carries 5 fields with the stack kept inside `text` and 4 with it dropped, and neither join carries the capture's `location` or `component`; driving the portal over 4 routes (38 console lines) and spikes/ng222-app over 2 routes (4 console lines) produced 0 NG0205; and 0+0+0 handleRecord and 0+0+0 postDestroy occurrences across 50 extension modules, 174 suites and 174 records (the 4 files this milestone adds are excluded from the count); so not-produced and handle-record-not-held are the two answers the milestone can ship.
+ℹ 12 section(s) re-derived, 37 citation(s), 0 NG0205 produced
+✔ a mutated copy of the record reddens naming its defect, and the untouched record passes first (190.5623ms)
+ℹ mutant a-digest-code-the-file-does-not-carry -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): digest.entry.code: "NG9999" -> "NG0205"
+ℹ mutant a-title-with-a-full-stop -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): digest.entry.title: "Injector has already been destroyed." -> "Injector has already been destroyed"
+ℹ mutant a-message-field-the-join-does-not-declare -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): message.joins.consoleJoin.findingFields: 6 row(s) -> 5 row(s)
+ℹ mutant a-stack-that-survives-the-lint-join -> the record disagrees with this head at 1 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): message.joins.lintJoin.stackSurvives: true -> false
+ℹ mutant a-route-that-is-not-a-string -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.targets.portal.routesTried[0]: 42 -> "/contract/list"; producible.targets.portal.routesTried[0] is the route it tried, as a string
+ℹ mutant a-verdict-with-nothing-missing -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.missing: "" -> "the diagnostic was not produced on either target, and what is missing is a page action rather than a read: NG0205 is thrown by Injector.get on a destroyed injector, and neither driven page leaves a callback that performs such a lookup after its own destroy. Each target states the observable it lacks in `targets.<target>.missing`."; producible.missing must say what is missing when nothing was produced
+ℹ mutant a-handle-record-that-exists -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): absences.handle-record-not-held.occurrences: 1 -> 0; absences.handle-record-not-held.occurrences: 1 -> 0: the handle record does not exist
+ℹ mutant a-handle-named-as-the-cause -> the record disagrees with this head at 2 value(s) (re-capture with M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs after naming what moved): producible.missing: "the leaked subscription wrote after teardown" -> "the diagnostic was not produced on either target, and what is missing is a page action rather than a read: NG0205 is thrown by Injector.get on a destroyed injector, and neither driven page leaves a callback that performs such a lookup after its own destroy. Each target states the observable it lacks in `targets.<target>.missing`."; producible.missing names a leaked handle: "the leaked subscription wrote after teardown"
+✔ nothing was built (0.2976ms)
+✔ held-out E9: the record is read-only and no capture runs on a default run (16.2904ms)
+ℹ research/raw/m059-record-shapes.json at load: 59302 bytes, sha256 3a0580ed45115eb5331feb3648a199dca02a37cc6834abe375083f6ec645f578
+ℹ after the run: 59302 bytes, sha256 3a0580ed45115eb5331feb3648a199dca02a37cc6834abe375083f6ec645f578
+ℹ E9 idempotence: sha256 3a0580ed45115eb5331feb3648a199dca02a37cc6834abe375083f6ec645f578 unchanged after the run
+✔ the recording declares the two sides an answer may cite (1.053ms)
+✔ the graph side is the serializer and the one per-check carry (1.0796ms)
+✔ a node is read for index, kind and label and every other field is ignored (0.1899ms)
+✔ an edge is its two ends and nothing else (0.8657ms)
+✔ the serializer writes an id, never an index (0.7416ms)
+✔ the render/effect entry declares the effect finding and its read list (0.2773ms)
+✔ the three absences are declared and distinct (0.1789ms)
+✔ the two findings are never joined (0.1604ms)
+✔ every citation carries the cited line’s own trimmed text (4.6906ms)
+✔ every citation is re-resolved by searching its file for the quoted line (5.8258ms)
+✔ every citation id is unique and every reference resolves (0.1882ms)
+✔ no write record exists anywhere in extension/ (46.0677ms)
+✔ no edge carries a field to order a write in (24.289ms)
+✔ the vocabulary moved by the rows the intent declares, and by no other count (28.7879ms)
+ℹ the M068 intent's `## Edge coverage` table declares 8 rows; m068-verdict-claims.json carries them; the union states edge 50 + 8 = 58, and each row field 44 + 8 = 52
+✔ the vocabulary pin reddens on a capture that lands more or fewer rows than the intent declares (28.1403ms)
+✔ the answer’s ordering vocabulary is the named absence and not a capture (0.0814ms)
+✔ the second measurement is re-run over the tree, not read back (14.8539ms)
+✔ exactly one record holds an effect node in the recorded shape (15.0027ms)
+✔ the closest record carries an indexed effect node, unlike the plan’s prose (0.3184ms)
+✔ the existing join answers from that record without authoring anything (1.1177ms)
+✔ the recording states what no record carries: an index in the serializer’s output (0.0526ms)
+✔ every premise the measurement refuted is stated as refuted (0.0501ms)
+✔ nothing was built (0.0356ms)
+ℹ tests 41
+ℹ suites 2
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 552.7067

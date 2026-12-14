@@ -2440,8 +2440,8 @@ Open questions
 Depends on: [M068]
 Programme: Generation 4 · Batch: tooling · Group: panel
 Surfaces: panel
-Status: active
-Archive: null
+Status: shipped
+Archive: .project/archive/071-recordings-manifest-truth
 Integrated: null
 
 Goal: Every row of `scripts/recordings.json` names the suite that actually writes its record, and every capture-backed record has a true row.
