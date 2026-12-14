@@ -4057,34 +4057,55 @@ describe('the claim list', () => {
       `a row the reader loses must redden naming the section and both counts; it produced ${JSON.stringify(unreadMessage.slice(0, 320))}`,
     );
 
-    // 2. The row deleted outright. Nothing in the section says the edge was ever there, so no count can
-    // see it. At this head the deletion also moves no citation: the edge the plan no longer names is
-    // resolved by the bound milestone's own claim census, which states E5's suite and holds that table
-    // to the intent's rows. Both facts are read below - the row is gone from the map, and SC3's claim
-    // still cites the suite that proves E5 beside the suite that proves its other edge - so the drift
-    // the plan cannot see no longer changes which suite a criterion cites, which is why the edge is
-    // resolved on the census rather than on whichever task the coverage table names first.
-    const e5 = sectionOf(subject, '## Held-out checks')
+    // 2. The row deleted outright. The edge dropped is the bound intent's **last** one, read from the
+    // table above rather than written here as a literal: a milestone declares the edges it declares,
+    // and a mutant that plants an id the plan never writes plants nothing — the row is cut from a plan
+    // whose `## Held-out checks` does not carry it, so the copy equals the original and the mutant
+    // reddens on its own fixture instead of on the behaviour it exists to prove. M069's intent declares
+    // E1..E8 and M070's declares E1..E4, so an `E5` written here would be a row M070's plan never
+    // writes. Nothing in the section says the edge was ever there once the row is gone, so no count can
+    // see it. The deletion also moves no citation: the edge the plan no longer names is resolved by the
+    // bound milestone's own claim census, which states that edge's suite and holds its table to the
+    // intent's rows. Both facts are read below — the row is gone from the map, and the claim for the
+    // criterion that edge is held by still cites the suite the census resolves it to — so the drift the
+    // plan cannot see does not change which suite a criterion cites, which is why the edge is resolved
+    // on the census rather than on whichever task the coverage table names first.
+    const droppedEdge = edges[edges.length - 1];
+    assert.ok(
+      droppedEdge,
+      'the intent must declare at least one edge, so there is a last one to drop',
+    );
+    const droppedRow = sectionOf(subject, '## Held-out checks')
       .split(/\r?\n/)
-      .filter((entry) => /^\s*[-*]\s*E5\b/.test(entry))[0];
+      .filter(
+        (entry) => HELD_OUT_BULLET.exec(entry)?.[1] === droppedEdge.edge,
+      )[0];
+    assert.ok(
+      droppedRow !== undefined,
+      `the plan this test drives must write the row ${droppedEdge.edge} is held by, or the dropped-row mutant has no row to drop: ${JSON.stringify(
+        sectionOf(subject, '## Held-out checks')
+          .split(/\r?\n/)
+          .filter((entry) => /^\s*[-*]\s*E\d+/.test(entry)),
+      )}`,
+    );
     // The plan is a CRLF document on this checkout and the section read above strips the `\r`, so the
     // row is cut with the line ending the document itself writes; a hard-coded `\n` matches no row and
     // the mutant would be a no-op that still named a defect.
-    const withoutRow = subject.replace(`${e5}${documentEol}`, '');
+    const withoutRow = subject.replace(`${droppedRow}${documentEol}`, '');
     assert.equal(
-      withoutRow.includes(e5),
+      withoutRow.includes(droppedRow),
       false,
       'the dropped-row mutant still carries the row it dropped',
     );
     assert.notEqual(
       withoutRow,
       subject,
-      'the dropped-row mutant changes the plan it was planted on',
+      `the dropped-row mutant changes the plan it was planted on: it drops ${droppedEdge.edge}, the last edge the intent declares`,
     );
     assert.equal(
-      heldOutChecks(withoutRow).has('E5'),
+      heldOutChecks(withoutRow).has(droppedEdge.edge),
       false,
-      'the deleted row is gone from the map',
+      `the deleted ${droppedEdge.edge} row is gone from the map`,
     );
     const drifted = derivedClaimsFrom(
       intentSource,
@@ -4092,33 +4113,39 @@ describe('the claim list', () => {
       intentPath,
       planPath,
     );
-    const sc3 = drifted.claims.filter((row) => row.criterion === 'SC3')[0];
+    const heldClaim = drifted.claims.filter(
+      (row) => row.criterion === droppedEdge.criterion,
+    )[0];
+    assert.ok(
+      heldClaim,
+      `the derivation must carry a claim for ${droppedEdge.criterion}, the criterion ${droppedEdge.edge} is held by`,
+    );
     const fallback = suiteForEdge(
-      { edge: 'E5', criterion: 'SC3' },
+      { edge: droppedEdge.edge, criterion: droppedEdge.criterion },
       new Map(),
       coverage,
       tasksDir,
     );
     assert.equal(
-      sc3.artefactPath,
+      heldClaim.artefactPath,
       fallback,
-      `the edge no row names resolves to ${fallback}, which is the suite the milestone's own claim census states for E5 rather than the first suite a task's files list declares`,
+      `the edge no row names resolves to ${fallback}, which is the suite the milestone's own claim census states for ${droppedEdge.edge} rather than the first suite a task's files list declares`,
     );
-    const assignedE5 = live.get('E5')?.test;
+    const assignedDropped = live.get(droppedEdge.edge)?.test;
     assert.ok(
-      assignedE5 !== undefined,
-      'the plan this test drives states E5 a suite, so the deleted row is a citation the plan states and the derivation loses',
+      assignedDropped !== undefined,
+      `the plan this test drives states ${droppedEdge.edge} a suite, so the deleted row is a citation the plan states and the derivation loses`,
     );
     assert.deepEqual(
-      sc3.suites,
+      heldClaim.suites,
       [
         ...new Set(
           edges
-            .filter((edge) => edge.criterion === 'SC3')
+            .filter((edge) => edge.criterion === droppedEdge.criterion)
             .map((edge) => suiteForEdge(edge, new Map(), coverage, tasksDir)),
         ),
       ],
-      `the deleted row moves no citation: SC3 cites ${JSON.stringify(sc3.suites)}, one suite per suite its own edges resolve to, because the edge the plan no longer names is resolved by the milestone's own census (${String(assignedE5)}) and not by the coverage table's first task`,
+      `the deleted row moves no citation: ${droppedEdge.criterion} cites ${JSON.stringify(heldClaim.suites)}, one suite per suite its own edges resolve to, because the edge the plan no longer names (${droppedEdge.edge}) is resolved by the milestone's own census (${String(assignedDropped)}) and not by the coverage table's first task`,
     );
 
     // 3. A row whose task the plan's own coverage table does not assign that edge's criterion: the task
@@ -4237,12 +4264,12 @@ describe('the claim list', () => {
     console.log(
       `held-out read: ${String(live.size)} row(s) of ${String(
         heldOutRowsWritten(subject),
-      )} written on the plan this test drives; unread row -> ${unreadMessage.split('\n')[0]}; deleted E5 row -> SC3 cites ${
-        sc3.artefactPath
-      } on the milestone's own census against ${String(
-        assignedE5,
-      )} the plan assigns E5 (${
-        sc3.artefactPath === assignedE5
+      )} written on the plan this test drives; unread row -> ${unreadMessage.split('\n')[0]}; deleted ${
+        droppedEdge.edge
+      } row -> ${droppedEdge.criterion} cites ${heldClaim.artefactPath} on the milestone's own census against ${String(
+        assignedDropped,
+      )} the plan assigns ${droppedEdge.edge} (${
+        heldClaim.artefactPath === assignedDropped
           ? 'the same suite, so the deleted row moved no citation'
           : 'a different suite, so the deleted row moved the citation'
       }); moved task -> ${

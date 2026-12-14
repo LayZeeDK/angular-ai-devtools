@@ -5,9 +5,11 @@ import { ExtensionPromptService } from './extension-prompt.service';
 import { formatDiPath } from './di-path-display';
 import { diffDiPaths } from './di-diff-display';
 import { buildDiExplainFacts } from './di-explain';
+import { AnswerBlockComponent } from './answer-block.component';
 import type { DiffResult } from './di-diff-display';
 
 @Component({
+  imports: [AnswerBlockComponent],
   selector: 'app-n3-di-doctor',
   template: `
     <h2>DI Doctor</h2>
@@ -57,7 +59,7 @@ import type { DiffResult } from './di-diff-display';
     }
     <button (click)="explain()" data-testid="explain">Explain</button>
     @if (answer()) {
-      <p data-testid="ai-answer">{{ answer() }}</p>
+      <app-answer [value]="answer()!" />
     }
   `,
   styles: [

@@ -1,0 +1,41 @@
+head: bf17c8ce5f303194f0ce918d9628047c384b3e5a at 2026-11-25T23:50:28.785Z
+research/raw/m070-answer-blocks.json: 9 site(s) re-rendered, byte for byte, from the text each recorded paragraph carried
+classed: 5 (n1-update-cause, n2-signal-provenance); unclassed: 4 (n3-di-doctor, error-explainer, interop, stale-view)
+padding is the site's, not the shape's: n1-update-cause#explain#cached-answer, n1-update-cause#explain#prompt-answer, n2-signal-provenance#explain#cached-answer, n2-signal-provenance#explain#prompt-answer | classed and unpadded: n1-update-cause#ai-explain#prompt-answer
+class mutant: the class-dropping copy: className "ai-answer" was not passed through — the markup carries null, and a class the caller names is the one property the record pins byte for byte
+empty-value mutant: the empty-paragraph copy: an empty or nullish answer rendered "<p data-testid=\"ai-answer\"></p>", and it must render nothing at all — no paragraph rather than an empty one
+one definition in apps/angular-ai-devtools/src/app/answer-block.ts; T003 has yet to move these: error-explainer.component.ts, interop.component.ts, n1-update-cause.component.ts, n2-signal-provenance.component.ts, n3-di-doctor.component.ts, stale-view.component.ts
+second-definition mutant: defect: stale-view.component.ts constructs 2 answer paragraph(s) and stale-view (stale-view.component.ts) already carries 1, so this is a second definition — apps/angular-ai-devtools/src/app/answer-block.ts already defines the one block, the module that declares ANSWER_TESTID. At this head the local literals are still carried by n1-update-cause.component.ts (3), n2-signal-provenance.component.ts (2), n3-di-doctor.component.ts (1), error-explainer.component.ts (1), interop.component.ts (1), and a copy added beside them is the second definition this suite refuses
+new-file mutant: defect: app.ts constructs 1 answer paragraph(s) and app.ts carries none at this head, so this is a second definition — apps/angular-ai-devtools/src/app/answer-block.ts already defines the one block, the module that declares ANSWER_TESTID. At this head the local literals are still carried by n1-update-cause.component.ts (3), n2-signal-provenance.component.ts (2), n3-di-doctor.component.ts (1), error-explainer.component.ts (1), interop.component.ts (1), stale-view.component.ts (1), and a copy added beside them is the second definition this suite refuses
+no picker and no chain in apps/angular-ai-devtools/src/app/answer-block.ts; pickers: n1-update-cause, n2-signal-provenance, n3-di-doctor; chains: n1-update-cause, n2-signal-provenance
+picker mutant: the picker-carrying copy carries picker markup (<select), and n1-update-cause, n2-signal-provenance, n3-di-doctor own their own picker — a block that rendered one would replace the picker of n1-update-cause, which is the shell this milestone refuses
+chain mutant: the chain-carrying copy carries chain markup (class="chain"), and n1-update-cause, n2-signal-provenance own their own chain — a block that rendered one would replace the chain of n1-update-cause, which is the shell this milestone refuses
+▶ the block the record specifies
+  ✔ renders every one of the nine recorded markups byte for byte (1.6704ms)
+  ✔ carries the two shapes the record holds, and no third (0.8241ms)
+  ✔ adds no whitespace of its own, and names the four recorded paragraphs that carry it (0.416ms)
+  ✔ escapes an answer as text, as the interpolation it replaces did (0.1447ms)
+  ✔ renders nothing at all for an empty or nullish answer (0.1258ms)
+✔ the block the record specifies (4.2251ms)
+▶ the mutants each naming their own field
+  ✔ reddens naming className when a copy drops the class passthrough (0.6604ms)
+  ✔ reddens naming the empty value when a copy renders an empty paragraph (0.2013ms)
+✔ the mutants each naming their own field (1.0109ms)
+▶ the one definition
+  ✔ constructs the paragraph in answer-block.ts, above the copies this head still carries (39.2388ms)
+  ✔ reddens naming the surface and the definition when a copy is put back into one surface (26.4499ms)
+  ✔ reddens naming a file that carried none when a copy is added there (13.185ms)
+  ✔ carries no picker and no chain, and names the surfaces that own them (1.662ms)
+  ✔ reddens naming the surface whose own picker it would replace (0.8125ms)
+  ✔ reddens naming the surface whose own chain it would replace (0.3712ms)
+✔ the one definition (82.2494ms)
+ℹ tests 13
+ℹ suites 3
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 715.979
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json

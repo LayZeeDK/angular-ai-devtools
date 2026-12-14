@@ -468,10 +468,14 @@ const ROW_KEYS = Object.freeze([
  *
  * The list is stated, like the self-held claim lists `scripts/tutor-answer.test.mjs` keeps, because it
  * is the reading that must not grow unnoticed: a record that lands rows and is not named here reddens
- * the vocabulary pin below, naming the counts and the list it holds.
+ * the vocabulary pin below, naming the counts and the list it holds. M070's claim list landed after
+ * M069's, carrying the four rows (`E1`–`E4`) the `## Edge coverage` table of M070's own intent
+ * declares, so it joins the list and this head states that delta rather than folding it into a capture
+ * this task does not write.
  */
 const LANDED_SINCE = Object.freeze([
   { milestone: 'M069', record: 'm069-verdict-claims.json' },
+  { milestone: 'M070', record: 'm070-verdict-claims.json' },
 ]);
 
 /**

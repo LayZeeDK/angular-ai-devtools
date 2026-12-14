@@ -48,7 +48,10 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
 
-import { intentPathForMilestone } from './verdict-claims-intent.mjs';
+import {
+  intentPathForMilestone,
+  planEdgeMapping,
+} from './verdict-claims-intent.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SUITE_REL = 'scripts/outlet-verdict-claims.test.mjs';
@@ -1155,34 +1158,36 @@ describe('measurement', () => {
       ['SC1', 'SC2', 'SC3', 'SC4'],
       'the intent declares four criteria, and every one of them is ruled',
     );
-    assert.equal(
-      edges.length,
-      8,
-      `the intent declares eight edge rows, and it declares ${String(edges.length)}`,
+    // The edge count is the plan's own mapping, not a number this file remembers. The project rule is
+    // explicit about where the edge-to-test mapping lives - the plan's `## Held-out checks` table, because
+    // an intent carries no `Test` column - and a plan that holds nothing out states its mapping through
+    // `## Intent coverage` instead. `planEdgeMapping` reads whichever form the milestone's own plan writes,
+    // so this count is what that table maps; a literal here is what made this suite assert M062's eight
+    // edges against a milestone that declares four.
+    const mapping = planEdgeMapping(ROOT, MILESTONE);
+    assert.deepEqual(
+      mapping.unmapped,
+      [],
+      `the plan ${MILESTONE} binds maps ${JSON.stringify(mapping.unmapped)} to no suite: every edge the intent declares must be held by a row of the plan's ## Held-out checks or resolved through its ## Intent coverage, so ${JSON.stringify(edges.map((edge) => edge.edge))} would otherwise cite a test the milestone never assigned`,
+    );
+    assert.deepEqual(
+      mapping.extra,
+      [],
+      `the plan ${MILESTONE} binds writes held-out rows for ${JSON.stringify(mapping.extra)}, which the intent declares no edge of`,
+    );
+    assert.deepEqual(
+      mapping.rows.map((row) => row.edge),
+      edges.map((edge) => edge.edge),
+      `the plan maps ${String(mapping.rows.length)} edge(s) (${JSON.stringify(mapping.rows.map((row) => row.edge))}) and the intent declares ${String(edges.length)} (${JSON.stringify(edges.map((edge) => edge.edge))}): the two readings are one table or the record cites edges the milestone did not assign`,
     );
     const heldOut = planHeldOut(planSource);
-    if (!CLAIMS_OWNED_ELSEWHERE) {
-      assert.equal(
-        heldOut.size,
-        8,
-        `the plan holds out one row per edge, and it holds out ${String(heldOut.size)}`,
-      );
-    }
 
-    // Every edge a criterion is held by resolves to a suite this checkout carries, so the derivation
-    // below cannot cite a file the tree lacks. An edge the plan holds out names its suite in that row;
-    // an edge it does not is resolved by the census that owns the bound record, so the row is held to
-    // the suites it does name rather than to a row this head's plan does not write.
-    for (const edge of edges) {
-      const suite = heldOut.get(edge.edge)?.test ?? '';
-      if (suite === '' && CLAIMS_OWNED_ELSEWHERE) continue;
+    // Every edge the plan maps resolves to a suite this checkout carries, so the derivation below cannot
+    // cite a file the tree lacks.
+    for (const row of mapping.rows) {
       assert.ok(
-        suite !== '',
-        `${edge.edge} is held out by no row, so ${edge.criterion} would cite no suite for it`,
-      );
-      assert.ok(
-        existsSync(join(ROOT, suite)),
-        `${edge.edge} is assigned to ${suite}, which this checkout does not carry`,
+        existsSync(join(ROOT, row.suite)),
+        `${row.edge} is mapped by the plan to ${row.suite} through ${row.task}, which this checkout does not carry`,
       );
     }
 
@@ -1309,22 +1314,24 @@ describe('the claim list', () => {
     );
     assert.doesNotThrow(() => assertBoundProofs(recording));
     const edges = intentEdges(intentSource);
-    const heldOut = planHeldOut(planSource);
+    const mapping = planEdgeMapping(ROOT, MILESTONE);
     if (CLAIMS_OWNED_ELSEWHERE) {
-      // The direction this file can hold without a proof table of its own: every suite the plan
-      // resolves one of the criterion's edges to is cited. The reverse direction — that no citation
-      // is a suite the plan never assigned — is read through `PROOFS`, which is M062's table, so the
-      // census the record names asserts it there with its own table. A record in the M044 census's
-      // shape cites the suites it names under `suites` rather than under a `citations` list, so the
-      // reading follows the record's own field here too.
+      // The direction this file can hold without a proof table of its own: every suite the plan maps one
+      // of the criterion's edges to is cited. The mapping is read from the bound milestone's own plan -
+      // its `## Held-out checks` rows where it writes them, and otherwise the `## Intent coverage` rows and
+      // the task each names - so this pin is not vacuous for a plan that holds nothing out. The reverse
+      // direction — that no citation is a suite the plan never assigned — is read through `PROOFS`, which
+      // is M062's table, so the census the record names asserts it there with its own table. A record in
+      // the M044 census's shape cites the suites it names under `suites` rather than under a `citations`
+      // list, so the reading follows the record's own field here too.
       for (const row of recording.claims) {
         const assigned = [
           ...new Set(
-            edges
-              .filter((edge) => edge.criterion === row.criterion)
-              .map((edge) => heldOut.get(edge.edge)?.test ?? ''),
+            mapping.rows
+              .filter((one) => one.criterion === row.criterion)
+              .map((one) => one.suite),
           ),
-        ].filter((suite) => suite !== '');
+        ];
         const cited = Array.isArray(row.citations)
           ? row.citations.map((/** @type {any} */ citation) => citation.suite)
           : (row.suites ?? []);
@@ -1337,7 +1344,7 @@ describe('the claim list', () => {
       }
     } else {
       assert.doesNotThrow(() =>
-        assertCitationsFollowThePlan(recording, edges, heldOut),
+        assertCitationsFollowThePlan(recording, edges, planHeldOut(planSource)),
       );
     }
     if (CLAIMS_OWNED_ELSEWHERE) {
@@ -1744,3 +1751,110 @@ const CLAIMS_OWNER = existsSync(CLAIMS_PATH)
   ? owningCensus(claimJson(CLAIMS_PATH, 'the list is part of this repository'))
   : SUITE_REL;
 const CLAIMS_OWNED_ELSEWHERE = CLAIMS_OWNER !== SUITE_REL;
+
+// ------------------------------------------- the edge mapping is the plan's table, not a count ----
+//
+// This suite asserted M062's edge count as a literal - `edges.length` is 8 - and a milestone whose intent
+// declares four reddened on it, which is a hardcoded shape rather than a measurement. The count is now the
+// plan's own mapping (`planEdgeMapping`), so what has to be proven is that the reading bites: a scratch
+// copy of the bound plan with one of its mapping rows taken out must redden naming the edge it lost, and
+// the committed plan must pass first. The scratch copy is written in memory through the `planSource`
+// override, so no committed document is edited to prove it.
+
+/**
+ * The bound plan with its edge mapping written into `## Held-out checks` as the three-column table the
+ * project rule names, so a row can be deleted from a copy rather than from the file.
+ * @param {string} planSource @param {Array<{ edge: string, task: string, suite: string }>} rows
+ * @returns {string}
+ */
+function planWithHeldOutRows(planSource, rows) {
+  const heading = '## Held-out checks';
+  const at = planSource.indexOf(heading);
+  assert.ok(
+    at >= 0,
+    'the plan must carry a "## Held-out checks" section, or the mapping has no table to be read from',
+  );
+  const restFrom = planSource.indexOf('\n', at) + 1;
+  const next = planSource.indexOf('\n## ', restFrom);
+  const bodyEnd = next < 0 ? planSource.length : next;
+  const table = [
+    '| Edge | Task | Test |',
+    '| --- | --- | --- |',
+    ...rows.map((row) => `| ${row.edge} | ${row.task} | ${row.suite} |`),
+  ].join('\n');
+  return `${planSource.slice(0, bodyEnd)}\n${table}\n${planSource.slice(bodyEnd)}`;
+}
+
+describe('the edge mapping, read from the plan', () => {
+  it('reddens naming the edge a mapping row was deleted for, and reads the committed plan', () => {
+    const planPath = join(
+      dirname(intentPathForMilestone(ROOT, MILESTONE)),
+      '..',
+      'plan',
+      'PLAN.md',
+    );
+    const planSource = claimText(planPath, `the plan ${MILESTONE} binds`);
+    const committed = planEdgeMapping(ROOT, MILESTONE);
+
+    assert.deepEqual(
+      committed.unmapped,
+      [],
+      `the committed plan maps ${JSON.stringify(committed.unmapped)} to no suite, so the count this suite reads would be short`,
+    );
+    assert.ok(
+      committed.rows.length > 0,
+      'the committed plan must map at least one edge, or the reading below proves nothing',
+    );
+
+    // The same mapping written in the table form the project rule names, then the last row deleted. The
+    // copy is a string in memory: nothing on disk moves, and the plan the record was captured against is
+    // the one the previous assertions just read.
+    const withRows = planWithHeldOutRows(planSource, committed.rows);
+    const written = planEdgeMapping(ROOT, MILESTONE, { planSource: withRows });
+    assert.deepEqual(
+      written.rows,
+      committed.rows,
+      `the same mapping written as a ## Held-out checks table must read back as the same rows: it reads ${JSON.stringify(written.rows)}`,
+    );
+
+    const lost = committed.rows[committed.rows.length - 1];
+    assert.ok(
+      lost !== undefined,
+      'the mapping must carry a last row to delete',
+    );
+    const planted = withRows
+      .split(/\r?\n/)
+      .filter((line) => !line.startsWith(`| ${lost.edge} |`))
+      .join('\n');
+    assert.notEqual(
+      planted,
+      withRows,
+      'the planted plan must be the copy with one row gone, or the mutant is a no-op',
+    );
+
+    const failure = reddens(() => {
+      const mapping = planEdgeMapping(ROOT, MILESTONE, {
+        planSource: planted,
+      });
+      assert.deepEqual(
+        mapping.unmapped,
+        [],
+        `the plan ${MILESTONE} binds maps ${JSON.stringify(mapping.unmapped)} to no suite: every edge the intent declares must be held by a row of the plan's ## Held-out checks or resolved through its ## Intent coverage`,
+      );
+    }, 'a plan whose ## Held-out checks lost one mapping row');
+    assert.ok(
+      failure.message.includes(lost.edge),
+      `the refusal must name the edge the plan lost; it produced ${JSON.stringify(failure.message.slice(0, 320))}`,
+    );
+
+    // The untouched copy passes, so the red above is the deleted row and not the table form.
+    assert.deepEqual(
+      planEdgeMapping(ROOT, MILESTONE, { planSource: withRows }).unmapped,
+      [],
+      'the copy with every row must map every edge',
+    );
+    console.log(
+      `edge-mapping mutant: ${lost.edge} deleted from a scratch plan -> ${failure.message.split('\n')[0]}`,
+    );
+  });
+});

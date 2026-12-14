@@ -33,5 +33,10 @@
     "recording": "research/raw/m069-verdict-claims.json",
     "suite": "scripts/m069-verdict-claims.test.mjs",
     "arm": "M069_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m070-answer-blocks.json",
+    "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+    "arm": "M070_CAPTURE=1"
   }
 ]

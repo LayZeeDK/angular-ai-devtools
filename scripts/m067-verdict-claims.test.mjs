@@ -58,7 +58,10 @@ import { basename, dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it } from 'node:test';
 
-import { intentPathForMilestone } from './verdict-claims-intent.mjs';
+import {
+  intentPathForMilestone,
+  planEdgeMapping,
+} from './verdict-claims-intent.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SUITE_REL = 'scripts/m067-verdict-claims.test.mjs';
@@ -66,28 +69,28 @@ const RAW = 'research/raw';
 
 /** The milestone this record is numbered for, read from the bound branch. */
 const MILESTONE = boundMilestone();
-const CLAIMS_REL = `${RAW}/${MILESTONE.toLowerCase()}-verdict-claims.json`;
+const CLAIMS_REL = `research/raw/${MILESTONE.toLowerCase()}-verdict-claims.json`;
 const CLAIMS_PATH = join(ROOT, ...CLAIMS_REL.split('/'));
 
 /**
- * The record this file writes, named as a literal as well as derived. The literal is what the readers
- * that subtract a record its own census hold open — `scripts/guard-verdict-claims.test.mjs`,
- * `scripts/outlet-verdict-claims.test.mjs` and `scripts/navigation-blocking.test.mjs` read the owner from
- * the record's own `capture.command` and then require that owner to name the record's path — and the
- * assertion below keeps the two spellings one.
+ * The record this file writes is the record this file names. A constant used to spell `m067` here, so a
+ * branch that bound a later milestone derived one path and then refused to write it - the writer and the
+ * record it writes have to be one path or the census is a reader of somebody else's file. The property is
+ * asserted against this suite's own source (below), so deleting the template or replacing it with a
+ * milestone's literal reddens rather than leaving the derivation pointing at a path nobody wrote.
  */
-const CLAIMS_NAMED = 'research/raw/m067-verdict-claims.json';
+const RECORD_TEMPLATE =
+  'research/raw/${MILESTONE.toLowerCase()}-verdict-claims.json';
 
 /**
- * The milestone this census owns: the file it writes, not whichever milestone happens to be bound. One
- * milestone later this suite is the predecessor rather than the census — the bound branch resolves a
- * later milestone's record, which another suite derives with its own proof table — so a record this file
- * does not own is held to the ownership chain and the derivation stands down. That is the same rule
- * `scripts/outlet-verdict-claims.test.mjs` and `scripts/navigation-blocking.test.mjs` already apply to a
- * record another census writes.
+ * The milestone this census's own proof table was written for: `PROOFS` and `PLAN_SUITES` below are M067's
+ * judgement about which test proves each of M067's criteria, and they are applied only where the bound
+ * milestone is the one they were written for. Every other milestone is derived from its own plan - the
+ * suite each criterion's edges are held by, read by `planEdgeMapping` - because a proof table carried over
+ * from another milestone would cite a test that proves something else.
  */
-const OWN_MILESTONE = 'M067';
-const OWNS_THE_BOUND_RECORD = MILESTONE === OWN_MILESTONE;
+const TABLES_MILESTONE = 'M067';
+const TABLES_APPLY = MILESTONE === TABLES_MILESTONE;
 
 /**
  * The suite the bound milestone's record names as the census that captured it, read from the record's
@@ -117,6 +120,23 @@ function namesThisRecord(source, record) {
     /boundMilestone\s*\(/.test(source)
   );
 }
+
+/**
+ * The suite that owns the committed record, read from the record's own `capture.command`, or this file
+ * when the record has not been captured yet - an armed run writes the record it is about to read, so the
+ * writer must not stand down from the file it is about to create.
+ */
+const CLAIMS_OWNER = existsSync(CLAIMS_PATH)
+  ? owningCensus(JSON.parse(readFileSync(CLAIMS_PATH, 'utf8')))
+  : SUITE_REL;
+
+/**
+ * Whether this census owns the record the bound branch resolves. A record that names another suite as the
+ * census that captured it is that suite's to derive, and this file then holds it to the ownership chain
+ * instead - the same rule `scripts/outlet-verdict-claims.test.mjs` and
+ * `scripts/navigation-blocking.test.mjs` apply to a record another census writes.
+ */
+const OWNS_THE_BOUND_RECORD = CLAIMS_OWNER === SUITE_REL;
 
 /** The record this milestone measures, and the join and surface this milestone ships. */
 const MEASURED_REL = 'research/raw/m067-field-binder.json';
@@ -597,44 +617,87 @@ function suiteAddedByTask(text) {
 }
 
 /**
- * The suite the plan resolves one criterion to: the plan's `## Intent coverage` rows for it, in order,
- * and the suite the task that row names added. This milestone holds no edge out, so this is the only
- * mapping the plan states, and it is read rather than chosen. Resolved once per run, because the answer
- * is a reading of two committed documents and no step of this suite edits them.
- * @type {Map<string, { task: string, suite: string }>}
+ * The edge table the bound milestone's own plan states, read once per run: one row per edge of the
+ * intent's own five-column table, each naming the task that holds it and the suite that carries it.
+ * Resolved once because the answer is a reading of committed documents and no step of this suite edits
+ * them, and read through `scripts/verdict-claims-intent.mjs` so the resolution the census, both claims
+ * suites and the navigation pin apply is one reading rather than four.
+ * @type {{ mapping: any, planSource: string } | null}
  */
-const PLAN_RESOLVED = new Map();
+let PLAN_MAPPING = null;
 
 /**
+ * @param {string} planSource the plan this head reads
+ * @returns {any}
+ */
+function mappingFor(planSource) {
+  if (PLAN_MAPPING === null || PLAN_MAPPING.planSource !== planSource) {
+    PLAN_MAPPING = {
+      mapping: planEdgeMapping(ROOT, MILESTONE, { planSource }),
+      planSource,
+    };
+  }
+  return PLAN_MAPPING.mapping;
+}
+
+/**
+ * The suite the plan resolves one criterion to, read from that mapping. A plan that maps one criterion's
+ * edges to two suites cannot be cited by one claim, so that is refused by name rather than narrowed to
+ * whichever row came first.
  * @param {string} criterion
  * @param {string} planSource
- * @param {string} tasksDir
  * @returns {{ task: string, suite: string }}
  */
-function planSuiteFor(criterion, planSource, tasksDir) {
-  const cached = PLAN_RESOLVED.get(criterion);
-  if (cached !== undefined) return cached;
-  for (const row of planCoverage(planSource).filter(
-    (one) => one.criterion === criterion,
-  )) {
-    const taskFile = taskFileAt(tasksDir, row.task);
-    if (taskFile === null) continue;
-    const suite = suiteAddedByTask(
-      readText(
-        shown(taskFile),
-        `${row.task} is the task the plan assigns ${criterion}`,
-      ),
-    );
-    if (suite !== null) {
-      const resolved = { task: row.task, suite };
-      PLAN_RESOLVED.set(criterion, resolved);
-      return resolved;
-    }
-  }
-  assert.fail(
+function planSuiteFor(criterion, planSource) {
+  const resolved = mappingFor(planSource).resolved.get(criterion);
+  assert.ok(
+    resolved !== undefined,
     `the plan assigns ${criterion} to no task whose files list declares a suite, so the criterion would cite no test at all`,
   );
-  return { task: '', suite: '' };
+  assert.equal(
+    resolved.suites.length,
+    1,
+    `${criterion}'s edges are mapped by the plan to ${JSON.stringify(resolved.suites)}: a claim cites one suite, so a plan that holds one criterion's edges at two suites needs a census that records both`,
+  );
+  return { task: resolved.task, suite: resolved.suite };
+}
+
+/**
+ * The first test title a suite declares, on the line that declares it. A citation has to name a test the
+ * suite carries, and for a milestone this census holds no proof table for, the title it names is this
+ * reading rather than a judgement borrowed from another milestone's table.
+ * @param {string} suite
+ * @returns {string}
+ */
+function firstDeclaredTitle(suite) {
+  const { titles } = declarationsIn(
+    readText(suite, 'the suite the plan resolves a criterion to'),
+  );
+  assert.ok(
+    titles.length > 0,
+    `${suite} is the suite the plan resolves a criterion to, and it declares no test title at this head`,
+  );
+  return titles[0] ?? '';
+}
+
+/**
+ * What proves one criterion when this census holds no proof table for the bound milestone: the suite the
+ * milestone's own plan resolves the criterion to, and the first test title that suite declares. The claim
+ * says exactly that in its `holds` and its `reading`, so a reader sees a derivation and not a judgement
+ * this file did not make.
+ * @param {string} criterion
+ * @param {string} planSource
+ * @returns {readonly { suite: string, test: string, holds: string }[]}
+ */
+function derivedProof(criterion, planSource) {
+  const resolved = planSuiteFor(criterion, planSource);
+  return Object.freeze([
+    Object.freeze({
+      suite: resolved.suite,
+      test: firstDeclaredTitle(resolved.suite),
+      holds: `the suite ${MILESTONE}'s own plan resolves ${criterion} to through ${resolved.task}, cited as the plan resolves it: this census holds no proof table for ${MILESTONE}, so the test it names is the first title ${resolved.suite} declares at this head and the claim is the plan's assignment rather than a judgement borrowed from another milestone`,
+    }),
+  ]);
 }
 
 /**
@@ -776,25 +839,30 @@ function atRecordedDocumentLocations(derivedRecord) {
  * @returns {Record<string, any>}
  */
 function derive(intentSource, planSource, intentPath, planPath) {
-  assert.equal(
-    CLAIMS_REL,
-    CLAIMS_NAMED,
-    `this census writes ${CLAIMS_NAMED} and the bound branch derives ${CLAIMS_REL}: the two spellings of one record must be one, or the suite would write a record it does not name`,
+  // The record this census writes is the record this suite names: the path derived from the milestone the
+  // branch binds is the template this file's own source carries, so a writer and its readers cannot name
+  // two paths. A milestone's literal in its place reddens here rather than writing a record nobody opens.
+  const ownSource = readText(SUITE_REL, 'this suite is what is being measured');
+  assert.ok(
+    ownSource.includes(`CLAIMS_REL = \`${RECORD_TEMPLATE}\``),
+    `this census writes ${CLAIMS_REL} and its own source must derive that path as \`${RECORD_TEMPLATE}\` rather than spell a milestone's record; it does not`,
   );
   const criteria = intentCriteria(intentSource);
   const edges = intentEdges(intentSource);
   const heldOut = planHeldOut(planSource);
   const coverage = planCoverage(planSource);
   const disagreements = coverageDisagreements(edges, heldOut, coverage);
-  const tasksDir = join(dirname(planPath), '..', 'tasks');
+  const mapping = mappingFor(planSource);
 
-  // This plan holds nothing out and states so: every edge is proved by the suite of the task that owns
-  // it. A row added to `## Held-out checks` is a mapping this census must read instead, so it is refused
-  // by name rather than quietly resolved through the coverage table a second time.
-  assert.equal(
-    heldOut.size,
-    0,
-    `this plan's ## Held-out checks writes no row, and it writes ${JSON.stringify([...heldOut.keys()])}: a held-out row is a mapping this census must read rather than fall back to ## Intent coverage`,
+  // Every edge the intent declares is mapped by the plan to a suite, in whichever form that plan writes
+  // the mapping: its `## Held-out checks` rows where it writes them, and otherwise the `## Intent coverage`
+  // rows for the edge's criterion and the suite the owning task's files list declares. An edge the plan
+  // maps to nothing is refused by name, because a claim of its criterion would cite a suite nobody
+  // assigned.
+  assert.deepEqual(
+    mapping.unmapped,
+    [],
+    `the plan ${MILESTONE} binds maps ${JSON.stringify(mapping.unmapped)} to no suite, so the criterion each of those edges is held by would cite a test the milestone never assigned: ${JSON.stringify(mapping.rows)}`,
   );
 
   // One claim per criterion the intent declares, in the intent's order, and no other.
@@ -804,21 +872,24 @@ function derive(intentSource, planSource, intentPath, planPath) {
     `the claims must be one per criterion the intent declares: the proofs name ${JSON.stringify(Object.keys(PROOFS))} and the intent declares ${JSON.stringify(Object.keys(criteria))}`,
   );
 
-  // The suites the plan resolves, derived once and held to the table above: a plan or a task whose files
-  // list moves makes the table stale, and the refusal names both suites.
+  // The suites the plan resolves, derived once and - where this census's own table was written for the
+  // milestone the branch binds - held to that table: a plan or a task whose files list moves makes the
+  // table stale, and the refusal names both suites.
   /** @type {Record<string, string>} */
   const planSuites = {};
   for (const criterion of Object.keys(criteria)) {
-    const resolved = planSuiteFor(criterion, planSource, tasksDir);
+    const resolved = planSuiteFor(criterion, planSource);
     assert.ok(
       existsSync(absPath(resolved.suite)),
       `the plan resolves ${criterion} to ${resolved.suite} through ${resolved.task}, and this checkout does not carry it`,
     );
-    assert.equal(
-      resolved.suite,
-      PLAN_SUITES[criterion],
-      `the plan resolves ${criterion} to ${resolved.suite} through ${resolved.task}, and this table names ${JSON.stringify(PLAN_SUITES[criterion])}: the suite a claim cites as the plan's own assignment must be the one the plan resolves at this head`,
-    );
+    if (TABLES_APPLY) {
+      assert.equal(
+        resolved.suite,
+        PLAN_SUITES[criterion],
+        `the plan resolves ${criterion} to ${resolved.suite} through ${resolved.task}, and this table names ${JSON.stringify(PLAN_SUITES[criterion])}: the suite a claim cites as the plan's own assignment must be the one the plan resolves at this head`,
+      );
+    }
     planSuites[criterion] = resolved.suite;
   }
 
@@ -836,7 +907,9 @@ function derive(intentSource, planSource, intentPath, planPath) {
       held.length > 0,
       `the intent's edge coverage names no edge for ${criterion}, so its claim cites no test`,
     );
-    const proofs = PROOFS[criterion];
+    const proofs = TABLES_APPLY
+      ? PROOFS[criterion]
+      : derivedProof(criterion, planSource);
     assert.ok(
       Array.isArray(proofs) && proofs.length > 0,
       `${criterion} carries no proof, so its claim cites nothing`,
@@ -1171,10 +1244,10 @@ function assertCitationsResolve(record) {
  */
 function assertCitationsFollowThePlan(record) {
   if (!OWNS_THE_BOUND_RECORD) return;
-  const { planSource, tasksDir } = sources();
+  const { planSource } = sources();
   for (const row of claimsOf(record)) {
     const where = row.criterion;
-    const resolved = planSuiteFor(where, planSource, tasksDir).suite;
+    const resolved = planSuiteFor(where, planSource).suite;
     assert.ok(
       existsSync(absPath(resolved)),
       `${where} is resolved by the plan to ${resolved}, which this checkout does not carry`,
@@ -1288,14 +1361,29 @@ function assertPlanEvidence(record) {
     ),
     'the record states the disagreement count in the sentence that reads the two tables',
   );
+  // The suites the plan resolves are this milestone's reading: M067's table names them for M067, and every
+  // other milestone is read from its own plan. Either way the record must state what this head resolves.
+  /** @type {Record<string, string>} */
+  const resolvedNow = {};
+  for (const criterion of Object.keys(intentCriteria(sources().intentSource))) {
+    const resolved = mappingFor(planSource).resolved.get(criterion);
+    if (resolved !== undefined) resolvedNow[criterion] = resolved.suite;
+  }
+  if (TABLES_APPLY) {
+    assert.deepEqual(
+      resolvedNow,
+      PLAN_SUITES,
+      `the plan resolves ${JSON.stringify(resolvedNow)} and this census's own table names ${JSON.stringify(PLAN_SUITES)}: a plan or a task whose files list moved makes that table stale`,
+    );
+  }
   assert.deepEqual(
     Object.fromEntries(
       (record.evidence?.plan?.resolved ?? []).map((/** @type {string} */ one) =>
         one.split(' '),
       ),
     ),
-    PLAN_SUITES,
-    `the record states the suites the plan resolves as this head resolves them: it states ${JSON.stringify(record.evidence?.plan?.resolved)}`,
+    resolvedNow,
+    `the record states the suites the plan resolves as this head resolves them: it states ${JSON.stringify(record.evidence?.plan?.resolved)} and this head resolves ${JSON.stringify(resolvedNow)}`,
   );
 }
 
@@ -1479,45 +1567,49 @@ describe('measurement', () => {
       );
       return;
     }
-    const { intentSource, planSource, tasksDir } = sources();
+    const { intentSource, planSource } = sources();
     const criteria = intentCriteria(intentSource);
     const edges = intentEdges(intentSource);
     const coverage = planCoverage(planSource);
     const heldOut = planHeldOut(planSource);
+    const mapping = mappingFor(planSource);
 
     assert.deepEqual(
       Object.keys(criteria),
       ['SC1', 'SC2', 'SC3', 'SC4'],
       'the intent declares four criteria, and every one of them is ruled',
     );
-    assert.equal(
-      edges.length,
-      8,
-      `the intent declares eight edge rows, and it declares ${String(edges.length)}`,
+    // The edge count is the plan's own mapping, not a number this file remembers: every edge the intent's
+    // five-column table declares is mapped by the plan to one suite, and an edge it maps to none is named.
+    assert.deepEqual(
+      mapping.unmapped,
+      [],
+      `the plan ${MILESTONE} binds maps ${JSON.stringify(mapping.unmapped)} to no suite, so ${JSON.stringify(edges.map((edge) => edge.edge))} are not all held by a row of its ## Held-out checks or resolved by its ## Intent coverage`,
     );
     assert.deepEqual(
+      mapping.rows.map((row) => row.edge),
       edges.map((edge) => edge.edge),
-      ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8'],
-      `the edge rows are E1 to E8, and they are ${JSON.stringify(edges.map((edge) => edge.edge))}`,
+      `the plan maps ${String(mapping.rows.length)} edge(s) (${JSON.stringify(mapping.rows.map((row) => row.edge))}) and the intent declares ${String(edges.length)} (${JSON.stringify(edges.map((edge) => edge.edge))})`,
     );
-    // This plan states that nothing is held out, so the mapping the census reads is its coverage table
-    // and the tasks it names. The count is measured rather than assumed in either direction.
+    // Which form the plan wrote the mapping in is measured rather than assumed in either direction.
     assert.equal(
+      mapping.heldOut.size,
       heldOut.size,
-      0,
-      `this plan's ## Held-out checks writes no row, and it writes ${String(heldOut.size)}: a row added there is a mapping this census must read instead`,
+      `the plan's ## Held-out checks writes ${String(heldOut.size)} row(s) and the mapping reads ${String(mapping.heldOut.size)}: a row it does not read is an edge that falls back to a suite nobody assigned`,
     );
     assert.ok(
       coverage.length > 0,
       'the plan must assign its criteria in ## Intent coverage, or no claim can read the suite that proves its criterion',
     );
     for (const criterion of Object.keys(criteria)) {
-      const resolved = planSuiteFor(criterion, planSource, tasksDir);
-      assert.equal(
-        resolved.suite,
-        PLAN_SUITES[criterion],
-        `the plan resolves ${criterion} to ${resolved.suite} through ${resolved.task}, and this table names ${JSON.stringify(PLAN_SUITES[criterion])}`,
-      );
+      const resolved = planSuiteFor(criterion, planSource);
+      if (TABLES_APPLY) {
+        assert.equal(
+          resolved.suite,
+          PLAN_SUITES[criterion],
+          `the plan resolves ${criterion} to ${resolved.suite} through ${resolved.task}, and this table names ${JSON.stringify(PLAN_SUITES[criterion])}`,
+        );
+      }
       assert.ok(
         existsSync(absPath(resolved.suite)),
         `${criterion} is resolved to ${resolved.suite}, which this checkout does not carry`,
@@ -1532,7 +1624,7 @@ describe('measurement', () => {
       }
     }
     console.log(
-      `${MILESTONE}: ${String(Object.keys(criteria).length)} criteria, ${String(edges.length)} edge row(s), ${String(heldOut.size)} held-out row(s), ${String(coverage.length)} coverage row(s), suites ${JSON.stringify(PLAN_SUITES)}`,
+      `${MILESTONE}: ${String(Object.keys(criteria).length)} criteria, ${String(edges.length)} edge row(s), ${String(heldOut.size)} held-out row(s), ${String(coverage.length)} coverage row(s), suites ${JSON.stringify([...mapping.resolved].map(([criterion, one]) => `${criterion} -> ${one.suite}`))}`,
     );
   });
 
@@ -1712,25 +1804,38 @@ describe('the mutants', () => {
 
   it('a claim that drops the suite the plan resolves reddens naming the criterion and both suites', () => {
     const recorded = JSON.parse(readFileSync(CLAIMS_PATH, 'utf8'));
-    // The suite the plan resolves is this milestone's table; the mutant stands down with the pin it
+    // The suite the plan resolves is this milestone's plan; the mutant stands down with the pin it
     // exercises when another census owns the record, and the chain is what this file checks instead.
     if (standsDown(recorded)) return;
     assert.doesNotThrow(() => assertCitationsFollowThePlan(recorded));
 
     const planted = clone(recorded);
     const row = planted.claims[0];
+    const resolved = planSuiteFor(row.criterion, sources().planSource).suite;
+    const at = row.citations.findIndex(
+      (/** @type {any} */ citation) => citation.suite === resolved,
+    );
     assert.ok(
-      row.citations.length > 1,
-      'the first claim must carry more than the plan-resolved citation, or dropping it is a no-op',
+      at >= 0,
+      'the committed claim must cite the suite the plan resolves, or this mutant is a no-op',
     );
-    row.citations = row.citations.filter(
-      (/** @type {any} */ citation) =>
-        citation.suite !== PLAN_SUITES[row.criterion],
-    );
+    // The citation that carries the plan's assignment is taken out and one the plan never assigned an
+    // edge of this criterion to is put in its place. Dropping it and replacing it are the same defect -
+    // the claim no longer cites what the plan assigned - and replacing works for a claim that carries a
+    // single citation as well as for one that carries four.
+    row.citations = row.citations
+      .filter((_citation, index) => index !== at)
+      .concat([
+        {
+          suite: 'scripts/verdict-claims-intent.mjs',
+          test: 'intentPathForMilestone',
+          holds:
+            'a citation this census planted, naming a module the plan assigns no edge of the criterion to',
+        },
+      ]);
     assert.ok(
       !row.citations.some(
-        (/** @type {any} */ citation) =>
-          citation.suite === PLAN_SUITES[row.criterion],
+        (/** @type {any} */ citation) => citation.suite === resolved,
       ),
       'the planted claim must no longer cite the suite the plan resolves',
     );
@@ -1744,7 +1849,7 @@ describe('the mutants', () => {
       `the refusal must name the criterion; it produced ${JSON.stringify(failure.message.slice(0, 320))}`,
     );
     assert.ok(
-      failure.message.includes(PLAN_SUITES[row.criterion]),
+      failure.message.includes(resolved),
       `the refusal must name the suite the plan resolves; it produced ${JSON.stringify(failure.message.slice(0, 320))}`,
     );
     assert.match(

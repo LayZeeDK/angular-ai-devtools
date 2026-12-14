@@ -12,8 +12,10 @@ import {
 } from '../../../../src/main-world/error-capture';
 import { NO_DIGEST_ENTRY } from '../../../../src/main-world/error-digest';
 import errorDigest from '../../../../extension/error-digest.json';
+import { AnswerBlockComponent } from './answer-block.component';
 
 @Component({
+  imports: [AnswerBlockComponent],
   selector: 'app-error-explainer',
   template: `
     <h2>Error Explainer</h2>
@@ -33,7 +35,7 @@ import errorDigest from '../../../../extension/error-digest.json';
         </div>
       }
       @if (answer()) {
-        <p data-testid="ai-answer">{{ answer() }}</p>
+        <app-answer [value]="answer()!" />
       }
     }
   `,

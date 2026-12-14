@@ -1,0 +1,331 @@
+{
+  "schema": "m070-answer-blocks/v1",
+  "milestone": "M070",
+  "task": "T001",
+  "question": "What does each of the nine answer sites of the six explainer surfaces render today — its class, its data-testid, and the exact markup of the paragraph and of the explain affordance that produced it?",
+  "capture": {
+    "capturedAt": "2026-11-25T23:32:03.686Z",
+    "command": "set \"M070_CAPTURE=1\"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts",
+    "check": "node --test scripts/answer-record-shape.test.mjs && npx nx run angular-ai-devtools:test",
+    "records": "research/raw/m070-answer-blocks.json",
+    "head": "bf17c8ce5f303194f0ce918d9628047c384b3e5a",
+    "writes": "one: the armed spec re-derives this record from the six surfaces it mounts and re-drives, and writes it only when a value moved, after refusing a candidate that is not a fixed point of its own default read",
+    "armedBy": "M070_CAPTURE=1",
+    "note": "the instant this record was first written; every re-capture derives through it, so the record moves for no clock — nothing else here is a time, and a markup is read from the DOM the drive rendered",
+    "reading": "the recorded markups are the pre-move truth taken at capture.head and are held to capture.head rather than HEAD: T003 renders all nine answer paragraphs through answer-block.component.ts, so a re-capture at this head would stamp that one component's compiled content attribute into every row and record the rendering the move produced, and the milestone's criterion — that the post-move render equals what was recorded before the move — would prove nothing. The armed writer therefore keeps every byte of every site's recorded markups from the record already on disk, states capture.head from the commit T001 landed at rather than from the tree it writes in, and writes only when its own default read — all nine sites re-driven at this head with one compiled content attribute set aside on both sides — agrees with the bytes it keeps; nothing but the two markups per site is held."
+  },
+  "harness": {
+    "markupRead": {
+      "read": true,
+      "expression": "fixture.nativeElement.innerHTML",
+      "surface": "n3-di-doctor",
+      "contained": "The answer the record was taken with.",
+      "note": "no spec under apps/angular-ai-devtools/src read fixture.nativeElement.innerHTML before this one; the read is taken on a mounted surface driven to an answer, and the answer it carried is the substring recorded here"
+    },
+    "fileWritten": {
+      "read": true,
+      "path": "research/raw/.m070-harness-probe.json",
+      "bytes": "m070 harness probe\n",
+      "readBack": "m070 harness probe\n",
+      "removed": true,
+      "note": "the specifier this project can compile is spelled out in this suite, because node:fs cannot be imported statically under its types setting; the probe is written under research/raw/, read back byte for byte and removed, so a default run leaves nothing behind and the record itself is never written by one"
+    },
+    "order": "the two facts are asserted by the first two tests this file declares, and the armed writer refuses to write a byte until both have passed in this run — naming which one is unproven rather than writing a record no harness stands behind"
+  },
+  "drive": {
+    "answer": "The answer the record was taken with.",
+    "substitute": "ExtensionPromptService is substituted with an object whose member names and writable answer signal are the service's own, because the real one answers only behind a LanguageModel this runner does not have and every explain path returns early without an answer",
+    "note": "every site is driven through its surface's own explain affordance unless its branch reads the prompt signal directly, and each site row states which drive reached it"
+  },
+  "sources": [
+    {
+      "path": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+      "contributes": "the n1-update-cause answer paragraph(s): the class, the data-testid and the branch each one stands behind"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+      "contributes": "the n2-signal-provenance answer paragraph(s): the class, the data-testid and the branch each one stands behind"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+      "contributes": "the n3-di-doctor answer paragraph(s): the class, the data-testid and the branch each one stands behind"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+      "contributes": "the error-explainer answer paragraph(s): the class, the data-testid and the branch each one stands behind"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/interop.component.ts",
+      "contributes": "the interop answer paragraph(s): the class, the data-testid and the branch each one stands behind"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+      "contributes": "the stale-view answer paragraph(s): the class, the data-testid and the branch each one stands behind"
+    }
+  ],
+  "surfaces": [
+    {
+      "surface": "n1-update-cause",
+      "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+      "selector": "app-n1-update-cause",
+      "sites": [
+        "n1-update-cause#explain#cached-answer",
+        "n1-update-cause#explain#prompt-answer",
+        "n1-update-cause#ai-explain#prompt-answer"
+      ],
+      "pristine": {
+        "read": false,
+        "searched": {
+          "selector": "[data-testid=\"ai-answer\"]",
+          "within": "app-n1-update-cause mounted with nothing driven"
+        },
+        "found": 0,
+        "reason": "n1-update-cause: no ai-answer paragraph is rendered until the surface's own explain affordance makes an answer non-empty, so the pristine mount is recorded as the absence of what was searched rather than as a site with no markup"
+      }
+    },
+    {
+      "surface": "n2-signal-provenance",
+      "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+      "selector": "app-n2-signal-provenance",
+      "sites": [
+        "n2-signal-provenance#explain#cached-answer",
+        "n2-signal-provenance#explain#prompt-answer"
+      ],
+      "pristine": {
+        "read": false,
+        "searched": {
+          "selector": "[data-testid=\"ai-answer\"]",
+          "within": "app-n2-signal-provenance mounted with nothing driven"
+        },
+        "found": 0,
+        "reason": "n2-signal-provenance: no ai-answer paragraph is rendered until the surface's own explain affordance makes an answer non-empty, so the pristine mount is recorded as the absence of what was searched rather than as a site with no markup"
+      }
+    },
+    {
+      "surface": "n3-di-doctor",
+      "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+      "selector": "app-n3-di-doctor",
+      "sites": [
+        "n3-di-doctor#explain#answer"
+      ],
+      "pristine": {
+        "read": false,
+        "searched": {
+          "selector": "[data-testid=\"ai-answer\"]",
+          "within": "app-n3-di-doctor mounted with nothing driven"
+        },
+        "found": 0,
+        "reason": "n3-di-doctor: no ai-answer paragraph is rendered until the surface's own explain affordance makes an answer non-empty, so the pristine mount is recorded as the absence of what was searched rather than as a site with no markup"
+      }
+    },
+    {
+      "surface": "error-explainer",
+      "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+      "selector": "app-error-explainer",
+      "sites": [
+        "error-explainer#explain#answer"
+      ],
+      "pristine": {
+        "read": false,
+        "searched": {
+          "selector": "[data-testid=\"ai-answer\"]",
+          "within": "app-error-explainer mounted with nothing driven"
+        },
+        "found": 0,
+        "reason": "error-explainer: no ai-answer paragraph is rendered until the surface's own explain affordance makes an answer non-empty, so the pristine mount is recorded as the absence of what was searched rather than as a site with no markup"
+      }
+    },
+    {
+      "surface": "interop",
+      "file": "apps/angular-ai-devtools/src/app/interop.component.ts",
+      "selector": "app-interop",
+      "sites": [
+        "interop#explain#answer"
+      ],
+      "pristine": {
+        "read": false,
+        "searched": {
+          "selector": "[data-testid=\"ai-answer\"]",
+          "within": "app-interop mounted with nothing driven"
+        },
+        "found": 0,
+        "reason": "interop: no ai-answer paragraph is rendered until the surface's own explain affordance makes an answer non-empty, so the pristine mount is recorded as the absence of what was searched rather than as a site with no markup"
+      }
+    },
+    {
+      "surface": "stale-view",
+      "file": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+      "selector": "app-stale-view",
+      "sites": [
+        "stale-view#explain#answer"
+      ],
+      "pristine": {
+        "read": false,
+        "searched": {
+          "selector": "[data-testid=\"ai-answer\"]",
+          "within": "app-stale-view mounted with nothing driven"
+        },
+        "found": 0,
+        "reason": "stale-view: no ai-answer paragraph is rendered until the surface's own explain affordance makes an answer non-empty, so the pristine mount is recorded as the absence of what was searched rather than as a site with no markup"
+      }
+    }
+  ],
+  "sites": [
+    {
+      "site": "n1-update-cause#explain#cached-answer",
+      "surface": "n1-update-cause",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c3070852431=\"\" data-testid=\"explain\" class=\"ai-btn\"> Explain </button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": "ai-answer",
+        "markup": "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>"
+      },
+      "takenAt": "the paragraph behind @if (cachedAnswer()) in the block that carries data-testid=\"explain\"",
+      "driven": "the component picker set to AppCounter and data-testid=\"explain\" clicked, so the surface cached the substituted answer in cachedAnswer()",
+      "answerNodesInSurface": 2
+    },
+    {
+      "site": "n1-update-cause#explain#prompt-answer",
+      "surface": "n1-update-cause",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c3070852431=\"\" data-testid=\"explain\" class=\"ai-btn\"> Explain </button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": "ai-answer",
+        "markup": "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>"
+      },
+      "takenAt": "the paragraph behind @else if (prompt.answer()) in the block that carries data-testid=\"explain\", the fallback the cached answer shadows",
+      "driven": "the component picker set to AppCounter and data-testid=\"ai-explain\" clicked, whose explain(version) writes the prompt answer this branch reads while nothing is cached",
+      "answerNodesInSurface": 2
+    },
+    {
+      "site": "n1-update-cause#ai-explain#prompt-answer",
+      "surface": "n1-update-cause",
+      "affordance": {
+        "testid": "ai-explain",
+        "markup": "<button _ngcontent-a-c3070852431=\"\" data-testid=\"ai-explain\" class=\"ai-btn\"> Explain version with AI </button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": "ai-answer",
+        "markup": "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer\">The answer the record was taken with.</p>"
+      },
+      "takenAt": "the paragraph behind @if (prompt.answer()) in the block that carries data-testid=\"ai-explain\"",
+      "driven": "the component picker set to AppCounter and data-testid=\"ai-explain\" clicked, so the block outside the picker renders the prompt answer",
+      "answerNodesInSurface": 2
+    },
+    {
+      "site": "n2-signal-provenance#explain#cached-answer",
+      "surface": "n2-signal-provenance",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c3610333610=\"\" data-testid=\"explain\" class=\"ai-btn\"> Explain </button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": "ai-answer",
+        "markup": "<p _ngcontent-a-c3610333610=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>"
+      },
+      "takenAt": "the paragraph behind @if (cachedAnswer()) in the block that carries data-testid=\"explain\"",
+      "driven": "the component picker set to AppCounter and data-testid=\"explain\" clicked, so the surface cached the substituted answer in cachedAnswer()",
+      "answerNodesInSurface": 1
+    },
+    {
+      "site": "n2-signal-provenance#explain#prompt-answer",
+      "surface": "n2-signal-provenance",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c3610333610=\"\" data-testid=\"explain\" class=\"ai-btn\"> Explain </button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": "ai-answer",
+        "markup": "<p _ngcontent-a-c3610333610=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>"
+      },
+      "takenAt": "the paragraph behind @else if (prompt.answer()) in the block that carries data-testid=\"explain\", the fallback the cached answer shadows",
+      "driven": "the component picker set to AppCounter and the substituted prompt answer signal written, which is what this branch reads when the surface has cached nothing",
+      "answerNodesInSurface": 1
+    },
+    {
+      "site": "n3-di-doctor#explain#answer",
+      "surface": "n3-di-doctor",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c3036675608=\"\" data-testid=\"explain\">Explain</button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": null,
+        "markup": "<p _ngcontent-a-c3036675608=\"\" data-testid=\"ai-answer\">The answer the record was taken with.</p>"
+      },
+      "takenAt": "the paragraph behind @if (answer()) beside the surface's one data-testid=\"explain\"",
+      "driven": "a DI resolution path selected through the surface's picker and data-testid=\"explain\" clicked, so its explain() wrote the substituted answer",
+      "answerNodesInSurface": 1
+    },
+    {
+      "site": "error-explainer#explain#answer",
+      "surface": "error-explainer",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c642527076=\"\" data-testid=\"explain\">Explain</button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": null,
+        "markup": "<p _ngcontent-a-c642527076=\"\" data-testid=\"ai-answer\">The answer the record was taken with.</p>"
+      },
+      "takenAt": "the paragraph behind @if (answer()) inside the block a captured error renders",
+      "driven": "one captured error carrying a code the shipped digest knows set on the message service, and the error's data-testid=\"explain\" clicked",
+      "answerNodesInSurface": 1
+    },
+    {
+      "site": "interop#explain#answer",
+      "surface": "interop",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c1823321523=\"\" data-testid=\"explain\">Explain</button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": null,
+        "markup": "<p _ngcontent-a-c1823321523=\"\" data-testid=\"ai-answer\">The answer the record was taken with.</p>"
+      },
+      "takenAt": "the paragraph behind @if (svc.answer()) after the surface's slices",
+      "driven": "one interop slice handed to the service and the slice's data-testid=\"explain\" clicked, so the service wrote the substituted answer",
+      "answerNodesInSurface": 1
+    },
+    {
+      "site": "stale-view#explain#answer",
+      "surface": "stale-view",
+      "affordance": {
+        "testid": "explain",
+        "markup": "<button _ngcontent-a-c1034481233=\"\" data-testid=\"explain\">Explain</button>"
+      },
+      "answer": {
+        "testid": "ai-answer",
+        "class": null,
+        "markup": "<p _ngcontent-a-c1034481233=\"\" data-testid=\"ai-answer\">The answer the record was taken with.</p>"
+      },
+      "takenAt": "the paragraph behind @if (svc.answer()) after the surface's findings",
+      "driven": "one stale-view finding set on the scan service and the finding's data-testid=\"explain\" clicked, so the service wrote the substituted answer",
+      "answerNodesInSurface": 1
+    }
+  ],
+  "counts": {
+    "surfaces": 6,
+    "sites": 9,
+    "classedSites": 5,
+    "unclassedSites": 4,
+    "sitesByAffordance": {
+      "ai-explain": 1,
+      "explain": 8
+    },
+    "pristineAnswerParagraphs": 0
+  },
+  "statement": "6 surfaces carry 9 answer sites: n1-update-cause 3, n2-signal-provenance 2, n3-di-doctor 1, error-explainer 1, interop 1, stale-view 1. 5 of them render a classed paragraph and 4 render an unclassed one, and 0 answer paragraphs exist in a pristine mount of all six. Every site was driven with the same \"The answer the record was taken with.\" through its own explain affordance, substituted prompt and all, and the markup recorded here is the paragraph and the affordance that rendered it."
+}

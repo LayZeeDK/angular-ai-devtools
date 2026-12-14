@@ -29,12 +29,22 @@
 //      carries, and states the edge ids it is ruled on as `edge ["E1","E2"]`, the shape the censuses
 //      read.
 //
-// The milestone is derived from the branch the state file binds, and this suite refuses to run when
-// that branch names another milestone: a census that ran on would capture one milestone's record
-// under another milestone's name. The intent is asked of `scripts/verdict-claims-intent.mjs`, so the
-// archive move is that resolver's decision and not a second one taken here, and the record states
-// the document locations it was captured at (`atRecordedDocumentLocations`) so a location the ship
-// later moves is not a value that moved.
+// The milestone is derived from the branch the state file binds, and this census is per milestone: a
+// census that ran on under a later branch would read that milestone's record with this file's proof
+// table. One milestone later this file is the predecessor, so it stands down rather than throwing at
+// import: `npm test` globs `scripts/**/*.test.mjs`, and a module that throws while importing takes the
+// whole run down with it, which is a suite that reports nothing about this milestone and a red every
+// other suite pays for. Under a branch that binds another milestone it registers one skipped suite
+// naming that branch, and no test of its own. The hard refusal survives where it is load-bearing: the
+// **armed** capture is the case that would write `research/raw/m069-verdict-claims.json` from another
+// milestone's documents, so `M069_CAPTURE=1` on such a branch still refuses, in the words it always
+// used. `scripts/m068-verdict-claims.test.mjs` stands down the same way for a record another census
+// owns, and `scripts/guard-verdict-claims.test.mjs` for M064's.
+//
+// The intent is asked of `scripts/verdict-claims-intent.mjs`, so the archive move is that resolver's
+// decision and not a second one taken here, and the record states the document locations it was
+// captured at (`atRecordedDocumentLocations`) so a location the ship later moves is not a value that
+// moved.
 //
 // `M069_CAPTURE=1` arms the one write. It re-derives, compares, and writes only when a value moved,
 // so two armed runs leave the file byte-identical; a default run reads the file, asserts it is
@@ -636,9 +646,10 @@ function linesOf(rel) {
 }
 
 /**
- * The milestone the state file binds, read as its branch line. The refusal below is what makes this
- * census per milestone: a branch that names another milestone stops the run rather than capturing
- * this milestone's record under a name that suite does not own.
+ * The milestone the state file binds, read as its branch line. The two readings below are what make
+ * this census per milestone: a branch that names another milestone stands this file down rather than
+ * capturing this milestone's record under a name that suite does not own, and refuses outright where
+ * the run is an armed capture.
  * @returns {string}
  */
 function boundMilestone() {
@@ -657,7 +668,10 @@ function boundMilestone() {
 
 /**
  * Refuse a milestone this census is not the census of, naming the milestone the branch binds and the
- * one this file owns.
+ * one this file owns. Called by the armed capture, and only there: an armed run on a branch binding
+ * another milestone would write this milestone's record from that milestone's documents, which is the
+ * one thing a stand-down may not permit. A default run registers no test of its own under such a
+ * branch (`describeIfOwned`), so nothing else needs to refuse.
  * @param {string} milestone @returns {string}
  */
 function refuseUnlessOwn(milestone) {
@@ -669,8 +683,15 @@ function refuseUnlessOwn(milestone) {
   return milestone;
 }
 
-/** The milestone this run is bound to: the branch's, and this census's, or a refusal. */
-const MILESTONE = refuseUnlessOwn(boundMilestone());
+/**
+ * The milestone the bound branch names: the state file's own reading, taken once and not refused here.
+ * `refuseUnlessOwn` is the refusal, and it is the armed path's; a default run compares this value with
+ * the one this census owns and stands down when they differ.
+ */
+const MILESTONE = boundMilestone();
+
+/** Whether the bound branch carries the milestone this census is the census of. */
+const OWNS_THE_BOUND_MILESTONE = MILESTONE === OWN_MILESTONE;
 
 /**
  * The numbered success criteria of an intent, parsed with the routine
@@ -1869,10 +1890,53 @@ function captureClaims(path) {
   return { wrote: true, before, after: digest(readFileSync(path)), moved };
 }
 
+// ---------------------------------------------------------------- registration ----
+//
+// Every suite this file declares is registered through `describeIfOwned`, so a branch that binds
+// another milestone registers none of them: this file's derivation is `M069`'s, and running it against
+// another milestone's intent, plan and record would report that milestone's facts under M069's proof
+// table. Standing down rather than throwing at import is what keeps `npm test`'s
+// `scripts/**/*.test.mjs` glob whole - a module that throws while importing takes every other suite in
+// the run down with it, and the milestone it is standing down for is not one this census can judge.
+//
+// The armed capture is the one case that may not stand down: it would write
+// `research/raw/m069-verdict-claims.json`, and writing M069's record from another milestone's
+// documents is the defect the refusal names. So the refusal runs first, before the skipped suite is
+// registered, in the words it has always used. Everything else here is a read.
+
+/**
+ * Registers one suite of this census, and only on the branch this census is the census of. Called for
+ * every `describe` in this file, so a stand-down registers nothing by construction rather than by a
+ * guard repeated at each site.
+ * @param {string} name @param {() => void} body @returns {void}
+ */
+function describeIfOwned(name, body) {
+  if (!OWNS_THE_BOUND_MILESTONE) return;
+  describe(name, body);
+}
+
+/** The reason the stand-down names: the branch it read, and why this census cannot judge it. */
+const STAND_DOWN_REASON = `${SUITE_REL} is ${OWN_MILESTONE}'s census and the bound branch names ${MILESTONE}: this suite stands down rather than read ${MILESTONE}'s record with ${OWN_MILESTONE}'s proof table, whose criteria, edges and citations are ${OWN_MILESTONE}'s own. Re-run it on the branch that binds ${OWN_MILESTONE}. An armed run of this suite on this branch is refused rather than stood down: it would write ${OWN_MILESTONE}'s record from another milestone's documents.`;
+
+if (!OWNS_THE_BOUND_MILESTONE) {
+  // The armed path stops here, before anything is registered: this is the refusal, not a skip.
+  if (ARMED) refuseUnlessOwn(MILESTONE);
+  // A skipped suite and no test of its own: node reports `skipped 0` for a suite registered this way
+  // and exits 0, so the glob runs to its end and this file says in one line why it has nothing to say.
+  describe(
+    `the ${OWN_MILESTONE} claims census stands down`,
+    { skip: STAND_DOWN_REASON },
+    () => {
+      // Never invoked: node does not run a skipped suite's body, which is what makes the stand-down
+      // silent rather than a set of tests that fail one by one against another milestone's record.
+    },
+  );
+}
+
 // Declared first among the record's tests, so an armed run writes before the read-only pins read the
 // file back: the same pins then prove the freshly written record is the one this head derives.
 if (ARMED) {
-  describe('the claim record, armed', () => {
+  describeIfOwned('the claim record, armed', () => {
     it('re-derives, writes only what moved, and a second run changes no byte', () => {
       const first = captureClaims(CLAIMS_PATH);
       console.log(
@@ -1906,7 +1970,7 @@ if (ARMED) {
 
 // ------------------------------------------------------------- measurement ----
 
-describe('measurement', () => {
+describeIfOwned('measurement', () => {
   it('derives the milestone from the branch the state file binds, and refuses another', () => {
     assert.equal(
       MILESTONE,
@@ -1996,7 +2060,7 @@ describe('measurement', () => {
 
 // --------------------------------------------------------------- the record ----
 
-describe('the claim record', () => {
+describeIfOwned('the claim record', () => {
   it('is a read: a default run hashes the record the same before and after', () => {
     assert.ok(
       existsSync(CLAIMS_PATH),
@@ -2081,7 +2145,7 @@ describe('the claim record', () => {
 
 // ------------------------------------------------------------------- mutants ----
 
-describe('the mutants', () => {
+describeIfOwned('the mutants', () => {
   it('a claim quoting its criterion in its own words reddens naming the claim and the field', () => {
     const recorded = JSON.parse(readFileSync(CLAIMS_PATH, 'utf8'));
     assert.doesNotThrow(() => assertCriteriaQuoted(recorded));
@@ -2318,7 +2382,7 @@ describe('the mutants', () => {
 
 // ---------------------------------------------------------------- the writer ----
 
-describe('the writer', () => {
+describeIfOwned('the writer', () => {
   it('writes only behind its own arm, and derives the candidate through the recorded document', () => {
     const source = readText(SUITE_REL, 'this suite is what is being measured');
     assert.ok(

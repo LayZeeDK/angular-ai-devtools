@@ -1,0 +1,92 @@
+head: 01da7f48bb9a712294c76c3cc86ca7a05a4e90e6 at 2026-11-26T05:20:39.387Z
+[2m> [22m[2mnx run[22m angular-ai-devtools:test
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation complete. [1.509 seconds] - 2026-11-26T05:20:32.262Z
+[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/projects/sandbox/angular-ai-devtools[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n1-update-cause.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/role-name.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-message.service.spec.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/hostile-tools.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/worker-read.service.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/summarize-job.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/job-handles.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/app.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/error-digest.tool.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/read-tools.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/tool-registry.spec.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mreads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML
+[22m[39mproved: fixture.nativeElement.innerHTML rendered 1349 characters on n3-di-doctor and carried "The answer the record was taken with."
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs
+[22m[39mproved: wrote research/raw/.m070-harness-probe.json (19 characters), read it back byte for byte and removed it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n3-di-doctor.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/app-facts.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/message-ring-buffer.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/panel-environment.tool.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-groups.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/chunked-fact-list-job.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 249[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/context-budget.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/companion.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/feature-fingerprint.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-outlet.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-context.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/di-path-display.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/update-cause-chain.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/anti-pattern-detector.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/page-picker.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 226[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 218[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe answer-block record[2m > [22m[2mis exactly what this head renders: all nine sites re-driven and compared
+[22m[39mresearch/raw/m070-answer-blocks.json: 9 site(s) across 6 surface(s) re-derived; 5 classed, 4 unclassed; 0 answer paragraph(s) in pristine mounts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mfive rows instead of nine reddens the record pin, naming a site it lost
+[22m[39mfive-of-nine mutant: defect: the record carries 5 site(s), and this head renders nine — n1 three, n2 two and the other four one each; missing: ["n3-di-doctor#explain#answer","error-explainer#explain#answer","interop#explain#answer","stale-view#explain#answer"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma skipped explain() drive reddens the site read, naming the site and the search
+[22m[39mskipped-drive mutant: site n3-di-doctor#explain#answer: the drive rendered 0 answer paragraph(s) where this site's own stands (the whole surface), and exactly one is what the record names — the paragraph sits behind an @if this drive did not reach
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma markup that omits the class it claims reddens the record pin, naming the site
+[22m[39mmissing-class mutant: defect: sites[n1-update-cause#explain#cached-answer] claims the class "ai-answer" and its markup carries null: a markup that omits the class it claims is the defect this pin exists for
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mtakes the compiled content attribute as the whole difference, and absorbs nothing else
+[22m[39munaccounted-byte mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answers" in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c1=\"\" data-testid=\"ai-answer\" class=\"ai-answers\"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded markup reddens the live pin, naming the site and the attribute
+[22m[39mmoved-markup mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answer " in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer \"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven markup read reddens the writer, naming the fact the run is missing
+[22m[39munproven-harness mutant: the armed writer refused to write: this run has not proved that a spec here can read fixture.nativeElement.innerHTML, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 366[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-demo.spec.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 2103[2mms[22m[39m
+[2m Test Files [22m [1m[32m35 passed[39m[22m[90m (35)[39m
+[2m      Tests [22m [1m[32m430 passed[39m[22m[90m (430)[39m
+[2m   Start at [22m 06:20:32
+[2m   Duration [22m 3.92s[2m (transform 2.63s, setup 2.77s, import 3.19s, tests 3.71s, environment 18.84s)[22m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest[22m for project angular-ai-devtools[39m
+
+
+  Run duration:      6.6s
+  Cache:             0/1 hit (0%)
+  Critical path:     6.5s (1 task)
+  Recoverable time:  <1ms
+✔ panel driver registers the stale-view feature (0.6574ms)
+✔ panel driver routes to the stale-view panel route (0.0708ms)
+✔ panel driver wires stale-view selectors (0.063ms)
+✔ stale-view component carries the hedged wording (0.1511ms)
+✔ panel driver reads stale-view facts before explaining (0.0651ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.1909
+npm notice run npx
+npm notice run nx run angular-ai-devtools:test
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json

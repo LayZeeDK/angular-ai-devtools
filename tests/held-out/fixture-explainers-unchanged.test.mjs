@@ -78,13 +78,13 @@ function repoPath(abs) {
 
 const PINS = {
   'apps/angular-ai-devtools/src/app/n1-update-cause.component.ts':
-    '790e7306541ec16db9f214e90b3cc36d43333b38d8e898a9b85e60191c4a0e4c',
+    'a1d72dbb49a4281d8264a63c5603ef107f417c325df60044ede1550076d34523',
   'apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts':
-    '43d8cd0cffbc61512e15cda0e59633410ce7687846501ae2689af5772cda1d58',
+    '6c38e53061b44d94cda818e1ebbe133c6aa16e1af0caf85a683c2a0729439c63',
   'apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts':
-    '0e87a59b7376548c89d42c20762cba8cc38bf3dd7a7666b73822494526d3f768',
+    '45931e31102a2b2018300040995e588cacf13a1be0517c8bb7bb6847afc94ca5',
   'apps/angular-ai-devtools/src/app/error-explainer.component.ts':
-    '528dc5e73ed4be983e08de8f897691cf381a7e248938fe1af65ed58c3c43f1fc',
+    'ee616093b6fd0ca6d748f91a57069822869fcf3ab02432f228689ea99b7bc18f',
 };
 
 function checkPins() {

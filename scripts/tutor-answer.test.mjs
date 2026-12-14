@@ -1378,7 +1378,11 @@ test('T002 — a record present and not named outside the map still reddens the 
   // The claim lists each milestone gave a census of its own are excused by that census naming their
   // path literally, and M069's is excused the same way — by
   // `scripts/m069-verdict-claims.test.mjs`, which names its own path and reads its own
-  // `M069_CAPTURE` flag. The older five are M062's, M063's, M064's, M067's and M068's, each named by
+  // `M069_CAPTURE` flag. M070's is excused by the template rather than by its own name:
+  // `scripts/m067-verdict-claims.test.mjs` spells the record it writes as
+  // `research/raw/${MILESTONE.toLowerCase()}-verdict-claims.json` and reads `M067_CAPTURE`, so the
+  // path it captures is the one the bound branch derives, and this head binds M070. The older five
+  // are M062's, M063's, M064's, M067's and M068's, each named by
   // `scripts/outlet-verdict-claims.test.mjs`, `scripts/guard-verdict-claims.test.mjs`,
   // `scripts/chunk-failure-claims.test.mjs`, `scripts/m067-verdict-claims.test.mjs` and
   // `scripts/m068-verdict-claims.test.mjs`. M066's is excused by neither any more: the
@@ -1398,8 +1402,9 @@ test('T002 — a record present and not named outside the map still reddens the 
       `${RECORD_DIR}/m067-verdict-claims.json`,
       `${RECORD_DIR}/m068-verdict-claims.json`,
       `${RECORD_DIR}/m069-verdict-claims.json`,
+      `${RECORD_DIR}/m070-verdict-claims.json`,
     ],
-    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006 and M069 T005 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
+    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006, M069 T005 and M070 T005 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
   );
   assert.ok(
     selfHeld.every(

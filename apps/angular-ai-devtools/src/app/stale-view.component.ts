@@ -4,8 +4,10 @@ import { StaleViewService } from './stale-view.service';
 import { ExtensionMessageService } from './extension-message.service';
 import { ExtensionPromptService } from './extension-prompt.service';
 import { UpdateCauseService } from './n1-update-cause.service';
+import { AnswerBlockComponent } from './answer-block.component';
 
 @Component({
+  imports: [AnswerBlockComponent],
   selector: 'app-stale-view',
   template: `
     <h2>Stale View</h2>
@@ -38,7 +40,7 @@ import { UpdateCauseService } from './n1-update-cause.service';
         </p>
       }
       @if (svc.answer()) {
-        <p data-testid="ai-answer">{{ svc.answer() }}</p>
+        <app-answer [value]="svc.answer()!" />
       }
     }
   `,
