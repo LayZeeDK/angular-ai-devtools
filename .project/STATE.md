@@ -2,7 +2,7 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-services
-phase: define
+phase: plan
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: active
@@ -1515,3 +1515,5 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — inspect — Promoted M072 ds-services to gsd-path/M072 from shipped M071 recordings-manifest-truth; base 6a15ff2f3e29140fa8cf227c276bd057f67158e1; integration 6a15ff2f3e29140fa8cf227c276bd057f67158e1
 - 2026-12-14 — inspect — inspection artifacts passed
 - 2026-12-14 — define — definition started
+- 2026-12-14 — define — milestone intent approved
+- 2026-12-14 — plan — planning started
