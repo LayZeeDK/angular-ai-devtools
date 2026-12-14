@@ -3016,9 +3016,9 @@
         "file": "scripts/copy-check.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 3499,
+        "addedLines": 3649,
         "removedLines": 0,
-        "addedAssertionLines": 384,
+        "addedAssertionLines": 395,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3767,7 +3767,7 @@
         "file": "scripts/tutor-answer.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 2115,
+        "addedLines": 2116,
         "removedLines": 0,
         "addedAssertionLines": 136,
         "removedAssertionLines": 0,
@@ -3832,7 +3832,7 @@
         "file": "scripts/tutor-signals-shapes.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 891,
+        "addedLines": 896,
         "removedLines": 0,
         "addedAssertionLines": 94,
         "removedAssertionLines": 0,
@@ -3966,7 +3966,7 @@
       "removedAssertionLines": 203,
       "recutAssertionLines": 203,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 9794
+      "addedAssertionLines": 9805
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
@@ -3983,9 +3983,9 @@
       "total": 245
     },
     "declarations": {
-      "tests": 3192,
+      "tests": 3193,
       "describes": 437,
-      "total": 3629
+      "total": 3630
     },
     "rule": "a suite is a file under one of the named roots whose basename carries `.test.` or `.spec.` before its extension; a declaration is a line whose first token is `test(`, `it(` or `describe(`",
     "run": {
@@ -4059,6 +4059,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-12-14T16:04:13.580Z"
+    "at": "2026-12-14T16:43:14.924Z"
   }
 }

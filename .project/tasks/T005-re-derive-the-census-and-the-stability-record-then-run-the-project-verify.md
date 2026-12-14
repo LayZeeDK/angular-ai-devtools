@@ -3,9 +3,9 @@ id: T005
 title: Re-derive the census and the stability record, then run the project verify
 wave: 5
 deps: [T004, T006, T007, T008, T009]
-status: pending
-agent: null
-base: null
+status: done
+agent: build_T005
+base: 54bc100abf81c959cf42ded67ab79d6bba7621b9
 worktree: null
 task_branch: null
 files:
@@ -123,3 +123,6 @@ node --test scripts/gate-integrity.test.mjs scripts/gate-stability-record.test.m
 - 2026-12-14: task reset to pending — land refused this attempt: files: omitted research/raw/m055-record-shapes.json and research/raw/m059-record-shapes.json, the two record-shape records the attempt re-derived, so the declaration is amended and the task re-activated at the repaired head (m069 d7cb63a1 and m072 c07c1efa precedent)
 - 2026-12-14: task reset to pending — plan-files: declaring research/raw/m059-record-shapes.json makes apps/angular-ai-devtools/src/app/panel-demo.spec.ts and scripts/teardown-leak.test.mjs readers of a record this task re-derives, so both are declared beside it
 - 2026-12-14: task reset to pending — the record re-derivations move to their own tasks: the census and the stability record are re-derived by T008 after the last suite edit, and the two record-shape records by T009 after that census, because both cite line numbers inside it - so this task declares the records its verify reads and no record it would have to author beside a fifth
+- 2026-12-14: both re-derivations run at this head (`afc0f562`, T006's landing), each by its own armed command and then read by its default run. The census: `M044_CAPTURE=1 node --experimental-strip-types --test scripts/gate-integrity.test.mjs` moved `research/raw/m044-gate-shapes.json` from `9680de35…` to `3d003dce…`, its default run is `40` tests / `40` pass / `0` fail, and a second armed run moved no byte (`3d003dce95af2103b5c2f585f878722252bbaa032472a9556c2392574a50ab58` before and after). The stability record: `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs` moved `research/raw/m056-gate-stability.json` from `87fae3f1…` to `5248a70a…`, and its default run is `8` tests / `8` pass / `0` fail. `research/raw/m072-verdict-claims.json` is unchanged by this task (`5eb8394d77bf28e5d404f84aa638d24b53aae1da3aef7fa7c9e1d7465a00ec29`), which is what T004's own suite asserts. The suites that read the records this wave moved were then read by them: `scripts/copy-check.test.mjs`, `scripts/panel-copy.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/tutor-record-shapes.test.mjs` and `scripts/recordings-manifest.test.mjs` are `83` tests / `83` pass / `0` fail, so T009's record-shape pair is still green at this head (AC4).
+- 2026-12-14: the project verify, character for character as PLAN.md states it — `node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test` — ran at this head and **exited 0**. The fail count before this landing was **1** (`scripts/copy-check.test.mjs:787`, "every surface on disk is in a copy record, and the specs are named as excluded"), which T006's landing at `afc0f562` closed by widening the pin's name filter; the fail count after is **0**. `npm test` reads `2471` tests, `2471` pass, `0` fail, `0` cancelled, `0` skipped, `0` todo (279,785 ms) — one test more than the base carried, which is the coverage pin's own new filter test. Tail of the run: `held-out corpus: 22 suite(s), 22 passed, 0 failed — 85 test(s), 85 passed (17m 59s)` then `PROJECT_VERIFY_EXIT=0`. The build regenerated `extension/panel/index.html`'s chunk names as it does on every run; that generated file is not this task's to edit, so it was restored to the head's bytes and the landing diff names the two re-derived records and this Log only.
+
