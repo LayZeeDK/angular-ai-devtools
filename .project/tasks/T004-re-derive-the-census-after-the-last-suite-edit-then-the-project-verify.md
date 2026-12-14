@@ -29,6 +29,7 @@ files:
 - scripts/navigation-blocking.test.mjs
 - scripts/outlet-record-shapes.test.mjs
 - scripts/outlet-verdict-claims.test.mjs
+- scripts/recordings-manifest.test.mjs
 - scripts/recordings.json
 - scripts/teardown-leak-shapes.test.mjs
 - scripts/token-baseline.test.mjs
@@ -55,10 +56,10 @@ Five suites this task declares read the manifest's rows or the records it names,
 when the manifest and the tree agree: `scripts/head-record.test.mjs`, `scripts/token-baseline.test.mjs`,
 `scripts/answer-record-shape.test.mjs`, `scripts/m068-verdict-claims.test.mjs` and
 `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`. The suite T002 added and T003
-extended is the sixth, and this task's files list deliberately omits its name: it is new at this base, so
-a declaration would count as a fourth authored artefact beside the Log and the plan gate would refuse the
-task. This task changes no file that suite names, so nothing here moves its reading, and the project
-verify runs it with every other suite.
+extended is the sixth and this task's file list declares it: `scripts/recordings-manifest.test.mjs` names
+that spec, `scripts/guard-record-shapes.test.mjs` and `scripts/head-record.test.mjs` as literals, so the
+plan gate's pinned-file rule requires it beside the paths it pins. It already exists at this base, so the
+declaration is a read rather than a write, and the project verify runs it with every other suite.
 
 `research/raw/m071-verdict-claims.json` is declared for the same gate from the other side: the project
 verify's first leg opens the bound milestone's claims list, and the plan gate requires the task that runs
@@ -129,6 +130,7 @@ Every path this task may touch, and nothing else:
 - `scripts/navigation-blocking.test.mjs`
 - `scripts/outlet-record-shapes.test.mjs`
 - `scripts/outlet-verdict-claims.test.mjs`
+- `scripts/recordings-manifest.test.mjs`
 - `scripts/recordings.json`
 - `scripts/teardown-leak-shapes.test.mjs`
 - `scripts/token-baseline.test.mjs`
@@ -143,10 +145,12 @@ plan gate refuses a task that changes a file a suite names as a literal:
 `scripts/gate-integrity.test.mjs` is named by five suites and each of those by the next, so the set above
 is the closure and not a wish list. None of them is edited here.
 
-One suite that reads the manifest's rows is deliberately absent: `scripts/recordings-manifest.test.mjs`. It
-is new at this base, so a declaration would count as a fourth authored artefact beside the Log and the
-plan gate would refuse the task; this task changes none of the files that suite names, so nothing it does
-moves that suite's reading.
+`scripts/recordings-manifest.test.mjs` belongs to that closure and is declared with it: it names
+`apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`,
+`scripts/guard-record-shapes.test.mjs` and `scripts/head-record.test.mjs` as literals, and all three are
+paths this task declares, so the pinned-file rule requires the suite beside them. It is not new at this
+base — T002 authored it and T003 extended it — so the declaration costs no authored artefact, and no line
+of it is edited here.
 
 ## Interface contract
 

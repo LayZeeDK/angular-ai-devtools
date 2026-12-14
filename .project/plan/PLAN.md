@@ -61,6 +61,14 @@ then the stability record are re-derived in that order at this head, and the pro
 with the command the Config line states.
 Review depth: full
 
+## Wave 5 — T005: re-pin the verdict-claims census at the head the rebind derived
+
+Goal: The verdict-claims pin in the suite that measures M055's map states 37, measured at the head
+the rebind to `gsd-path/M071` derived — M070's census record is measured at this head and M071's is
+excused, the same reversal that un-excused M066's at the last pin — and `m055-record-shapes.json` is
+re-derived by its own armed writer after the edit, byte-stable on a second armed run.
+Review depth: full
+
 ## Intent coverage
 
 | Criterion | Task | Acceptance |
@@ -71,11 +79,13 @@ Review depth: full
 | SC1 | T003 | AC1 |
 | SC3 | T003 | AC3 |
 | SC4 | T004 | AC2 |
+| SC4 | T005 | AC1 |
 
 T001 owns SC1 because it establishes the predicate SC1 is asserted against — the four sides of "this
 suite writes this record" — and proves no row: it measures, and its measurement is what the two later
 suites read. T002 owns SC1 forward and SC2; T003 owns SC1 in the reverse reading and SC3; T004 owns
-SC4.
+SC4, and T005 owns the census re-pin the rebind to `gsd-path/M071` forced: the measured count its
+armed writer re-derives after the edit.
 
 ## Surface contract
 
@@ -111,7 +121,8 @@ Criteria: SC1, SC2
 Nothing is held out. Every edge the intent declares has the disposition `criterion SC1`, `criterion
 SC2`, `criterion SC3` or `criterion SC4`, so each is proved by the suite of the task that owns the
 criterion, and that task's Verify runs it: T002's suite for SC1 forward and SC2, T003's for SC1 in the
-reverse reading and SC3, and T004's re-derived census for SC4.
+reverse reading and SC3, and T004's re-derived census for SC4, with T005 re-pinning the census count
+the rebind moved.
 
 ## Log
 

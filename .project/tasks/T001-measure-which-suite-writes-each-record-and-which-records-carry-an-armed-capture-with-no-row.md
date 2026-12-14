@@ -70,7 +70,7 @@ read-only, and the record states the head it was taken at.
 
 ## Acceptance criteria
 
-1. The record names all eight rows of `scripts/recordings.json` and, per row, whether the named suite
+1. The record names all eight rows of `recordings.json` and, per row, whether the named suite
    exists, how many times it mentions the record, and whether it reads the row's arm — so the seven rows
    the definition did not prove are decided by reading.
 2. The record states the write predicate as four checkable sides — the row, the suite path's existence,
@@ -82,8 +82,8 @@ read-only, and the record states the head it was taken at.
    reason it fails rather than left out.
 4. The record names every capture-backed record that has no row and the count of them, derived from the
    filesystem at the head it states rather than restated from this plan.
-5. Every command the record shows is read-only, and the run leaves `scripts/recordings.json`
-   byte-identical as `git diff` reports.
+5. Every command the record shows is read-only, and the run leaves `recordings.json` byte-identical as
+   `git diff` reports; this task declares no path under `scripts`, because it writes none.
 
 ## Files
 
