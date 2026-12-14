@@ -2,10 +2,10 @@
 id: T006
 title: Write the citation and edge rows the claims readers derive, from the bound census
 wave: 6
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T006
+base: 050e80ab50dfbfb76dbde6da2e65f2a49e5b7491
 worktree: null
 task_branch: null
 files:
@@ -194,3 +194,4 @@ node --test scripts/m067-verdict-claims.test.mjs scripts/guard-verdict-claims.te
 ## Log
 
 - pending
+- Landed paths: `scripts/navigation-blocking.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `research/raw/m071-verdict-claims.json`, `scripts/chunk-failure-claims.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs` — each is read from this tree, ready.

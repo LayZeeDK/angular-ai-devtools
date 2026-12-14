@@ -471,11 +471,14 @@ const ROW_KEYS = Object.freeze([
  * the vocabulary pin below, naming the counts and the list it holds. M070's claim list landed after
  * M069's, carrying the four rows (`E1`–`E4`) the `## Edge coverage` table of M070's own intent
  * declares, so it joins the list and this head states that delta rather than folding it into a capture
- * this task does not write.
+ * this task does not write. M071's claim list joins for the same reason and by the same rule: its census
+ * now writes the intent's own five-column edge rows, so the union grows by exactly the four rows M071's
+ * `## Edge coverage` table declares, and the pin holds the record to that table rather than counting it.
  */
 const LANDED_SINCE = Object.freeze([
   { milestone: 'M069', record: 'm069-verdict-claims.json' },
   { milestone: 'M070', record: 'm070-verdict-claims.json' },
+  { milestone: 'M071', record: 'm071-verdict-claims.json' },
 ]);
 
 /**
