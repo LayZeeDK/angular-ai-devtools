@@ -2560,8 +2560,8 @@ Open questions
 Depends on: [M074]
 Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel, extension
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/075-storybook-story-index
 Integrated: null
 
 Goal: The panel detects a Storybook application and lists its stories, naming the resume it used and the count it read.

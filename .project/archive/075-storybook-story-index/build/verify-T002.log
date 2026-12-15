@@ -1,0 +1,200 @@
+head: 7aa3351534ce613e7111ad98b43552755b1da6de at 2026-12-15T11:27:33.814Z
+recorded fixture: 3 stories joined, count 3, source window.__STORYBOOK_PREVIEW__
+committed module: 4d5e72744e8f144c99c3e484148f1f7efb81d645b75d555432f0729be320833c (10858 bytes) unchanged before and after every mutant
+▶ the interface and its purity
+  ✔ publishes one function over the global object, taking one reading and answering the six contract keys (2.7326ms)
+  ✔ is pure: no DOM, no network, no URL pattern, no second global and no dependency (0.705ms)
+  ✔ reads nothing but its one argument: trapped-global node:vm contexts answer identically to the bare realm (5.5023ms)
+  ✔ throws on no input and answers reading-not-taken for a reading it was not given (1.3585ms)
+  ✔ mutates nothing it is handed and quotes the reading in observed without pointing into it (0.7844ms)
+✔ the interface and its purity (12.01ms)
+▶ the index answer
+  ✔ E1/E2: the recorded fixture index of three stories reports count 3, the index own rows in its own order (0.9028ms)
+  ✔ E1/E2: indexes of zero, one, two and three stories report zero, one, two and three (0.5901ms)
+  ✔ E1: the index is read from the value the global carried — the store own index or the global own index — and from nowhere else (0.5078ms)
+  ✔ E3: the order is the index own and two entries sharing a title stay two rows (0.5875ms)
+  ✔ E4: an entry whose title equals another entry id and an id carrying --, : and - stay one row each with both fields as carried (0.4966ms)
+  ✔ E5: ids and titles arrive as the exact code points the index carries — no trim, case-fold, normalisation or HTML interpretation (0.4752ms)
+  ✔ AC2: every story row carries the two fields the index carried and no third (0.8209ms)
+✔ the index answer (4.6561ms)
+▶ the two absences
+  ✔ AC4/E8/N3: a page whose main frame carried no global answers no-storybook-preview-global with no count, no story row and no remedy (0.6847ms)
+  ✔ AC4/E9/E10: a global carrying no readable index answers story-index-unreadable, never the non-Storybook word and never count 0 (0.7167ms)
+  ✔ E10/N6: neither absence carries a remedy, and no string the module can answer with names one (0.7061ms)
+  ✔ AC4: a reading whose page carried no global does not read an index it happens to carry (0.3953ms)
+✔ the two absences (2.6525ms)
+▶ the mutants
+  ✔ AC1 mutant: a seventh key returning from an in-memory copy reddens the six-key pin, naming it (1.4766ms)
+  ℹ AC1 seventh-key mutant red: the six-key pin (the fixture index): the answer carries the keys ["count","observed","reason","source","state","stories","surface"] where the contract names exactly the six ["count","observed","reason","source","stories","state"]; a seventh key (surface) is a field the contract does not name
+  ✔ E2/AC3 mutant: a count of one more than the index carries reddens the count pin, naming 4 against the index own length 3 (0.9779ms)
+  ℹ E2 count+1 mutant red: the count-plus-one mutant: the join reports count 4 where the index's own length is 3 — the count is the length of the story list the index carries, read from the index and never a number the join writes (E2)
+  ✔ E2/AC3 mutant: a literal count reddens the count pin on an index of two stories, naming 3 against 2 (1.4961ms)
+  ℹ E2 literal-count mutant red: the literal-count mutant: the join reports count 3 where the index's own length is 2 — the count is the length of the story list the index carries, read from the index and never a number the join writes (E2)
+  ✔ E2/AC3 mutant: the count of unique titles reddens the count pin, naming 2 against the index own length 3 (1.2193ms)
+  ℹ E2 unique-title mutant red: the unique-title mutant: the join reports count 2 where the index's own length is 3 — the count is the length of the story list the index carries, read from the index and never a number the join writes (E2)
+  ✔ AC4/N3 mutant: an empty list and count 0 standing where no-storybook-preview-global belongs reddens the absence pin, naming the absence (1.058ms)
+  ℹ E8 empty-list mutant red: the empty-list mutant: the join answers state "index" where the absence "no-storybook-preview-global" belongs — an empty story list or count 0 never stands in place of the named absence "no-storybook-preview-global", and the absence has its own state and is never folded into another answer
+  ✔ AC4/N3 mutant: an empty list and count 0 standing where story-index-unreadable belongs reddens the absence pin, naming the absence (0.9511ms)
+  ℹ E9/E10 empty-list mutant red: the empty-list mutant: the join answers state "index" where the absence "story-index-unreadable" belongs — an empty story list or count 0 never stands in place of the named absence "story-index-unreadable", and the absence has its own state and is never folded into another answer
+  ✔ N6 mutant: a remedy sentence added to an absence answer reddens the remedy pin and the six-key pin, naming the remedy (1.5143ms)
+  ℹ N6 remedy mutant red (six-key): the remedy mutant: the answer carries the keys ["count","observed","reason","remedy","source","state","stories"] where the contract names exactly the six ["count","observed","reason","source","stories","state"]; a seventh key (remedy) is a field the contract does not name
+  ℹ N6 remedy mutant red (remedy scan): the remedy mutant: the answer carries a remedy, a cause or a suggestion to add something (remedy): {"state":"storybook-absent","source":null,"count":null,"stories":null,"reason":"no-storybook-preview-global","observed":{"carried":false},"remedy":"install Storybook and add its addon"} — an answer is its state, its reason word and what it read, and nothing to do
+  ✔ E3 mutant: merging entries by title reddens the rows pin, naming the row it lost (1.8167ms)
+  ℹ E3 merge mutant red: the merge-by-title mutant: the join answers 2 story row(s) where the index carries 3 — every entry the index carries stays one row in the index's own order, so a shared title or a colliding id is never merged or dropped (E3)
+  ✔ E5 mutant: trimming and case-folding a title reddens the E5 pin, naming the string it changed (1.5651ms)
+  ℹ E5 fold mutant red: the trim-and-fold mutant: the join answers the rows [{"id":"example--default","title":"<b>bold</b> café"}] where the index carries [{"id":"example--default","title":"  <b>Bold</b> Café  "}] — each row is the two fields the index carried, copied as the exact code points the index carries, with no trimming, case-folding, Unicode normalisation or HTML interpretation (E5)
+  ✔ AC6: the committed module bytes are unchanged after every mutant ran, and this suite wrote nothing (0.8153ms)
+✔ the mutants (13.2319ms)
+ℹ tests 26
+ℹ suites 4
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.7127
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M075; stages archive-paths
+gate-integrity: archive-paths clean - examined 24 live path reference(s) of 238 reference(s) in 229 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M075; stages fix-record
+gate-integrity: fix-record clean - examined 18 claim(s) in 10 task log(s) of .project/tasks (logs of M075) against 20 changed path(s) of d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de (rule ship: M074's ship commit, d6926074 (ship: M074 — ds-playwright); the head is this tree's HEAD, 7aa33515 (T001: Measure what a page carrying the Storybook global and the loaded extension show at this head); claims: declared)
+gate-integrity: fix-record pins - 73 declared path(s) byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as changes
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:182 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:185 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:186 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin research/raw/m070-answer-blocks.json at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin research/raw/m074-extension-probe.json at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md:187 (T001) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/storybook-index.js at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:178 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:178 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/storybook-index.js at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:178 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/storybook-index.js at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:178 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:178 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:179 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/storybook-index.js at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T002-publish-the-pure-join-for-the-story-index.md:180 (T002) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin research/raw/m061-surface.json at .project/tasks/T003-render-the-story-index-on-one-panel-surface.md:203 (T003) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/manifest.test.mjs at .project/tasks/T004-read-the-documented-global-and-bridge-it-through-the-relay.md:202 (T004) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T006-prove-the-extension-reading-and-re-derive-the-probe-record.md:169 (T006) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T010-re-derive-the-stability-record-and-run-the-project-verify.md:145 (T010) - declared and byte-identical across d6926074668a0cf9af94fd2616a1acb96ca09e57..7aa3351534ce613e7111ad98b43552755b1da6de, recorded and not judged as a change
+gate-integrity: pass - 0 finding(s), 0 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check extension/storybook-index.js scripts/storybook-index.test.mjs scripts/gate-integrity.test.mjs research/raw/m075-storybook-preview.json
