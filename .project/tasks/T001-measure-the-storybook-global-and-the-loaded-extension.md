@@ -2,10 +2,10 @@
 id: T001
 title: Measure what a page carrying the Storybook global and the loaded extension show at this head
 wave: 1
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T001
+base: c0f01031203fa9fb943165ec886ed827fbf36540
 worktree: null
 task_branch: null
 files:

@@ -1,0 +1,153 @@
+{
+  "schema": "m075-storybook-preview/v1",
+  "milestone": "M075",
+  "task": "T001",
+  "question": "What does a page carrying the Storybook global and the loaded extension show at this head — which world reads window.__STORYBOOK_PREVIEW__, which content scripts the manifest declares and in which world, what the extension publishes for that tab over chrome.runtime, and does any angular-ai:storybook-index message reach an extension page?",
+  "capture": {
+    "command": "M075_CAPTURE=1 npx playwright test apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts",
+    "check": "npx playwright test apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts",
+    "head": "a0854912f5a7394c89bae803aa50fe6cfbabcabd",
+    "reading": "the record is read back by its unarmed run, which re-measures the same two fixture pages and the same loaded extension and asserts every normalized observation equals these bytes while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the observations against this record rather than against its own head"
+  },
+  "fixture": {
+    "global": "window.__STORYBOOK_PREVIEW__",
+    "pages": {
+      "storybook": {
+        "url": "http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--default",
+        "status": 200
+      },
+      "plain": {
+        "url": "http://127.0.0.1:<port>/plain",
+        "status": 200
+      }
+    },
+    "storyIndex": [
+      {
+        "id": "storybook-fixture--default",
+        "title": "Storybook Fixture — café <b>bold</b>"
+      },
+      {
+        "id": "storybook-fixture--labeled",
+        "title": "Storybook Fixture — café <b>bold</b>"
+      },
+      {
+        "id": "example--default",
+        "title": "storybook-fixture--labeled"
+      }
+    ]
+  },
+  "worldSplit": {
+    "expression": "typeof globalThis.__STORYBOOK_PREVIEW__",
+    "api": "chrome.scripting.executeScript",
+    "storybook": {
+      "tab": "http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--default",
+      "sameTab": true,
+      "main": {
+        "world": "MAIN",
+        "answered": "object"
+      },
+      "isolated": {
+        "world": "ISOLATED",
+        "answered": "undefined"
+      }
+    },
+    "plain": {
+      "tab": "http://127.0.0.1:<port>/plain",
+      "sameTab": true,
+      "main": {
+        "world": "MAIN",
+        "answered": "undefined"
+      },
+      "isolated": {
+        "world": "ISOLATED",
+        "answered": "undefined"
+      }
+    }
+  },
+  "manifest": {
+    "url": "chrome-extension://<id>/manifest.json",
+    "status": 200,
+    "version": "0.3.0",
+    "contentScripts": {
+      "count": 3,
+      "allFramesAbsent": true,
+      "declarations": [
+        {
+          "js": [
+            "observer-filter.js",
+            "relay.js"
+          ],
+          "matches": [
+            "<all_urls>"
+          ],
+          "world": "ISOLATED",
+          "worldDeclared": false,
+          "runAt": "document_idle",
+          "allFrames": false,
+          "allFramesPresent": false
+        },
+        {
+          "js": [
+            "outlet-state.js",
+            "agent-main.js",
+            "guard-phase.js"
+          ],
+          "matches": [
+            "<all_urls>"
+          ],
+          "world": "MAIN",
+          "worldDeclared": true,
+          "runAt": "document_idle",
+          "allFrames": false,
+          "allFramesPresent": false
+        },
+        {
+          "js": [
+            "observer-filter.js",
+            "overlay-geometry.js",
+            "overlay.js"
+          ],
+          "matches": [
+            "<all_urls>"
+          ],
+          "world": "ISOLATED",
+          "worldDeclared": false,
+          "runAt": "document_start",
+          "allFrames": false,
+          "allFramesPresent": false
+        }
+      ]
+    }
+  },
+  "published": {
+    "tab": {
+      "url": "http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--default",
+      "tabId": "<tabId>"
+    },
+    "relayDetected": {
+      "type": "angular-detected",
+      "version": "20.0.0",
+      "tabId": "<tabId>"
+    },
+    "request": {
+      "type": "angular-ai:state-request",
+      "tabId": "<tabId>"
+    },
+    "reply": {
+      "ok": true
+    },
+    "angularDetected": {
+      "type": "angular-detected",
+      "version": "20.0.0",
+      "tabId": "<tabId>"
+    },
+    "storybookIndex": {
+      "messageType": "angular-ai:storybook-index",
+      "observed": false,
+      "count": 0,
+      "messagesExamined": 1,
+      "deadlineMs": 8000
+    }
+  },
+  "summary": "the fixture page's main frame answers object in the MAIN world and undefined in the ISOLATED world for typeof globalThis.__STORYBOOK_PREVIEW__ on one tab, while the plain page answers undefined in the MAIN world; the fixture page carries 3 stories in the index the record holds verbatim; the manifest declares 3 content-script declaration(s) with all_frames absent from each (true); the extension answers the angular-ai:state-request for the fixture tab with { ok: true } and re-emits angular-detected 20.0.0, and 0 angular-ai:storybook-index message(s) were counted among 1 examined under a 8000 ms deadline"
+}

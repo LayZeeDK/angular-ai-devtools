@@ -148,5 +148,10 @@
     "recording": "research/raw/m074-verdict-claims.json",
     "suite": "scripts/m074-verdict-claims.test.mjs",
     "arm": "M074_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m075-storybook-preview.json",
+    "suite": "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+    "arm": "M075_CAPTURE=1"
   }
 ]
