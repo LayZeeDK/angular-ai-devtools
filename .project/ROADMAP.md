@@ -2529,7 +2529,7 @@ Open questions
 ### M074 — ds-playwright
 Depends on: [M068]
 Programme: Generation 4 · Batch: design system · Group: panel
-Surfaces: panel
+Surfaces: extension
 Status: active
 Archive: null
 Integrated: null
