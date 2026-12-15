@@ -1,0 +1,148 @@
+{
+  "schema": "m074-extension-probe/v1",
+  "milestone": "M074",
+  "task": "T001",
+  "question": "What does the built extension answer once a real browser loads it headed from extension/ — its service worker, manifest, panel base and entry-named bundle, and the relay exchange with an ordinary tab?",
+  "capture": {
+    "command": "M074_CAPTURE=1 npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
+    "check": "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
+    "head": "e15ab63695b4d7fbce5f6dcf92b9b383dc8ca420",
+    "reading": "the record is read back by its unarmed run, which re-observes the loaded extension and asserts every normalized observation equals these bytes while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the observations against this record rather than against its own head"
+  },
+  "extension": {
+    "serviceWorkerUrl": "chrome-extension://<id>/background.js",
+    "manifest": {
+      "url": "chrome-extension://<id>/manifest.json",
+      "status": 200,
+      "version": "0.3.0"
+    }
+  },
+  "panel": {
+    "url": "chrome-extension://<id>/panel/index.html",
+    "status": 200,
+    "baseURI": "chrome-extension://<id>/panel/",
+    "resolvedMain": "chrome-extension://<id>/panel/main.js",
+    "main": {
+      "url": "chrome-extension://<id>/panel/main.js",
+      "status": 200,
+      "decodedBytes": 160694
+    },
+    "styles": {
+      "url": "chrome-extension://<id>/panel/styles.css",
+      "status": 200,
+      "decodedBytes": 7246
+    },
+    "entryNamedAssetCount": 10,
+    "entryNamedAssets": [
+      {
+        "kind": "stylesheet",
+        "name": "styles.css",
+        "url": "chrome-extension://<id>/panel/styles.css",
+        "status": 200,
+        "decodedBytes": 7246,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-DJVAsKa_.js",
+        "url": "chrome-extension://<id>/panel/chunk-DJVAsKa_.js",
+        "status": 200,
+        "decodedBytes": 464,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-NYPT0f17.js",
+        "url": "chrome-extension://<id>/panel/chunk-NYPT0f17.js",
+        "status": 200,
+        "decodedBytes": 329577,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-7XOsC4vL.js",
+        "url": "chrome-extension://<id>/panel/chunk-7XOsC4vL.js",
+        "status": 200,
+        "decodedBytes": 88175,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-Cr4qBomr.js",
+        "url": "chrome-extension://<id>/panel/chunk-Cr4qBomr.js",
+        "status": 200,
+        "decodedBytes": 657,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-B-LkMrvR.js",
+        "url": "chrome-extension://<id>/panel/chunk-B-LkMrvR.js",
+        "status": 200,
+        "decodedBytes": 8949,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-Bd1k9ovA.js",
+        "url": "chrome-extension://<id>/panel/chunk-Bd1k9ovA.js",
+        "status": 200,
+        "decodedBytes": 645,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-BIj8ACTj.js",
+        "url": "chrome-extension://<id>/panel/chunk-BIj8ACTj.js",
+        "status": 200,
+        "decodedBytes": 4706,
+        "nonEmpty": true
+      },
+      {
+        "kind": "modulepreload",
+        "name": "chunk-C_d_REJH.js",
+        "url": "chrome-extension://<id>/panel/chunk-C_d_REJH.js",
+        "status": 200,
+        "decodedBytes": 2600,
+        "nonEmpty": true
+      },
+      {
+        "kind": "script",
+        "name": "main.js",
+        "url": "chrome-extension://<id>/panel/main.js",
+        "status": 200,
+        "decodedBytes": 160694,
+        "nonEmpty": true
+      }
+    ]
+  },
+  "relay": {
+    "ordinaryTab": {
+      "url": "http://127.0.0.1:<port>/",
+      "ngVersion": "20.0.0",
+      "request": {
+        "type": "angular-ai:state-request",
+        "tabId": "<tabId>"
+      },
+      "reply": {
+        "ok": true
+      },
+      "angularDetected": {
+        "type": "angular-detected",
+        "version": "20.0.0",
+        "tabId": "<tabId>"
+      }
+    },
+    "panelTab": {
+      "url": "chrome-extension://<id>/panel/index.html",
+      "request": {
+        "type": "angular-ai:state-request",
+        "tabId": "<panelTabId>"
+      },
+      "reply": {
+        "ok": false,
+        "reason": "angular-ai:state-request: no relay answered for tab <panelTabId>"
+      }
+    }
+  }
+}

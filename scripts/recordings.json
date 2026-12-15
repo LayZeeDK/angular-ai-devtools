@@ -138,5 +138,10 @@
     "recording": "research/raw/m061-surface.json",
     "suite": "scripts/copy-check.test.mjs",
     "arm": "M061_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m074-extension-probe.json",
+    "suite": "apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
+    "arm": "M074_CAPTURE=1"
   }
 ]
