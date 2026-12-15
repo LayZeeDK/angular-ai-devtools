@@ -6,9 +6,8 @@
 const hostCapabilities = new Map();
 
 // The message types a page publishes and every DevTools panel must hear, all re-broadcast with the
-// sender's tab id so each panel keeps only its inspected tab's messages. The picker's two answers
-// (`angular-ai:picker-state`, `angular-ai:picked`) ride the same shape as the four that shipped
-// before them; the list is a set now that it names six types.
+// sender's tab id so each panel keeps only its inspected tab's messages; the reader's
+// angular-ai:storybook-index answer joins the six shipped types as the seventh.
 const RELAYED_TYPES = new Set([
   'angular-ai:record',
   'angular-ai:state',
@@ -16,6 +15,7 @@ const RELAYED_TYPES = new Set([
   'angular-ai:error-capture',
   'angular-ai:picker-state',
   'angular-ai:picked',
+  'angular-ai:storybook-index',
 ]);
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {

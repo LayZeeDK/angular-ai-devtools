@@ -39,6 +39,22 @@ window.addEventListener('angular-ai:state', (/** @type {CustomEvent} */ e) => {
   chrome.runtime.sendMessage({ type: 'angular-ai:state', ...d });
 });
 
+// Forward the story index answer the MAIN-world reader announces. The payload is the join's own
+// answer; it is latched and sent verbatim as a runtime message of the same type, and nothing at
+// this hop reads or reinterprets it.
+window.addEventListener(
+  'angular-ai:storybook-index',
+  (/** @type {CustomEvent} */ e) => {
+    const d = e.detail;
+    lastStorybookIndex = d === undefined ? null : d;
+    chrome.runtime.sendMessage(
+      d !== null && typeof d === 'object'
+        ? { type: 'angular-ai:storybook-index', ...d }
+        : { type: 'angular-ai:storybook-index', detail: d },
+    );
+  },
+);
+
 // The picker's two answers ride the shape above: the overlay dispatches them on `window`, this relay
 // sends one runtime message per event, and the background attaches the sender's tab id. Nothing is
 // read here on purpose — a payload this relay cannot interpret is carried as received, because
@@ -60,13 +76,20 @@ window.addEventListener('angular-ai:picked', (/** @type {CustomEvent} */ e) => {
   });
 });
 
+// The page's story index answer is latched verbatim, in the same shape `lastState` already keeps.
+let lastStorybookIndex = null;
+
 // Answer the panel's one replay request (routed here by the background) from the latch above, and
 // carry the panel's picker command into the page as the window event the overlay listens for. Every
 // other message type is still left to the rest of the extension, by returning false.
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg) return false;
   if (msg.type === 'angular-ai:replay-request') {
-    sendResponse({ state: lastState, version: lastVersion });
+    sendResponse({
+      state: lastState,
+      version: lastVersion,
+      storybookIndex: lastStorybookIndex,
+    });
     return true;
   }
   if (msg.type === 'angular-ai:picker-command') {

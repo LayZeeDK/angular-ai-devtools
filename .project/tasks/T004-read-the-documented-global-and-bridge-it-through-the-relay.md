@@ -2,10 +2,10 @@
 id: T004
 title: Read the documented global in the page's MAIN world and bridge the answer through the relay to the background
 wave: 3
-status: pending
+status: done
 deps: [T002]
-agent: null
-base: null
+agent: build_T004
+base: 2334c5ed841b2a9cf053eea9ece2c601dfbe4d6c
 worktree: null
 task_branch: null
 files:

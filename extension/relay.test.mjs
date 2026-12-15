@@ -421,6 +421,86 @@ describe('relay.js picker transport (SC2)', () => {
   });
 });
 
+describe('relay.js storybook index transport (M075 SC1)', () => {
+  it('forwards the angular-ai:storybook-index payload verbatim as a runtime message of the same type', () => {
+    const { listeners, sent } = boot();
+    const cbs = listeners['angular-ai:storybook-index'];
+    assert.ok(
+      Array.isArray(cbs) && cbs.length === 1,
+      'one storybook-index listener, as the shipped forwarding types have',
+    );
+
+    const answer = {
+      state: 'index',
+      source: 'window.__STORYBOOK_PREVIEW__',
+      count: 3,
+      stories: [
+        { id: 'storybook-fixture--default', title: 'Storybook Fixture — café' },
+        { id: 'example--default', title: 'storybook-fixture--default' },
+      ],
+      reason: null,
+      observed: {
+        carried: true,
+        storyStore: { index: [{ id: 'a', title: 'b' }] },
+      },
+    };
+    cbs[0]({ detail: answer });
+
+    assert.equal(sent.length, 1);
+    assert.deepEqual(
+      { ...sent[0] },
+      { type: 'angular-ai:storybook-index', ...answer },
+    );
+    assert.equal(sent[0].type, 'angular-ai:storybook-index');
+    assert.equal(sent[0].source, 'window.__STORYBOOK_PREVIEW__');
+    assert.equal(sent[0].count, 3);
+    assert.deepEqual(sent[0].stories, answer.stories);
+    assert.deepEqual(sent[0].observed, answer.observed);
+  });
+
+  it('latches the answer verbatim and replays it on the replay request', () => {
+    const { listeners, request } = boot();
+    const answer = {
+      state: 'storybook-absent',
+      source: null,
+      count: null,
+      stories: null,
+      reason: 'no-storybook-preview-global',
+      observed: { carried: false },
+    };
+    listeners['angular-ai:storybook-index'][0]({ detail: answer });
+
+    const { handled, answer: replayed } = request({
+      type: 'angular-ai:replay-request',
+    });
+    assert.ok(handled);
+    assert.deepEqual(replayed.storybookIndex, answer);
+    assert.equal(replayed.state, null, 'the state latch keeps its own value');
+    assert.equal(
+      replayed.version,
+      null,
+      'the version latch keeps its own value',
+    );
+  });
+
+  it('answers a null storybookIndex latch before any answer is forwarded', () => {
+    const { request } = boot();
+    const { handled, answer } = request({ type: 'angular-ai:replay-request' });
+    assert.ok(handled);
+    assert.equal(answer.storybookIndex, null);
+  });
+
+  it('carries a storybook-index payload it cannot read as received rather than reinterpreting it', () => {
+    const { listeners, sent } = boot();
+    const cbs = listeners['angular-ai:storybook-index'];
+    cbs[0]({ detail: 'not-an-answer' });
+    assert.deepEqual(
+      { ...sent[0] },
+      { type: 'angular-ai:storybook-index', detail: 'not-an-answer' },
+    );
+  });
+});
+
 describe('relay.js observer (AR-4 / SC3)', () => {
   it('boots the shipped filter first, so the relay calls the one published predicate', () => {
     const { filter } = boot();

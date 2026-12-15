@@ -62,6 +62,21 @@ const TYPES = [
     type: 'angular-ai:picked',
     msg: { type: 'angular-ai:picked', descriptor: { status: 'no-component' } },
   },
+  // The story index answer published by the MAIN-world reader and forwarded by the relay (M075 SC1).
+  {
+    type: 'angular-ai:storybook-index',
+    msg: {
+      type: 'angular-ai:storybook-index',
+      state: 'index',
+      source: 'window.__STORYBOOK_PREVIEW__',
+      count: 3,
+      stories: [
+        { id: 'example--default', title: 'storybook-fixture--labeled' },
+      ],
+      reason: null,
+      observed: { carried: true },
+    },
+  },
 ];
 
 describe('background.js', () => {
@@ -83,6 +98,44 @@ describe('background.js', () => {
     const before = sent.length;
     listener({ type: 'host:pick' }, { tab: { id: 7 } }, () => {});
     assert.equal(sent.length, before, 'host:pick should not be re-broadcast');
+  });
+
+  it('re-broadcasts the storybook-index answer with the sender tab id and every field untouched', () => {
+    const { listener, sent } = boot();
+    const answer = {
+      state: 'index',
+      source: 'window.__STORYBOOK_PREVIEW__',
+      count: 3,
+      stories: [
+        {
+          id: 'storybook-fixture--default',
+          title: 'Storybook Fixture — café <b>bold</b>',
+        },
+        {
+          id: 'storybook-fixture--labeled',
+          title: 'Storybook Fixture — café <b>bold</b>',
+        },
+        { id: 'example--default', title: 'storybook-fixture--labeled' },
+      ],
+      reason: null,
+      observed: {
+        carried: true,
+        storyStore: { index: [{ id: 'a', title: 'b' }] },
+      },
+    };
+    let reply = null;
+    const ret = listener(
+      { type: 'angular-ai:storybook-index', ...answer },
+      { tab: { id: 41 } },
+      (value) => {
+        reply = value;
+      },
+    );
+    assert.ok(ret, 'the storybook-index handler should answer');
+    assert.deepEqual(plain(reply), { ok: true });
+    assert.deepEqual(plain(sent), [
+      { type: 'angular-ai:storybook-index', ...answer, tabId: 41 },
+    ]);
   });
 
   it("carries the picker's payloads through the re-broadcast untouched", () => {
@@ -128,6 +181,7 @@ describe('background.js', () => {
     'angular-ai:state',
     'angular-ai:di-graph',
     'angular-ai:error-capture',
+    'angular-ai:storybook-index',
   ]) {
     it(`re-broadcasts ${type} even when sender.tab is undefined (tabId: undefined)`, () => {
       const { listener, sent } = boot();

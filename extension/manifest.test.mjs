@@ -222,3 +222,51 @@ describe('extension/manifest.json', () => {
     );
   });
 });
+
+// M075 T004 adds the storybook reader to the existing MAIN declaration. It travels after the
+// shipped pins above so every line the earlier pins carry keeps its number, including the
+// all_frames pin at lines 204-223.
+describe('extension/manifest.json — the storybook reader declaration (M075 T004)', () => {
+  const STORYBOOK_INDEX = 'storybook-index.js';
+  const STORYBOOK_PREVIEW = 'storybook-preview.js';
+
+  it('declares the storybook join before its MAIN-world reader in the existing MAIN declaration, once each', () => {
+    const declaration = declarationFor(STORYBOOK_PREVIEW);
+    assert.equal(
+      declaration,
+      declarationFor(STORYBOOK_INDEX),
+      `the reader and the join must share one declaration: the reader calls the join, and a declaration of its own would be a second place the join loads`,
+    );
+    assert.equal(
+      declaration.world,
+      'MAIN',
+      'the storybook reader reads a page MAIN-world global, so it runs in the MAIN declaration',
+    );
+    assert.equal(
+      declaration.run_at,
+      'document_idle',
+      'the storybook reader keeps the shipped run_at of the MAIN declaration',
+    );
+    assert.ok(
+      declaration.js.indexOf(STORYBOOK_INDEX) <
+        declaration.js.indexOf(STORYBOOK_PREVIEW),
+      `the join must be declared before the reader that calls it, or the reader finds no join when it runs`,
+    );
+    assert.equal(
+      countOfDeclarations(MANIFEST, STORYBOOK_INDEX),
+      1,
+      'the join must be named by exactly one declaration, or it runs twice in a page',
+    );
+    assert.equal(
+      countOfDeclarations(MANIFEST, STORYBOOK_PREVIEW),
+      1,
+      'the reader must be named by exactly one declaration, or it runs twice in a page',
+    );
+    for (const file of [STORYBOOK_INDEX, STORYBOOK_PREVIEW]) {
+      assert.ok(
+        existsSync(join(EXTENSION_DIR, file)),
+        `extension/${file} is named by the manifest but does not exist`,
+      );
+    }
+  });
+});
