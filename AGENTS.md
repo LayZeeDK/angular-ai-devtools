@@ -265,9 +265,17 @@ to declare the migration done.
 M046 took about eighteen hours of wall clock and thirty-two commits for seven tasks. The cost was
 not the product work; it was four mechanical failures, each of which now has a check:
 
-- **An undeclared path costs a full Verify.** `isolation.py land` refuses the allow-list after the
+- **An undeclared path costs a full Verify.** `isolation.py land` compares the allow-list after the
   Verify has run, so one path a task's `files:` omitted wasted an eighteen-minute verify — three
-  times. `lars-gsd land` now checks the allow-list first and names every undeclared path at once.
+  times on M046, and ten more across M071–M073 on the reading that the check was already early.
+  Only one of the two checks is: `lars-gsd land` reads the working tree against `files:` before its
+  Verify and names every undeclared path at once (`lib/task-ops.ts`), while the pipeline is the
+  authority and compares its own range — every path committed since the base plus the unlanded dirt
+  — when it builds and proves the landing commit (`isolation.py` `validate_allowed_changes`), which
+  the wrapper calls _after_ the Verify (`lib/task-ops.ts`). The hoist — the pipeline's comparison
+  ahead of the Verify — is owed. Until it lands, a landing that reaches `isolation.py land` directly,
+  or carries an undeclared path committed since the base that the wrapper's working-tree read cannot
+  see, still pays the whole Verify first.
 - **The Verify's output was invisible.** `lars-gsd land` printed eight lines, and the harness wrote
   zero-byte logs, so six attempts were made blind. `lars-gsd land` now writes the whole output to
   `.project/build/verify-<TASK>.log` and prints that path. **Read that file before re-running.**
