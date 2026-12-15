@@ -22,18 +22,18 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, test } from '@playwright/test';
+import {
+  closeExtensionRun,
+  extensionWorkerId,
+  openExtensionContext,
+  waitForServiceWorker,
+} from './extension-context.ts';
+import { createThrowawayProfile } from './profile-guard.ts';
 
 const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
 const RECORD_REL = 'research/raw/m074-extension-probe.json';
@@ -122,28 +122,6 @@ function entryAssetsOf(html: string): EntryAssetSpec[] {
   return assets;
 }
 
-function removeProfile(directory: string): void {
-  let lastError: unknown = null;
-  for (let attempt = 0; attempt < 10; attempt += 1) {
-    try {
-      rmSync(directory, {
-        recursive: true,
-        force: true,
-        maxRetries: 5,
-        retryDelay: 200,
-      });
-      return;
-    } catch (error) {
-      lastError = error;
-      const code = (error as { code?: string }).code;
-      if (code !== 'EPERM' && code !== 'EBUSY' && code !== 'ENOTEMPTY') {
-        throw error;
-      }
-    }
-  }
-  throw lastError instanceof Error ? lastError : new Error(String(lastError));
-}
-
 async function serveOrdinaryTab(): Promise<{
   server: Server;
   port: number;
@@ -174,25 +152,6 @@ async function serveOrdinaryTab(): Promise<{
 
 async function closeServer(server: Server): Promise<void> {
   await new Promise<void>((resolve) => server.close(() => resolve()));
-}
-
-async function waitForExtensionWorker(
-  context: {
-    serviceWorkers: () => Array<{ url: () => string }>;
-    waitForEvent: (
-      event: 'serviceworker',
-      options: { timeout: number },
-    ) => Promise<{ url: () => string }>;
-  },
-  timeoutMs: number,
-): Promise<{ url: () => string }> {
-  const existing = context
-    .serviceWorkers()
-    .find((candidate) =>
-      /^chrome-extension:\/\/[a-p]{32}\/background\.js$/.test(candidate.url()),
-    );
-  if (existing !== undefined) return existing;
-  return context.waitForEvent('serviceworker', { timeout: timeoutMs });
 }
 
 async function fetchEntryAssets(
@@ -383,30 +342,20 @@ function withExtensionPlaceholder(url: string, extensionId: string): string {
 async function observeLoadedExtension(): Promise<{
   observations: Record<string, any>;
 }> {
-  const tmpRoot = join(ROOT, 'tmp');
-  mkdirSync(tmpRoot, { recursive: true });
-  const profileDir = mkdtempSync(join(tmpRoot, 'm074-extension-probe-'));
-  const served = await serveOrdinaryTab();
+  const profileDir = createThrowawayProfile({ repoRoot: ROOT });
+  let served: Awaited<ReturnType<typeof serveOrdinaryTab>> | null = null;
   let context: any = null;
   try {
-    context = await chromium.launchPersistentContext(profileDir, {
-      headless: false,
-      timeout: DEADLINE_MS,
-      args: [
-        `--disable-extensions-except=${EXTENSION_DIR}`,
-        `--load-extension=${EXTENSION_DIR}`,
-      ],
+    const tab = await serveOrdinaryTab();
+    served = tab;
+    context = await openExtensionContext({
+      profileDir,
+      extensionDir: EXTENSION_DIR,
+      repoRoot: ROOT,
+      launch: chromium.launchPersistentContext.bind(chromium),
     });
-    const worker = await waitForExtensionWorker(context, DEADLINE_MS);
-    const workerUrl = worker.url();
-    const idMatch = /^chrome-extension:\/\/([a-p]{32})\/background\.js$/.exec(
-      workerUrl,
-    );
-    assert.ok(
-      idMatch !== null,
-      `the service worker URL ${JSON.stringify(workerUrl)} does not match chrome-extension://<id>/background.js with an a-p id`,
-    );
-    const extensionId = String(idMatch[1]);
+    const worker = await waitForServiceWorker(context, DEADLINE_MS);
+    const extensionId = extensionWorkerId(worker.url());
 
     const panelUrl = `chrome-extension://${extensionId}/panel/index.html`;
     const panelPage = await context.newPage();
@@ -555,7 +504,7 @@ async function observeLoadedExtension(): Promise<{
     });
 
     const ordinaryPage = await context.newPage();
-    const ordinaryResponse = await ordinaryPage.goto(served.url, {
+    const ordinaryResponse = await ordinaryPage.goto(tab.url, {
       waitUntil: 'load',
       timeout: DEADLINE_MS,
     });
@@ -603,12 +552,12 @@ async function observeLoadedExtension(): Promise<{
               : null,
         };
       },
-      { ordinaryUrl: served.url, panelUrl },
+      { ordinaryUrl: tab.url, panelUrl },
     );
     assert.equal(
       typeof tabIds.ordinaryTabId,
       'number',
-      `chrome.tabs.query({}) found no ordinary tab for ${served.url}`,
+      `chrome.tabs.query({}) found no ordinary tab for ${tab.url}`,
     );
     assert.equal(
       typeof tabIds.panelTabId,
@@ -748,17 +697,27 @@ async function observeLoadedExtension(): Promise<{
       'the normalized observations still carry the raw extension id',
     );
     assert.ok(
-      !serialized.includes(`127.0.0.1:${served.port}`),
+      !serialized.includes(`127.0.0.1:${tab.port}`),
       'the normalized observations still carry the raw local server port',
     );
 
     return { observations };
   } finally {
-    if (context !== null) {
-      await context.close().catch(() => undefined);
+    try {
+      try {
+        await closeExtensionRun(context, profileDir);
+      } finally {
+        assert.equal(
+          existsSync(profileDir),
+          false,
+          `the run's throwaway profile ${profileDir} still exists after teardown`,
+        );
+      }
+    } finally {
+      if (served !== null) {
+        await closeServer(served.server);
+      }
     }
-    await closeServer(served.server);
-    removeProfile(profileDir);
   }
 }
 
