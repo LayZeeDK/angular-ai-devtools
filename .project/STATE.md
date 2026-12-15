@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: ds-services
+milestone: ds-harnesses
 phase: shipped
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
-branch: gsd-path/M072
-archive: .project/archive/072-ds-services
+branch: gsd-path/M073
+archive: .project/archive/073-ds-harnesses
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1527,3 +1527,13 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — build — build done
 - 2026-12-14 — ship — build done; final review pending
 - 2026-12-14 — shipped — archive preflight passed; shipment recorded
+- 2026-12-14 — inspect — Promoted M073 ds-harnesses to gsd-path/M073 from shipped M072 ds-services; base c25567fba46fb74c8c6aaee4a3c8ba7150fb309a; integration c25567fba46fb74c8c6aaee4a3c8ba7150fb309a
+- 2026-12-14 — inspect — inspection artifacts passed
+- 2026-12-14 — define — definition started
+- 2026-12-14 — define — milestone intent approved
+- 2026-12-14 — plan — planning started
+- 2026-12-14 — plan — plan approved
+- 2026-12-14 — build — build started
+- 2026-12-15 — build — build done
+- 2026-12-15 — ship — build done; final review pending
+- 2026-12-15 — shipped — archive preflight passed; shipment recorded

@@ -477,13 +477,17 @@ const ROW_KEYS = Object.freeze([
  * M072's joins last and by the same rule again: its census writes the intent's own five-column rows, so
  * the union grows by exactly the five rows M072's `## Edge coverage` table declares (`E1`–`E5`), and the
  * pin states that delta as the intent's table rather than folding it into a capture this task does not
- * write.
+ * write. M073's joins on the same rule and no other: its census writes the intent's own five-column
+ * rows, so the union grows by exactly the eight rows M073's `## Edge coverage` table declares
+ * (`E1`–`E8`), and the pin states that delta as that table rather than folding it into a capture this
+ * task does not write.
  */
 const LANDED_SINCE = Object.freeze([
   { milestone: 'M069', record: 'm069-verdict-claims.json' },
   { milestone: 'M070', record: 'm070-verdict-claims.json' },
   { milestone: 'M071', record: 'm071-verdict-claims.json' },
   { milestone: 'M072', record: 'm072-verdict-claims.json' },
+  { milestone: 'M073', record: 'm073-verdict-claims.json' },
 ]);
 
 /**

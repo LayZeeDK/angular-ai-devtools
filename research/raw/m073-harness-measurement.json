@@ -1,0 +1,231 @@
+{
+  "schema": "m073-harness-measurement/v1",
+  "milestone": "M073",
+  "task": "T001",
+  "question": "Does `TestbedHarnessEnvironment.loader(fixture)`, from `@angular/cdk/testing/testbed`, resolve inside this application’s own nx/vitest run and answer a usable `HarnessLoader` — and what do the two surfaces this milestone gives a harness, the panel shell and the answer block, actually mount?",
+  "capture": {
+    "capturedAt": "2026-12-14T21:02:10.886Z",
+    "command": "set \"M073_CAPTURE=1\"&& npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
+    "check": "npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
+    "records": "research/raw/m073-harness-measurement.json",
+    "head": "cb0fda990bc31cfc96f026ac102cf547c568c111",
+    "writes": "one: the armed spec re-derives this record from two mounted fixtures and six templates re-read from the tree, and writes it only when a value moved, after refusing a candidate that is not a fixed point of its own default read",
+    "armedBy": "M073_CAPTURE=1",
+    "note": "capturedAt is the instant this record was first written and every re-capture derives through it, so the record moves for no clock; head is the commit the armed capture ran at, and a default run compares every other field against this tree while taking head and capturedAt from the record it holds"
+  },
+  "loader": {
+    "read": true,
+    "expression": "TestbedHarnessEnvironment.loader(fixture)",
+    "module": "@angular/cdk/testing/testbed",
+    "packages": [
+      {
+        "specifier": "@angular/cdk/testing",
+        "types": "./types/testing.d.ts",
+        "default": "./fesm2022/testing.mjs"
+      },
+      {
+        "specifier": "@angular/cdk/testing/testbed",
+        "types": "./types/testing-testbed.d.ts",
+        "default": "./fesm2022/testing-testbed.mjs"
+      }
+    ],
+    "cdkVersion": "22.1.8",
+    "fixtures": [
+      {
+        "fixture": "PanelShellComponent",
+        "mounts": "apps/angular-ai-devtools/src/app/panel-shell.component.ts (selector app-panel-shell), mounted by TestBed.createComponent",
+        "hinge": {
+          "call": "resolved",
+          "answered": "object",
+          "getHarness": "function",
+          "getAllHarnesses": "function"
+        },
+        "loaderClass": "TestbedHarnessEnvironment",
+        "environmentKind": "UnitTestElement",
+        "harness": "SectionHarness",
+        "harnessHostSelector": "section",
+        "getHarness": {
+          "tagName": "SECTION",
+          "className": "panel-shell",
+          "text": "Confirm action  Show toast  Copy summary",
+          "kind": "UnitTestElement"
+        },
+        "getAllHarnesses": {
+          "count": 1,
+          "answered": [
+            {
+              "tagName": "SECTION",
+              "className": "panel-shell",
+              "text": "Confirm action  Show toast  Copy summary",
+              "kind": "UnitTestElement"
+            }
+          ]
+        },
+        "note": "the loader was taken from this fixture and asked for a harness whose only reader is `host()`; the environment kind is the constructor name of the `TestElement` that read answered, so it is what the call produced rather than a type this suite remembers"
+      },
+      {
+        "fixture": "AnswerHostComponent",
+        "mounts": "a spec-declared host whose template is <app-answer [value] [className] />, mounting apps/angular-ai-devtools/src/app/answer-block.component.ts (selector app-answer)",
+        "hinge": {
+          "call": "resolved",
+          "answered": "object",
+          "getHarness": "function",
+          "getAllHarnesses": "function"
+        },
+        "loaderClass": "TestbedHarnessEnvironment",
+        "environmentKind": "UnitTestElement",
+        "harness": "AnswerBlockHarness",
+        "harnessHostSelector": "app-answer",
+        "getHarness": {
+          "tagName": "APP-ANSWER",
+          "className": null,
+          "text": "The answer the harness measurement was taken with.",
+          "kind": "UnitTestElement"
+        },
+        "getAllHarnesses": {
+          "count": 1,
+          "answered": [
+            {
+              "tagName": "APP-ANSWER",
+              "className": null,
+              "text": "The answer the harness measurement was taken with.",
+              "kind": "UnitTestElement"
+            }
+          ]
+        },
+        "note": "the loader was taken from this fixture and asked for a harness whose only reader is `host()`; the environment kind is the constructor name of the `TestElement` that read answered, so it is what the call produced rather than a type this suite remembers"
+      }
+    ],
+    "note": "both fixtures were read before the next mount, because TestBed.resetTestingModule destroys the fixture a loader was taken from and a read after it answers \"Harness is attempting to use a fixture that has already been destroyed\" rather than a reading"
+  },
+  "shell": {
+    "component": "apps/angular-ai-devtools/src/app/panel-shell.component.ts",
+    "selector": "app-panel-shell",
+    "mount": {
+      "file": "apps/angular-ai-devtools/src/app/app.html",
+      "line": 1,
+      "source": "<app-panel-shell></app-panel-shell>"
+    },
+    "rendered": {
+      "tagName": "SECTION",
+      "className": "panel-shell",
+      "ariaLabel": "Panel controls"
+    },
+    "controls": [
+      {
+        "className": "panel-shell-confirm",
+        "tagName": "BUTTON",
+        "text": "Confirm action"
+      },
+      {
+        "className": "panel-shell-copy",
+        "tagName": "BUTTON",
+        "text": "Copy summary"
+      },
+      {
+        "className": "panel-shell-toast",
+        "tagName": "BUTTON",
+        "text": "Show toast"
+      }
+    ],
+    "sibling": {
+      "className": "m073-sibling",
+      "placedIn": "the fixture’s own template, beside <app-panel-shell>, which is how app.html places <router-outlet>",
+      "insideTheShellElement": false,
+      "foundInsideTheShellElement": 0,
+      "shellElementsInTheFixture": 1
+    },
+    "outletInsideTheShellElement": true,
+    "note": "the three control class names are read off the mounted element rather than listed here, so a fourth control class moves the record; the sibling is a node the fixture placed beside <app-panel-shell>, and what is measured is that neither it nor anything carrying its class is inside the .panel-shell element"
+  },
+  "answerBlock": {
+    "component": "apps/angular-ai-devtools/src/app/answer-block.component.ts",
+    "selector": "app-answer",
+    "classPassed": "ai-answer",
+    "templates": [
+      {
+        "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+        "lines": [
+          38
+        ],
+        "sources": [
+          "<app-answer [value]=\"answer()!\" />"
+        ]
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/interop.component.ts",
+        "lines": [
+          47
+        ],
+        "sources": [
+          "<app-answer [value]=\"svc.answer()!\" />"
+        ]
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+        "lines": [
+          61,
+          66,
+          97
+        ],
+        "sources": [
+          "<app-answer",
+          "<app-answer",
+          "<app-answer [value]=\"prompt.answer()!\" [className]=\"'ai-answer'\" />"
+        ]
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+        "lines": [
+          96,
+          101
+        ],
+        "sources": [
+          "<app-answer",
+          "<app-answer"
+        ]
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+        "lines": [
+          62
+        ],
+        "sources": [
+          "<app-answer [value]=\"answer()!\" />"
+        ]
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+        "lines": [
+          43
+        ],
+        "sources": [
+          "<app-answer [value]=\"svc.answer()!\" />"
+        ]
+      }
+    ],
+    "rendered": {
+      "tagName": "P",
+      "dataTestid": "ai-answer",
+      "className": "ai-answer",
+      "text": "The answer the harness measurement was taken with.",
+      "markup": "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\">The answer the harness measurement was taken with.</p>"
+    },
+    "empty": {
+      "value": "",
+      "paragraphs": 0,
+      "childElements": 0
+    },
+    "note": "the paragraph is read out of a fixture that had an answer set on it, and the absence is read out of the same fixture after the answer was emptied — no paragraph rather than an empty one, which is the guard the block carries"
+  },
+  "commands": {
+    "capture": "set \"M073_CAPTURE=1\"&& npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
+    "check": "npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
+    "suite": "apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
+    "record": "research/raw/m073-harness-measurement.json",
+    "recordings": "scripts/recordings.json",
+    "arm": "M073_CAPTURE=1",
+    "note": "the record is re-derived by the capture command and read by the check command; the manifest row in scripts/recordings.json states this suite and this arm for this record, and the reverse derivation reads the suite out of capture.command by its path"
+  },
+  "statement": "TestbedHarnessEnvironment.loader(fixture) resolved inside this app's own nx/vitest run for both fixtures it was given, answered a TestbedHarnessEnvironment whose harness elements are UnitTestElement instances, and @angular/cdk is installed at 22.1.8. The panel shell is mounted at apps/angular-ai-devtools/src/app/app.html:1 and renders one <section class=\"panel-shell\"> carrying 3 control class(es); a sibling placed beside it is inside that element: false. The answer block is mounted by 6 explainer templates across 9 line(s), renders one <p data-testid=\"ai-answer\" class=\"ai-answer\"> for a non-empty answer, and 0 paragraph(s) for an empty one."
+}

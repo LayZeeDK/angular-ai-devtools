@@ -1391,8 +1391,11 @@ test('T002 — a record present and not named outside the map still reddens the 
   // moved from gsd-path/M071 to gsd-path/M072 after M071's record landed, so the record that template
   // derives at this head is M072's and no other milestone's — the same reversal that un-excused M070's
   // at the last pin and M066's before it, and the reason `research/raw/m071-verdict-claims.json` is
-  // measured by M055's map rather than left excused by nothing. The list is stated rather than
-  // derived because it is the reading that must not grow unnoticed: a record excused by anything
+  // measured by M055's map rather than left excused by nothing. M073's is excused by its own census in
+  // the same two ways at once, exactly as M072's was: `scripts/m073-verdict-claims.test.mjs` spells
+  // `research/raw/m073-verdict-claims.json` as a literal and reads `M073_CAPTURE`, and the bound branch
+  // is gsd-path/M073, so the template it also carries derives the same path. The list is stated rather
+  // than derived because it is the reading that must not grow unnoticed: a record excused by anything
   // else reddens here.
   assert.deepEqual(
     selfHeld.map((entry) => entry.path),
@@ -1404,8 +1407,9 @@ test('T002 — a record present and not named outside the map still reddens the 
       `${RECORD_DIR}/m068-verdict-claims.json`,
       `${RECORD_DIR}/m069-verdict-claims.json`,
       `${RECORD_DIR}/m072-verdict-claims.json`,
+      `${RECORD_DIR}/m073-verdict-claims.json`,
     ],
-    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006, M069 T005 and M072 T004 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
+    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006, M069 T005, M072 T004 and M073 T004 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
   );
   assert.ok(
     selfHeld.every(

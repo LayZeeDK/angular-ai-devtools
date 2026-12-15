@@ -1,0 +1,268 @@
+head: 84d040e10c431436d6994581479cff194d3e941a at 2026-12-14T22:14:16.018Z
+[2m> [22m[2mnx run[22m angular-ai-devtools:test
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation complete. [3.864 seconds] - 2026-12-14T22:13:14.779Z
+[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/projects/sandbox/angular-ai-devtools[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/worker-read.service.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 132[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n1-update-cause.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 123[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mreads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML
+[22m[39mproved: fixture.nativeElement.innerHTML rendered 1349 characters on n3-di-doctor and carried "The answer the record was taken with."
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2mresolves TestbedHarnessEnvironment.loader(fixture) inside this app’s own run and answers a HarnessLoader
+[22m[39mhinge: {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"function"}
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs
+[22m[39mproved: wrote research/raw/.m070-harness-probe.json (19 characters), read it back byte for byte and removed it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-message.service.spec.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 69[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2manswers the same loader for a second fixture mounting AnswerBlockComponent, whose harness the loader finds
+[22m[39mhinge: 1 harness(es) for a fixture mounting the answer block, answered by TestbedHarnessEnvironment
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs, and removes it
+[22m[39mproved: wrote research/raw/.m073-harness-probe.json (19 characters), read it back byte for byte and removed it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/hostile-tools.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/chunked-fact-list-job.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 245[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 134[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/error-digest.tool.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 139[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/role-name.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 277[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/job-handles.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/tool-registry.spec.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/read-tools.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/app.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/summarize-job.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/app-facts.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/panel-environment.tool.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-groups.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/message-ring-buffer.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n3-di-doctor.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/companion.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe measurement[2m > [22m[2mis exactly what this head reads: the loader, the shell, the block and the commands
+[22m[39mresearch/raw/m073-harness-measurement.json: 2 loader reading(s), 3 shell control(s), 6 template(s) mounting the block, 0 paragraph(s) for an empty answer
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-outlet.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma loader that answered no getAllHarnesses reddens the hinge, naming the method
+[22m[39mno-getAllHarnesses mutant: `TestbedHarnessEnvironment.loader(fixture)` inside this app’s own nx/vitest run answered {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"undefined"}: expected { call: 'resolved', …(3) } to deeply equal { call: 'resolved', …(3) }
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record naming one template reddens the pin, naming the templates it lost
+[22m[39mone-template mutant: defect: the record names 1 template(s) mounting <app-answer>, and six explainer surfaces carry it — ["apps/angular-ai-devtools/src/app/error-explainer.component.ts"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record whose loader reading names no environment kind reddens the pin
+[22m[39mno-environment mutant: defect: PanelShellComponent.environmentKind is empty, so the record names no environment
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record stating the sibling is inside the shell element reddens the pin
+[22m[39msibling-inside mutant: defect: the record states the sibling beside the shell is inside the .panel-shell element, and what was measured is that it is outside it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/context-budget.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/feature-fingerprint.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/page-picker.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 475[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 179[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded reading reddens the live pin, naming the group
+[22m[39mmoved-markup mutant: research/raw/m073-harness-measurement.json is not what this head reads: answerBlock.rendered.markup: "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"moved ai-answer\">The answer the harness measurement was taken with.</p>" -> "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\">The answer the harness measurement was taken with.</p>" — re-capture with set "M073_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven loader read reddens the writer, naming the fact the run is missing
+[22m[39munproven-loader mutant: the armed writer refused to write: this run has not proved that TestbedHarnessEnvironment.loader(fixture) resolves here, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 441[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-context.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/di-path-display.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/anti-pattern-detector.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/update-cause-chain.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 464[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe answer-block record[2m > [22m[2mis exactly what this head renders: all nine sites re-driven and compared
+[22m[39mresearch/raw/m070-answer-blocks.json: 9 site(s) across 6 surface(s) re-derived; 5 classed, 4 unclassed; 0 answer paragraph(s) in pristine mounts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mfive rows instead of nine reddens the record pin, naming a site it lost
+[22m[39mfive-of-nine mutant: defect: the record carries 5 site(s), and this head renders nine — n1 three, n2 two and the other four one each; missing: ["n3-di-doctor#explain#answer","error-explainer#explain#answer","interop#explain#answer","stale-view#explain#answer"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma skipped explain() drive reddens the site read, naming the site and the search
+[22m[39mskipped-drive mutant: site n3-di-doctor#explain#answer: the drive rendered 0 answer paragraph(s) where this site's own stands (the whole surface), and exactly one is what the record names — the paragraph sits behind an @if this drive did not reach
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma markup that omits the class it claims reddens the record pin, naming the site
+[22m[39mmissing-class mutant: defect: sites[n1-update-cause#explain#cached-answer] claims the class "ai-answer" and its markup carries null: a markup that omits the class it claims is the defect this pin exists for
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mtakes the compiled content attribute as the whole difference, and absorbs nothing else
+[22m[39munaccounted-byte mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answers" in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c1=\"\" data-testid=\"ai-answer\" class=\"ai-answers\"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded markup reddens the live pin, naming the site and the attribute
+[22m[39mmoved-markup mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answer " in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer \"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven markup read reddens the writer, naming the fact the run is missing
+[22m[39munproven-harness mutant: the armed writer refused to write: this run has not proved that a spec here can read fixture.nativeElement.innerHTML, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 735[2mms[22m[39m
+     [33m[2m✓[22m[39m is a read: a default run leaves the record byte-identical [33m 361[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-demo.spec.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 2087[2mms[22m[39m
+[2m Test Files [22m [1m[32m43 passed[39m[22m[90m (43)[39m
+[2m      Tests [22m [1m[32m469 passed[39m[22m[90m (469)[39m
+[2m   Start at [22m 23:13:15
+[2m   Duration [22m 4.55s[2m (transform 4.26s, setup 3.84s, import 5.74s, tests 5.88s, environment 28.83s)[22m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest[22m for project angular-ai-devtools[39m
+
+
+  Run duration:      9.7s
+  Cache:             0/1 hit (0%)
+  Critical path:     9.7s (1 task)
+  Recoverable time:  <1ms
+search space: apps/angular-ai-devtools/src/app/panel-harnesses.ts (declaration) + 144 file(s) enumerated under apps/
+files importing the CDK harness family (5): apps\angular-ai-devtools\src\app\answer-block.harness.spec.ts, apps\angular-ai-devtools\src\app\answer-block.harness.ts, apps\angular-ai-devtools\src\app\harness-loader-measure.spec.ts, apps\angular-ai-devtools\src\app\panel-shell.harness.spec.ts, apps\angular-ai-devtools\src\app\panel-shell.harness.ts
+reading: declaration names 2 harness(es): PanelShellHarness(HAR-1), AnswerBlockHarness(HAR-2); 5 apps/ file(s) import the CDK harness family; 0 undeclared-harness refusal(s).
+▶ panel harness claims are bounded to HAR-1 and HAR-2 (SC2)
+  ✔ search space is non-empty (refuses a vacuous pass over an empty apps/ tree) (0.757ms)
+  ✔ prints the search space it examined (reading, not assurance) (0.6599ms)
+  ✔ declaration carries exactly HAR-1 and HAR-2 and no HAR-3/HAR-4 (E5 first half, E6) (0.4048ms)
+  ✔ every CDK harness import under apps/ is declared by a row (E5 second half) (0.1364ms)
+  ✔ absent result is a named reading: two harnesses declared, no undeclared apps/ harness import (the reading, not an assurance) (0.1605ms)
+  ✔ E5/E6 mutant: a HAR-3 claim added to the declaration is refused naming the claim and the row (in-memory, never the tree) (0.3288ms)
+  ✔ E5 mutant: an undeclared harness file under apps/ is refused naming the file (in-memory, never the tree) (0.2366ms)
+  ✔ E5 mutant applied through the real checker: an undeclared harness is refused naming the file (8.0386ms)
+✔ panel harness claims are bounded to HAR-1 and HAR-2 (SC2) (24.5709ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 175.7005
+Checking formatting...
+All matched files use Prettier code style!
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M073; stages archive-paths
+gate-integrity: archive-paths clean - examined 24 live path reference(s) of 238 reference(s) in 220 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M073; stages fix-record
+gate-integrity: fix-record clean - examined 10 claim(s) in 5 task log(s) of .project/tasks (logs of M073) against 19 changed path(s) of 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a (rule ship: M072's ship commit, 240f666a (ship: M072 — ds-services); the head is this tree's HEAD, 84d040e1 (T002: Declare the two harnesses and land the shell harness that drives its rendered output); claims: declared)
+gate-integrity: fix-record pins - 69 declared path(s) byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as changes
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/recording-consistency.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-harness-loader-in-the-app-test-run-and-the-two-surfaces-mounts.md:139 (T001) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/panel-typecheck-scope.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T002-declare-the-two-harnesses-and-land-the-shell-harness-that-drives-its-rendered-output.md:146 (T002) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.harness.ts at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/panel-harness-claims.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/panel-typecheck-scope.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T003-land-the-answer-block-harness-and-bound-the-two-claims.md:149 (T003) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T005-re-derive-the-two-gate-records-then-run-the-project-verify.md:127 (T005) - declared and byte-identical across 240f666ac4dd4d771e6e69169c08b837e8bf8bf6..84d040e10c431436d6994581479cff194d3e941a, recorded and not judged as a change
+gate-integrity: pass - 0 finding(s), 0 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run npx
+npm notice run nx run angular-ai-devtools:test
+npm notice run npx
+npm notice run prettier --check apps/angular-ai-devtools/src/app/answer-block.harness.ts apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts scripts/panel-harness-claims.test.mjs scripts/gate-integrity.test.mjs
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .

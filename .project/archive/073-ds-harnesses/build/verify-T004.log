@@ -1,0 +1,161 @@
+head: c531118e8547b75c339f9994dfcf5f8f2edaa362 at 2026-12-14T22:33:13.264Z
+armed run: nothing moved, nothing written
+armed idempotence: 51405 characters, sha256 bc82cd550760a991d6bd414d464f5d1dc01cfd07e813a199b13fbac4a42854e8 before and after the second run
+scripts/m073-verdict-claims.test.mjs: bound to M073 by the state file's branch line, and a branch naming another milestone is refused
+M073: 3 criteria, 8 edge claim(s), 8 plan row(s), 7 coverage row(s), suites ["apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts","apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts","scripts/panel-harness-claims.test.mjs","scripts/panel-harness-declaration.test.mjs"]
+M073: held to .project/intent/INTENT.md and .project/plan/PLAN.md; the measurement research/raw/m073-harness-measurement.json is here
+research/raw/m073-verdict-claims.json at load and after the run: 51405 characters, sha256 bc82cd550760a991d6bd414d464f5d1dc01cfd07e813a199b13fbac4a42854e8
+research/raw/m073-verdict-claims.json is exactly what this head derives: 3 claim(s) and 8 edge claim(s) over 4 suite(s), captured at c531118e8547b75c339f9994dfcf5f8f2edaa362
+research/raw/m073-verdict-claims.json: [["SC1",659,["E1","E2","E3","E4"]],["SC2",548,["E5","E6"]],["SC3",504,["E7","E8"]]]
+research/raw/m073-verdict-claims.json: 10 test-declaration citation(s), tests ["drives the toast control through the harness and reads the message the outlet drew inside section.panel-shell","panel harness claims are bounded to HAR-1 and HAR-2 (SC2)","panel harness declaration (SC3)"]
+research/raw/m073-verdict-claims.json: edge suites ["E1 apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts","E2 apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts","E3 apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts","E4 apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts","E5 scripts/panel-harness-claims.test.mjs","E6 scripts/panel-harness-claims.test.mjs","E7 scripts/panel-harness-declaration.test.mjs","E8 scripts/panel-harness-declaration.test.mjs"]; missing tasks []
+research/raw/m073-verdict-claims.json: 8 edge claim(s), absences on [], 33 line citation(s)
+research/raw/m073-verdict-claims.json: 7 pins hold the committed record at once
+quote mutant: SC1 must quote the intent character for character: claims[0].criterionText is "Each of the two claimed harnesses loads through `TestbedHarnessEnvironment` against the surface it claims and drives that surface's rendered output: the shell harness clicks the confirm, toast and copy controls that `app.html:1` mounts and reads the answer and the toast message the DOM renders, and the answer-block harness writes an answer into a mounted `app-answer` and reads the paragraph it renders. Each harness resolves its subject from the mount the tree ships rather than from a selector it invented, and a mutant that points either harness at the other's surface reddens naming the harness, the surface it was pointed at, and the surface it claims. (reworded here)" and the intent states "Each of the two claimed harnesses loads through `TestbedHarnessEnvironment` against the surface it claims and drives that surface's rendered output: the shell harness clicks the confirm, toast and copy controls that `app.html:1` mounts and reads the answer and the toast message the DOM renders, and the answer-block harness writes an answer into a mounted `app-answer` and reads the paragraph it renders. Each harness resolves its subject from the mount the tree ships rather than from a selector it invented, and a mutant that points either harness at the other's surface reddens naming the harness, the surface it was pointed at, and the surface it claims."
+citation mutant: SC1 (claims[0]) cites apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts:84 as the line that declares "drives the toast control through the harness and reads the message the outlet drew inside section.panel-shell", and that line declares null: a citation that declares no such test at this head names a test that is not there
+dropped-edge-suite mutant: SC1 is held by E1, which the plan maps to apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts, and the claim cites ["apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts","apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts","apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts"]: a criterion must cite the suite that proves each of its edges
+plan-row mutant: E7 deleted from a scratch plan -> the plan's ## Held-out checks maps no suite for ["E7"]: every edge of ["E1","E2","E3","E4","E5","E6","E7","E8"] must be held by a row of the plan, or the edge cites a test the milestone never assigned
+writer: one write behind M073_CAPTURE, deriving through the recorded document and the pin
+▶ the claim record, armed
+  ✔ re-derives, writes only what moved, and a second run changes no byte (116.49ms)
+✔ the claim record, armed (117.4096ms)
+▶ measurement
+  ✔ derives the milestone from the branch the state file binds, and refuses another (1.1731ms)
+  ✔ reads the criteria, the edge rows, the plan coverage and the suites this milestone ships (1.7145ms)
+  ✔ reads the plan and the intent through the resolver, and no other milestone’s document (0.2097ms)
+✔ measurement (3.3205ms)
+▶ the claim record
+  ✔ is a read: a default run hashes the record the same before and after (0.5115ms)
+  ✔ is exactly what this head derives, and a value that moved is named (2.086ms)
+  ✔ rules every criterion the intent declares, quotes it verbatim, and carries the edges it is held by (1.4177ms)
+  ✔ names a test this head declares for every citation, and a line that states what the citation says (1.6864ms)
+  ✔ cites the suite the plan maps each edge to, and states the plan evidence it read (2.0972ms)
+  ✔ carries one claim per edge, with its lines read back and no absence stated (5.736ms)
+  ✔ the pins are different checks rather than one check listed twice (8.7953ms)
+✔ the claim record (22.8333ms)
+▶ the mutants
+  ✔ a claim quoting its criterion in its own words reddens naming the claim and the field (1.4152ms)
+  ✔ a citation one line off reddens naming the file and the line (2.9281ms)
+  ✔ a claim that drops the suite the plan maps its edge to reddens naming the criterion and both suites (1.5708ms)
+  ✔ a plan held-out row deleted in a scratch copy reddens naming the edge it lost (18.3876ms)
+✔ the mutants (24.6319ms)
+▶ the writer
+  ✔ writes only behind its own arm, and derives the candidate through the recorded document (0.7437ms)
+✔ the writer (0.8222ms)
+ℹ tests 16
+ℹ suites 5
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.9913
+
+[2m> [22m[2mnx run[22m angular-ai-devtools:test
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation complete. [3.550 seconds] - 2026-12-14T22:33:05.554Z
+[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/projects/sandbox/angular-ai-devtools[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/worker-read.service.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 117[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2mresolves TestbedHarnessEnvironment.loader(fixture) inside this app’s own run and answers a HarnessLoader
+[22m[39mhinge: {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"function"}
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2manswers the same loader for a second fixture mounting AnswerBlockComponent, whose harness the loader finds
+[22m[39mhinge: 1 harness(es) for a fixture mounting the answer block, answered by TestbedHarnessEnvironment
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs, and removes it
+[22m[39mproved: wrote research/raw/.m073-harness-probe.json (19 characters), read it back byte for byte and removed it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mreads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML
+[22m[39mproved: fixture.nativeElement.innerHTML rendered 1349 characters on n3-di-doctor and carried "The answer the record was taken with."
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs
+[22m[39mproved: wrote research/raw/.m070-harness-probe.json (19 characters), read it back byte for byte and removed it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/chunked-fact-list-job.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 247[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n1-update-cause.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 217[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-message.service.spec.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 146[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/hostile-tools.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/role-name.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe measurement[2m > [22m[2mis exactly what this head reads: the loader, the shell, the block and the commands
+[22m[39mresearch/raw/m073-harness-measurement.json: 2 loader reading(s), 3 shell control(s), 6 template(s) mounting the block, 0 paragraph(s) for an empty answer
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/read-tools.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/error-digest.tool.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma loader that answered no getAllHarnesses reddens the hinge, naming the method
+[22m[39mno-getAllHarnesses mutant: `TestbedHarnessEnvironment.loader(fixture)` inside this app’s own nx/vitest run answered {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"undefined"}: expected { call: 'resolved', …(3) } to deeply equal { call: 'resolved', …(3) }
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record naming one template reddens the pin, naming the templates it lost
+[22m[39mone-template mutant: defect: the record names 1 template(s) mounting <app-answer>, and six explainer surfaces carry it — ["apps/angular-ai-devtools/src/app/error-explainer.component.ts"]
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record whose loader reading names no environment kind reddens the pin
+[22m[39mno-environment mutant: defect: PanelShellComponent.environmentKind is empty, so the record names no environment
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record stating the sibling is inside the shell element reddens the pin
+[22m[39msibling-inside mutant: defect: the record states the sibling beside the shell is inside the .panel-shell element, and what was measured is that it is outside it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/tool-registry.spec.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/job-handles.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/summarize-job.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded reading reddens the live pin, naming the group
+[22m[39mmoved-markup mutant: research/raw/m073-harness-measurement.json is not what this head reads: answerBlock.rendered.markup: "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"moved ai-answer\">The answer the harness measurement was taken with.</p>" -> "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\">The answer the harness measurement was taken with.</p>" — re-capture with set "M073_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/app.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven loader read reddens the writer, naming the fact the run is missing
+[22m[39munproven-loader mutant: the armed writer refused to write: this run has not proved that TestbedHarnessEnvironment.loader(fixture) resolves here, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 312[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/app-facts.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/panel-environment.tool.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/message-ring-buffer.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n3-di-doctor.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-groups.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/context-budget.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/companion.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/feature-fingerprint.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-outlet.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-context.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 343[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/anti-pattern-detector.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/di-path-display.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/update-cause-chain.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/page-picker.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 373[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe answer-block record[2m > [22m[2mis exactly what this head renders: all nine sites re-driven and compared
+[22m[39mresearch/raw/m070-answer-blocks.json: 9 site(s) across 6 surface(s) re-derived; 5 classed, 4 unclassed; 0 answer paragraph(s) in pristine mounts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mfive rows instead of nine reddens the record pin, naming a site it lost
+[22m[39mfive-of-nine mutant: defect: the record carries 5 site(s), and this head renders nine — n1 three, n2 two and the other four one each; missing: ["n3-di-doctor#explain#answer","error-explainer#explain#answer","interop#explain#answer","stale-view#explain#answer"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma skipped explain() drive reddens the site read, naming the site and the search
+[22m[39mskipped-drive mutant: site n3-di-doctor#explain#answer: the drive rendered 0 answer paragraph(s) where this site's own stands (the whole surface), and exactly one is what the record names — the paragraph sits behind an @if this drive did not reach
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma markup that omits the class it claims reddens the record pin, naming the site
+[22m[39mmissing-class mutant: defect: sites[n1-update-cause#explain#cached-answer] claims the class "ai-answer" and its markup carries null: a markup that omits the class it claims is the defect this pin exists for
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mtakes the compiled content attribute as the whole difference, and absorbs nothing else
+[22m[39munaccounted-byte mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answers" in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c1=\"\" data-testid=\"ai-answer\" class=\"ai-answers\"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded markup reddens the live pin, naming the site and the attribute
+[22m[39mmoved-markup mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answer " in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer \"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven markup read reddens the writer, naming the fact the run is missing
+[22m[39munproven-harness mutant: the armed writer refused to write: this run has not proved that a spec here can read fixture.nativeElement.innerHTML, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 587[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-demo.spec.ts [2m([22m[2m52 tests[22m[2m)[22m[33m 2084[2mms[22m[39m
+[2m Test Files [22m [1m[32m43 passed[39m[22m[90m (43)[39m
+[2m      Tests [22m [1m[32m469 passed[39m[22m[90m (469)[39m
+[2m   Start at [22m 23:33:05
+[2m   Duration [22m 4.40s[2m (transform 4.07s, setup 3.61s, import 5.42s, tests 5.17s, environment 27.61s)[22m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest[22m for project angular-ai-devtools[39m
+
+
+  Run duration:      9.1s
+  Cache:             0/1 hit (0%)
+  Critical path:     9.1s (1 task)
+  Recoverable time:  <1ms
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run npx
+npm notice run nx run angular-ai-devtools:test
+npm notice run npx
+npm notice run prettier --check scripts/m073-verdict-claims.test.mjs scripts/panel-harness-declaration.test.mjs scripts/gate-integrity.test.mjs research/raw/m073-verdict-claims.json scripts/recordings.json
