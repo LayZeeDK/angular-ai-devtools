@@ -200,3 +200,4 @@ node --test extension/manifest.test.mjs extension/relay.test.mjs extension/backg
 ## Log
 
 - pending — sliced by the planner at M075's plan gate. This Log records the declaration count of this task's new suite, the answer the recorded fixture produced (source, count and order), the deadline the reader observed the global under, and that `extension/manifest.test.mjs`'s `all_frames` pin is unweakened.
+- 2026-12-15: task reset to pending — re-activate at the head after the plan-files amendment commit declared the M075 preview record in T005 and T008
