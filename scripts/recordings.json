@@ -163,5 +163,10 @@
     "recording": "research/raw/m076-story-gap-inputs.json",
     "suite": "scripts/story-gap-inputs.test.mjs",
     "arm": "M076_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m076-verdict-claims.json",
+    "suite": "scripts/m076-verdict-claims.test.mjs",
+    "arm": "M076_CAPTURE=1"
   }
 ]
