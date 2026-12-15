@@ -1,0 +1,156 @@
+{
+  "schema": "m077-story-explain-inputs/v1",
+  "milestone": "M077",
+  "task": "T001",
+  "question": "Which story index does this head record, what derived component and variant names, variant rows, variant counts and args absence does each of its entries yield, and which panel, copy, bundle, recordings, content-script and story-explain-absence pins does a new lazy panel route touch?",
+  "capture": {
+    "command": "M077_CAPTURE=1 node --test scripts/story-explain-inputs.test.mjs",
+    "check": "node --test scripts/story-explain-inputs.test.mjs",
+    "records": "research/raw/m077-story-explain-inputs.json",
+    "head": "07e55c233c9d5c9ce69589a8a521271bd4e9150e",
+    "armedBy": "M077_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives every field from the recorded fixture index and the tree and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against this record rather than against its own head"
+  },
+  "storyIndex": {
+    "record": "research/raw/m075-storybook-preview.json",
+    "pointer": "fixture.storyIndex",
+    "entries": [
+      {
+        "id": "storybook-fixture--default",
+        "title": "Storybook Fixture — café <b>bold</b>",
+        "derivedComponent": "storybook-fixture",
+        "derivedVariant": "default"
+      },
+      {
+        "id": "storybook-fixture--labeled",
+        "title": "Storybook Fixture — café <b>bold</b>",
+        "derivedComponent": "storybook-fixture",
+        "derivedVariant": "labeled"
+      },
+      {
+        "id": "example--default",
+        "title": "storybook-fixture--labeled",
+        "derivedComponent": "example",
+        "derivedVariant": "default"
+      }
+    ],
+    "entryKeys": [
+      "id",
+      "title"
+    ],
+    "absentFields": [
+      "args",
+      "argTypes",
+      "variants"
+    ]
+  },
+  "derived": {
+    "componentRule": "a story's derived component name is the leading segment of its id before the first --, or the whole id where it carries none; the title is never the key",
+    "variantRule": "a story’s derived variant name is the remainder after the first --, or the named absence no-variant-in-id where the id carries none or that remainder is empty",
+    "variantsRule": "a story's variants are the index's own entries whose derived component name equals this story's derived component name, in the index's own order, each row { id, variant }",
+    "argsAbsence": "no-declared-args",
+    "stories": [
+      {
+        "id": "storybook-fixture--default",
+        "story": {
+          "id": "storybook-fixture--default",
+          "title": "Storybook Fixture — café <b>bold</b>",
+          "component": "storybook-fixture",
+          "variant": "default"
+        },
+        "variants": [
+          {
+            "id": "storybook-fixture--default",
+            "variant": "default"
+          },
+          {
+            "id": "storybook-fixture--labeled",
+            "variant": "labeled"
+          }
+        ],
+        "variantCount": 2,
+        "argsAbsence": "no-declared-args"
+      },
+      {
+        "id": "storybook-fixture--labeled",
+        "story": {
+          "id": "storybook-fixture--labeled",
+          "title": "Storybook Fixture — café <b>bold</b>",
+          "component": "storybook-fixture",
+          "variant": "labeled"
+        },
+        "variants": [
+          {
+            "id": "storybook-fixture--default",
+            "variant": "default"
+          },
+          {
+            "id": "storybook-fixture--labeled",
+            "variant": "labeled"
+          }
+        ],
+        "variantCount": 2,
+        "argsAbsence": "no-declared-args"
+      },
+      {
+        "id": "example--default",
+        "story": {
+          "id": "example--default",
+          "title": "storybook-fixture--labeled",
+          "component": "example",
+          "variant": "default"
+        },
+        "variants": [
+          {
+            "id": "example--default",
+            "variant": "default"
+          }
+        ],
+        "variantCount": 1,
+        "argsAbsence": "no-declared-args"
+      }
+    ]
+  },
+  "measured": {
+    "panelSurfaces": 40,
+    "loaderKeys": 40,
+    "writtenRouteLiterals": 9,
+    "orderedPaths": 49,
+    "digestRows": 204,
+    "copyRecordSurfaces": 31,
+    "copyRecordSentencesCompared": 213,
+    "bundle": {
+      "milestone": "M076",
+      "baselineKb": 535.44,
+      "declaredMoveKb": 68.3,
+      "ceilingKb": 603.74
+    },
+    "recordingsRows": 34,
+    "storyFiles": 0,
+    "storybookPackage": {
+      "files": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "packageJson": 0,
+      "packageLockJson": 0,
+      "total": 0
+    },
+    "contentScripts": {
+      "declarations": 3,
+      "allFramesDeclarations": 0
+    },
+    "storyExplain": {
+      "command": "git grep --untracked -n -E \"story-explain|story explain\" -- . :(exclude).project :(exclude)scripts/story-explain-inputs.test.mjs :(exclude)research/raw/m077-story-explain-inputs.json :(exclude)scripts/recordings.json :(exclude)scripts/gate-integrity.test.mjs",
+      "excludedOwnFiles": [
+        "scripts/story-explain-inputs.test.mjs",
+        "research/raw/m077-story-explain-inputs.json",
+        "scripts/recordings.json",
+        "scripts/gate-integrity.test.mjs"
+      ],
+      "excludedProjectDir": ".project",
+      "exitCode": 1,
+      "matches": 0
+    }
+  }
+}

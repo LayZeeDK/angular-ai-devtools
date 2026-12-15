@@ -168,5 +168,10 @@
     "recording": "research/raw/m076-verdict-claims.json",
     "suite": "scripts/m076-verdict-claims.test.mjs",
     "arm": "M076_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m077-story-explain-inputs.json",
+    "suite": "scripts/story-explain-inputs.test.mjs",
+    "arm": "M077_CAPTURE=1"
   }
 ]
