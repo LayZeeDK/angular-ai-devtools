@@ -5,7 +5,7 @@ milestone: storybook-story-explain
 phase: define
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: done
 branch: gsd-path/M077
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1597,3 +1597,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — inspect — STATE repair: milestone named storybook-story-explain (was null)
 - 2026-12-15 — inspect — inspection artifacts passed
 - 2026-12-15 — define — definition started
+- 2026-12-15 — define — milestone intent approved
