@@ -1,0 +1,68 @@
+head: cb0fda990bc31cfc96f026ac102cf547c568c111 at 2026-12-14T21:05:30.227Z
+[2m> [22m[2mnx run[22m angular-ai-devtools:test --include=**/harness-loader-measure.spec.ts
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation complete. [2.622 seconds] - 2026-12-14T21:05:26.486Z
+[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/projects/sandbox/angular-ai-devtools[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2mresolves TestbedHarnessEnvironment.loader(fixture) inside this app’s own run and answers a HarnessLoader
+[22m[39mhinge: {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"function"}
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2manswers the same loader for a second fixture mounting AnswerBlockComponent, whose harness the loader finds
+[22m[39mhinge: 1 harness(es) for a fixture mounting the answer block, answered by TestbedHarnessEnvironment
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs, and removes it
+[22m[39mproved: wrote research/raw/.m073-harness-probe.json (19 characters), read it back byte for byte and removed it
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe measurement, armed[2m > [22m[2mre-derives, writes only what moved, and a second run changes no byte
+[22m[39marmed run: nothing moved, nothing written
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe measurement[2m > [22m[2mis exactly what this head reads: the loader, the shell, the block and the commands
+[22m[39mresearch/raw/m073-harness-measurement.json: 2 loader reading(s), 3 shell control(s), 6 template(s) mounting the block, 0 paragraph(s) for an empty answer
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma loader that answered no getAllHarnesses reddens the hinge, naming the method
+[22m[39mno-getAllHarnesses mutant: `TestbedHarnessEnvironment.loader(fixture)` inside this app’s own nx/vitest run answered {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"undefined"}: expected { call: 'resolved', …(3) } to deeply equal { call: 'resolved', …(3) }
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record naming one template reddens the pin, naming the templates it lost
+[22m[39mone-template mutant: defect: the record names 1 template(s) mounting <app-answer>, and six explainer surfaces carry it — ["apps/angular-ai-devtools/src/app/error-explainer.component.ts"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record whose loader reading names no environment kind reddens the pin
+[22m[39mno-environment mutant: defect: PanelShellComponent.environmentKind is empty, so the record names no environment
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record stating the sibling is inside the shell element reddens the pin
+[22m[39msibling-inside mutant: defect: the record states the sibling beside the shell is inside the .panel-shell element, and what was measured is that it is outside it
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded reading reddens the live pin, naming the group
+[22m[39mmoved-markup mutant: research/raw/m073-harness-measurement.json is not what this head reads: answerBlock.rendered.markup: "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"moved ai-answer\">The answer the harness measurement was taken with.</p>" -> "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\">The answer the harness measurement was taken with.</p>" — re-capture with set "M073_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven loader read reddens the writer, naming the fact the run is missing
+[22m[39munproven-loader mutant: the armed writer refused to write: this run has not proved that TestbedHarnessEnvironment.loader(fixture) resolves here, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 141[2mms[22m[39m
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m14 passed[39m[22m[90m (14)[39m
+[2m   Start at [22m 22:05:26
+[2m   Duration [22m 880ms[2m (transform 56ms, setup 160ms, import 87ms, tests 141ms, environment 317ms)[22m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest[22m for project angular-ai-devtools[39m
+
+
+  Run duration:      4.6s
+  Cache:             0/1 hit (0%)
+  Critical path:     4.5s (1 task)
+  Recoverable time:  <1ms
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (10.8038ms)
+  ✔ refuses an empty manifest (0.221ms)
+  ✔ refuses a manifest with the m068 row dropped (6.7949ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (6.9571ms)
+✔ recordings-manifest (25.6909ms)
+▶ recordings-manifest reverse
+  ✔ every capture-backed record on disk has a row stating its derived suite and arm (24.2904ms)
+✔ recordings-manifest reverse (24.4044ms)
+ℹ tests 5
+ℹ suites 2
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.1639
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run npx
+npm notice run nx run angular-ai-devtools:test --include=**/harness-loader-measure.spec.ts
+npm notice run npx
+npm notice run prettier --check apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts scripts/gate-integrity.test.mjs research/raw/m073-harness-measurement.json scripts/recordings.json

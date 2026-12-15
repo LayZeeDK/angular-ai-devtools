@@ -2501,8 +2501,8 @@ Open questions
 Depends on: [M070]
 Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: panel
-Status: active
-Archive: null
+Status: shipped
+Archive: .project/archive/073-ds-harnesses
 Integrated: null
 
 Goal: The design system ships the two panel harnesses the shipped surfaces need, and claims only those two.
