@@ -40,6 +40,10 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts
+  - scripts/storybook-index.test.mjs
+  - scripts/storybook-mutants.test.mjs
+  - scripts/storybook-reader.test.mjs
 ---
 
 # T006 — Prove the extension reading in the loaded browser and re-derive the probe record
@@ -167,3 +171,7 @@ node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-ext
 ## Log
 
 - pending — sliced by the planner at M075's plan gate. This Log records the probe record's bytes and sha256 before and after the armed run, the head it was captured at, the normalized readings for each state, and whether `extension/panel/index.html` was restored or committed and why.
+- 2026-12-15: task reset to pending — T006 reads extension/panel/index.html; plan-files closure names extension-proof.spec.ts as a reader of it
+- 2026-12-15: task reset to pending — T006 re-derives research/raw/m075-storybook-preview.json; plan-files closure names storybook-index.test.mjs as a reader of the record
+- 2026-12-15: task reset to pending — T006 re-derives research/raw/m075-storybook-preview.json; plan-files closure names storybook-mutants.test.mjs as a reader of the record
+- 2026-12-15: task reset to pending — T006 re-derives research/raw/m075-storybook-preview.json; plan-files closure names storybook-reader.test.mjs as a reader of the record
