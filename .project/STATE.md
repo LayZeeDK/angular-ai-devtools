@@ -5,7 +5,7 @@ milestone: storybook-story-index
 phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: blocked
 branch: gsd-path/M075
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1571,3 +1571,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — plan — build recovery: {"base": "71427eb9ae7fcbd48152d6b5b75f217039fff6ae", "branch": "gsd-path/M075", "kind": "plan", "source": "build"}
 - 2026-12-15 — plan — plan approved
 - 2026-12-15 — build — build started
+- 2026-12-15 — build — build blocked: project verify red on four pre-existing defects — budget ceiling, stale m054/m052 citations, outlet held-out row mutant; a repair task T011 must land before T010
