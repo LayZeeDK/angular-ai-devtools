@@ -2,11 +2,11 @@
 id: T003
 title: Render the story index on one panel surface and move every pin with it
 wave: 2
-status: pending
+status: in-progress
 deps: [T002]
-agent: null
-base: null
-worktree: null
+agent: build_T003
+base: 4fcc6164ea62075d9fb89abcfa743bdf63c835b1
+worktree: D:\projects\sandbox\angular-ai-devtools
 task_branch: null
 files:
   - apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts
