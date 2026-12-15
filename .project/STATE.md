@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-playwright
-phase: plan
+phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: done
+status: active
 branch: gsd-path/M074
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1553,3 +1553,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — ship — project verify failed in the verify sidecar: scripts/extension-profile-guard.test.mjs:905 requires .commandcode/worktrees/.browsers to exist, which a clean verify checkout lacks
 - 2026-12-15 — plan — patch plan reopened
 - 2026-12-15 — plan — plan approved
+- 2026-12-15 — build — build started
