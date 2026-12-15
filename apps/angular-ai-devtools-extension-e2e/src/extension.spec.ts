@@ -355,7 +355,8 @@ async function observeLoadedExtension(): Promise<{
       launch: chromium.launchPersistentContext.bind(chromium),
     });
     const worker = await waitForServiceWorker(context, DEADLINE_MS);
-    const extensionId = extensionWorkerId(worker.url());
+    const workerUrl = worker.url();
+    const extensionId = extensionWorkerId(workerUrl);
 
     const panelUrl = `chrome-extension://${extensionId}/panel/index.html`;
     const panelPage = await context.newPage();
@@ -721,6 +722,23 @@ async function observeLoadedExtension(): Promise<{
   }
 }
 
+function describeByteTotals(observations: Record<string, any>): string {
+  const panel = observations.panel ?? {};
+  const assets = Array.isArray(panel.entryNamedAssets)
+    ? panel.entryNamedAssets
+    : [];
+  const assetTotals = assets
+    .map(
+      (asset: any) =>
+        `${String(asset.name)} ${String(asset.decodedBytes)} bytes`,
+    )
+    .join(', ');
+  return (
+    `the panel entry resolves main.js at ${String(panel.main?.decodedBytes)} bytes and styles.css at ` +
+    `${String(panel.styles?.decodedBytes)} bytes; the ${String(panel.entryNamedAssetCount)} entry-named assets decode to non-empty bodies: ${assetTotals}`
+  );
+}
+
 function buildRecord(
   observations: Record<string, any>,
   head: string,
@@ -742,6 +760,7 @@ function buildRecord(
       reading: READING,
     },
     ...observations,
+    summary: describeByteTotals(observations),
   };
 }
 

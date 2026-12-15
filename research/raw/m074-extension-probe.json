@@ -6,7 +6,7 @@
   "capture": {
     "command": "M074_CAPTURE=1 npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
     "check": "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
-    "head": "e15ab63695b4d7fbce5f6dcf92b9b383dc8ca420",
+    "head": "06d49afb27dbd44c7d47a9318faf2c57c7d74e24",
     "reading": "the record is read back by its unarmed run, which re-observes the loaded extension and asserts every normalized observation equals these bytes while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the observations against this record rather than against its own head"
   },
   "extension": {
@@ -144,5 +144,6 @@
         "reason": "angular-ai:state-request: no relay answered for tab <panelTabId>"
       }
     }
-  }
+  },
+  "summary": "the panel entry resolves main.js at 160694 bytes and styles.css at 7246 bytes; the 10 entry-named assets decode to non-empty bodies: styles.css 7246 bytes, chunk-DJVAsKa_.js 464 bytes, chunk-NYPT0f17.js 329577 bytes, chunk-7XOsC4vL.js 88175 bytes, chunk-Cr4qBomr.js 657 bytes, chunk-B-LkMrvR.js 8949 bytes, chunk-Bd1k9ovA.js 645 bytes, chunk-BIj8ACTj.js 4706 bytes, chunk-C_d_REJH.js 2600 bytes, main.js 160694 bytes"
 }

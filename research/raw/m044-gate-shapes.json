@@ -2534,7 +2534,7 @@
         "file": "apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1073,
+        "addedLines": 1092,
         "removedLines": 0,
         "addedAssertionLines": 76,
         "removedAssertionLines": 0,
@@ -3580,9 +3580,9 @@
         "file": "scripts/navigation-blocking.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 2340,
+        "addedLines": 2352,
         "removedLines": 4,
-        "addedAssertionLines": 129,
+        "addedAssertionLines": 130,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -4124,7 +4124,7 @@
       "removedAssertionLines": 203,
       "recutAssertionLines": 203,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 10692
+      "addedAssertionLines": 10693
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
@@ -4217,6 +4217,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-12-15T05:32:59.668Z"
+    "at": "2026-12-15T06:16:04.511Z"
   }
 }

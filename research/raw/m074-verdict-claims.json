@@ -110,7 +110,7 @@
     "command": "M074_CAPTURE=1 node --test scripts/m074-verdict-claims.test.mjs",
     "check": "node --test scripts/m074-verdict-claims.test.mjs",
     "records": "research/raw/m074-verdict-claims.json",
-    "head": "d3a4ee956fca238e0a4d0c6d041088836b603c50",
+    "head": "06d49afb27dbd44c7d47a9318faf2c57c7d74e24",
     "armedBy": "M074_CAPTURE=1",
     "capturedAt": "2026-12-15T05:11:17.787Z",
     "criteria": [

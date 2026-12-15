@@ -3419,13 +3419,25 @@ function replaceFirstHeldOutTest(source, test) {
       )
       .join('\n');
     const seededCopy = source.replace(section, seeded);
-    // The identity case is the defect's root cause, not its symptom. A section with no separator to
-    // seed behind has no row to add, so the copy is the plan it came from; re-entering on it recurses
-    // without ever changing a byte and without ever saying why. Fail here, naming the section and the
-    // row it could not seed, rather than recursing on a copy that is not a copy.
+    // Two ways a seed cannot produce a row the derivation reads. First, a section with no separator
+    // to seed behind has no row to add, so the copy is the plan it came from; re-entering on it
+    // recurses without ever changing a byte and without ever saying why. Second, a plan that writes
+    // an empty three-column table and then its real mapping as bullets - this milestone's shape -
+    // seeds behind the separator but `heldOutChecks` reads the bullets after the table and overrides
+    // the seeded row, so the mutant is silently replaced by the plan's own row. In both cases there
+    // is no seedable table row, and the refusal names the section and the row it could not seed.
     if (seededCopy === source) {
       assert.fail(
         `the plan's "## Held-out checks" section carries no | E… | row and no separator row to seed one behind, so it carries no seedable table row: the held-out mutant cannot be planted on this plan, and the section must carry the three-column Edge | Task | Test table a row is seeded into`,
+      );
+    }
+    const seededRow = heldOutChecks(seededCopy).get('E1');
+    if (
+      seededRow?.task !== 'T000' ||
+      seededRow?.test !== 'scripts/present-suite.test.mjs'
+    ) {
+      assert.fail(
+        `the plan's "## Held-out checks" section carries no | E… | row, and the bullet mapping it writes instead overrides the row seeded behind its table separator, so it carries no seedable table row: the held-out mutant cannot be planted on this plan, and the section must carry the three-column Edge | Task | Test table a row is seeded into`,
       );
     }
     return replaceFirstHeldOutTest(seededCopy, test);
