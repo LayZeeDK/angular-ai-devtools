@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-harnesses
-phase: build
+phase: ship
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: done
+status: active
 branch: gsd-path/M073
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1535,3 +1535,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — plan — plan approved
 - 2026-12-14 — build — build started
 - 2026-12-15 — build — build done
+- 2026-12-15 — ship — build done; final review pending
