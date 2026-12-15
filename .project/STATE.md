@@ -1,7 +1,7 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: null
+milestone: storybook-story-explain
 phase: inspect
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
@@ -1593,3 +1593,5 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — ship — final gate passed; shipping approval pending
 - 2026-12-15 — shipped — archive preflight passed; shipment recorded
 - 2026-12-15 — inspect — router bound next milestone
+- 2026-12-15 — inspect — pre-approval: {"kinds": ["intent", "plan"]}
+- 2026-12-15 — inspect — STATE repair: milestone named storybook-story-explain (was null)
