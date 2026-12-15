@@ -4411,32 +4411,62 @@ describe('the claim list', () => {
       planPath,
       `the plan ${CLAIMS_MILESTONE} binds`,
     );
-    // The mutant joins the try it feeds: on a plan whose `## Held-out checks` is prose the helper has
-    // no row to plant, so what the derivation is left holding is the helper's own refusal, and that
-    // refusal is this assertion's subject. The call used to sit outside the try because it was
-    // expected to plant a row; it rewrote the section to itself instead and re-entered until
-    // `Maximum call stack size exceeded`, naming the stack rather than the reason.
+    // Two shapes are exercised, so neither refusal path goes unread at this head. The live plan's
+    // `## Held-out checks` carries a seedable table row (M075 writes a four-row table beside nine
+    // bullets), so the helper plants the absent suite in that row and the derivation refuses naming
+    // the path it cannot carry. A plan whose section is prose only has no row to plant, and the
+    // helper's own refusal - naming the section and the seedable row it lacks - is the refusal the
+    // mutation that rewrote the section to itself used to hide behind a stack overflow.
+    const absentSuite = 'scripts/absent-held-out-suite.test.mjs';
     let message = '';
+    let planted = null;
     try {
-      const broken = replaceFirstHeldOutTest(
-        planSource,
-        'scripts/absent-held-out-suite.test.mjs',
-      );
-      derivedClaimsFrom(intentSource, broken, intentPath, planPath);
+      planted = replaceFirstHeldOutTest(planSource, absentSuite);
+      derivedClaimsFrom(intentSource, planted, intentPath, planPath);
     } catch (error) {
       message = error instanceof Error ? error.message : String(error);
     }
+    const plantedRow = planted !== null && planted.includes(absentSuite);
+    assert.ok(
+      plantedRow || message.includes('no seedable table row'),
+      `the live plan either plants the absent suite in a seedable row or has none, and it did neither: ${JSON.stringify(planted === null ? '' : planted.slice(0, 320))}`,
+    );
+    if (plantedRow) {
+      assert.match(
+        message,
+        /absent-held-out-suite\.test\.mjs/,
+        `a plan whose mapped suite this checkout does not carry must be refused naming the path; it produced ${JSON.stringify(message.slice(0, 320))}`,
+      );
+    }
+    const proseOnly = planSource.replace(
+      sectionOf(planSource, '## Held-out checks'),
+      '\nNo edge is held out.\n',
+    );
+    assert.notEqual(
+      proseOnly,
+      planSource,
+      'the prose-only copy must replace the held-out section with prose, or it is no mutant',
+    );
+    let proseMessage = '';
+    try {
+      const broken = replaceFirstHeldOutTest(proseOnly, absentSuite);
+      derivedClaimsFrom(intentSource, broken, intentPath, planPath);
+    } catch (error) {
+      proseMessage = error instanceof Error ? error.message : String(error);
+    }
     assert.match(
-      message,
+      proseMessage,
       /## Held-out checks/,
-      `a plan that gives the mutant no row must be refused by naming the section it read; it produced ${JSON.stringify(message.slice(0, 320))}`,
+      `a plan that gives the mutant no row must be refused by naming the section it read; it produced ${JSON.stringify(proseMessage.slice(0, 320))}`,
     );
     assert.match(
-      message,
+      proseMessage,
       /no seedable table row/,
-      `the refusal must name the row the plan gives it no place to seed, rather than the stack it recursed into; it produced ${JSON.stringify(message.slice(0, 320))}`,
+      `the refusal must name the row the plan gives it no place to seed, rather than the stack it recursed into; it produced ${JSON.stringify(proseMessage.slice(0, 320))}`,
     );
-    console.log(`held-out refusal: ${message.split('\n')[0]}`);
+    console.log(
+      `held-out refusal: ${(plantedRow ? message : proseMessage).split('\n')[0]}`,
+    );
   });
 
   it('refuses a held-out test this checkout does not carry, seeding a row where the plan carries a table', () => {

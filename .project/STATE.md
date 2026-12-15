@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: ds-playwright
+milestone: storybook-story-index
 phase: shipped
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
-branch: gsd-path/M074
-archive: .project/archive/074-ds-playwright
+branch: gsd-path/M075
+archive: .project/archive/075-storybook-story-index
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1552,6 +1552,28 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — ship — build done; final review pending
 - 2026-12-15 — ship — project verify failed in the verify sidecar: scripts/extension-profile-guard.test.mjs:905 requires .commandcode/worktrees/.browsers to exist, which a clean verify checkout lacks
 - 2026-12-15 — plan — patch plan reopened
+- 2026-12-15 — plan — plan approved
+- 2026-12-15 — build — build started
+- 2026-12-15 — ship — build done; final review pending
+- 2026-12-15 — ship — final gate passed; shipping approval pending
+- 2026-12-15 — shipped — archive preflight passed; shipment recorded
+- 2026-12-15 — inspect — router bound next milestone
+- 2026-12-15 — inspect — pre-approval: {"kinds": ["intent", "plan"]}
+- 2026-12-15 — inspect — STATE repair: milestone named storybook-story-index (was null)
+- 2026-12-15 — inspect — inspection artifacts passed
+- 2026-12-15 — define — definition started
+- 2026-12-15 — define — milestone intent approved
+- 2026-12-15 — plan — planning started
+- 2026-12-15 — plan — plan approved
+- 2026-12-15 — build — build started
+- 2026-12-15 — build — build blocked: project verify red — panel budget 603.73 vs 603.72 kB; stale m054/m052 citations after T004 line shifts; outlet-verdict-claims held-out table mutant
+- 2026-12-15 — plan — build plan repair requested
+- 2026-12-15 — plan — build recovery: {"base": "71427eb9ae7fcbd48152d6b5b75f217039fff6ae", "branch": "gsd-path/M075", "kind": "plan", "source": "build"}
+- 2026-12-15 — plan — plan approved
+- 2026-12-15 — build — build started
+- 2026-12-15 — build — build blocked: project verify red on four pre-existing defects — budget ceiling, stale m054/m052 citations, outlet held-out row mutant; a repair task T011 must land before T010
+- 2026-12-15 — plan — build plan repair requested
+- 2026-12-15 — plan — build recovery: {"base": "4eb6b337b21a23a521ecb397bf1db679f0c1342f", "branch": "gsd-path/M075", "kind": "plan", "source": "build"}
 - 2026-12-15 — plan — plan approved
 - 2026-12-15 — build — build started
 - 2026-12-15 — ship — build done; final review pending

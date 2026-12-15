@@ -33,7 +33,9 @@
       "js": [
         "outlet-state.js",
         "agent-main.js",
-        "guard-phase.js"
+        "guard-phase.js",
+        "storybook-index.js",
+        "storybook-preview.js"
       ],
       "run_at": "document_idle",
       "world": "MAIN"

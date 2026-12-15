@@ -1783,12 +1783,14 @@ const CLAIMS_OWNED_ELSEWHERE = CLAIMS_OWNER !== SUITE_REL;
  */
 function planWithHeldOutRows(planSource, rows) {
   const heading = '## Held-out checks';
-  const at = planSource.indexOf(heading);
+  // The heading is found at the start of a line: a plan that names the section in its prose before
+  // its own heading - M075's Wave 5 goal does - must have the section replaced, not the paragraph.
+  const at = planSource.indexOf(`\n${heading}`);
   assert.ok(
     at >= 0,
     'the plan must carry a "## Held-out checks" section, or the mapping has no table to be read from',
   );
-  const restFrom = planSource.indexOf('\n', at) + 1;
+  const restFrom = planSource.indexOf('\n', at + 1) + 1;
   const next = planSource.indexOf('\n## ', restFrom);
   const bodyEnd = next < 0 ? planSource.length : next;
   const table = [

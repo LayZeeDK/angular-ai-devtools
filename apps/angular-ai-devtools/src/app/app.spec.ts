@@ -69,7 +69,7 @@ describe('App', () => {
  * follows `title-input` and costs the table one line; M067's `field-binder` follows `schema`, is paid
  * for above the list, and costs it none: the count is forty-six now. M068's `head-state` follows
  * `field-binder`, is paid for above the list by folding the M045 `console` note's three lines into one,
- * and costs it none: the count is forty-seven now.
+ * and costs it none: the count is forty-seven now. M075's `story-index` follows `outlet`, is paid for above the list by folding the note above `PANEL_SURFACES` to one line, and costs it none: the count is forty-eight now.
  */
 describe('the route table', () => {
   it('appends the panel surfaces last and installs each through the demo component', async () => {
@@ -105,6 +105,7 @@ describe('the route table', () => {
       'field-binder', // M067 SC4 surface: the join's answer for one form field — the state, the identity the row is keyed by, the hosted control the record read, the control the record expects and the reason when the comparison could not be made, each absence in the place the fact would stand, with no cause, no remedy, no inferred control and no advice
       'head-state', // M068 SC4 surface: one head entry's state against the entry still present for the navigation the record read it at — the state, the entry, the entry still present with the page that carries it, the writing navigation and the reason the comparison could not be made, each absence under the label of the fact it is about, and no cause, no remedy and no navigation the record did not carry
       'outlet', // M062 SC4 surface: the outlet the route configuration requested, the name the router state matched, that route's own path and each absence the record states, or the state that names why it cannot be told
+      'story-index', // M075 SC2 surface: the story index one page's main frame carries — the named source `window.__STORYBOOK_PREVIEW__`, the count the index itself states and one row per story carrying that story's own id and title in the index's own order — or the named absence the join answered, with no story row, no count, no remedy and no sentence of its own
       'visual-qa', // M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart
       'tutor-foundations', // M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
       'tutor-signals', // M057 SC1, SC3 surface: the effect node by label and index, its upstream nodes, the ordering absence, or the three absences named apart
@@ -116,8 +117,7 @@ describe('the route table', () => {
       'copy-check', // M048 SC1-2 surface: the count compared when every string is explained, each unexplained string with its surface, or the reason
       'interaction-story', // M049 SC1-2 surface: the steps in the order the shared `at` reading supports, the empty streams named beside them, or the cannot-tell reason
       'error-routing', // M060 SC6 surface: the message and the code an uncaught error's own text carried, the owner or its absence, the phase or `phase-not-recorded`, and each absence of the join as its own line
-      'locale-correctness', // M061 SC4, SC2 surface: the provider entry's token, kind and import path or the absence that stands where no entry carries the token, each absence in its own line, and no locale value
-      'guard-phase', // M063 SC4 surface: the guard whose verdict cancelled the navigation, the phase it ran in and the verdict it stated — or no guard where the row names none, each in its own line and no remedy
+      ...['locale-correctness', 'guard-phase'], // M061 SC4, SC2 surface: the provider entry's token, kind and import path or the absence that stands where no entry carries the token, each absence in its own line, and no locale value; M063 SC4 surface: the guard whose verdict cancelled the navigation, the phase it ran in and the verdict it stated — or no guard where the row names none, each in its own line and no remedy
       'chunk-failure', // M064 SC4 surface: the specifier the router could not load, the route path that owns it, the status and the hash the attempt carried, one row per attempt in router order, or the named absence
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
@@ -546,6 +546,20 @@ describe('the route table', () => {
     // One entry, so the route this task adds is the only one that answers at that path.
     expect(
       appRoutes.filter((route) => route.path === 'head-state'),
+    ).toHaveLength(1);
+
+    const storyIndex = appRoutes.find((route) => route.path === 'story-index');
+    expect(storyIndex?.component).toBeUndefined();
+    if (storyIndex?.loadComponent === undefined) {
+      throw new Error('the story-index surface must load lazily');
+    }
+    expect(await storyIndex.loadComponent()).toBe(PanelDemoComponent);
+    expect(storyIndex.data?.['surface']).toBe('story-index');
+    // Its own name, so a copy of another surface's route cannot stand in for it.
+    expect(storyIndex.data?.['surface']).not.toBe('head-state');
+    // One entry, so the route this task adds is the only one that answers at that path.
+    expect(
+      appRoutes.filter((route) => route.path === 'story-index'),
     ).toHaveLength(1);
   });
 });

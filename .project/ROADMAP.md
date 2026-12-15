@@ -2532,7 +2532,7 @@ Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: extension
 Status: shipped
 Archive: .project/archive/074-ds-playwright
-Integrated: null
+Integrated: 6f5c43bb04458fb726d95f411322269749fadb5b
 
 Goal: Playwright proves what a browser outside DevTools can prove about this extension: that it loads, that the panel bundle and its `baseHref` resolve, and that the background relay answers an ordinary tab.
 
@@ -2559,9 +2559,9 @@ Open questions
 ### M075 — storybook-story-index
 Depends on: [M074]
 Programme: Generation 4 · Batch: Storybook · Group: panel
-Surfaces: panel
-Status: pending
-Archive: null
+Surfaces: panel, extension
+Status: shipped
+Archive: .project/archive/075-storybook-story-index
 Integrated: null
 
 Goal: The panel detects a Storybook application and lists its stories, naming the resume it used and the count it read.

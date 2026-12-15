@@ -74,6 +74,7 @@ const LOADERS: Record<
   schema: () => import('./panel-schema') as never,
   'field-binder': () => import('./panel-field-binder') as never,
   'head-state': () => import('./panel-head-state') as never,
+  'story-index': () => import('./panel-story-index') as never,
 };
 // The sample facts each surface renders; the spec holds each one to the recording it came from. The M061 key above costs this map one line, and that line is paid for below by folding the `fields` note's last two lines into one, so every line the earlier surface records cite from 427 down — the loader resolution and the component template included — keeps its number. M062's `outlet` key costs the map one more line and is paid for the same way, by folding one more line of that note, so the region those records cite keeps its numbers again. M063's `guard-phase` key costs the map one more line and is paid for by folding the `onpush` note's two lines into one, so every cited line from 427 down keeps its number again. M064's `chunk-failure` key costs the map one more line and is paid for by folding the `resource` note's two last lines into one, so the region those records cite keeps its numbers once more. M065's `title-input` key costs the map one more line and is paid for by a second fold of that same `resource` note, so every cited line from 427 down keeps its number again. M066's `schema` key costs the map one more line and is paid for by a third fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more. M067's `field-binder` key costs the map one more line and is paid for by folding the `console` note's two lines into one, so every cited line from the loader resolution down — the component template, the loader resolution and every fact the surface records quote — keeps its number once more. M068's `head-state` key costs the map one more line and is paid for by a fourth fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more again.
 export const FACTS: Record<string, unknown> = {
@@ -152,8 +153,7 @@ export const FACTS: Record<string, unknown> = {
       },
     ],
   },
-  // The join's own idle-by-design answer (extension/resource-lifecycle.js): the graph reports
-  // `Resource#IdleResource.status` as `idle` because its params expression produces nothing, and the join names that as `idle (by design)` rather than as a request still running. The identity and the status are the recording's (`research/raw/m036-resource-graph.json`, `resources`); only the idle case is sampled here, because the other three report the same status the sample would have to invent against a recording that does not carry a params status at all. M064's `chunk-failure` key above costs this map one line and is paid for by this fold, so every cited line from the loader resolution down keeps its number. M065's `title-input` key above costs this map one more line and is paid for by this second fold, so the region those records cite keeps its numbers once more. M066's `schema` key above costs the map one more line and is paid for by this third fold of the same note, so every cited line from the loader resolution down — the component template, the loader resolution and every fact the surface records quote — keeps its number once again. M068's `head-state` key above costs the map one more line and is paid for by this fourth fold of the same note, so every cited line from the loader resolution down keeps its number once more again.
+  // The join's own idle-by-design answer (extension/resource-lifecycle.js): the graph reports `Resource#IdleResource.status` as `idle` because its params expression produces nothing, and the join names that as `idle (by design)` rather than as a request still running. The identity and the status are the recording's (`research/raw/m036-resource-graph.json`, `resources`); only the idle case is sampled here, because the other three report the same status the sample would have to invent against a recording that does not carry a params status at all. M064's `chunk-failure` key above costs this map one line and is paid for by this fold, so every cited line from the loader resolution down keeps its number. M065's `title-input` key above costs this map one more line and is paid for by this second fold, so the region those records cite keeps its numbers once more. M066's `schema` key above costs the map one more line and is paid for by this third fold of the same note, so every cited line from the loader resolution down — the component template, the loader resolution and every fact the surface records quote — keeps its number once again. M068's `head-state` key above costs the map one more line and is paid for by this fourth fold of the same note, so every cited line from the loader resolution down keeps its number once more again. M075's `story-index` key above costs the map one more line and is paid for by this fold of the resource note, so every cited line from the loader resolution down keeps its number once more.
   resource: {
     facts: [
       {
@@ -1415,6 +1415,55 @@ FACTS['head-state'] = {
       read: false,
       reason:
         "the title entry's duplicate was not read: research/raw/m065-title-record.json states 2 reading(s) at most for one navigation, each a single title value rather than a list of elements, and none of its 444 key path(s) names a count of entries carrying a name; a second `<title>` would be invisible to a reading shaped that way, so no second entry is named and no duplicate is invented",
+    },
+  },
+};
+
+// The join's own answer (`extension/storybook-index.js`, T002) for the story index T001 recorded
+// verbatim (`research/raw/m075-storybook-preview.json`, `fixture.storyIndex`), entered here after
+// the component for the reason the facts above are: every cited line of this file is pinned where it
+// sits, so a fact added inside the literal would move the template, the loader resolution and the
+// earlier facts those records quote. A statement after the component pays for nothing.
+//
+// The answer is not written here by hand: `panel-demo.spec.ts` re-reads that record, evaluates the
+// shipped join from its own committed text, hands it the reading `{ carried: true, storyStore: {
+// index: <the recorded index> } }` — the shape the fixture page's `window.__STORYBOOK_PREVIEW__`
+// carries, with `storyStore.index` its story index — and holds this fact to that answer field for
+// field, so a fact that drifted from the record or the join reddens there rather than shipping. The
+// `count` is the index's own length, the three `stories` are the index's own rows in the order the
+// record holds them — two of them sharing a title, which stay two rows because their ids differ —
+// and `source` is the one documented global's own name. No cause, no remedy, no suggestion and no
+// story the index did not carry is written beside them (N1, SC2).
+FACTS['story-index'] = {
+  state: 'index',
+  source: 'window.__STORYBOOK_PREVIEW__',
+  count: 3,
+  stories: [
+    {
+      id: 'storybook-fixture--default',
+      title: 'Storybook Fixture — café <b>bold</b>',
+    },
+    {
+      id: 'storybook-fixture--labeled',
+      title: 'Storybook Fixture — café <b>bold</b>',
+    },
+    { id: 'example--default', title: 'storybook-fixture--labeled' },
+  ],
+  reason: null,
+  observed: {
+    carried: true,
+    storyStore: {
+      index: [
+        {
+          id: 'storybook-fixture--default',
+          title: 'Storybook Fixture — café <b>bold</b>',
+        },
+        {
+          id: 'storybook-fixture--labeled',
+          title: 'Storybook Fixture — café <b>bold</b>',
+        },
+        { id: 'example--default', title: 'storybook-fixture--labeled' },
+      ],
     },
   },
 };

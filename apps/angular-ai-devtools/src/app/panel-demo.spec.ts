@@ -31,8 +31,7 @@
  * join's own `reason` — `differing` for the recording's `differing` subject — and never the
  * recording's precomputed `agreesWithItsSource`, which the pane may not read at all.
  *
- * M039 T003 extends it to the `render-phase` surface, and to the separation that surface exists for:
- * `research/raw/m039-render-phase.json` is T001's measurement of the counter fixture's effect, and
+ * M039 T003 extends it to the `render-phase` surface, and to the separation that surface exists for: `research/raw/m039-render-phase.json` is T001's measurement of the counter fixture's effect, and
  * the effect the demo's sample answer names — its empty label, the edge that named it and the one
  * signal that edge reads — must be that recording's. The change-detection half is
  * `extension/error-digest.json`'s NG0100 entry, which the recording records as the substitute for a
@@ -114,6 +113,7 @@
  * (`measurement.noModel.observedHere: false`) and the surface must not render a state nobody observed
  * (SC1-SC3; PLAN C4).
  */
+import * as StoryIndex from './panel-story-index';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { describe, expect, it, vi } from 'vitest';
@@ -2358,8 +2358,7 @@ describe('the panel demo', () => {
       `submit: ${submit}`,
       `form: error ${rootKind}`,
     ]);
-    // The two values the lines were derived from are in the committed recording's bytes, not only
-    // in a field this spec picked.
+    // The two values the lines were derived from are in the committed recording's bytes, not only in a field this spec picked.
     expect(text.includes('"submitDisabled": true')).toBe(true);
     expect(text.includes(`"${recording.submitElementId}"`)).toBe(true);
   });
@@ -3071,7 +3070,7 @@ describe('the panel demo', () => {
     }
     expect(surfaceName).toBe('console');
 
-    // The whole table, in order and to the count — forty-seven paths, the same ordered list
+    // The whole table, in order and to the count — forty-eight paths, the same ordered list
     // `app.spec.ts`, `chat-entry.component.spec.ts` and `page-picker.component.spec.ts` pin. This
     // suite reads the table for this one route, so without it an appended route would leave it
     // green while the other suites reddened (M045 T007, M047 T003).
@@ -3107,6 +3106,7 @@ describe('the panel demo', () => {
       'field-binder', // M067 SC4 surface: the join's answer for one form field — the state, the identity the row is keyed by, the hosted control the record read, the control the record expects and the reason when the comparison could not be made, each absence in the place the fact would stand, with no cause, no remedy, no inferred control and no advice
       'head-state', // M068 SC4 surface: one head entry's state against the entry still present for the navigation the record read it at — the state, the entry, the entry still present with the page that carries it, the writing navigation and the reason the comparison could not be made, each absence under the label of the fact it is about, and no cause, no remedy and no navigation the record did not carry
       'outlet', // M062 SC4 surface: the outlet the route configuration requested, the name the router state matched, that route's own path and each absence the record states, or the state that names why it cannot be told
+      'story-index', // M075 SC2 surface: the story index one page's main frame carries — the named source `window.__STORYBOOK_PREVIEW__`, the count the index itself states and one row per story carrying that story's own id and title in the index's own order — or the named absence the join answered, with no story row, no count, no remedy and no sentence of its own
       'visual-qa', // M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart
       'tutor-foundations', // M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
       'tutor-signals', // M057 SC1, SC3 surface: the effect node by label and index, its upstream nodes, the ordering absence, or the three absences named apart
@@ -3124,7 +3124,7 @@ describe('the panel demo', () => {
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
     ]);
-    expect(appRoutes).toHaveLength(47);
+    expect(appRoutes).toHaveLength(48);
 
     // The capture's own payload shape, and the digest the join reads: both are the recording's.
     expect(recording.capture.payload.keys).toEqual([
@@ -10972,5 +10972,508 @@ describe('the head-state surface', () => {
     const before = JSON.stringify(stale);
     expect(headStatePanel(stale).text).toBe(headStatePanel(stale).text);
     expect(JSON.stringify(stale)).toBe(before);
+  });
+});
+
+/** The part of T001's M075 storybook-preview record this spec reads. */
+interface StorybookPreviewRecording {
+  fixture: {
+    global: string;
+    storyIndex: { id: string; title: string }[];
+  };
+  worldSplit: {
+    storybook: { main: { answered: string } };
+  };
+  manifest: { contentScripts: { count: number } };
+  published: { storybookIndex: { messageType: string; observed: boolean } };
+}
+
+/** One story row of the join's answer: the index's own id and title, copied verbatim. */
+interface StoryRow {
+  id: string;
+  title: string;
+}
+
+/** The story-index join's answer: the six contract fields and no seventh. */
+interface StoryIndexAnswer {
+  state: string;
+  source: string | null;
+  count: number | null;
+  stories: StoryRow[] | null;
+  reason: string | null;
+  observed: unknown;
+}
+
+/** The page's own story-index namespace, as `extension/storybook-index.js` publishes it. */
+interface StorybookIndexNamespace {
+  storybookIndex(reading: unknown): StoryIndexAnswer;
+}
+
+/** T001's M075 record and its text, inlined from disk the way every recording in this spec arrives. */
+function readStorybookPreviewRecording(): {
+  recording: StorybookPreviewRecording;
+  text: string;
+} {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../research/raw/m075-storybook-preview.json',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  const text = inlinedText(modules, 'research/raw/m075-storybook-preview.json');
+  return { recording: JSON.parse(text) as StorybookPreviewRecording, text };
+}
+
+/**
+ * The join `extension/storybook-index.js` publishes on the global, evaluated from its own committed
+ * text: the demo's sample fact is held to the join's answer for the recorded fixture, not to a copy
+ * of it. The module is an IIFE with no imports, so running it is the whole of loading it.
+ */
+function storybookIndexJoin(): StorybookIndexNamespace {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../extension/storybook-index.js',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  const source = inlinedText(modules, 'extension/storybook-index.js');
+  new Function(source)();
+  const join = (
+    globalThis as unknown as {
+      angularAiStorybookIndex?: unknown;
+      storybookIndex?: unknown;
+    }
+  ).angularAiStorybookIndex;
+  if (typeof join !== 'function') {
+    throw new Error(
+      'extension/storybook-index.js published no angularAiStorybookIndex',
+    );
+  }
+  return { storybookIndex: join as (reading: unknown) => StoryIndexAnswer };
+}
+
+/**
+ * The reading the fixture page answers: the MAIN world carried the one documented global and its
+ * `storyStore.index` is the story index the record holds verbatim.
+ */
+function storybookReading(recording: StorybookPreviewRecording): {
+  carried: boolean;
+  storyStore: { index: StoryRow[] };
+} {
+  return { carried: true, storyStore: { index: recording.fixture.storyIndex } };
+}
+
+/**
+ * The pin the story-index answer's count and rows are held to: the count the answer reports is the
+ * index's own length, and the rows are the index's own rows in its own order. Kept callable with a
+ * doctored answer, so a fact fabricating a count reddens naming the number it reported against the
+ * index's own length.
+ */
+function assertStoryIndexCount(
+  answer: { readonly count?: unknown; readonly stories?: unknown },
+  index: readonly StoryRow[],
+): void {
+  const reported = answer.count;
+  if (reported !== index.length) {
+    throw new Error(
+      `the story-index answer reported count ${String(reported)} and the recorded index holds ${index.length} stories, so the count must be the index's own length`,
+    );
+  }
+  const stories = answer.stories;
+  if (!Array.isArray(stories) || stories.length !== index.length) {
+    throw new Error(
+      `the story-index answer must carry one row per story the index holds (${index.length}), and it carries ${Array.isArray(stories) ? String(stories.length) : String(stories)}`,
+    );
+  }
+  for (let i = 0; i < index.length; i += 1) {
+    const expected = index[i];
+    const actual = stories[i] as
+      { readonly id?: unknown; readonly title?: unknown } | undefined;
+    if (
+      expected === undefined ||
+      actual === undefined ||
+      actual.id !== expected.id ||
+      actual.title !== expected.title
+    ) {
+      throw new Error(
+        `the story-index answer row ${String(i)} must carry the index's own id and title "${expected?.id}" / "${expected?.title}" in the index's own order; it carried ${JSON.stringify(actual)}`,
+      );
+    }
+  }
+}
+
+/**
+ * The pin the story-index pane's state table is held to: the state words the join answers, in the
+ * join's own order and no fifth. Kept callable with a doctored list, so a state list that lost a
+ * word reddens naming the surface.
+ */
+function assertStoryIndexStates(
+  states: readonly string[],
+  expected: readonly string[],
+): void {
+  if (JSON.stringify([...states]) !== JSON.stringify([...expected])) {
+    throw new Error(
+      `the story-index pane must enumerate the join's ${expected.length} states (${expected.join(', ')}) in that order; it enumerates ${JSON.stringify([...states])}`,
+    );
+  }
+}
+
+/** The sentence-shaped string literals one source writes, with its comments stripped. */
+function storyIndexSentences(source: string): string[] {
+  const code = source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/[^\n]*/g, '');
+  const literals = [...code.matchAll(/(['"])([^'"\n]*)\1/g)].map(
+    (match) => match[2] ?? '',
+  );
+  return literals.filter((literal) => /\s/.test(literal));
+}
+
+/**
+ * The pin the story-index pane's copy is held to: its whole copy is a label table, so its code
+ * writes no sentence-shaped literal. Kept callable with a doctored source, so a sentence added to
+ * the pane reddens naming the surface and the string it wrote.
+ */
+function assertStoryIndexNoSentence(source: string): void {
+  const sentences = storyIndexSentences(source);
+  if (sentences.length > 0) {
+    throw new Error(
+      `the story-index pane declares no sentence — its whole copy is a label table — and it writes ${JSON.stringify(sentences)}; a sentence here is a string the copy digest has no row for`,
+    );
+  }
+}
+
+describe('the story-index surface', () => {
+  it("is the join's own answer over T001's record, reached by the route and loader key the table carries", async () => {
+    const { recording, text: recordingText } = readStorybookPreviewRecording();
+    const join = storybookIndexJoin();
+    const index = recording.fixture.storyIndex;
+    const answer = join.storybookIndex(storybookReading(recording));
+
+    // The sample fact's count and rows are held against the index's own length first, so a fact
+    // that fabricated a count reddens naming the number it reported against the index's own length
+    // rather than only as a diff of two answers.
+    assertStoryIndexCount(
+      FACTS['story-index'] as { count?: unknown; stories?: unknown },
+      index,
+    );
+
+    // The sample fact is not written here and not written by hand in the demo either: it is the
+    // shipped join's own answer over the recorded fixture, field for field, key for key.
+    expect(FACTS['story-index']).toEqual(answer);
+    expect(Object.keys(FACTS['story-index'] as object)).toEqual(
+      Object.keys(answer),
+    );
+
+    // The record itself: the fixture page carried the one documented global in the MAIN world and
+    // the index it carries is the three rows the record holds verbatim.
+    expect(recording.fixture.global).toBe('window.__STORYBOOK_PREVIEW__');
+    expect(recording.worldSplit.storybook.main.answered).toBe('object');
+    expect(index).toHaveLength(3);
+    expect(index[0]?.title).toBe(index[1]?.title);
+    expect(index[0]?.id).not.toBe(index[1]?.id);
+    expect(recordingText.includes('"storyIndex"')).toBe(true);
+
+    // The answer is the join's own: the state, the source's own name, the count the index itself
+    // states and the index's own rows in its own order.
+    expect(answer.state).toBe('index');
+    expect(answer.source).toBe('window.__STORYBOOK_PREVIEW__');
+    expect(answer.reason).toBeNull();
+    assertStoryIndexCount(answer, index);
+    expect(answer.count).toBe(index.length);
+    expect(answer.stories).toEqual(index);
+
+    // A doctored fact that fabricates the count must redden naming the number it reported against
+    // the index's own length rather than only as a diff of two answers.
+    const fabricated = reddens(
+      () =>
+        assertStoryIndexCount(
+          { ...(FACTS['story-index'] as Record<string, unknown>), count: 4 },
+          index,
+        ),
+      'a fact fabricating the count',
+    );
+    expect(fabricated.message).toContain('4');
+    expect(fabricated.message).toContain(String(index.length));
+
+    // The route is the one the user clicks: lazy, installed through the demo, named in route data.
+    const route = appRoutes.find(
+      (candidate) => candidate.path === 'story-index',
+    );
+    if (route === undefined || route.loadComponent === undefined) {
+      throw new Error('the story-index surface must exist and load lazily');
+    }
+    expect(route.component).toBeUndefined();
+    expect(await route.loadComponent()).toBe(PanelDemoComponent);
+    expect(route.data?.['surface']).toBe('story-index');
+    // Its own name, so a copy of another surface's route cannot stand in for it.
+    expect(route.data?.['surface']).not.toBe('head-state');
+    expect(
+      appRoutes.filter((candidate) => candidate.path === 'story-index'),
+    ).toHaveLength(1);
+
+    // The demo renders the pane the module answers, and the pane is the loader key's own module.
+    const demo = await renderDemo('story-index');
+    const pane = StoryIndex.storyIndexPanel(FACTS['story-index']);
+    expect(demo.state()).toBe(answer.state);
+    expect(demo.lines()).toEqual(pane.lines);
+    expect(demo.text()).toBe(demo.lines().join('\n'));
+  });
+
+  it('enumerates the three state words and the five keys it renders, and reddens naming the surface and the sentence a pane invents', () => {
+    const join = storybookIndexJoin();
+    const { recording } = readStorybookPreviewRecording();
+    const answer = join.storybookIndex(storybookReading(recording));
+    const answerKeys = Object.keys(answer);
+
+    // The join's own key list is the six contract fields in the contract's order and no seventh.
+    expect(answerKeys).toEqual([
+      'state',
+      'source',
+      'count',
+      'stories',
+      'reason',
+      'observed',
+    ]);
+    // The pane renders the five keys above the record quote, in that order, and never `observed`.
+    expect([...StoryIndex.FIELDS]).toEqual(
+      answerKeys.filter((key) => key !== 'observed'),
+    );
+    expect(Object.values(StoryIndex.LABELS)).toEqual([
+      'state',
+      'source',
+      'count',
+      'story',
+      'reason',
+    ]);
+    expect([...StoryIndex.STATES]).toEqual([
+      StoryIndex.INDEX,
+      StoryIndex.STORYBOOK_ABSENT,
+      StoryIndex.INDEX_UNREADABLE,
+    ]);
+    assertStoryIndexStates(StoryIndex.STATES, [
+      'index',
+      'storybook-absent',
+      'index-unreadable',
+    ]);
+    expect(StoryIndex.INDEX).toBe(answer.state);
+
+    // Mutant: one state word dropped from the enumeration. The pin must redden naming the surface
+    // and the word it lost.
+    const droppedState = reddens(
+      () =>
+        assertStoryIndexStates(
+          [...StoryIndex.STATES].filter(
+            (state) => state !== 'index-unreadable',
+          ),
+          ['index', 'storybook-absent', 'index-unreadable'],
+        ),
+      'a state dropped from the enumeration',
+    );
+    expect(droppedState.message).toContain('story-index');
+    expect(droppedState.message).toContain('index-unreadable');
+
+    // Copy pin: the pane's whole copy is a label table, so its code writes no sentence-shaped
+    // literal. The scan reads code and not comments, so a sentence in a comment renders nothing.
+    const modules = (import.meta as unknown as GlobSurface).glob(
+      '../../../../apps/angular-ai-devtools/src/app/panel-story-index.ts',
+      { query: '?raw', import: 'default', eager: true },
+    );
+    const source = inlinedText(
+      modules,
+      'apps/angular-ai-devtools/src/app/panel-story-index.ts',
+    );
+    assertStoryIndexNoSentence(source);
+    const sentence = 'install storybook on the page to see its stories';
+    const withComment = source.replace(
+      'export const INDEX = ',
+      `// ${sentence}\nexport const INDEX = `,
+    );
+    expect(withComment).not.toBe(source);
+    expect(storyIndexSentences(withComment)).toEqual([]);
+
+    // Mutant: a remedy sentence added to the pane as a literal. The copy pin must redden naming the
+    // surface and the string it wrote.
+    const withSentence = source.replace(
+      'export const INDEX = ',
+      `export const PANE_NOTE = '${sentence}';\nexport const INDEX = `,
+    );
+    expect(withSentence).not.toBe(source);
+    const invented = reddens(
+      () => assertStoryIndexNoSentence(withSentence),
+      'a sentence the join did not produce',
+    );
+    expect(invented.message).toContain('story-index');
+    expect(invented.message).toContain(sentence);
+  });
+
+  it('renders the four answers the join gives: the index with its rows, the zero-story index, and the two absences verbatim', () => {
+    const join = storybookIndexJoin();
+    const { recording } = readStorybookPreviewRecording();
+    const index = recording.fixture.storyIndex;
+
+    // `index` with stories: the source's own name, the count the index states and one row per
+    // story carrying that story's own id and title in the index's own order — never merged by title,
+    // never dropped.
+    const filled = join.storybookIndex(storybookReading(recording));
+    const filledPane = StoryIndex.storyIndexPanel(filled);
+    const filledLines = filledPane.lines;
+    expect(filledPane.state).toBe('index');
+    expect(filledPane.text).toBe(filledLines.join('\n'));
+    expect(filledLines).toEqual([
+      'state: index',
+      'source: window.__STORYBOOK_PREVIEW__',
+      `count: ${String(index.length)}`,
+      ...index.map(
+        (story) =>
+          `story: ${JSON.stringify({ id: story.id, title: story.title })}`,
+      ),
+    ]);
+    // Two stories share a title and stay two rows because their ids differ; none is merged.
+    expect(index[0]?.title).toBe(index[1]?.title);
+    expect(
+      filledLines.filter((line) => line.startsWith('story: ')),
+    ).toHaveLength(3);
+    expect(
+      filledLines.filter((line) => line.includes(index[0]?.id ?? '')),
+    ).toHaveLength(1);
+
+    // Zero-story index: the same index answer with count 0 and no story row, and never the
+    // non-Storybook absence.
+    const empty = join.storybookIndex({
+      carried: true,
+      storyStore: { index: [] },
+    });
+    expect(empty.state).toBe('index');
+    expect(empty.count).toBe(0);
+    expect(empty.reason).toBeNull();
+    const emptyPane = StoryIndex.storyIndexPanel(empty);
+    expect(emptyPane.lines).toEqual([
+      'state: index',
+      'source: window.__STORYBOOK_PREVIEW__',
+      'count: 0',
+    ]);
+    expect(emptyPane.lines.some((line) => line.startsWith('story: '))).toBe(
+      false,
+    );
+    expect(emptyPane.text).not.toContain('storybook-absent');
+    expect(emptyPane.text).not.toContain('no-storybook-preview-global');
+
+    // storybook-absent: the one reason word verbatim, with no story row, no count and no remedy.
+    const absent = join.storybookIndex({ carried: false });
+    expect(absent.state).toBe('storybook-absent');
+    expect(absent.reason).toBe('no-storybook-preview-global');
+    const absentPane = StoryIndex.storyIndexPanel(absent);
+    expect(absentPane.lines).toEqual([
+      'state: storybook-absent',
+      'reason: no-storybook-preview-global',
+    ]);
+    for (const forbidden of [
+      'story: ',
+      'count: ',
+      'source: ',
+      'remedy',
+      'install',
+      'suggest',
+    ]) {
+      expect(absentPane.text).not.toContain(forbidden);
+    }
+
+    // index-unreadable: its own reason word, never the non-Storybook word, never an empty list.
+    const unreadable = join.storybookIndex({
+      carried: true,
+      storyStore: { index: 'not-a-list' },
+    });
+    expect(unreadable.state).toBe('index-unreadable');
+    expect(unreadable.reason).toBe('story-index-unreadable');
+    const unreadablePane = StoryIndex.storyIndexPanel(unreadable);
+    expect(unreadablePane.lines).toEqual([
+      'state: index-unreadable',
+      'reason: story-index-unreadable',
+    ]);
+    expect(unreadablePane.text).not.toContain('no-storybook-preview-global');
+    expect(
+      unreadablePane.lines.some((line) => line.startsWith('story: ')),
+    ).toBe(false);
+    expect(
+      unreadablePane.lines.some((line) => line.startsWith('count: ')),
+    ).toBe(false);
+
+    // reading-not-taken: the join's own answer for a reading it was not handed.
+    const notTaken = join.storybookIndex(undefined);
+    expect(notTaken.state).toBe('index-unreadable');
+    expect(notTaken.reason).toBe('reading-not-taken');
+    expect(StoryIndex.storyIndexPanel(notTaken).lines).toEqual([
+      'state: index-unreadable',
+      'reason: reading-not-taken',
+    ]);
+  });
+
+  it('renders no cause, no remedy and no key the answer did not carry, in every answer the join gives', () => {
+    const join = storybookIndexJoin();
+    const { recording } = readStorybookPreviewRecording();
+    const filled = join.storybookIndex(storybookReading(recording));
+    const filledLines = StoryIndex.storyIndexPanel(filled).lines;
+
+    // A seventh key smuggled beside the answer renders no line at all.
+    const smuggled: Record<string, unknown> = {
+      ...filled,
+      remedy: 'install storybook',
+      cause: 'the page has no global',
+      suggestion: 'add the global',
+      route: '/panel/story-index',
+    };
+    expect(StoryIndex.storyIndexPanel(smuggled).lines).toEqual(filledLines);
+
+    // Every line is a label from the pane's own table and a value the answer carried.
+    const labels: readonly string[] = Object.values(StoryIndex.LABELS);
+    const answers: unknown[] = [
+      filled,
+      join.storybookIndex({ carried: true, storyStore: { index: [] } }),
+      join.storybookIndex({ carried: false }),
+      join.storybookIndex({
+        carried: true,
+        storyStore: { index: 'not-a-list' },
+      }),
+      join.storybookIndex(undefined),
+      FACTS['story-index'],
+    ];
+    for (const answer of answers) {
+      for (const line of StoryIndex.storyIndexPanel(answer).lines) {
+        const label = line.slice(0, line.indexOf(': '));
+        expect(labels).toContain(label);
+        expect(line.slice(line.indexOf(': ') + 2).length).toBeGreaterThan(0);
+      }
+    }
+
+    // No cause, no remedy, no advice and no suggestion: the words a pane would have to write for
+    // itself, scanned over every answer it renders — including the demo's own fact.
+    const rendered = answers
+      .map((answer) => StoryIndex.storyIndexPanel(answer).text)
+      .join('\n');
+    for (const word of [
+      'fix',
+      'remedy',
+      'schematic',
+      'suggestion',
+      'cause',
+      'because',
+      'should',
+      'install',
+      'declare',
+    ]) {
+      expect(new RegExp(`\\b${word}\\b`, 'i').test(rendered)).toBe(false);
+    }
+
+    // A value that is no answer at all and a state word nobody wrote.
+    expect(StoryIndex.storyIndexPanel(undefined).lines).toEqual([
+      'state: index-unreadable',
+    ]);
+    expect(StoryIndex.storyIndexPanel({ state: 'derived' }).lines).toEqual([
+      'state: derived',
+    ]);
+
+    // The same answer twice renders the same bytes, and the pane writes nothing into the answer.
+    const before = JSON.stringify(filled);
+    expect(StoryIndex.storyIndexPanel(filled).text).toBe(
+      StoryIndex.storyIndexPanel(filled).text,
+    );
+    expect(JSON.stringify(filled)).toBe(before);
   });
 });

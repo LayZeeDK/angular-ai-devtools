@@ -1,0 +1,296 @@
+{
+  "canonical_project_dir": ".project",
+  "command": "verify-landed",
+  "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+  "project_dir": ".project",
+  "tasks": [
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "c0f01031203fa9fb943165ec886ed827fbf36540",
+            "commit": "7aa3351534ce613e7111ad98b43552755b1da6de",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T001: Measure what a page carrying the Storybook global and the loaded extension show at this head"
+      },
+      "landed_commit": "7aa3351534ce613e7111ad98b43552755b1da6de",
+      "reasons": [],
+      "task": {
+        "base": "c0f01031203fa9fb943165ec886ed827fbf36540",
+        "id": "T001",
+        "status": "done",
+        "task_file": ".project/tasks/T001-measure-the-storybook-global-and-the-loaded-extension.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "cff0a6ad68e5eca93ed1a0da48fbc46a6d5ad7cb",
+            "commit": "4fcc6164ea62075d9fb89abcfa743bdf63c835b1",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T002: Publish the pure join that answers a page's story index or names the absence"
+      },
+      "landed_commit": "4fcc6164ea62075d9fb89abcfa743bdf63c835b1",
+      "reasons": [],
+      "task": {
+        "base": "cff0a6ad68e5eca93ed1a0da48fbc46a6d5ad7cb",
+        "id": "T002",
+        "status": "done",
+        "task_file": ".project/tasks/T002-publish-the-pure-join-for-the-story-index.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "80201fa70d1daaa0ae69dcf8d877d9953139949f",
+            "commit": "f716151769669866f5ce6a514d16860a5e3e7a6f",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T003: Render the story index on one panel surface and move every pin with it"
+      },
+      "landed_commit": "f716151769669866f5ce6a514d16860a5e3e7a6f",
+      "reasons": [],
+      "task": {
+        "base": "80201fa70d1daaa0ae69dcf8d877d9953139949f",
+        "id": "T003",
+        "status": "done",
+        "task_file": ".project/tasks/T003-render-the-story-index-on-one-panel-surface.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "2334c5ed841b2a9cf053eea9ece2c601dfbe4d6c",
+            "commit": "f19942012c28620a463ae7fd692059981811e511",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T004: Read the documented global in the page's MAIN world and bridge the answer through the relay to the background"
+      },
+      "landed_commit": "f19942012c28620a463ae7fd692059981811e511",
+      "reasons": [],
+      "task": {
+        "base": "2334c5ed841b2a9cf053eea9ece2c601dfbe4d6c",
+        "id": "T004",
+        "status": "done",
+        "task_file": ".project/tasks/T004-read-the-documented-global-and-bridge-it-through-the-relay.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "464a5f833940e257b436e51626db5b5c5ccd6275",
+            "commit": "c30419b4e6b5d1f00d861a26b38fa5cc734d22f9",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T005: Add the mutants that prove each criterion's check bites, and the scanner that holds the detection to one global"
+      },
+      "landed_commit": "c30419b4e6b5d1f00d861a26b38fa5cc734d22f9",
+      "reasons": [],
+      "task": {
+        "base": "464a5f833940e257b436e51626db5b5c5ccd6275",
+        "id": "T005",
+        "status": "done",
+        "task_file": ".project/tasks/T005-add-the-mutants-that-prove-each-criterion-s-check-bites.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "0625f9bc37bf4d06194942944a0458d742482e6e",
+            "commit": "96cbed67c8f74df5d722cd75cacf8ceffc5f37ec",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T006: Prove the extension reading in the loaded browser and re-derive the probe record"
+      },
+      "landed_commit": "96cbed67c8f74df5d722cd75cacf8ceffc5f37ec",
+      "reasons": [],
+      "task": {
+        "base": "0625f9bc37bf4d06194942944a0458d742482e6e",
+        "id": "T006",
+        "status": "done",
+        "task_file": ".project/tasks/T006-prove-the-extension-reading-and-re-derive-the-probe-record.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "f450eee494a708f338afb91d10f1451b0dadfd6f",
+            "commit": "9a57732c22ca2b2391d3907237460f2cdae3a6be",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T007: Write this milestone's verdict-claims census and its record"
+      },
+      "landed_commit": "9a57732c22ca2b2391d3907237460f2cdae3a6be",
+      "reasons": [],
+      "task": {
+        "base": "f450eee494a708f338afb91d10f1451b0dadfd6f",
+        "id": "T007",
+        "status": "done",
+        "task_file": ".project/tasks/T007-write-this-milestone-s-verdict-claims-census-and-its-record.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "3aa78525f4fc3ed392a34535687339fa8bba959a",
+            "commit": "1de57671c34433494fbb130715a4ebf8861c6f95",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T008: Land this milestone's recordings-manifest row and prove the manifest"
+      },
+      "landed_commit": "1de57671c34433494fbb130715a4ebf8861c6f95",
+      "reasons": [],
+      "task": {
+        "base": "3aa78525f4fc3ed392a34535687339fa8bba959a",
+        "id": "T008",
+        "status": "done",
+        "task_file": ".project/tasks/T008-land-the-recordings-manifest-row-and-prove-the-manifest.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "37ddbc9d0fd55002b845d537b8a460df08ea95be",
+            "commit": "072c1bcdb1fa87f2e5e79e03040153cbc81a4c48",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T009: Re-derive the two shape records this milestone's suites and files stale"
+      },
+      "landed_commit": "072c1bcdb1fa87f2e5e79e03040153cbc81a4c48",
+      "reasons": [],
+      "task": {
+        "base": "37ddbc9d0fd55002b845d537b8a460df08ea95be",
+        "id": "T009",
+        "status": "done",
+        "task_file": ".project/tasks/T009-re-derive-the-two-shape-records-the-milestone-stales.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "de8ccc9b1cb4d6a5043e009d15fd3cec185119eb",
+            "commit": "80caa13b694852a40a6e273da3dbbce50f77dafe",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T010: Re-derive the stability record and run the project verify"
+      },
+      "landed_commit": "80caa13b694852a40a6e273da3dbbce50f77dafe",
+      "reasons": [],
+      "task": {
+        "base": "de8ccc9b1cb4d6a5043e009d15fd3cec185119eb",
+        "id": "T010",
+        "status": "done",
+        "task_file": ".project/tasks/T010-re-derive-the-stability-record-and-run-the-project-verify.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "082a538b275b5f8dd1dc6c6a2df651349c11821f",
+            "commit": "b8595a808e02d22118492cdf776738d5ebbead3c",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T011: Repair the budget move, the held-out row mutant and the stale m054/m052 citations"
+      },
+      "landed_commit": "b8595a808e02d22118492cdf776738d5ebbead3c",
+      "reasons": [],
+      "task": {
+        "base": "082a538b275b5f8dd1dc6c6a2df651349c11821f",
+        "id": "T011",
+        "status": "done",
+        "task_file": ".project/tasks/T011-repair-the-budget-move-the-held-out-mutant-and-the-stale-citations.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M075",
+        "candidates": [
+          {
+            "base": "113019cc6095d0e1793e422185ecba5a4044a5cb",
+            "commit": "87367f3c80dd5ba9004174672a31125d27124ce5",
+            "valid": true
+          }
+        ],
+        "head": "a7313b3df8a445eba5a9d3cc7c0e0c66cfa448df",
+        "subject": "T012: Re-derive the shape records the repairs stale"
+      },
+      "landed_commit": "87367f3c80dd5ba9004174672a31125d27124ce5",
+      "reasons": [],
+      "task": {
+        "base": "113019cc6095d0e1793e422185ecba5a4044a5cb",
+        "id": "T012",
+        "status": "done",
+        "task_file": ".project/tasks/T012-re-derive-the-shape-records-the-repairs-stale.md"
+      }
+    }
+  ]
+}
