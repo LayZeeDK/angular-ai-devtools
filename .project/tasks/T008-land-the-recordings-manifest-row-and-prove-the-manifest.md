@@ -2,10 +2,10 @@
 id: T008
 title: Land this milestone's recordings-manifest row and prove the manifest
 wave: 6
-status: pending
+status: done
 deps: [T007]
-agent: null
-base: null
+agent: build_T008
+base: 3aa78525f4fc3ed392a34535687339fa8bba959a
 worktree: null
 task_branch: null
 files:
