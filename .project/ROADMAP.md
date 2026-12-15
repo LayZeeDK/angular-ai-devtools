@@ -2530,8 +2530,8 @@ Open questions
 Depends on: [M068]
 Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: extension
-Status: active
-Archive: null
+Status: shipped
+Archive: .project/archive/074-ds-playwright
 Integrated: null
 
 Goal: Playwright proves what a browser outside DevTools can prove about this extension: that it loads, that the panel bundle and its `baseHref` resolve, and that the background relay answers an ordinary tab.
