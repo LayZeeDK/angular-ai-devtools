@@ -5206,5 +5206,13 @@
         "what": "one `excluded` row added for `panel-shell.harness.spec.ts` with the vitest line it is a spec by, the citation count recomputed from the entries (581 to 582), and nothing else moved: no surface row, no sentence, no label and no count about the panel"
       }
     ]
+  },
+  "capture": {
+    "command": "M048_CAPTURE=1 node --test scripts/copy-check.test.mjs",
+    "check": "node --test scripts/copy-check.test.mjs",
+    "records": "research/raw/m048-surface-copy.json",
+    "writes": "one: the armed test walks the panel files on disk, re-derives this record’s identity rows and writes the file only when a byte moved, and it refuses a candidate that is not a fixed point of this suite’s own pins, so a second armed run is byte-identical",
+    "armedBy": "M048_CAPTURE=1",
+    "note": "the `excluded` list and its citations are the rows the armed walk derives from the tree; the `surfaces`, their sentences, their inline lines and the prose this record carries about them are the M048 measurement and are this suite’s record, not this writer’s"
   }
 }

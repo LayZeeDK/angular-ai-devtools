@@ -780,5 +780,13 @@
         "what": "the three counts that measure the panel’s own lists re-read from the tree with the record’s own command (38 surfaces, 38 loader keys, 47 ordered paths, 204 digest rows, none of them this pane’s), the eighth entry of the `surfaces` list for the head-state pane, the copy block’s statement extended to say what that entry records, the verdict re-stated for that reading, and this note added; no citation, state, absence or answer field of this record moved, because the route line, the loader key and the sample fact it names all kept their numbers — the `head-state` route carries a single line paid for by folding the M045 note’s three lines into one and the `head-state` loader key is paid for by a fourth fold of the `resource` note"
       }
     ]
+  },
+  "capture": {
+    "command": "M061_CAPTURE=1 node --test scripts/copy-check.test.mjs",
+    "check": "node --test scripts/copy-check.test.mjs",
+    "records": "research/raw/m061-surface.json",
+    "writes": "one: the armed test walks the panel files on disk, re-derives this record’s identity rows and writes the file only when a byte moved, and it refuses a candidate that is not a fixed point of this suite’s own pins, so a second armed run is byte-identical",
+    "armedBy": "M061_CAPTURE=1",
+    "note": "the `surfaces` list is the coverage rows the armed walk derives from the tree; every other field of this record — the route, the loader key, the states, the copy block and the prose — is the M061 measurement and is this suite’s record, not this writer’s"
   }
 }

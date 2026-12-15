@@ -17,7 +17,8 @@
 // (`extension/copy-check.js`), and the four mutants that prove the pins can fail. Nothing above the
 // marker reads either file, so T001's ten tests stay the record's own.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -764,6 +765,575 @@ function laterCopyRecords() {
   }));
 }
 
+// ------------------------------------------------------------------------------------------------
+// The copy records, written from a walk of disk under the surface filter.
+//
+// The coverage pin below holds two rows to the tree: `research/raw/m048-surface-copy.json` names
+// every `panel-*.ts` file that is a vitest spec in its `excluded` list, and
+// `research/raw/m061-surface.json` names every surface the M048 record does not measure in its
+// `surfaces` list. Both lists were authored by hand, so every milestone that shipped a panel file
+// added its own rows by hand and the coverage pin was red — the build blocked — until each row
+// existed: M072 T006 recorded six panel surfaces and the five specs the pin counts, and M073 T005
+// added three more rows. A row a walk of disk can derive is not a row a milestone should have to
+// type, so this section is the armed writer, and both records are named in
+// `scripts/recordings.json` with this suite and their own arm.
+//
+// Default run — a read: it hashes both records at load and after the pins, asserts neither moved,
+// and asserts each record is byte for byte what this head derives, naming the first field that
+// differs when it is not. A default run writes nothing.
+//
+//   node --test scripts/copy-check.test.mjs
+//
+// The writes, one arm per record; an arm writes only its own file, only when a byte moved, and only
+// a candidate that is a fixed point of this suite's own pins, so a second armed run leaves the file
+// byte-identical.
+//
+//   M048_CAPTURE=1 node --test scripts/copy-check.test.mjs
+//   M061_CAPTURE=1 node --test scripts/copy-check.test.mjs
+//
+// What the walk derives and what it carries. A row's identity is read from the tree: its `file`, the
+// `line` and `lineText` of the vitest import a spec is excluded by, and the `id` a surface row is
+// keyed by (`panel-<id>`, with Angular's kind suffix dropped — fifteen of the sixteen recorded ids
+// are that derivation and one is a name, which `surfaceIdOf` states). What a milestone wrote about a
+// row it already recorded — a spec's `why`, a surface's `statement` — is carried byte for byte,
+// because a walk cannot write prose; and so is `declares`, which is a reading of the copy a file
+// renders and not a property of its code. Measured on the sixteen surfaces the later record carries:
+// nine are `inline-only` and six are `nothing`, and the two sets do not separate by any count a walk
+// takes — `panel-toast.service.ts` and `panel-confirm-dialog.component.ts` each carry two template
+// literals and no sentence-shaped literal and one is `inline-only` and the other `nothing`,
+// `panel-tooltip.ts` carries one template and no sentence literal and is `nothing` where eight
+// `inline-only` rows carry the same, and `panel-shell.harness.ts` is `nothing` with three
+// sentence-shaped literals of its own (the messages it throws and the words a surface it drove
+// drew). So a row for a file no record names yet is written from the walk with `declares` recorded
+// only where the suite's own absence measure reads it — no template literal and no sentence-shaped
+// literal in its code, which is the measure the absence pin above holds `panel-context.ts` to — and
+// left out, with the reading owed, where it is a reading the walk did not take.
+
+/** The two records this section writes, and the one arm that writes each. */
+const LATER_RECORD = LATER_COPY_RECORDS[0];
+const CAPTURE_CHECK = 'node --test scripts/copy-check.test.mjs';
+const M048_ARM = 'M048_CAPTURE=1';
+const M061_ARM = 'M061_CAPTURE=1';
+const M048_ARMED = String(process.env.M048_CAPTURE ?? '').trim() === '1';
+const M061_ARMED = String(process.env.M061_CAPTURE ?? '').trim() === '1';
+
+/** The bytes both records carry at load, so the default pin proves a run is a read. */
+let m048Baseline = createHash('sha256')
+  .update(readFileSync(join(ROOT, RECORD)))
+  .digest('hex');
+let m061Baseline = createHash('sha256')
+  .update(readFileSync(join(ROOT, LATER_RECORD)))
+  .digest('hex');
+
+/** One value's sha256, so a run's own bytes can be compared rather than described. */
+/** @param {Buffer | string} bytes @returns {string} */
+function digestOf(bytes) {
+  return createHash('sha256').update(bytes).digest('hex');
+}
+
+/** The one serialization each record is written in: two-space JSON and one trailing newline. */
+/** @param {any} value @returns {string} */
+function canonicalJson(value) {
+  return `${JSON.stringify(value, null, 2)}\n`;
+}
+
+/**
+ * The first place two values differ, as `path: recorded -> derived`, so a stale row is named rather
+ * than reported as a difference somewhere in a record of several thousand lines.
+ * @param {any} left @param {any} right @param {string} at @returns {string}
+ */
+function firstRowDifference(left, right, at) {
+  if (JSON.stringify(left) === JSON.stringify(right)) return '';
+  if (Array.isArray(left) && Array.isArray(right)) {
+    if (left.length !== right.length)
+      return `${at}: ${String(left.length)} row(s) -> ${String(right.length)} row(s)`;
+    for (let index = 0; index < left.length; index += 1) {
+      const found = firstRowDifference(
+        left[index],
+        right[index],
+        `${at}[${String(index)}]`,
+      );
+      if (found !== '') return found;
+    }
+    return at;
+  }
+  if (left !== null && right !== null) {
+    if (typeof left === 'object' && typeof right === 'object') {
+      for (const key of [
+        ...new Set([...Object.keys(left), ...Object.keys(right)]),
+      ]) {
+        const found = firstRowDifference(
+          left[key],
+          right[key],
+          at === '' ? key : `${at}.${key}`,
+        );
+        if (found !== '') return found;
+      }
+      return at;
+    }
+  }
+  return `${at}: ${JSON.stringify(left)} -> ${JSON.stringify(right)}`;
+}
+
+/**
+ * Every `panel-*.ts` file on disk under `src/app/`, split by the one filter the coverage pin holds
+ * a surface's `file` to: the surfaces it admits and the specs it refuses.
+ * @returns {{ all: string[], surfaces: string[], specs: string[] }}
+ */
+function panelFilesOnDisk() {
+  const all = readdirSync(join(ROOT, APP))
+    .filter((name) => /^panel-.*\.ts$/.test(name))
+    .map((name) => `${APP}/${name}`)
+    .sort();
+  return {
+    all,
+    surfaces: all.filter((file) => PANEL_SURFACE_FILE.test(file)),
+    specs: all.filter((file) => !PANEL_SURFACE_FILE.test(file)),
+  };
+}
+
+/**
+ * The id a surface row is keyed by, read off its file name: `panel-<id>.ts`, or
+ * `panel-<id>.<kind>.ts` with the kind suffix dropped. Measured on the sixteen rows the later
+ * record carries: fifteen ids are this derivation exactly and one is not — `panel-shell.harness.ts`
+ * is recorded as `shell-harness`, where dropping the suffix would give `shell`. A carried row keeps
+ * the id it was recorded under, so the walk disagrees with no row; a new row takes this derivation,
+ * and an id that is a name rather than a derivation is a row's own to change.
+ * @param {string} file
+ * @returns {string}
+ */
+function surfaceIdOf(file) {
+  const match =
+    /^apps\/angular-ai-devtools\/src\/app\/panel-([a-z0-9-]+)(?:\.[a-z]+)?\.ts$/.exec(
+      file,
+    );
+  assert.ok(match !== null, `${file} is a panel surface file name`);
+  return String(match[1]);
+}
+
+/**
+ * The line a spec is excluded by: its first import from vitest, 1-indexed, with that line trimmed
+ * exactly as `lineTextConvention` states.
+ * @param {string} file
+ * @returns {{ line: number, lineText: string }}
+ */
+function vitestImportLine(file) {
+  const lines = sourceLines(file);
+  const at = lines.findIndex((line) => /from ['"]vitest['"]/.test(line));
+  assert.ok(
+    at >= 0,
+    `${file} is a spec the record excludes, and its code carries no import from vitest`,
+  );
+  return {
+    line: at + 1,
+    lineText: (lines[at] ?? '').replace(/\r$/, '').trim(),
+  };
+}
+
+/**
+ * The capture block a record written by this suite carries: the arm that writes it, the check that
+ * reads it, and the one file it writes. `scripts/recordings-manifest.test.mjs` holds every row of
+ * `scripts/recordings.json` on four sides, one of which is this block's `command` naming its suite
+ * and its arm, so a record the manifest names states the command that writes it.
+ * @param {string} recordRel @param {string} arm @param {string} note
+ * @returns {any}
+ */
+function captureBlock(recordRel, arm, note) {
+  return {
+    command: `${arm} ${CAPTURE_CHECK}`,
+    check: CAPTURE_CHECK,
+    records: recordRel,
+    writes:
+      'one: the armed test walks the panel files on disk, re-derives this record’s identity rows and writes the file only when a byte moved, and it refuses a candidate that is not a fixed point of this suite’s own pins, so a second armed run is byte-identical',
+    armedBy: arm,
+    note,
+  };
+}
+
+/**
+ * The `why` a walk writes for a spec no record names yet: what the file is, read off the vitest
+ * import that excludes it, and which walk wrote the row.
+ * @param {string} file @param {{ line: number, lineText: string }} citation
+ * @returns {string}
+ */
+function derivedSpecWhy(file, citation) {
+  return `a vitest spec, not a surface: \`${file}\` imports the test framework at line ${String(citation.line)} and renders no copy of its own. It matches \`panel-*.ts\`, so it is named here rather than counted as a surface; the row was written by the armed copy-record generator (\`${M048_ARM} ${CAPTURE_CHECK}\`) from a walk of \`${APP}/panel-*.ts\`.`;
+}
+
+/**
+ * One surface row the walk writes for a file no record names yet: the id its name carries, its file,
+ * and — only where the suite's own absence measure reads it — `declares: 'nothing'` with
+ * `sentences: 0`. Where the code carries a template literal or a sentence-shaped literal the walk
+ * cannot tell whether the words are copy a reader sees (two of the five `nothing` rows the later
+ * record carries have templates of their own), so `declares` is left out and the row says so rather
+ * than inventing the reading.
+ * @param {string} file
+ * @returns {any}
+ */
+function derivedSurfaceRow(file) {
+  const id = surfaceIdOf(file);
+  const scan = codeScan(file);
+  const absent = scan.templates === 0 && scan.sentences.length === 0;
+  const walked = `the surface \`${file}\`, written by the armed copy-record generator (\`${M061_ARM} ${CAPTURE_CHECK}\`) from a walk of \`${APP}/panel-*.ts\` rather than by hand: the walk names the file and reads its id \`${id}\` off its name.`;
+  const statement = absent
+    ? `${walked} Its code carries no template literal and no sentence-shaped string literal, which is the reading the copy record above holds its own absence case to, so the row records \`nothing\`: it renders no copy a digest could explain.`
+    : `${walked} Its code carries ${String(scan.templates)} template literal(s) and ${String(scan.sentences.length)} sentence-shaped string literal(s), which does not say whether the words it holds are copy a reader sees, so \`declares\` is left out of this row rather than guessed: a reading of the copy it renders is owed.`;
+  return absent
+    ? { id, file, declares: 'nothing', sentences: 0, statement }
+    : { id, file, statement };
+}
+
+/**
+ * The M048 copy record with its `excluded` list re-derived from the tree: every `panel-*.ts` spec on
+ * disk, in the record's own order for the rows it already carries and by path for the rows this walk
+ * adds, each row's citation read from its file. The record's `counts.citations` is recomputed from
+ * the entries the candidate carries, which is the same count the pin above re-walks.
+ * @param {any} committed
+ * @returns {{ record: any, added: string[], dropped: string[] }}
+ */
+function deriveSurfaceCopyRecord(committed) {
+  const disk = panelFilesOnDisk();
+  const carried = new Map(
+    (committed.excluded ?? []).map((/** @type {any} */ entry) => [
+      String(entry.file),
+      entry,
+    ]),
+  );
+  /** @type {string[]} */
+  const recorded = (committed.excluded ?? []).map((/** @type {any} */ entry) =>
+    String(entry.file),
+  );
+  const kept = recorded.filter((file) => disk.specs.includes(file));
+  const dropped = recorded.filter((file) => !disk.specs.includes(file));
+  const added = disk.specs.filter((file) => !carried.has(file));
+  const excluded = [...kept, ...added].map((file) => {
+    const row = carried.get(file);
+    const citation = vitestImportLine(file);
+    if (row === undefined)
+      return {
+        file,
+        line: citation.line,
+        lineText: citation.lineText,
+        why: derivedSpecWhy(file, citation),
+      };
+    return { ...row, file, line: citation.line, lineText: citation.lineText };
+  });
+  const record = {
+    ...committed,
+    excluded,
+    capture: captureBlock(
+      RECORD,
+      M048_ARM,
+      'the `excluded` list and its citations are the rows the armed walk derives from the tree; the `surfaces`, their sentences, their inline lines and the prose this record carries about them are the M048 measurement and are this suite’s record, not this writer’s',
+    ),
+  };
+  record.counts = {
+    ...record.counts,
+    citations: [...allCitations(record)].length,
+  };
+  return { record, added, dropped };
+}
+
+/**
+ * The later surface record with its `surfaces` list re-derived from the tree: every surface on disk
+ * that the M048 record does not measure, in the record's own order for the rows it already carries
+ * and by path for the rows this walk adds. A carried row is kept whole — the walk does not rewrite a
+ * reading it did not take.
+ * @param {any} committed @param {string[]} measuredByM048
+ * @returns {{ record: any, added: string[], dropped: string[] }}
+ */
+function deriveLaterSurfaceRecord(committed, measuredByM048) {
+  const disk = panelFilesOnDisk();
+  const owed = disk.surfaces.filter((file) => !measuredByM048.includes(file));
+  const carried = new Map(
+    (committed.surfaces ?? []).map((/** @type {any} */ row) => [
+      String(row.file),
+      row,
+    ]),
+  );
+  /** @type {string[]} */
+  const recorded = (committed.surfaces ?? []).map((/** @type {any} */ row) =>
+    String(row.file),
+  );
+  const kept = recorded.filter((file) => owed.includes(file));
+  const dropped = recorded.filter((file) => !owed.includes(file));
+  const added = owed.filter((file) => !carried.has(file)).sort();
+  const surfaces = [...kept, ...added].map(
+    (file) => carried.get(file) ?? derivedSurfaceRow(file),
+  );
+  const record = {
+    ...committed,
+    surfaces,
+    capture: captureBlock(
+      LATER_RECORD,
+      M061_ARM,
+      'the `surfaces` list is the coverage rows the armed walk derives from the tree; every other field of this record — the route, the loader key, the states, the copy block and the prose — is the M061 measurement and is this suite’s record, not this writer’s',
+    ),
+  };
+  return { record, added, dropped };
+}
+
+/** The M048 record on disk, parsed, so a candidate can be held to the coverage pin beside it. */
+/** @returns {any} */
+function surfaceCopyRecordOnDisk() {
+  return JSON.parse(readFileSync(join(ROOT, RECORD), 'utf8'));
+}
+
+/**
+ * The pin a candidate M048 record must pass before it is written: its own shape and every entry's
+ * claim (`validate`), its `excluded` list naming exactly the specs on disk, and every surface it
+ * carries being a surface on disk. It does not read the later record for this: an armed run of this
+ * record must not be refused because the other record has not been armed yet, which is the order a
+ * milestone that ships a panel file and its spec together would arm them in either way round.
+ * @param {any} candidate
+ */
+function pinSurfaceCopyCandidate(candidate) {
+  validate(candidate);
+  const disk = panelFilesOnDisk();
+  assert.deepEqual(
+    candidate.excluded
+      .map((/** @type {any} */ entry) => String(entry.file))
+      .sort(),
+    disk.specs,
+    'the candidate names every panel-*.ts spec on disk as excluded, and no other file',
+  );
+  for (const surface of candidate.surfaces)
+    assert.ok(
+      disk.surfaces.includes(String(surface.file)),
+      `${surface.file} is a panel surface and the candidate names it, so it must be one on disk`,
+    );
+}
+
+/**
+ * The pin a candidate later surface record must pass before it is written: the coverage pin's own
+ * union test, read against the M048 record's `surfaces` and this candidate, so every surface on
+ * disk is named by exactly one copy record and no file is named twice. The M048 record's `excluded`
+ * list is not read here, for the reason the other pin does not read this record.
+ * @param {any} candidate
+ */
+function pinLaterSurfaceCandidate(candidate) {
+  const disk = panelFilesOnDisk();
+  const measured = surfaceCopyRecordOnDisk().surfaces.map(
+    (/** @type {any} */ surface) => String(surface.file),
+  );
+  const later = (candidate.surfaces ?? []).map((/** @type {any} */ surface) =>
+    String(surface.file),
+  );
+  assert.equal(
+    new Set([...measured, ...later]).size,
+    measured.length + later.length,
+    'each surface is measured by one copy record and not by two, so one file is never two rows',
+  );
+  assert.deepEqual(
+    [...measured, ...later].sort(),
+    disk.surfaces,
+    'the two copy records measure every panel-*.ts surface on disk and no other file',
+  );
+  for (const file of later)
+    assert.match(
+      file,
+      PANEL_SURFACE_FILE,
+      `${file} is a panel surface and not a spec or an artefact`,
+    );
+}
+
+/**
+ * One armed write: derive the candidate from the bytes on disk, compare, and write only when a byte
+ * moved, so a second armed run leaves the file byte-identical. Nothing is written unless the
+ * candidate passes the pins that hold the file's own rows to the tree and is a fixed point of the
+ * derivation — a writer that derives a different shape from its reader writes bytes its own default
+ * run calls wrong, silently.
+ * @param {string} path
+ * @param {(committed: any) => { record: any, added: string[], dropped: string[] }} derive
+ * @param {(candidate: any) => void} pin
+ * @returns {{ wrote: boolean, before: string, after: string, added: string[], dropped: string[], moved: string }}
+ */
+function captureRecordFile(path, derive, pin) {
+  const text = readFileSync(path, 'utf8');
+  const before = digestOf(text);
+  const committed = JSON.parse(text);
+  const outcome = derive(committed);
+  const candidate = canonicalJson(outcome.record);
+  if (candidate === text)
+    return {
+      wrote: false,
+      before,
+      after: before,
+      added: outcome.added,
+      dropped: outcome.dropped,
+      moved: '',
+    };
+  const moved = firstRowDifference(committed, outcome.record, '');
+  assert.doesNotThrow(
+    () => pin(outcome.record),
+    'armed capture refused: the candidate record fails the pins that hold it to the tree, so nothing was written',
+  );
+  assert.equal(
+    canonicalJson(derive(JSON.parse(candidate)).record),
+    candidate,
+    'armed capture refused: the bytes it would write fail this suite’s default pin, so the capture does not derive through the pin its reader holds. Nothing was written.',
+  );
+  writeFileSync(path, candidate);
+  return {
+    wrote: true,
+    before,
+    after: digestOf(readFileSync(path)),
+    added: outcome.added,
+    dropped: outcome.dropped,
+    moved,
+  };
+}
+
+/** The M048 copy record as this head derives it, from the bytes on disk. */
+function derivedSurfaceCopyRecord() {
+  const text = readFileSync(join(ROOT, RECORD), 'utf8');
+  return { text, ...deriveSurfaceCopyRecord(JSON.parse(text)) };
+}
+
+/** The later surface record as this head derives it, from the bytes on disk beside the M048 record. */
+function derivedLaterSurfaceRecord() {
+  const text = readFileSync(join(ROOT, LATER_RECORD), 'utf8');
+  const measured = surfaceCopyRecordOnDisk().surfaces.map(
+    (/** @type {any} */ surface) => String(surface.file),
+  );
+  return {
+    text,
+    ...deriveLaterSurfaceRecord(JSON.parse(text), measured),
+  };
+}
+
+// Declared before the coverage pin and the record's own pins, so an armed run writes before the
+// read-only pins read the records back: the same pins then prove the freshly written bytes are the
+// ones this head derives.
+if (M048_ARMED) {
+  test('ARMED (M048_CAPTURE=1) — the copy record is written from the walk of disk, and a second run changes no byte', () => {
+    const first = captureRecordFile(
+      join(ROOT, RECORD),
+      deriveSurfaceCopyRecord,
+      pinSurfaceCopyCandidate,
+    );
+    console.log(
+      first.wrote
+        ? `armed run wrote ${RECORD} (${first.moved}); added ${JSON.stringify(first.added)}, dropped ${JSON.stringify(first.dropped)}`
+        : 'armed run: nothing moved, nothing written',
+    );
+    assert.equal(
+      first.after,
+      digestOf(readFileSync(join(ROOT, RECORD))),
+      'the bytes the armed run reports are not the bytes on disk',
+    );
+    const second = captureRecordFile(
+      join(ROOT, RECORD),
+      deriveSurfaceCopyRecord,
+      pinSurfaceCopyCandidate,
+    );
+    assert.equal(
+      second.wrote,
+      false,
+      `a second armed run wrote, and nothing had moved: ${second.moved}`,
+    );
+    assert.equal(
+      second.after,
+      first.after,
+      'a second armed run changed the record, so the re-capture is not idempotent',
+    );
+    const written = surfaceCopyRecordOnDisk();
+    assert.doesNotThrow(
+      () => pinSurfaceCopyCandidate(written),
+      'the record the armed run wrote does not pass the pins it was written for',
+    );
+    m048Baseline = digestOf(readFileSync(join(ROOT, RECORD)));
+  });
+}
+
+if (M061_ARMED) {
+  test('ARMED (M061_CAPTURE=1) — the later surface record is written from the walk of disk, and a second run changes no byte', () => {
+    const measured = surfaceCopyRecordOnDisk().surfaces.map(
+      (/** @type {any} */ surface) => String(surface.file),
+    );
+    const derive = (/** @type {any} */ committed) =>
+      deriveLaterSurfaceRecord(committed, measured);
+    const first = captureRecordFile(
+      join(ROOT, LATER_RECORD),
+      derive,
+      pinLaterSurfaceCandidate,
+    );
+    console.log(
+      first.wrote
+        ? `armed run wrote ${LATER_RECORD} (${first.moved}); added ${JSON.stringify(first.added)}, dropped ${JSON.stringify(first.dropped)}`
+        : 'armed run: nothing moved, nothing written',
+    );
+    assert.equal(
+      first.after,
+      digestOf(readFileSync(join(ROOT, LATER_RECORD))),
+      'the bytes the armed run reports are not the bytes on disk',
+    );
+    const second = captureRecordFile(
+      join(ROOT, LATER_RECORD),
+      derive,
+      pinLaterSurfaceCandidate,
+    );
+    assert.equal(
+      second.wrote,
+      false,
+      `a second armed run wrote, and nothing had moved: ${second.moved}`,
+    );
+    assert.equal(
+      second.after,
+      first.after,
+      'a second armed run changed the record, so the re-capture is not idempotent',
+    );
+    assert.doesNotThrow(
+      () =>
+        pinLaterSurfaceCandidate(
+          JSON.parse(readFileSync(join(ROOT, LATER_RECORD), 'utf8')),
+        ),
+      'the record the armed run wrote does not pass the pin it was written for',
+    );
+    m061Baseline = digestOf(readFileSync(join(ROOT, LATER_RECORD)));
+  });
+}
+
+test('the two copy records are the rows the walk derives, and a default run writes neither', () => {
+  // A read: both records carry at the end of this run the bytes they carried at load.
+  assert.equal(
+    digestOf(readFileSync(join(ROOT, RECORD))),
+    m048Baseline,
+    `${RECORD} changed during this run, so the suite is not read-only`,
+  );
+  assert.equal(
+    digestOf(readFileSync(join(ROOT, LATER_RECORD))),
+    m061Baseline,
+    `${LATER_RECORD} changed during this run, so the suite is not read-only`,
+  );
+
+  // Each record is byte for byte what this head derives, naming the first row or field that differs.
+  const copyDerived = derivedSurfaceCopyRecord();
+  assert.equal(
+    canonicalJson(copyDerived.record),
+    copyDerived.text,
+    `${RECORD} is not the rows this head derives: ${firstRowDifference(JSON.parse(copyDerived.text), copyDerived.record, '')} — re-capture with ${M048_ARM} ${CAPTURE_CHECK}`,
+  );
+  const laterDerived = derivedLaterSurfaceRecord();
+  assert.equal(
+    canonicalJson(laterDerived.record),
+    laterDerived.text,
+    `${LATER_RECORD} is not the rows this head derives: ${firstRowDifference(JSON.parse(laterDerived.text), laterDerived.record, '')} — re-capture with ${M061_ARM} ${CAPTURE_CHECK}`,
+  );
+
+  // The walk reads every panel file on disk and names it in exactly one of the two records, so a
+  // file this head derives no row for is named here rather than silently left out.
+  const disk = panelFilesOnDisk();
+  console.log(
+    `copy records: ${String(disk.all.length)} panel-*.ts files on disk — ` +
+      `${String(copyDerived.record.surfaces.length)} measured by ${RECORD}, ` +
+      `${String(copyDerived.record.excluded.length)} specs excluded there, ` +
+      `${String(laterDerived.record.surfaces.length)} surfaces recorded by ${LATER_RECORD}; ` +
+      `sha256 ${m048Baseline.slice(0, 12)} and ${m061Baseline.slice(0, 12)}`,
+  );
+});
+
+// ------------------------------------------------------------------------------------------------
 /**
  * The coverage pin, callable so a doctored pair of records can be put through it: every `panel-*.ts`
  * surface on disk is named by exactly one copy record, every file the records name is a surface the
