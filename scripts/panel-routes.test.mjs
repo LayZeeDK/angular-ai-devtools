@@ -37,6 +37,7 @@ const surfaces = [
   'field-binder',
   'head-state',
   'outlet',
+  'story-index',
   'visual-qa',
   'tutor-foundations',
   'tutor-signals',
@@ -85,8 +86,7 @@ function declaredSurfaces(source) {
 
 /**
  * The one object literal every panel route is built from: the argument of the `PANEL_SURFACES.map`
- * call in `appRoutes`. Twenty-one of these used to sit in the table, one per surface, which is the
- * duplication the factory replaced; there is one now, and it is the only text that can carry a
+ * call in `appRoutes`. Twenty-one of these used to sit in the table, one per surface, which is the duplication the factory replaced; there is one now, and it is the only text that can carry a
  * route's shape.
  */
 function routeLiteral(source) {
@@ -274,8 +274,7 @@ test('E1: the panel routes are one list mapped over one literal, and every surfa
     'a surface no longer in PANEL_SURFACES must fail naming the surface linked-state',
   );
 
-  // Mutant: the literal pointed at a surface function instead of a component — the failure the
-  // original text pin caught, still caught here by the name of the property it lost.
+  // Mutant: the literal pointed at a surface function instead of a component — the failure the original text pin caught, still caught here by the name of the property it lost.
   const surfaceFunction = source.replace(
     '    loadComponent: loadPanelDemo,\n',
     "    loadComponent: () =>\n      import('./panel-navigation').then((m) => m.navigationPanel as any),\n",
@@ -387,8 +386,7 @@ test('E1: the panel routes are one list mapped over one literal, and every surfa
   );
 
   // Mutant: the M042 surface dropped from the list the factory is handed. This is the mutation the
-  // task's own red-then-green proof applies to `app.routes.ts`, replayed here so the pin carries it
-  // rather than relying on a log: the check must name the surface whose route is gone.
+  // task's own red-then-green proof applies to `app.routes.ts`, replayed here so the pin carries it rather than relying on a log: the check must name the surface whose route is gone.
   const withoutErrorBoundary = source.replace("  'error-boundary',\n", '');
   assert.notEqual(
     withoutErrorBoundary,
@@ -705,6 +703,7 @@ test('E2: the surface functions are still exported for their suites', () => {
     schema: ['panel-schema', 'schemaPanel'],
     'field-binder': ['panel-field-binder', 'fieldBinderPanel'],
     'head-state': ['panel-head-state', 'headStatePanel'],
+    'story-index': ['panel-story-index', 'storyIndexPanel'],
     components: ['panel-components', 'componentsPanel'],
     'copy-check': ['panel-copy-check', 'copyCheckPanel'],
     'interaction-story': ['panel-interaction-story', 'interactionStoryPanel'],
@@ -774,6 +773,7 @@ test('E3: the demo module renders the surface text it is handed', () => {
     'schemaPanel(',
     'fieldBinderPanel(',
     'headStatePanel(',
+    'storyIndexPanel(',
   ]) {
     assert.ok(
       !source.includes(call),
@@ -1826,5 +1826,91 @@ test('E4: every declared route surface has a panel-demo LOADERS key', () => {
       ) &&
       String(err.message).includes('missing: head-state'),
     'removing the head-state loader must fail naming the missing surface head-state',
+  );
+
+  // The M075 surface, pinned here at the end of E4's body for the reason the M065, M066, M067 and M068
+  // blocks above state: the claims records count this suite's tests and cite the `E1:` and `E4:` lines
+  // by line, so no test is inserted between them. The route entry and the loader key are proved here
+  // instead, each by the mutant that drops it, and the three entries the lists above gained are paid
+  // for above them — by folding the `routeLiteral` note by one line, the `surfaceFunction` note by one
+  // line and the M042 note by one line — so `E1:` stays on 224 and `E4:` on 817.
+  const storyIndexSurfaceSource = readFileSync(
+    join(
+      ROOT,
+      'apps',
+      'angular-ai-devtools',
+      'src',
+      'app',
+      'panel-story-index.ts',
+    ),
+    'utf8',
+  );
+
+  // Green first, on the real files: the route is one entry of the list the factory is handed, the key
+  // is one entry of the map, and the pane is a module the key can reach.
+  assert.ok(
+    declaredSurfaces(routesSource).includes('story-index'),
+    'PANEL_SURFACES must carry the story-index entry this surface answers at, and it does not',
+  );
+  assert.equal(
+    routesSource.split("  'story-index',\n").length - 1,
+    1,
+    'the story-index route is one entry of PANEL_SURFACES, and one only',
+  );
+  assert.equal(
+    demoSource.split(
+      "  'story-index': () => import('./panel-story-index') as never,\n",
+    ).length - 1,
+    1,
+    'the demo carries exactly one story-index LOADERS key, importing this module',
+  );
+  assert.ok(
+    storyIndexSurfaceSource.includes('export function storyIndexPanel'),
+    'panel-story-index.ts must export storyIndexPanel, the function its loader key resolves',
+  );
+  // The property E3 holds for every pane it lists, held for this one where no cited line can move: the
+  // demo reaches the surface through its loader key and never calls the function itself, which is what
+  // keeps the pane out of the eager graph.
+  assert.ok(
+    !demoSource.includes('storyIndexPanel('),
+    'the demo calls no surface directly — storyIndexPanel( must arrive through its own loader',
+  );
+
+  // Mutant: the route dropped from the list the factory is handed. The route that named it goes with
+  // it, so the pin must fail naming the surface it left behind.
+  const withoutStoryIndexRoute = routesSource.replace("  'story-index',\n", '');
+  assert.notEqual(
+    withoutStoryIndexRoute,
+    routesSource,
+    'the removed-story-index-route mutant must change app.routes.ts',
+  );
+  assert.throws(
+    () => assertSurfaceRoutes(withoutStoryIndexRoute),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes('route story-index must exist'),
+    'a table without the story-index route must fail naming the missing surface story-index',
+  );
+
+  // Mutant: the loader key dropped from LOADERS. A route entry with no loader beside it renders
+  // nothing, so the check must fail naming the key rather than passing on the surfaces before it.
+  const withoutStoryIndexLoader = demoSource.replace(
+    "  'story-index': () => import('./panel-story-index') as never,\n",
+    '',
+  );
+  assert.notEqual(
+    withoutStoryIndexLoader,
+    demoSource,
+    'the story-index loader mutant must change panel-demo.ts',
+  );
+  assert.throws(
+    () => assertAllSurfacesHaveLoaders(routesSource, withoutStoryIndexLoader),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes(
+        'every app.routes.ts surface must have a panel-demo LOADERS key',
+      ) &&
+      String(err.message).includes('missing: story-index'),
+    'removing the story-index loader must fail naming the missing surface story-index',
   );
 });
