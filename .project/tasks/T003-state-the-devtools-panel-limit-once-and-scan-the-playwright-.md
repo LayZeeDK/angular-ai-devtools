@@ -2,10 +2,10 @@
 id: T003
 title: State the DevTools-panel limit once and scan the Playwright project for it
 wave: 2
-status: pending
+status: done
 deps: [T001]
-agent: null
-base: null
+agent: build_T003
+base: 0addc6c23e97f851cc4043e923369c660c01ca5b
 worktree: null
 task_branch: null
 files:
@@ -148,3 +148,5 @@ Heavy: yes
 ## Log
 
 - pending — sliced by the planner at M074's plan gate. This Log states the search space the scanner examined (project directory and file count), the counts of both restricted tokens inside and outside `DEVTOOLS_PANEL_LIMIT`, and that no file of the new project was written outside the declared paths.
+- 2026-12-15 — build — T003 states the DevTools-panel limit once in `apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:8` (`DEVTOOLS_PANEL_LIMIT`) and bounds it with `scripts/extension-playwright-limit.test.mjs` (16 tests, all passing). The scanner enumerated the search space `apps/angular-ai-devtools-extension-e2e/` — 4 file(s) read from disk (`playwright.config.mts`, `project.json`, `src/devtools-limit.ts`, `src/extension.spec.ts`), skipping `node_modules`, `.git` and the Playwright output directories — and reads `chrome.devtools` 1 inside / 0 outside and `devtools://` 1 inside / 0 outside `DEVTOOLS_PANEL_LIMIT`; the suite prints that reading. The constant is located by identifier, never by line number: moving it in memory opens no hole, a missing or empty search space is an error naming the directory (E7), and in-memory and OS-temp mutants adding a token in another file, an `evaluate` body or a test title, before or after the constant, or a second token inside it each redden naming `DEVTOOLS_PANEL_LIMIT`, the file and the line, while a clause carrying no restricted token added inside the constant is permitted; an on-disk mutant of the constant file reddened naming `DEVTOOLS_PANEL_LIMIT` and `apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:11` and the file was restored byte-identically (sha256 653b006a08f970323de874ee9e1e6a7bc3a27282d7e3105654c9550c55aa2f3f). `scripts/gate-integrity.test.mjs` gains this suite's `SUITE_DIFF_REASONS` row, and `research/raw/m059-record-shapes.json` was re-derived at this head by `M059_CAPTURE=1 node --experimental-strip-types --test scripts/teardown-leak-shapes.test.mjs` (head 19fd5bbc9c648cda800b637cbf142327d250e004, 50 extension modules, 181 suites, 179 research/raw records). No file of the new project was written outside the declared paths: the only project file this task adds is `apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts`, and `apps/angular-ai-devtools-extension-e2e/playwright.config.mts`, `apps/angular-ai-devtools-extension-e2e/project.json` and `apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts` are untouched.
+- Landed paths: `apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `research/raw/m059-record-shapes.json`, `scripts/chunk-failure-claims.test.mjs`, `scripts/copy-check.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/extension-playwright-limit.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/m072-verdict-claims.test.mjs`, `scripts/m073-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/teardown-leak.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` — each is read from this tree, ready.
