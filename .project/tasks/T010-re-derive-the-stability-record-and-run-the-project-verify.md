@@ -42,6 +42,8 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts
+  - scripts/m075-verdict-claims.test.mjs
 ---
 
 # T010 — Re-derive the stability record and run the project verify
@@ -143,3 +145,5 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 ## Log
 
 - pending — sliced by the planner at M075's plan gate. This Log records the stability record's bytes and sha256 before and after with the head recorded, the claims record's unarmed reading, the project verify's exit status and tail, and whether `extension/panel/index.html` was restored or committed and why.
+- 2026-12-15: task reset to pending — it reads extension/panel/index.html, the panel entry this task builds and restores
+- 2026-12-15: task reset to pending — it reads research/raw/m075-verdict-claims.json, the claims record this task declares because npm test reads it
