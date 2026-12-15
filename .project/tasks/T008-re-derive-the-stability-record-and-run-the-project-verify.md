@@ -45,6 +45,10 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m076-story-gap-inputs.json
+  - scripts/story-gap-inputs.test.mjs
+  - scripts/story-gap-mutants.test.mjs
+  - scripts/story-gap.test.mjs
 ---
 
 # T008 — Re-derive the stability record and run the project verify
@@ -146,3 +150,9 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 ## Log
 
 - pending — sliced by the planner at M076's plan gate. This Log records the stability record's bytes and sha256 before and after with the head recorded, the claims record's unarmed reading, the project verify's exit status and tail, and whether the tracked panel entry was restored or committed and why.
+- 2026-12-15 — build — M076 T008 enters at base head fd5de460ae1c485459d70b7350738414d438337f. This entry is written before any capture because `research/raw/m056-gate-stability.json` reads the tree and the task Logs. The M076 verdict-claims census suite `scripts/m076-verdict-claims.test.mjs` is run unarmed at this head before the project verify and is expected green, with `research/raw/m076-verdict-claims.json` exactly what the census derives and moving no byte in this task. `research/raw/m056-gate-stability.json` is re-derived through its own armed writer (before: 6568 bytes, sha256 ee02bb8f85d7a88ca2c2e5fc1b9758bfe54892dfead189f744f2a12d12f2fa96), a second armed run moves no byte, and the unarmed run of `scripts/gate-stability-record.test.mjs` is green. The project verify line the task states runs literally and is expected to exit 0 with no suite, tolerance, budget, pin or timeout widened, no record hand-edited and no dependency installed. `extension/panel/index.html` is restored with git checkout after the rebuild because the build rewrites tracked output and this milestone changes no panel source, and it is not committed. After values, counts, the recorded head, the project verify exit code and output tail are recorded below once measured.
+- 2026-12-15: task reset to pending — T008 did not land: project verify exited 1 on a stale story-gap-inputs record (measured.storyGap.matches recorded 135, derived 268) in undeclared files, and on the story-gap-mutants AC6 last-block assertion broken by M076 T005 appending a SUITE_DIFF_REASONS block after the mutants row; build blocked for plan repair
+- 2026-12-15: task reset to pending — fix the stale fixture count and the AC6 ordering pin
+- 2026-12-15: task reset to pending — fix the stale fixture count and the AC6 ordering pin
+- 2026-12-15: task reset to pending — fix the stale fixture count and the AC6 ordering pin
+- 2026-12-15: task reset to pending — declare the suite that reads the story-gap inputs record, as plan-files names it
