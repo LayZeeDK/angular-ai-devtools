@@ -2382,7 +2382,7 @@ Programme: Generation 4 · Batch: design system · Group: design system
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/069-ds-tokens
-Integrated: null
+Integrated: 7ec475a702118bcc2df49f8ced125dcdd7e0f242
 
 Goal: The design system ships its density, colour, type and motion custom properties, with a reduced-motion contract every later component inherits.
 
@@ -2412,7 +2412,7 @@ Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/070-ds-explainer-shell
-Integrated: null
+Integrated: 4f919ebeb8ea075584cf13736181a09b9a056bcd
 
 Goal: The panel renders its six explainer surfaces through one shared shell — picker, chain display, explain button, answer block, and the empty, loading and error states — instead of six copies.
 
@@ -2442,7 +2442,7 @@ Programme: Generation 4 · Batch: tooling · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/071-recordings-manifest-truth
-Integrated: null
+Integrated: 6a15ff2f3e29140fa8cf227c276bd057f67158e1
 
 Goal: Every row of `scripts/recordings.json` names the suite that actually writes its record, and every capture-backed record has a true row.
 
@@ -2473,7 +2473,7 @@ Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/072-ds-services
-Integrated: null
+Integrated: c25567fba46fb74c8c6aaee4a3c8ba7150fb309a
 
 Goal: The panel offers toast, tooltip and clipboard through presentational services, and an awaitable confirm gate rendered with the CDK dialog rather than a page protocol.
 
