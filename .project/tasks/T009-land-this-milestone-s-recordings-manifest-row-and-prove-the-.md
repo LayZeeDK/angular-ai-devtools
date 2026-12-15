@@ -2,10 +2,10 @@
 id: T009
 title: Land this milestone's recordings manifest row and prove the manifest
 wave: 6
-status: pending
+status: done
 deps: [T006]
-agent: null
-base: null
+agent: build_T009
+base: ae4c2306b02396c1a72b1f66890875e30923662f
 worktree: null
 task_branch: null
 files:
@@ -129,3 +129,5 @@ Heavy: yes
 - 2026-12-15: task reset to pending — plan-files closure: they read scripts/recordings.json and the probe record
 - 2026-12-15: task reset to pending — plan-files closure: reads scripts/recordings.json and the probe record
 - 2026-12-15: task reset to pending — plan-files closure: reads scripts/recordings.json and the probe record
+- 2026-12-15: T009 added one row to `scripts/recordings.json` (30 rows total): `research/raw/m074-verdict-claims.json` → suite `scripts/m074-verdict-claims.test.mjs`, arm `M074_CAPTURE=1`, beside the earlier rows unchanged. `node --test scripts/recordings-manifest.test.mjs` passes 5 tests in 2 suites with the reverse derivation finding the M074 claims record; mutants that drop the new row or alter its suite redden naming the field and the record's own `capture.command`, and the manifest was restored byte-identically (sha256 e895343720bf57e394bfc70b7cb8ce867008b9bb78c7512e32e03e10f2b40488). `research/raw/m059-record-shapes.json` was re-derived at head 12aa92a45c0c7c63d5fe2d528a463f90faa1cfe1 by its own armed command from 59302 bytes / sha256 2d329bf6285c23c2b54d292066269d0f736ff182e5d6fcc093187e2e17d6598b (head d3a4ee956fca238e0a4d0c6d041088836b603c50) to 59302 bytes / sha256 4d2b5987cc81488222ed81998314a6dc83c4bf57140bd5d40e544953746cc440 (head 12aa92a45c0c7c63d5fe2d528a463f90faa1cfe1); `research/raw/m070-answer-blocks.json` was left un-captured, pinned by its reading; no other record or suite was changed.
+- Landed paths: `apps/angular-ai-devtools/src/app/answer-block.component.spec.ts`, `apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts`, `apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts`, `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `research/raw/m059-record-shapes.json`, `research/raw/m070-answer-blocks.json`, `scripts/answer-block.test.mjs`, `scripts/answer-record-shape.test.mjs`, `scripts/chunk-failure-claims.test.mjs`, `scripts/copy-check.test.mjs`, `scripts/ds-tokens.test.mjs`, `scripts/gate-integrity-default-tasks.test.mjs`, `scripts/gate-integrity.test.mjs`, `scripts/guard-record-shapes.test.mjs`, `scripts/guard-verdict-claims.test.mjs`, `scripts/head-record.test.mjs`, `scripts/m067-verdict-claims.test.mjs`, `scripts/m068-verdict-claims.test.mjs`, `scripts/m069-verdict-claims.test.mjs`, `scripts/m072-verdict-claims.test.mjs`, `scripts/m073-verdict-claims.test.mjs`, `scripts/navigation-blocking.test.mjs`, `scripts/outlet-record-shapes.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/recordings-manifest.test.mjs`, `scripts/recordings.json`, `scripts/teardown-leak-shapes.test.mjs`, `scripts/teardown-leak.test.mjs`, `scripts/token-baseline.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-record-shapes.test.mjs`, `scripts/tutor-signals-shapes.test.mjs`, `scripts/extension-playwright-assertions.test.mjs`, `apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts` — each is read from this tree, ready.
