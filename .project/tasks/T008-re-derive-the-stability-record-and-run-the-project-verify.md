@@ -43,6 +43,7 @@ files:
   - apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts
   - apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts
   - scripts/extension-playwright-assertions.test.mjs
+  - scripts/m074-verdict-claims.test.mjs
 ---
 
 # T008 — Re-derive the stability record and run the project verify
@@ -151,3 +152,4 @@ Heavy: yes
 - 2026-12-15: task reset to pending — plan-files closure: reads extension/panel/index.html and the probe record
 - 2026-12-15: task reset to pending — plan-files closure: reads extension/panel/index.html and the probe record
 - 2026-12-15: task reset to pending — plan-files closure: reads extension/panel/index.html and the probe record
+- 2026-12-15: task reset to pending — plan-files closure: m074-verdict-claims.test.mjs reads extension/panel/index.html
