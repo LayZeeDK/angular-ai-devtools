@@ -976,6 +976,112 @@ test('Playwright output directories and node_modules are skipped by the enumerat
   }
 });
 
+// ------------------------------------------------ T005: the SC2 mutants, pinned ----
+
+// T003's suite already pins the rest of SC2's mutants and they are not restated here:
+//   - chrome.devtools.panels.create in a spec    -> "a chrome.devtools call added to another file reddens ..." and the disk copy below it
+//   - a devtools:// navigation in a spec body    -> "a devtools:// navigation added in an evaluate body reddens ..."
+//   - a test title carrying devtools://          -> "a panel-claiming test title carrying devtools:// reddens ..."
+//   - moving the constant, a token before/after  -> "locates the constant by identifier ...", "a restricted token placed before/after the constant reddens ..."
+//   - an empty and a missing search space (E7)   -> "an empty project directory is an error ...", "a missing project directory is an error ..."
+// What is appended here is the two placements T003 did not plant: a fixture file and an
+// `evaluate` body, both carrying the restricted token outside the one constant.
+
+test('a chrome.devtools.panels.create call planted in a fixture file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6)', (t) => {
+  const sources = projectSourcesInMemory();
+  const fixtureRel = `${PROJECT_REL}/src/extension-fixture.ts`;
+  assert.equal(
+    sources.has(fixtureRel),
+    false,
+    `the project already carries ${fixtureRel}, so the fixture mutant must be planted in that file rather than beside it`,
+  );
+  const planted =
+    "export const panel = chrome.devtools.panels.create('Angular AI', '', 'panel/index.html');";
+  const fixture = [
+    '// a fixture file a future spec could add to the Playwright project',
+    planted,
+  ].join('\n');
+  const line = lineOfIndex(fixture, fixture.indexOf(planted));
+  assert.equal(
+    line,
+    2,
+    `the planted call must sit on line 2 of the fixture, not line ${String(line)}`,
+  );
+  const mutant = new Map(sources);
+  mutant.set(fixtureRel, `${fixture}\n`);
+  const result = scanProject({ files: mutant });
+  assert.equal(
+    result.ok,
+    false,
+    'the chrome.devtools call in a fixture file must redden the scan',
+  );
+  const red = result.refusals.join('\n');
+  console.log(red);
+  t.diagnostic(red);
+  assert.ok(
+    red.includes(CONSTANT_IDENTIFIER),
+    `the refusal must name the constant:\n${red}`,
+  );
+  assert.ok(
+    red.includes(fixtureRel),
+    `the refusal must name the fixture file ${fixtureRel}:\n${red}`,
+  );
+  assert.ok(
+    red.includes(`${fixtureRel}:${String(line)}`),
+    `the refusal must name the 1-based line ${String(line)} of the fixture:\n${red}`,
+  );
+  assert.ok(
+    red.includes(planted),
+    `the refusal must carry the planted line text:\n${red}`,
+  );
+  assert.equal(result.tokens['chrome.devtools'].outside, 1);
+});
+
+test('a chrome.devtools.panels.create call planted inside an evaluate body reddens naming the constant, the file and the line (E6)', (t) => {
+  const sources = projectSourcesInMemory();
+  const specRel = `${PROJECT_REL}/src/extension.spec.ts`;
+  const spec = sourceOf(sources, specRel);
+  const lines = spec.split('\n');
+  const at = lines.findIndex((line) => line.includes('panelPage.evaluate('));
+  assert.ok(
+    at >= 0,
+    `${specRel} carries a panelPage.evaluate body to plant the call in`,
+  );
+  const planted =
+    "    chrome.devtools.panels.create('Angular AI', '', 'panel/index.html');";
+  lines.splice(at + 1, 0, planted);
+  const mutated = lines.join('\n');
+  const line = lineOfIndex(mutated, mutated.indexOf(planted));
+  const mutant = new Map(sources);
+  mutant.set(specRel, mutated);
+  const result = scanProject({ files: mutant });
+  assert.equal(
+    result.ok,
+    false,
+    'the chrome.devtools call inside an evaluate body must redden the scan',
+  );
+  const red = result.refusals.join('\n');
+  console.log(red);
+  t.diagnostic(red);
+  assert.ok(
+    red.includes(CONSTANT_IDENTIFIER),
+    `the refusal must name the constant:\n${red}`,
+  );
+  assert.ok(
+    red.includes(specRel),
+    `the refusal must name the file ${specRel}:\n${red}`,
+  );
+  assert.ok(
+    red.includes(`${specRel}:${String(line)}`),
+    `the refusal must name the 1-based line ${String(line)} inside the evaluate body:\n${red}`,
+  );
+  assert.ok(
+    red.includes(planted.trim()),
+    `the refusal must carry the planted line text:\n${red}`,
+  );
+  assert.equal(result.tokens['chrome.devtools'].outside, 1);
+});
+
 test("the scan is a read: the real project's bytes hash the same before and after", (t) => {
   const after = projectHashes();
   assert.deepEqual(

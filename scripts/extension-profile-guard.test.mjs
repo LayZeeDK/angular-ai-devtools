@@ -20,8 +20,11 @@ import {
   mkdtempSync,
   readFileSync,
   readdirSync,
+  rmdirSync,
   rmSync,
   statSync,
+  symlinkSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -879,5 +882,97 @@ test('the Playwright spec creates its profile throwaway and asserts in teardown 
   assert.ok(
     !/\bmkdtempSync\s*\(/.test(spec),
     'the spec still creates its own profile with mkdtempSync',
+  );
+});
+
+// ---------------------------------------------- T005: the SC3 mutant, pinned ----
+
+// T004's suite already pins the SC3 mutants the task names, and they are not restated here — every
+// one of them drives its refusal through the counting fake launch and holds the count at 0:
+//   - E8, `.browsers/chrome-stable-nano`            -> "a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy"
+//   - E8, a path traversing into `.browsers/`      -> "a path handed through a parent traversal that resolves inside .browsers/ is refused, not only a literal prefix"
+//   - E8, the shared state directory               -> "a profile path inside the shared instance state directory .commandcode/worktrees/tmp/control-ai-browsers is refused before launch"
+//   - E8, a `.browsers/` path in another checkout  -> "a .browsers/ path outside this checkout is refused by its resolved segments, naming the shared root"
+//   - the account, sync and unreadable Preferences -> "a profile whose Default/Preferences records an account_info entry ...", "... a completed sync setup ...", "... cannot be parsed is refused as unreadable ..."
+//   - E9, a profile left by an earlier run         -> "createThrowawayProfile refuses an existing explicit path naming it, so a second run never reuses the first profile (E9)"
+//   - E9/E10, a fresh profile created and removed  -> "removeThrowawayProfile removes the run profile and the empty throwaway root so nothing new remains under tmp/"
+//   - E10, two created profiles differing          -> "createThrowawayProfile makes two distinct fresh directories under the ignored tmp/ root (E10)"
+// The shape none of those reaches is a profile handed through a link into the shared root: the path
+// itself carries no `.browsers` segment, so only the resolved target shows it is the shared instance.
+
+test('SC3 mutant (E8): a profile handed through a junction into the shared instance root is refused by its resolved target before launch', (t) => {
+  const sharedRoot = join(ROOT, '.commandcode', 'worktrees', '.browsers');
+  assert.ok(
+    existsSync(sharedRoot),
+    `the shared artifact layout ${sharedRoot} must exist in this checkout for the junction to resolve into it`,
+  );
+  const holder = mkdtempSync(join(tmpdir(), 'm074-profile-junction-'));
+  const link = join(holder, 'shared-profile-link');
+  try {
+    symlinkSync(sharedRoot, link, 'junction');
+    const profileDir = join(link, 'chrome-stable-nano');
+    assert.ok(
+      !profileDir.includes(`${sep}.browsers${sep}`),
+      `the handed path ${profileDir} must not carry a .browsers segment itself, so only the resolved target can refuse it`,
+    );
+
+    const fake = countingLaunch();
+    const message = refusalOf(() =>
+      openExtensionContext({
+        profileDir,
+        extensionDir: EXTENSION_DIR,
+        repoRoot: ROOT,
+        launch: fake.launch,
+      }),
+    );
+
+    assert.ok(
+      message.includes(JSON.stringify(profileDir)),
+      `the junction refusal does not name the path handed ${profileDir}: ${message}`,
+    );
+    assert.ok(
+      message.includes('resolves to'),
+      `the junction refusal does not state the path it resolved to: ${message}`,
+    );
+    console.log(message);
+    t.diagnostic(message);
+    assert.ok(
+      message.toLowerCase().includes('shared instance root'.toLowerCase()),
+      `the junction refusal does not state the shared-root reason: ${message}`,
+    );
+    assert.ok(
+      message.toLowerCase().includes(sharedRoot.toLowerCase()),
+      `the junction refusal does not name the shared root ${sharedRoot}: ${message}`,
+    );
+    assert.ok(
+      message.includes('tmp'),
+      `the junction refusal does not state the remedy under tmp/: ${message}`,
+    );
+    assert.equal(
+      fake.calls.length,
+      0,
+      `the injected launch was called ${String(fake.calls.length)} time(s) for a profile linked into the shared root`,
+    );
+  } finally {
+    let linkRemoved = false;
+    try {
+      unlinkSync(link);
+      linkRemoved = true;
+    } catch {
+      try {
+        rmdirSync(link);
+        linkRemoved = true;
+      } catch {
+        linkRemoved = !existsSync(link);
+      }
+    }
+    // Only an emptied holder is removed: the shared instance root the junction pointed at is never
+    // touched, and it is pinned as still there below.
+    if (linkRemoved) removeFixtureDir(holder);
+  }
+
+  assert.ok(
+    existsSync(sharedRoot),
+    `the junction removal deleted the shared instance root ${sharedRoot} it pointed at`,
   );
 });

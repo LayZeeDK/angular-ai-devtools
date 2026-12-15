@@ -991,3 +991,64 @@ test('the manifest version and the ng version the run asserts are the ones decla
     `versions: manifest ${manifest.version}, ng ${EXPECTED_NG_VERSION}, entry-named assets ${String(probe.panel.entryNamedAssetCount)}`,
   );
 });
+
+// ------------------------------------------------ T005: the SC1 mutant, pinned ----
+
+// The four SC1 mutants T002 already landed stay where they are and are not restated here:
+//   - dropping each of the eight ids in turn   -> "each required id dropped from the report is refused naming the id dropped"
+//   - each id reported as failed              -> "each required id reported as failed is refused naming the id and the failure"
+//   - each id reported twice                  -> "each required id reported twice is refused naming the id"
+//   - each id with an emptied evidence field  -> "each required id whose named evidence field is empty is refused naming the id and the field"
+// This appends the one SC1 shape those four do not carry: the report that passes first, and an
+// evidence field that is blank rather than empty (whitespace a run could report and still claim it
+// measured something).
+
+test('SC1 mutant: the report passes first and a blank (whitespace-only) named evidence field reddens naming the id and the field', () => {
+  const report = completeReport();
+  assert.doesNotThrow(
+    () => assertAllAssertionsPresent(report),
+    'the unmutated report of all eight ids was refused, so a mutant reddening below cannot be credited to the checker biting',
+  );
+
+  const blank = '   ';
+  let firstRed = null;
+  for (const id of REQUIRED_ASSERTION_IDS) {
+    for (const field of REQUIRED_EVIDENCE_FIELDS[id]) {
+      const mutant = clone(report);
+      const row = mutant.find((result) => result.id === id);
+      assert.ok(row !== undefined, `the report carries ${id}`);
+      row.evidence[field] = blank;
+      const message = refusalOf(
+        () => assertAllAssertionsPresent(mutant),
+        `the report with ${id}.${field} blanked to ${JSON.stringify(blank)}`,
+      );
+      firstRed = firstRed ?? message;
+      assert.ok(
+        message.includes(`evidence-less assertion ${id}`),
+        `the blank-evidence mutant does not name the assertion ${id}: ${message}`,
+      );
+      assert.ok(
+        message.includes(`the field ${field}`),
+        `the blank-evidence mutant does not name the blanked field ${field}: ${message}`,
+      );
+      assert.ok(
+        message.includes(JSON.stringify(blank)),
+        `the blank-evidence mutant does not carry the blank value it refused: ${message}`,
+      );
+    }
+  }
+
+  assert.ok(
+    typeof firstRed === 'string',
+    'no blank-evidence mutant produced a refusal reading',
+  );
+  console.log(`blank-evidence refusal: ${firstRed}`);
+
+  assert.doesNotThrow(
+    () => assertAllAssertionsPresent(report),
+    'the baseline report stopped passing after the mutants, so a mutant was planted on the report instead of on a copy',
+  );
+  console.log(
+    `blank-evidence mutant: ${String(REQUIRED_ASSERTION_IDS.length)} ids, every named field blanked, each refused naming the id and the field; the baseline report passed before and after`,
+  );
+});
