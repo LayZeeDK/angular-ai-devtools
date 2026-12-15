@@ -53,6 +53,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/what-changed.test.mjs
   - tests/held-out/fixture-explainers-unchanged.test.mjs
+  - research/raw/m075-storybook-preview.json
 ---
 
 # T005 — Add the mutants that prove each criterion's check bites, and the scanner that holds the detection to one global
@@ -180,3 +181,4 @@ node --test scripts/storybook-mutants.test.mjs && npm run check && npx prettier 
 ## Log
 
 - pending — sliced by the planner at M075's plan gate. This Log records the declaration count of this task's new suite, the search space the scan examined, and for each of the three mutants the exact message that reddened naming the number, the absence or the global it moved.
+- 2026-12-15: task reset to pending — plan-files: T005 must declare research/raw/m075-storybook-preview.json because apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts writes it with M075_CAPTURE=1 and scripts/storybook-index.test.mjs reads it

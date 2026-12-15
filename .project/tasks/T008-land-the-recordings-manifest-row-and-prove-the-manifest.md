@@ -45,6 +45,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m075-storybook-preview.json
 ---
 
 # T008 — Land this milestone's recordings-manifest row and prove the manifest
@@ -124,3 +125,4 @@ node --test scripts/recordings-manifest.test.mjs scripts/answer-record-shape.tes
 ## Log
 
 - pending — sliced by the planner at M075's plan gate. This Log records the row added, the manifest's four readings, the suites re-run and that no record was re-derived here.
+- 2026-12-15: task reset to pending — plan-files: T008 must declare research/raw/m075-storybook-preview.json because apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts writes it with M075_CAPTURE=1 and scripts/storybook-index.test.mjs reads it
