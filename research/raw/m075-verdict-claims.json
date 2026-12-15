@@ -1,0 +1,1331 @@
+{
+  "schema": "m075-verdict-claims/v1",
+  "milestone": "M075",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M075\")) and planEdgeMapping(ROOT, \"M075\")",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 3 criteria it declares are [\"SC1\",\"SC2\",\"SC3\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read through scripts/verdict-claims-intent.mjs planEdgeMapping from the plan's ## Held-out checks rows of both forms this plan writes (the four-row table and the nine bullets: 13 row(s), 13 written) rather than stated by this census: [\"E1 -> scripts/storybook-reader.test.mjs\",\"E2 -> scripts/storybook-reader.test.mjs\",\"E3 -> scripts/storybook-reader.test.mjs\",\"E4 -> scripts/storybook-reader.test.mjs\",\"E5 -> scripts/storybook-reader.test.mjs\",\"E6 -> scripts/storybook-reader.test.mjs\",\"E7 -> scripts/storybook-reader.test.mjs\",\"E8 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E9 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E10 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E11 -> scripts/storybook-mutants.test.mjs\",\"E12 -> scripts/storybook-mutants.test.mjs\",\"E13 -> scripts/storybook-mutants.test.mjs\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 0 row(s) [], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 23 test-declaration citation(s) over [\"apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts\",\"scripts/storybook-reader.test.mjs\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"scripts/panel-routes.test.mjs\",\"scripts/storybook-mutants.test.mjs\"], each opened at the line it states and each held to the test title that line declares, and 109 further line citation(s) over the 13 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 3,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 3 criteria this milestone declares is written about is a fact about the Storybook reading this milestone ships: the documented global window.__STORYBOOK_PREVIEW__ read from the page main frame by a MAIN-world content script, carried by the isolated relay and the background, joined by extension/storybook-index.js and rendered by the panel surface story-index, or scanned by the one-global scanner; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the story index.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "coverage": [
+        "SC1 T004 AC2",
+        "SC2 T003 AC2",
+        "SC3 T005 AC2"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "missingTasks": [],
+      "disagreements": [],
+      "edgeSuites": [
+        "E1 scripts/storybook-reader.test.mjs",
+        "E2 scripts/storybook-reader.test.mjs",
+        "E3 scripts/storybook-reader.test.mjs",
+        "E4 scripts/storybook-reader.test.mjs",
+        "E5 scripts/storybook-reader.test.mjs",
+        "E6 scripts/storybook-reader.test.mjs",
+        "E7 scripts/storybook-reader.test.mjs",
+        "E8 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E9 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E10 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E11 scripts/storybook-mutants.test.mjs",
+        "E12 scripts/storybook-mutants.test.mjs",
+        "E13 scripts/storybook-mutants.test.mjs"
+      ]
+    },
+    "edges": {
+      "rows": 13,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+        "tests": 7,
+        "groups": 0
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "tests": 56,
+        "groups": 15
+      },
+      {
+        "path": "scripts/storybook-reader.test.mjs",
+        "tests": 18,
+        "groups": 5
+      },
+      {
+        "path": "scripts/storybook-mutants.test.mjs",
+        "tests": 23,
+        "groups": 8
+      },
+      {
+        "path": "scripts/panel-routes.test.mjs",
+        "tests": 4,
+        "groups": 0
+      }
+    ],
+    "recordings": [
+      "research/raw/m075-storybook-preview.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M075_CAPTURE=1 node --test scripts/m075-verdict-claims.test.mjs",
+    "check": "node --test scripts/m075-verdict-claims.test.mjs",
+    "records": "research/raw/m075-verdict-claims.json",
+    "head": "96cbed67c8f74df5d722cd75cacf8ceffc5f37ec",
+    "armedBy": "M075_CAPTURE=1",
+    "capturedAt": "2026-12-15T13:18:29.865Z",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping through planEdgeMapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin. capture.head and capture.capturedAt are inputs: the armed capture takes them from the tree and from the record it replaces, and a default run takes both from the record it is holding to, so the head the record states is the head it was captured at rather than HEAD, and the later task that declares this record for the project verify does not re-capture it."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "A page whose main frame carries `window.__STORYBOOK_PREVIEW__` — the documented global measured by name in `research/04-ecosystem.md:107` (assigned in Storybook's `PreviewWeb.tsx:19`) — yields its story index through the extension: the MAIN-world page script (`extension/agent-main.js` or a sibling declared `world: \"MAIN\"` in `extension/manifest.json`) reads the global with no page-side instrumentation, the isolated-world relay (`extension/relay.js`) carries the answer to the background (`extension/background.js`), and the panel surface `story-index` (a route declared in `PANEL_SURFACES` and installed by the shared loader in `panel-demo.ts`, rendered by `panel-story-index.ts`) lists every story's id and title in the order the index carries them, naming the source it read (`window.__STORYBOOK_PREVIEW__`) and the count the index itself states (the number of stories the index carries). Because no Storybook application exists in this repository yet (M078 `ds-story-variants` adds it, `.project/ROADMAP.md:2659`), the Storybook page is a fixture page whose main frame carries that global and an index of that shape; an index carrying zero stories answers the index answer with count 0 and no story rows, and a page whose global carries no readable index answers the named absence instead. A mutant that fabricates the count — answers a number other than the number of stories the index carries — reddens naming the count it fabricated.",
+      "criterionCharacters": 1443,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"A page whose main frame carries `window.__STORYBOOK_PREVIEW__` — the documented global measured by name in `research/04-ecosystem.md:107` (assigned in Storybook's `PreviewWeb.tsx:19`) — yields its story index through the extension: the MAIN-world page script (`extension/agent-main.js` or a sibling declared `world: \\\"MAIN\\\"` in `extension/manifest.json`) reads the global with no page-side instrumentation, the isolated-world relay (`extension/relay.js`) carries the answer to the background (`extension/background.js`), and the panel surface `story-index` (a route declared in `PANEL_SURFACES` and installed by the shared loader in `panel-demo.ts`, rendered by `panel-story-index.ts`) lists every story's id and title in the order the index carries them, naming the source it read (`window.__STORYBOOK_PREVIEW__`) and the count the index itself states (the number of stories the index carries). Because no Storybook application exists in this repository yet (M078 `ds-story-variants` adds it, `.project/ROADMAP.md:2659`), the Storybook page is a fixture page whose main frame carries that global and an index of that shape; an index carrying zero stories answers the index answer with count 0 and no story rows, and a page whose global carries no readable index answers the named absence instead. A mutant that fabricates the count — answers a number other than the number of stories the index carries — reddens naming the count it fabricated.\" - a fact about this repository's own Storybook reading: the MAIN-world content script that reads the documented global window.__STORYBOOK_PREVIEW__, the isolated relay and background that carry its answer, the pure join extension/storybook-index.js and the panel surface story-index over its recorded fixture, or the one-global scanner and its mutants, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the extension read the global, whether the index count and rows match the index own length, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"] the intent itself assigns the criterion, each held by [\"scripts/storybook-reader.test.mjs\",\"scripts/storybook-reader.test.mjs\",\"scripts/storybook-reader.test.mjs\",\"scripts/storybook-reader.test.mjs\",\"scripts/storybook-reader.test.mjs\",\"scripts/storybook-reader.test.mjs\",\"scripts/storybook-reader.test.mjs\"] as the plan's own held-out mapping states, and the 11 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+      "test": "the storybook fixture page and the loaded extension are measured and the published record matches every normalized observation",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+          "test": "the storybook fixture page and the loaded extension are measured and the published record matches every normalized observation",
+          "line": 1669,
+          "lineText": "test('the storybook fixture page and the loaded extension are measured and the published record matches every normalized observation', async () => {",
+          "holds": "the one Playwright run serves the fixture page whose main frame carries window.__STORYBOOK_PREVIEW__, loads the built extension in a headed persistent context and holds the published probe record to every normalized observation of the four state answers"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "announces the index answer for the recorded fixture, with its own stories in its own order, count and source",
+          "line": 357,
+          "lineText": "  it('announces the index answer for the recorded fixture, with its own stories in its own order, count and source', () => {",
+          "holds": "the reader announces the index answer for the recorded fixture with the stories in the index order, the count the index states and the named source window.__STORYBOOK_PREVIEW__"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "announces the index answer over indexes of zero, one, two and three stories with their own counts",
+          "line": 371,
+          "lineText": "  it('announces the index answer over indexes of zero, one, two and three stories with their own counts', () => {",
+          "holds": "an index of zero, one, two and three stories announces count 0, 1, 2 and 3 read from the index own length, so the count is never fabricated (E1, E2)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "keeps two entries sharing a title as two rows and a title equal to another id as its own row (E3, E4)",
+          "line": 391,
+          "lineText": "  it('keeps two entries sharing a title as two rows and a title equal to another id as its own row (E3, E4)', () => {",
+          "holds": "two entries sharing a title stay two rows because their ids differ, and an entry whose title equals another entry id stays one row carrying its own id and title (E3, E4)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "carries ids and titles as the exact code points of the index strings (E5)",
+          "line": 422,
+          "lineText": "  it('carries ids and titles as the exact code points of the index strings (E5)', () => {",
+          "holds": "ids and titles arrive as the exact code points the index carries, with no trim, case-fold, Unicode normalisation or HTML interpretation (E5)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "announces the join's own answer and derives no count of its own (E1, E2)",
+          "line": 461,
+          "lineText": "  it(\"announces the join's own answer and derives no count of its own (E1, E2)\", () => {",
+          "holds": "the reader announces the join answer verbatim and calls the join once, deriving no count of its own (E1, E2)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "answers the index-unreadable word for a global carrying no readable index, never the non-Storybook word (N3)",
+          "line": 496,
+          "lineText": "  it('answers the index-unreadable word for a global carrying no readable index, never the non-Storybook word (N3)', () => {",
+          "holds": "a global carrying no readable index answers story-index-unreadable and never the non-Storybook word (E1, E9)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "answers a second read of the same page deep-equal to the first (E6)",
+          "line": 544,
+          "lineText": "  it('answers a second read of the same page deep-equal to the first (E6)', () => {",
+          "holds": "a second read of the same page answers a value deep-equal to the first: the same count, story order and named source (E6)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "reads a global assigned after the script starts through each window event observer",
+          "line": 627,
+          "lineText": "  it('reads a global assigned after the script starts through each window event observer', () => {",
+          "holds": "a global assigned after the content script starts is observed through each window event under the deadline and read before it (E7)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "answers the named absence at the deadline for a page that never assigns the global, never an empty list (E7, N3)",
+          "line": 669,
+          "lineText": "  it('answers the named absence at the deadline for a page that never assigns the global, never an empty list (E7, N3)', () => {",
+          "holds": "a page that never assigns the global answers the named absence at the deadline and never an empty list or count 0 (E7, E8)"
+        },
+        {
+          "suite": "scripts/storybook-reader.test.mjs",
+          "test": "contains no URL pattern, no network call and no second Storybook global as a detection key",
+          "line": 740,
+          "lineText": "  it('contains no URL pattern, no network call and no second Storybook global as a detection key', () => {",
+          "holds": "the reader code names window.__STORYBOOK_PREVIEW__ and no second Storybook global, no URL-shaped signal and no network call (E11, E12)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "empty",
+          "disposition": "criterion SC1",
+          "detail": "A page whose `window.__STORYBOOK_PREVIEW__` carries an index with zero stories answers the index answer with count 0 and no story rows, never the non-Storybook absence and never a fabricated count; a page whose global carries no readable index answers the named absence. SC1 states both sides, so a pane that renders count 0 for a missing index reddens.",
+          "suite": "scripts/storybook-reader.test.mjs"
+        },
+        {
+          "edge": "E2",
+          "category": "precision",
+          "disposition": "criterion SC1",
+          "detail": "The count is the length of the story list the index carries, read from the index and never written by the pane, fixture or join; an index of one, two and three stories reports one, two and three. A mutant that returns any other number — count plus one, a literal, or the count of unique titles — reddens naming the number it reported against the index's own length.",
+          "suite": "scripts/storybook-reader.test.mjs"
+        },
+        {
+          "edge": "E3",
+          "category": "ordering",
+          "disposition": "criterion SC1",
+          "detail": "Stories render in the order the index lists them, and two stories sharing a title stay separate rows because their ids differ; the pane prints each row's own id and title, never one row merged by title and never one dropped as a duplicate. SC1 states the order is the index's own and each story is listed.",
+          "suite": "scripts/storybook-reader.test.mjs"
+        },
+        {
+          "edge": "E4",
+          "category": "adjacency",
+          "disposition": "criterion SC1",
+          "detail": "An index entry whose title equals another entry's id, or whose id carries the separator characters Storybook ids use (`--`, `:`, `-`), stays one row per entry with both fields printed as the index carries them; nothing splits an id or dedupes a title. SC1 states every story's id and title as the index carries them, so a row that collides or merges reddens.",
+          "suite": "scripts/storybook-reader.test.mjs"
+        },
+        {
+          "edge": "E5",
+          "category": "encoding",
+          "disposition": "held-out",
+          "detail": "Story ids and titles are carried and rendered as the exact code points of the index's strings — no trimming, case-folding, Unicode normalisation or HTML interpretation; an id such as `example--default` and a title carrying non-ASCII and markup characters appear verbatim on their own row. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/storybook-reader.test.mjs"
+        },
+        {
+          "edge": "E6",
+          "category": "idempotency",
+          "disposition": "held-out",
+          "detail": "Reading the same page twice yields the same answer — the same count, the same story order, the same named source — and the reader writes nothing into the page; a second read with the global unchanged is deep-equal to the first. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/storybook-reader.test.mjs"
+        },
+        {
+          "edge": "E7",
+          "category": "concurrency",
+          "disposition": "held-out",
+          "detail": "A page that assigns `window.__STORYBOOK_PREVIEW__` after the content script starts is still read: the reader observes the global with a deadline on the observable (polling or a window mutation observer), never a fixed sleep, and a page that never assigns it answers the named absence rather than an empty list at timeout. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/storybook-reader.test.mjs"
+        }
+      ],
+      "artefactPath": "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+      "artefact": "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts (test \"the storybook fixture page and the loaded extension are measured and the published record matches every normalized observation\" at line 1669; edge [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"] of the intent's own coverage: E1 empty criterion SC1: A page whose `window.__STORYBOOK_PREVIEW__` carries an index with zero stories answers the index answer with count 0 and no story rows, never the non-Storybook absence and never a fabricated count; a page whose global carries no readable index answers the named absence. SC1 states both sides, so a pane that renders count 0 for a missing index reddens.; E2 precision criterion SC1: The count is the length of the story list the index carries, read from the index and never written by the pane, fixture or join; an index of one, two and three stories reports one, two and three. A mutant that returns any other number — count plus one, a literal, or the count of unique titles — reddens naming the number it reported against the index's own length.; E3 ordering criterion SC1: Stories render in the order the index lists them, and two stories sharing a title stay separate rows because their ids differ; the pane prints each row's own id and title, never one row merged by title and never one dropped as a duplicate. SC1 states the order is the index's own and each story is listed.; E4 adjacency criterion SC1: An index entry whose title equals another entry's id, or whose id carries the separator characters Storybook ids use (`--`, `:`, `-`), stays one row per entry with both fields printed as the index carries them; nothing splits an id or dedupes a title. SC1 states every story's id and title as the index carries them, so a row that collides or merges reddens.; E5 encoding held-out: Story ids and titles are carried and rendered as the exact code points of the index's strings — no trimming, case-folding, Unicode normalisation or HTML interpretation; an id such as `example--default` and a title carrying non-ASCII and markup characters appear verbatim on their own row. Pinned by a named test in the plan's Held-out checks.; E6 idempotency held-out: Reading the same page twice yields the same answer — the same count, the same story order, the same named source — and the reader writes nothing into the page; a second read with the global unchanged is deep-equal to the first. Pinned by a named test in the plan's Held-out checks.; E7 concurrency held-out: A page that assigns `window.__STORYBOOK_PREVIEW__` after the content script starts is still read: the reader observes the global with a deadline on the observable (polling or a window mutation observer), never a fixed sleep, and a page that never assigns it answers the named absence rather than an empty list at timeout. Pinned by a named test in the plan's Held-out checks.; the suite carries 7 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"] and the 10 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "11 test declaration citation(s) over 2 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\",\"E7\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+        "node --test scripts/storybook-reader.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "A page whose main frame carries no `window.__STORYBOOK_PREVIEW__` — including an ordinary non-Angular page, the fixture pages that carry no such global, and a page whose URL looks like a Storybook preview (`iframe.html?id=...`) without the global — answers one named absence on both the extension reading and the panel surface, and never an empty story list: the absence carries its own reason word and no story rows, no count and no remedy. A page whose global exists but does not carry a readable story index answers a named absence of its own, never an empty list and never count 0. A mutant that returns an empty list (or count 0) for the non-Storybook page reddens naming the absence.",
+      "criterionCharacters": 689,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"A page whose main frame carries no `window.__STORYBOOK_PREVIEW__` — including an ordinary non-Angular page, the fixture pages that carry no such global, and a page whose URL looks like a Storybook preview (`iframe.html?id=...`) without the global — answers one named absence on both the extension reading and the panel surface, and never an empty story list: the absence carries its own reason word and no story rows, no count and no remedy. A page whose global exists but does not carry a readable story index answers a named absence of its own, never an empty list and never count 0. A mutant that returns an empty list (or count 0) for the non-Storybook page reddens naming the absence.\" - a fact about this repository's own Storybook reading: the MAIN-world content script that reads the documented global window.__STORYBOOK_PREVIEW__, the isolated relay and background that carry its answer, the pure join extension/storybook-index.js and the panel surface story-index over its recorded fixture, or the one-global scanner and its mutants, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the extension read the global, whether the index count and rows match the index own length, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E8\",\"E9\",\"E10\"] the intent itself assigns the criterion, each held by [\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\"] as the plan's own held-out mapping states, and the 5 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "is the join's own answer over T001's record, reached by the route and loader key the table carries",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "is the join's own answer over T001's record, reached by the route and loader key the table carries",
+          "line": 11143,
+          "lineText": "  it(\"is the join's own answer over T001's record, reached by the route and loader key the table carries\", async () => {",
+          "holds": "the story-index sample fact is the shipped join own answer over the recorded fixture, reached by its lazy route and its loader key, with a fabricated count reddening naming the number against the index own length"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "enumerates the three state words and the five keys it renders, and reddens naming the surface and the sentence a pane invents",
+          "line": 11219,
+          "lineText": "  it('enumerates the three state words and the five keys it renders, and reddens naming the surface and the sentence a pane invents', () => {",
+          "holds": "the pane enumerates the join three state words and the five rendered keys, and a remedy sentence added to its copy reddens naming the surface and the string (E10)"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "renders the four answers the join gives: the index with its rows, the zero-story index, and the two absences verbatim",
+          "line": 11306,
+          "lineText": "  it('renders the four answers the join gives: the index with its rows, the zero-story index, and the two absences verbatim', () => {",
+          "holds": "the pane renders the index with its rows, count 0 with no row for a zero-story index, and both absences as their own state and reason words with no count and no row (E8, E9)"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "renders no cause, no remedy and no key the answer did not carry, in every answer the join gives",
+          "line": 11408,
+          "lineText": "  it('renders no cause, no remedy and no key the answer did not carry, in every answer the join gives', () => {",
+          "holds": "no key the join answer did not carry is rendered in any of its answers, and every rendered line is a pane label and a value the answer carried (E10)"
+        },
+        {
+          "suite": "scripts/panel-routes.test.mjs",
+          "test": "E1: the panel routes are one list mapped over one literal, and every surface keeps its path and its own name",
+          "line": 224,
+          "lineText": "test('E1: the panel routes are one list mapped over one literal, and every surface keeps its path and its own name', () => {",
+          "holds": "the story-index route stays one entry of PANEL_SURFACES at its pinned position, mapped through the shared loader, with its own LOADERS key and storyIndexPanel export"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E8",
+          "category": "empty",
+          "disposition": "criterion SC2",
+          "detail": "A page whose main frame carries no `window.__STORYBOOK_PREVIEW__` answers the named absence with no story rows, no count and no remedy, and never an empty story list; the absence's reason word is rendered verbatim. SC2 states it; a mutant returning an empty list or count 0 reddens naming the absence.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E9",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "The boundary is the global, not the URL and not Angular: a page at a URL that looks like a Storybook preview (`iframe.html?id=...`) with no global answers the named absence, and a page whose global exists but carries no readable index answers its own named absence (the index-unreadable word), never the non-Storybook word and never an empty list. SC2 states both cases.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E10",
+          "category": "encoding",
+          "disposition": "criterion SC2",
+          "detail": "The absence is a stable reason word rendered verbatim and carries no URL, no remedy, no suggestion to add an addon and no count; the second, index-unreadable absence is named separately from the non-Storybook absence. SC2 states the absence carries only its own reason word and no story rows, count or remedy.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        }
+      ],
+      "artefactPath": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "artefact": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts (test \"is the join's own answer over T001's record, reached by the route and loader key the table carries\" at line 11143; edge [\"E8\",\"E9\",\"E10\"] of the intent's own coverage: E8 empty criterion SC2: A page whose main frame carries no `window.__STORYBOOK_PREVIEW__` answers the named absence with no story rows, no count and no remedy, and never an empty story list; the absence's reason word is rendered verbatim. SC2 states it; a mutant returning an empty list or count 0 reddens naming the absence.; E9 boundary criterion SC2: The boundary is the global, not the URL and not Angular: a page at a URL that looks like a Storybook preview (`iframe.html?id=...`) with no global answers the named absence, and a page whose global exists but carries no readable index answers its own named absence (the index-unreadable word), never the non-Storybook word and never an empty list. SC2 states both cases.; E10 encoding criterion SC2: The absence is a stable reason word rendered verbatim and carries no URL, no remedy, no suggestion to add an addon and no count; the second, index-unreadable absence is named separately from the non-Storybook absence. SC2 states the absence carries only its own reason word and no story rows, count or remedy.; the suite carries 56 test declaration(s) in 15 group(s)) -> the plan's ## Held-out checks row for [\"E8\",\"E9\",\"E10\"] and the 4 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "5 test declaration citation(s) over 2 suite(s) hold SC2 through the edge row(s) [\"E8\",\"E9\",\"E10\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/panel-routes.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "The detection reads only the documented global `window.__STORYBOOK_PREVIEW__` from the page's main frame: it never sniffs the URL (`iframe.html`, `index.json`, `stories.json`, `/mcp`), never fetches a story index over HTTP, and never detects through a second global (`__STORYBOOK_CLIENT_API__`, which occurs zero times in this repository, or `__STORYBOOK_STORY_STORE__`, which is a proxy over `__STORYBOOK_PREVIEW__.storyStore` per `research/04-ecosystem.md:107` and is read at most as a property of the global, never as the detection key). The page's content script runs in the top frame only because `all_frames` is absent and pinned absent (`extension/manifest.test.mjs:204-218`; AR-5), so the reading is of a page whose own main frame carries the global and never claims a child preview iframe of a Storybook manager page. A mutant that detects by the URL instead of the global — a URL check, an `/index.json` fetch, or a sniff of `iframe.html` — reddens naming the global it bypassed.",
+      "criterionCharacters": 989,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"The detection reads only the documented global `window.__STORYBOOK_PREVIEW__` from the page's main frame: it never sniffs the URL (`iframe.html`, `index.json`, `stories.json`, `/mcp`), never fetches a story index over HTTP, and never detects through a second global (`__STORYBOOK_CLIENT_API__`, which occurs zero times in this repository, or `__STORYBOOK_STORY_STORE__`, which is a proxy over `__STORYBOOK_PREVIEW__.storyStore` per `research/04-ecosystem.md:107` and is read at most as a property of the global, never as the detection key). The page's content script runs in the top frame only because `all_frames` is absent and pinned absent (`extension/manifest.test.mjs:204-218`; AR-5), so the reading is of a page whose own main frame carries the global and never claims a child preview iframe of a Storybook manager page. A mutant that detects by the URL instead of the global — a URL check, an `/index.json` fetch, or a sniff of `iframe.html` — reddens naming the global it bypassed.\" - a fact about this repository's own Storybook reading: the MAIN-world content script that reads the documented global window.__STORYBOOK_PREVIEW__, the isolated relay and background that carry its answer, the pure join extension/storybook-index.js and the panel surface story-index over its recorded fixture, or the one-global scanner and its mutants, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the extension read the global, whether the index count and rows match the index own length, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E11\",\"E12\",\"E13\"] the intent itself assigns the criterion, each held by [\"scripts/storybook-mutants.test.mjs\",\"scripts/storybook-mutants.test.mjs\",\"scripts/storybook-mutants.test.mjs\"] as the plan's own held-out mapping states, and the 7 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/storybook-mutants.test.mjs",
+      "test": "E11/E12: passes over the untouched join, reader, relay and background, naming the one global it reads",
+      "citations": [
+        {
+          "suite": "scripts/storybook-mutants.test.mjs",
+          "test": "E11/E12: passes over the untouched join, reader, relay and background, naming the one global it reads",
+          "line": 986,
+          "lineText": "  it('E11/E12: passes over the untouched join, reader, relay and background, naming the one global it reads', (t) => {",
+          "holds": "the one-global scanner reads the join, reader, relay and background as its whole search space, finds no URL-shaped signal, no network call and no second detection key, and names window.__STORYBOOK_PREVIEW__ as the one global"
+        },
+        {
+          "suite": "scripts/storybook-mutants.test.mjs",
+          "test": "E11: __STORYBOOK_CLIENT_API__ at any occurrence and a second Storybook global as a detection key redden naming the global and the file",
+          "line": 1156,
+          "lineText": "  it('E11: __STORYBOOK_CLIENT_API__ at any occurrence and a second Storybook global as a detection key redden naming the global and the file', (t) => {",
+          "holds": "a second Storybook global used as a detection key reddens naming that global, the file and window.__STORYBOOK_PREVIEW__ as the one detection key (E11)"
+        },
+        {
+          "suite": "scripts/storybook-mutants.test.mjs",
+          "test": "E11: the story store is allowed only as the preview global its own property, and nowhere else",
+          "line": 1195,
+          "lineText": "  it('E11: the story store is allowed only as the preview global its own property, and nowhere else', () => {",
+          "holds": "the story store global is admitted only as a property of window.__STORYBOOK_PREVIEW__ and refused as a detection key anywhere else (E11)"
+        },
+        {
+          "suite": "scripts/storybook-mutants.test.mjs",
+          "test": "SC3/E12 mutant: a reader that adds a URL check reddens naming window.__STORYBOOK_PREVIEW__, the global it bypassed",
+          "line": 1251,
+          "lineText": "  it('SC3/E12 mutant: a reader that adds a URL check reddens naming window.__STORYBOOK_PREVIEW__, the global it bypassed', (t) => {",
+          "holds": "a reader that adds a URL check reddens the scan naming window.__STORYBOOK_PREVIEW__ as the global it bypassed (E12)"
+        },
+        {
+          "suite": "scripts/storybook-mutants.test.mjs",
+          "test": "SC3/E12 mutant: a reader that fetches the index JSON reddens naming window.__STORYBOOK_PREVIEW__",
+          "line": 1350,
+          "lineText": "  it('SC3/E12 mutant: a reader that fetches the index JSON reddens naming window.__STORYBOOK_PREVIEW__', (t) => {",
+          "holds": "a reader that fetches an index JSON reddens the scan naming the network call and window.__STORYBOOK_PREVIEW__ (E12)"
+        },
+        {
+          "suite": "scripts/storybook-mutants.test.mjs",
+          "test": "E13: no declaration in extension/manifest.json carries all_frames or match_about_blank, and a declaration that did would redden naming it",
+          "line": 1499,
+          "lineText": "  it('E13: no declaration in extension/manifest.json carries all_frames or match_about_blank, and a declaration that did would redden naming it', (t) => {",
+          "holds": "no declaration in extension/manifest.json carries all_frames or match_about_blank, and a copy setting all_frames reddens naming the key and the declaration (E13)"
+        },
+        {
+          "suite": "scripts/storybook-mutants.test.mjs",
+          "test": "E13: the pin at extension/manifest.test.mjs:204-218 is read and unweakened, and a copy that dropped its all_frames assertion reddens naming the pin",
+          "line": 1520,
+          "lineText": "  it('E13: the pin at extension/manifest.test.mjs:204-218 is read and unweakened, and a copy that dropped its all_frames assertion reddens naming the pin', (t) => {",
+          "holds": "the all_frames pin in extension/manifest.test.mjs is read and held unweakened, and a copy that dropped the assertion reddens naming the pin (E13)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E11",
+          "category": "encoding",
+          "disposition": "criterion SC3",
+          "detail": "The detection key is the exact identifier `window.__STORYBOOK_PREVIEW__`; the reader names that global and no other as the detection key — `__STORYBOOK_CLIENT_API__` occurs zero times in this repository and `__STORYBOOK_STORY_STORE__` is read only as a property of the global (`research/04-ecosystem.md:107`). SC3 states the one documented global.",
+          "suite": "scripts/storybook-mutants.test.mjs"
+        },
+        {
+          "edge": "E12",
+          "category": "boundary",
+          "disposition": "held-out",
+          "detail": "The boundary is the global against every URL-shaped signal: no `iframe.html`, `index.json`, `stories.json` or `/mcp` match and no HTTP fetch of an index anywhere in the detection or read path; a page with a Storybook-looking URL but no global is not detected. Pinned by a named test that scans the reader and the MAIN-world script for URL patterns and network calls; a mutant adding a URL sniff or an index fetch reddens naming the global.",
+          "suite": "scripts/storybook-mutants.test.mjs"
+        },
+        {
+          "edge": "E13",
+          "category": "boundary",
+          "disposition": "criterion SC3",
+          "detail": "The frame boundary is the top frame: the content scripts carry no `all_frames` key, pinned absent by `extension/manifest.test.mjs:204-218` (AR-5), so a page whose main frame has no global is not read from a child frame and no criterion claims a reading inside a Storybook manager page's preview iframe. SC3 states the top-frame scope.",
+          "suite": "scripts/storybook-mutants.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/storybook-mutants.test.mjs",
+      "artefact": "scripts/storybook-mutants.test.mjs (test \"E11/E12: passes over the untouched join, reader, relay and background, naming the one global it reads\" at line 986; edge [\"E11\",\"E12\",\"E13\"] of the intent's own coverage: E11 encoding criterion SC3: The detection key is the exact identifier `window.__STORYBOOK_PREVIEW__`; the reader names that global and no other as the detection key — `__STORYBOOK_CLIENT_API__` occurs zero times in this repository and `__STORYBOOK_STORY_STORE__` is read only as a property of the global (`research/04-ecosystem.md:107`). SC3 states the one documented global.; E12 boundary held-out: The boundary is the global against every URL-shaped signal: no `iframe.html`, `index.json`, `stories.json` or `/mcp` match and no HTTP fetch of an index anywhere in the detection or read path; a page with a Storybook-looking URL but no global is not detected. Pinned by a named test that scans the reader and the MAIN-world script for URL patterns and network calls; a mutant adding a URL sniff or an index fetch reddens naming the global.; E13 boundary criterion SC3: The frame boundary is the top frame: the content scripts carry no `all_frames` key, pinned absent by `extension/manifest.test.mjs:204-218` (AR-5), so a page whose main frame has no global is not read from a child frame and no criterion claims a reading inside a Storybook manager page's preview iframe. SC3 states the top-frame scope.; the suite carries 23 test declaration(s) in 8 group(s)) -> the plan's ## Held-out checks row for [\"E11\",\"E12\",\"E13\"] and the 6 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "7 test declaration citation(s) over 1 suite(s) hold SC3 through the edge row(s) [\"E11\",\"E12\",\"E13\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-mutants.test.mjs",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "empty",
+      "disposition": "criterion SC1",
+      "detail": "A page whose `window.__STORYBOOK_PREVIEW__` carries an index with zero stories answers the index answer with count 0 and no story rows, never the non-Storybook absence and never a fabricated count; a page whose global carries no readable index answers the named absence. SC1 states both sides, so a pane that renders count 0 for a missing index reddens.",
+      "claim": "A page whose window.__STORYBOOK_PREVIEW__ carries an index with zero stories answers the index answer with count 0 and no story rows, never the non-Storybook absence and never a fabricated count, and a page whose global carries no readable index answers the named index-unreadable absence.",
+      "suite": "scripts/storybook-reader.test.mjs",
+      "test": "announces the index answer over indexes of zero, one, two and three stories with their own counts",
+      "citations": [
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 371,
+          "lineText": "  it('announces the index answer over indexes of zero, one, two and three stories with their own counts', () => {",
+          "holds": "the reader is driven over indexes of zero, one, two and three stories and each answers its own count"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 373,
+          "lineText": "      { index: [], expected: 0 },",
+          "holds": "an index carrying zero stories is a readable index answered with count 0 and no row"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 387,
+          "lineText": "      assert.equal(answer.count, expected);",
+          "holds": "the count each zero, one, two and three story index answers is that index own length"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 496,
+          "lineText": "  it('answers the index-unreadable word for a global carrying no readable index, never the non-Storybook word (N3)', () => {",
+          "holds": "a global carrying no readable index answers the index-unreadable word and never the non-Storybook word"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 513,
+          "lineText": "        'story-index-unreadable',",
+          "holds": "the absence word for a carried global with no readable index is story-index-unreadable"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 237,
+          "lineText": "    if (carried !== true) {",
+          "holds": "a reading that carried no global is answered as the non-Storybook absence, never as an empty index"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 243,
+          "lineText": "        NO_STORYBOOK_PREVIEW_GLOBAL,",
+          "holds": "the non-Storybook absence carries its own reason word and no count or story row"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 259,
+          "lineText": "    return answer(INDEX, SOURCE, read.length, read.rows, null, observed);",
+          "holds": "a readable index answers the index state with the index own length and rows, count 0 included"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 233,
+          "lineText": "      finish({ carried: false });",
+          "holds": "a page that never assigns the global finishes with a reading that carried no global"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-reader.test.mjs"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "precision",
+      "disposition": "criterion SC1",
+      "detail": "The count is the length of the story list the index carries, read from the index and never written by the pane, fixture or join; an index of one, two and three stories reports one, two and three. A mutant that returns any other number — count plus one, a literal, or the count of unique titles — reddens naming the number it reported against the index's own length.",
+      "claim": "The count is the length of the story list the index carries, read from the index and never written by the pane, fixture or join: an index of one, two and three stories reports one, two and three, and the reader announces the join own answer verbatim without deriving a count of its own.",
+      "suite": "scripts/storybook-reader.test.mjs",
+      "test": "announces the join's own answer and derives no count of its own (E1, E2)",
+      "citations": [
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 461,
+          "lineText": "  it(\"announces the join's own answer and derives no count of its own (E1, E2)\", () => {",
+          "holds": "the reader announces the join own answer verbatim and derives no count of its own"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 480,
+          "lineText": "    assert.deepEqual(",
+          "holds": "the reader answer is compared deep-equal to the sentinel the join returned"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 483,
+          "lineText": "      \"the reader announces the join's answer verbatim and replaces none of its fields\",",
+          "holds": "the reader replaces none of the join fields, so the count is the join own number"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 363,
+          "lineText": "    assert.equal(answer.count, 3);",
+          "holds": "the recorded fixture three-story index answers count 3, its own length"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 151,
+          "lineText": "      length = value.length;",
+          "holds": "the count is read from the index own length rather than computed or typed"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 259,
+          "lineText": "    return answer(INDEX, SOURCE, read.length, read.rows, null, observed);",
+          "holds": "the index state answers read.length as its count, the length of the rows read"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1661,
+          "lineText": "  it('SC1/E2 mutant: a count of one more than the index carries reddens the landed join suite, naming 4 against the index own length 3', (t) => {",
+          "holds": "a count of one more than the index carries reddens naming the number it reported against the index own length"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-reader.test.mjs",
+        "node --test scripts/storybook-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC1",
+      "category": "ordering",
+      "disposition": "criterion SC1",
+      "detail": "Stories render in the order the index lists them, and two stories sharing a title stay separate rows because their ids differ; the pane prints each row's own id and title, never one row merged by title and never one dropped as a duplicate. SC1 states the order is the index's own and each story is listed.",
+      "claim": "Stories are listed in the order the index carries them, and two stories sharing a title remain two separate rows because their ids differ: no row is merged by title and no entry is dropped as a duplicate.",
+      "suite": "scripts/storybook-reader.test.mjs",
+      "test": "keeps two entries sharing a title as two rows and a title equal to another id as its own row (E3, E4)",
+      "citations": [
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 391,
+          "lineText": "  it('keeps two entries sharing a title as two rows and a title equal to another id as its own row (E3, E4)', () => {",
+          "holds": "the shared-title fixture keeps its order and its separate rows for entries sharing a title"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 406,
+          "lineText": "    assert.equal(answer.stories.length, 3, 'three entries stay three rows');",
+          "holds": "three index entries stay three rows, so no entry is dropped or merged"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 410,
+          "lineText": "      'two entries sharing a title stay two rows because their ids differ',",
+          "holds": "two entries sharing a title stay two rows because their ids differ"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 160,
+          "lineText": "    for (let i = 0; i < length; i += 1) {",
+          "holds": "the rows are walked in the index own order from 0 to its own length"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 166,
+          "lineText": "      rows.push({ id: id, title: title });",
+          "holds": "one row is pushed per index entry in order, carrying that entry own id and title"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-reader.test.mjs"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC1",
+      "category": "adjacency",
+      "disposition": "criterion SC1",
+      "detail": "An index entry whose title equals another entry's id, or whose id carries the separator characters Storybook ids use (`--`, `:`, `-`), stays one row per entry with both fields printed as the index carries them; nothing splits an id or dedupes a title. SC1 states every story's id and title as the index carries them, so a row that collides or merges reddens.",
+      "claim": "An index entry whose title equals another entry id, or whose id carries the separator characters Storybook ids use, stays one row per entry with both fields printed as the index carries them: nothing splits an id or dedupes a title.",
+      "suite": "scripts/storybook-reader.test.mjs",
+      "test": "keeps two entries sharing a title as two rows and a title equal to another id as its own row (E3, E4)",
+      "citations": [
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 391,
+          "lineText": "  it('keeps two entries sharing a title as two rows and a title equal to another id as its own row (E3, E4)', () => {",
+          "holds": "an entry whose title equals another entry id is exercised as its own row"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 412,
+          "lineText": "    const colliding = answer.stories.find(",
+          "holds": "the colliding row is located by its own id rather than by its title"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 415,
+          "lineText": "    assert.ok(colliding, 'the entry with id example--default stays one row');",
+          "holds": "the entry whose id carries the -- separator stays one row"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 417,
+          "lineText": "      id: 'example--default',",
+          "holds": "the id with its separator characters is carried verbatim"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 418,
+          "lineText": "      title: 'storybook-fixture--labeled',",
+          "holds": "the title equal to another entry id is carried verbatim beside its own id"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 165,
+          "lineText": "      if (typeof id !== 'string' || typeof title !== 'string') return null;",
+          "holds": "an entry id and title are read as the exact strings the index carries"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 166,
+          "lineText": "      rows.push({ id: id, title: title });",
+          "holds": "the entry stays one row carrying both fields as the index carries them"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-reader.test.mjs"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC1",
+      "category": "encoding",
+      "disposition": "held-out",
+      "detail": "Story ids and titles are carried and rendered as the exact code points of the index's strings — no trimming, case-folding, Unicode normalisation or HTML interpretation; an id such as `example--default` and a title carrying non-ASCII and markup characters appear verbatim on their own row. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Story ids and titles are carried and rendered as the exact code points of the index strings with no trimming, case-folding, Unicode normalisation or HTML interpretation, so an id such as example--default and a title carrying non-ASCII and markup characters appear verbatim on their own row.",
+      "suite": "scripts/storybook-reader.test.mjs",
+      "test": "carries ids and titles as the exact code points of the index strings (E5)",
+      "citations": [
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 422,
+          "lineText": "  it('carries ids and titles as the exact code points of the index strings (E5)', () => {",
+          "holds": "the reader is driven over ids and titles carrying whitespace, case, non-ASCII and markup characters"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 444,
+          "lineText": "    assert.equal(answer.stories[0].id, 'example--default');",
+          "holds": "an id such as example--default is carried verbatim"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 448,
+          "lineText": "      'non-ASCII and markup characters arrive verbatim',",
+          "holds": "a title carrying non-ASCII and markup characters arrives verbatim, with no HTML interpretation"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 450,
+          "lineText": "    assert.equal(answer.stories[1].id, ' spaces--kept ');",
+          "holds": "whitespace around an id is kept rather than trimmed"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 454,
+          "lineText": "    assert.notEqual(",
+          "holds": "decomposed and composed forms of the same title stay different code point sequences"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 163,
+          "lineText": "      const id = fieldOf(entry, 'id');",
+          "holds": "the entry id is read as the index carries it"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 166,
+          "lineText": "      rows.push({ id: id, title: title });",
+          "holds": "the id and title are copied into the row with no trim, fold or normalisation"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-reader.test.mjs"
+      ]
+    },
+    {
+      "edge": "E6",
+      "criterion": "SC1",
+      "category": "idempotency",
+      "disposition": "held-out",
+      "detail": "Reading the same page twice yields the same answer — the same count, the same story order, the same named source — and the reader writes nothing into the page; a second read with the global unchanged is deep-equal to the first. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Reading the same page twice answers a value deep-equal to the first with the same count, story order and named source, and the reader writes nothing into the page: it assigns no property, mutates no page object and answers only what the join answers.",
+      "suite": "scripts/storybook-reader.test.mjs",
+      "test": "answers a second read of the same page deep-equal to the first (E6)",
+      "citations": [
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 544,
+          "lineText": "  it('answers a second read of the same page deep-equal to the first (E6)', () => {",
+          "holds": "a second read of the same page is compared deep-equal to the first answer"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 548,
+          "lineText": "    reader.runReader();",
+          "holds": "the reader is run again over the same page for the second read"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 554,
+          "lineText": "    assert.deepEqual(",
+          "holds": "the second answer is asserted deep-equal to the first: same count, order and source"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 561,
+          "lineText": "  it('assigns no property into the page and mutates no page object (E6)', () => {",
+          "holds": "the reader assigns no property into the page and mutates no page object it read"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 575,
+          "lineText": "      'the reader mutates no page object it read',",
+          "holds": "the page object is asserted unchanged after a read"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 595,
+          "lineText": "      'waiting assigns no property to the page window',",
+          "holds": "waiting for a late global assigns no property to the page window either"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 63,
+          "lineText": "  function readCarried() {",
+          "holds": "the reader only reads the global through its own read function and latches nothing"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 68,
+          "lineText": "      value = root.__STORYBOOK_PREVIEW__;",
+          "holds": "the one page read is a property read of window.__STORYBOOK_PREVIEW__ and writes nothing"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-reader.test.mjs"
+      ]
+    },
+    {
+      "edge": "E7",
+      "criterion": "SC1",
+      "category": "concurrency",
+      "disposition": "held-out",
+      "detail": "A page that assigns `window.__STORYBOOK_PREVIEW__` after the content script starts is still read: the reader observes the global with a deadline on the observable (polling or a window mutation observer), never a fixed sleep, and a page that never assigns it answers the named absence rather than an empty list at timeout. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "A page that assigns window.__STORYBOOK_PREVIEW__ after the content script starts is still read: the reader observes the window events and a bounded re-read under a deadline and never sleeps a fixed interval, and a page that never assigns the global answers the named absence at the deadline rather than an empty list.",
+      "suite": "scripts/storybook-reader.test.mjs",
+      "test": "answers the named absence at the deadline for a page that never assigns the global, never an empty list (E7, N3)",
+      "citations": [
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 669,
+          "lineText": "  it('answers the named absence at the deadline for a page that never assigns the global, never an empty list (E7, N3)', () => {",
+          "holds": "a page that never assigns the global answers the named absence at the deadline, never an empty list"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 671,
+          "lineText": "    reader.advance(DEADLINE_MS - 1);",
+          "holds": "nothing is announced one millisecond before the deadline"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 677,
+          "lineText": "    reader.advance(1);",
+          "holds": "the deadline firing announces exactly one answer"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 685,
+          "lineText": "      'no-storybook-preview-global',",
+          "holds": "the answer at the deadline carries the named non-Storybook absence word"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 627,
+          "lineText": "  it('reads a global assigned after the script starts through each window event observer', () => {",
+          "holds": "a late global is read through each observed window event before the deadline"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 651,
+          "lineText": "  it('reads a global assigned after the script starts through the bounded re-read', () => {",
+          "holds": "a late global is also found by the bounded re-read timer"
+        },
+        {
+          "file": "scripts/storybook-reader.test.mjs",
+          "line": 655,
+          "lineText": "    reader.advance(RECHECK_MS);",
+          "holds": "the bounded re-read advances one re-check interval rather than a fixed sleep"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 25,
+          "lineText": "  var DEADLINE_MS = 1500;",
+          "holds": "the deadline is one named bound on the observation"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 27,
+          "lineText": "  var WINDOW_EVENTS = [",
+          "holds": "the reader observes the page window events while it waits for the global"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 230,
+          "lineText": "    deadlineTimer = setTimer(function () {",
+          "holds": "the deadline is a timer scheduled on the page window"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 233,
+          "lineText": "      finish({ carried: false });",
+          "holds": "a deadline reached with no global answers the absence reading, never an empty list"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-reader.test.mjs"
+      ]
+    },
+    {
+      "edge": "E8",
+      "criterion": "SC2",
+      "category": "empty",
+      "disposition": "criterion SC2",
+      "detail": "A page whose main frame carries no `window.__STORYBOOK_PREVIEW__` answers the named absence with no story rows, no count and no remedy, and never an empty story list; the absence's reason word is rendered verbatim. SC2 states it; a mutant returning an empty list or count 0 reddens naming the absence.",
+      "claim": "A page whose main frame carries no window.__STORYBOOK_PREVIEW__ answers the named storybook-absent state with the reason word no-storybook-preview-global and no story rows, no count and no remedy, never an empty story list; a global carrying no readable index answers story-index-unreadable instead.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "renders the four answers the join gives: the index with its rows, the zero-story index, and the two absences verbatim",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11306,
+          "lineText": "  it('renders the four answers the join gives: the index with its rows, the zero-story index, and the two absences verbatim', () => {",
+          "holds": "the pane is driven over the join four answers and renders both absences verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11359,
+          "lineText": "    const absent = join.storybookIndex({ carried: false });",
+          "holds": "a page carrying no global is handed to the join as no carried reading"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11360,
+          "lineText": "    expect(absent.state).toBe('storybook-absent');",
+          "holds": "the answer state is the named storybook-absent absence"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11361,
+          "lineText": "    expect(absent.reason).toBe('no-storybook-preview-global');",
+          "holds": "the absence reason word is no-storybook-preview-global"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11365,
+          "lineText": "      'reason: no-storybook-preview-global',",
+          "holds": "the pane renders the absence reason word verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11375,
+          "lineText": "      expect(absentPane.text).not.toContain(forbidden);",
+          "holds": "the absent pane carries no story row, no count, no source, no remedy and no suggestion"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 75,
+          "lineText": "  const NO_STORYBOOK_PREVIEW_GLOBAL = 'no-storybook-preview-global';",
+          "holds": "the non-Storybook reason word is stated once in the join"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 237,
+          "lineText": "    if (carried !== true) {",
+          "holds": "a reading that carried no global answers the storybook-absent state before any index is read"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 243,
+          "lineText": "        NO_STORYBOOK_PREVIEW_GLOBAL,",
+          "holds": "the absent answer carries its own reason word and a null count and stories"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
+          "line": 121,
+          "lineText": "  'no-storybook-preview-global',",
+          "holds": "the pane reason table states the non-Storybook absence word beside the other reason words"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E9",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "The boundary is the global, not the URL and not Angular: a page at a URL that looks like a Storybook preview (`iframe.html?id=...`) with no global answers the named absence, and a page whose global exists but carries no readable index answers its own named absence (the index-unreadable word), never the non-Storybook word and never an empty list. SC2 states both cases.",
+      "claim": "The boundary is the global and not the URL or Angular: a page at a URL that looks like a Storybook preview without the global answers the non-Storybook absence, and a global that exists but carries no readable index answers its own index-unreadable reason word and never the non-Storybook word or an empty list.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "renders the four answers the join gives: the index with its rows, the zero-story index, and the two absences verbatim",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11306,
+          "lineText": "  it('renders the four answers the join gives: the index with its rows, the zero-story index, and the two absences verbatim', () => {",
+          "holds": "the pane renders the two absences apart, each with its own state and reason word"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11355,
+          "lineText": "    expect(emptyPane.text).not.toContain('storybook-absent');",
+          "holds": "an index carrying zero stories is never rendered as the non-Storybook absence"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11379,
+          "lineText": "    const unreadable = join.storybookIndex({",
+          "holds": "a carried global whose store index is not a list is handed to the join"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11383,
+          "lineText": "    expect(unreadable.state).toBe('index-unreadable');",
+          "holds": "a carried global with no readable index answers the index-unreadable state"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11384,
+          "lineText": "    expect(unreadable.reason).toBe('story-index-unreadable');",
+          "holds": "the index-unreadable answer carries its own reason word and never the non-Storybook word"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11390,
+          "lineText": "    expect(unreadablePane.text).not.toContain('no-storybook-preview-global');",
+          "holds": "the unreadable pane text carries none of the non-Storybook absence word"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 247,
+          "lineText": "    const index = indexOf(reading);",
+          "holds": "the index is read from the carried global own story store or own index"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 249,
+          "lineText": "    if (read === null) {",
+          "holds": "a carried global without a readable index takes the absence branch, never an empty list"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 255,
+          "lineText": "        STORY_INDEX_UNREADABLE,",
+          "holds": "the second absence is named story-index-unreadable, separately from the non-Storybook absence"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E10",
+      "criterion": "SC2",
+      "category": "encoding",
+      "disposition": "criterion SC2",
+      "detail": "The absence is a stable reason word rendered verbatim and carries no URL, no remedy, no suggestion to add an addon and no count; the second, index-unreadable absence is named separately from the non-Storybook absence. SC2 states the absence carries only its own reason word and no story rows, count or remedy.",
+      "claim": "Each absence is a stable reason word rendered verbatim and carries no URL, no remedy, no suggestion to add an addon and no count, and the index-unreadable absence is named separately from the non-Storybook absence; the pane writes no sentence of its own.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "enumerates the three state words and the five keys it renders, and reddens naming the surface and the sentence a pane invents",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11219,
+          "lineText": "  it('enumerates the three state words and the five keys it renders, and reddens naming the surface and the sentence a pane invents', () => {",
+          "holds": "the pane enumerates its three state words and five rendered keys and refuses a sentence it invents"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11252,
+          "lineText": "      'storybook-absent',",
+          "holds": "the three state words include the storybook-absent word"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11253,
+          "lineText": "      'index-unreadable',",
+          "holds": "the three state words include index-unreadable as its own separate state"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11265,
+          "lineText": "          ['index', 'storybook-absent', 'index-unreadable'],",
+          "holds": "the state enumeration is held to those three words in that order"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11283,
+          "lineText": "    const sentence = 'install storybook on the page to see its stories';",
+          "holds": "a remedy sentence is planted in an in-memory copy to prove the pane copy pin refuses it"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11302,
+          "lineText": "    expect(invented.message).toContain('story-index');",
+          "holds": "an invented sentence reddens naming the story-index surface and the sentence"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
+          "line": 120,
+          "lineText": "export const REASONS = [",
+          "holds": "the pane states the closed set of join reason words once"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
+          "line": 121,
+          "lineText": "  'no-storybook-preview-global',",
+          "holds": "the non-Storybook absence word is in the pane reason table"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
+          "line": 122,
+          "lineText": "  'story-index-unreadable',",
+          "holds": "the index-unreadable absence word is named separately in the pane reason table"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 76,
+          "lineText": "  const STORY_INDEX_UNREADABLE = 'story-index-unreadable';",
+          "holds": "the index-unreadable reason word is stated once in the join, apart from the non-Storybook word"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E11",
+      "criterion": "SC3",
+      "category": "encoding",
+      "disposition": "criterion SC3",
+      "detail": "The detection key is the exact identifier `window.__STORYBOOK_PREVIEW__`; the reader names that global and no other as the detection key — `__STORYBOOK_CLIENT_API__` occurs zero times in this repository and `__STORYBOOK_STORY_STORE__` is read only as a property of the global (`research/04-ecosystem.md:107`). SC3 states the one documented global.",
+      "claim": "The detection key is the exact identifier window.__STORYBOOK_PREVIEW__: the reader names that global and no other as the detection key, __STORYBOOK_CLIENT_API__ occurs zero times, and __STORYBOOK_STORY_STORE__ is admitted only as a property of the preview global and never as a detection key.",
+      "suite": "scripts/storybook-mutants.test.mjs",
+      "test": "E11: __STORYBOOK_CLIENT_API__ at any occurrence and a second Storybook global as a detection key redden naming the global and the file",
+      "citations": [
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1156,
+          "lineText": "  it('E11: __STORYBOOK_CLIENT_API__ at any occurrence and a second Storybook global as a detection key redden naming the global and the file', (t) => {",
+          "holds": "the scanner is driven with a second Storybook global planted in each detection-path file and reddens naming it"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1174,
+          "lineText": "        assert.ok(",
+          "holds": "the refusal is held to name the second global it found"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1178,
+          "lineText": "        assert.ok(",
+          "holds": "the refusal is held to name the file it found the global in"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1182,
+          "lineText": "        assert.ok(",
+          "holds": "the refusal is held to name window.__STORYBOOK_PREVIEW__ as the exact identifier the detection key is"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1195,
+          "lineText": "  it('E11: the story store is allowed only as the preview global its own property, and nowhere else', () => {",
+          "holds": "the story store global is admitted only as the preview global own property, nowhere else"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1423,
+          "lineText": "  it('SC3/E11 mutant: a reader that detects by __STORYBOOK_STORY_STORE__ reddens naming window.__STORYBOOK_PREVIEW__', (t) => {",
+          "holds": "a reader that detects by __STORYBOOK_STORY_STORE__ reddens naming window.__STORYBOOK_PREVIEW__, the global it bypassed"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 69,
+          "lineText": "  const SOURCE = 'window.__STORYBOOK_PREVIEW__';",
+          "holds": "the one documented global own name is stated once as the source and detection key"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 68,
+          "lineText": "      value = root.__STORYBOOK_PREVIEW__;",
+          "holds": "the reader detects the page by reading window.__STORYBOOK_PREVIEW__ through its global object"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E12",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "held-out",
+      "detail": "The boundary is the global against every URL-shaped signal: no `iframe.html`, `index.json`, `stories.json` or `/mcp` match and no HTTP fetch of an index anywhere in the detection or read path; a page with a Storybook-looking URL but no global is not detected. Pinned by a named test that scans the reader and the MAIN-world script for URL patterns and network calls; a mutant adding a URL sniff or an index fetch reddens naming the global.",
+      "claim": "The boundary is the global against every URL-shaped signal: no iframe.html, index.json, stories.json or /mcp match and no HTTP fetch of an index appears anywhere in the join, the reader, the relay or the background, and a page at a Storybook-looking URL carrying no global is not detected.",
+      "suite": "scripts/storybook-mutants.test.mjs",
+      "test": "SC3/E12 mutant: a reader that adds a URL check reddens naming window.__STORYBOOK_PREVIEW__, the global it bypassed",
+      "citations": [
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1251,
+          "lineText": "  it('SC3/E12 mutant: a reader that adds a URL check reddens naming window.__STORYBOOK_PREVIEW__, the global it bypassed', (t) => {",
+          "holds": "a reader that adds a URL check reddens the scan naming window.__STORYBOOK_PREVIEW__, the global it bypassed"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1085,
+          "lineText": "  it('E12: a masked URL signal added to any of the four files reddens naming the signal and the file it was found in', (t) => {",
+          "holds": "each URL-shaped signal planted in each of the four detection-path files reddens naming the signal and the file"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1121,
+          "lineText": "  it('E12: a network call added to any of the four files reddens naming the call and the file it was found in', (t) => {",
+          "holds": "each network call planted in each of the four detection-path files reddens naming the call and the file"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 986,
+          "lineText": "  it('E11/E12: passes over the untouched join, reader, relay and background, naming the one global it reads', (t) => {",
+          "holds": "the untouched join, reader, relay and background carry no URL-shaped signal and no network call"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1224,
+          "lineText": "  it('E12: a page at a URL that looks like a Storybook preview and carrying no global is not detected', () => {",
+          "holds": "a page at a Storybook-looking URL and carrying no global answers the named absence rather than being detected"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1234,
+          "lineText": "      'no-storybook-preview-global',",
+          "holds": "the URL-looking page with no global answers the named absence word"
+        },
+        {
+          "file": "extension/storybook-preview.js",
+          "line": 24,
+          "lineText": "  var EVENT_NAME = 'angular-ai:storybook-index';",
+          "holds": "the reader answers by a window CustomEvent name and reads no URL to decide"
+        },
+        {
+          "file": "extension/storybook-index.js",
+          "line": 214,
+          "lineText": "  function storybookIndex(reading) {",
+          "holds": "the join decides from its one reading argument and fetches no index"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E13",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "criterion SC3",
+      "detail": "The frame boundary is the top frame: the content scripts carry no `all_frames` key, pinned absent by `extension/manifest.test.mjs:204-218` (AR-5), so a page whose main frame has no global is not read from a child frame and no criterion claims a reading inside a Storybook manager page's preview iframe. SC3 states the top-frame scope.",
+      "claim": "The frame boundary is the top frame: no declaration in extension/manifest.json carries all_frames or match_about_blank, so a page whose main frame carries no global is not read from a child frame and no criterion claims a reading inside a Storybook manager preview iframe.",
+      "suite": "scripts/storybook-mutants.test.mjs",
+      "test": "E13: no declaration in extension/manifest.json carries all_frames or match_about_blank, and a declaration that did would redden naming it",
+      "citations": [
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1499,
+          "lineText": "  it('E13: no declaration in extension/manifest.json carries all_frames or match_about_blank, and a declaration that did would redden naming it', (t) => {",
+          "holds": "no declaration in the shipped manifest carries all_frames or match_about_blank, and a copy setting all_frames reddens naming it"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1500,
+          "lineText": "    pinManifestFrames(MANIFEST, 'the shipped manifest');",
+          "holds": "the shipped manifest is read and held to the frame pin"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1502,
+          "lineText": "    mutated.content_scripts[1].all_frames = true;",
+          "holds": "a copy of the manifest with all_frames set on the MAIN-world declaration is the mutant"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1520,
+          "lineText": "  it('E13: the pin at extension/manifest.test.mjs:204-218 is read and unweakened, and a copy that dropped its all_frames assertion reddens naming the pin', (t) => {",
+          "holds": "the frame pin in the manifest suite is read and held unweakened, and a copy dropping its assertion reddens naming the pin"
+        },
+        {
+          "file": "scripts/storybook-mutants.test.mjs",
+          "line": 1557,
+          "lineText": "  it('E13: a page whose main frame carries no global is not detected from a child frame', (t) => {",
+          "holds": "a page whose child frame carries the global and whose main frame does not is not detected"
+        },
+        {
+          "file": "extension/manifest.json",
+          "line": 37,
+          "lineText": "        \"storybook-index.js\",",
+          "holds": "the join file sits in the existing MAIN-world declaration and no declaration carries all_frames"
+        },
+        {
+          "file": "extension/manifest.json",
+          "line": 38,
+          "lineText": "        \"storybook-preview.js\"",
+          "holds": "the reader sits beside the join in the existing MAIN-world declaration"
+        },
+        {
+          "file": "extension/manifest.json",
+          "line": 41,
+          "lineText": "      \"world\": \"MAIN\"",
+          "holds": "the declaration carrying the reader is the existing world MAIN one, at document_idle in the top frame"
+        },
+        {
+          "file": "extension/manifest.test.mjs",
+          "line": 207,
+          "lineText": "        !('all_frames' in declaration),",
+          "holds": "the manifest suite asserts every content-script declaration sets no all_frames key"
+        },
+        {
+          "file": "extension/manifest.test.mjs",
+          "line": 208,
+          "lineText": "        'no declaration may set all_frames (AR-5: one frame)',",
+          "holds": "the pin states AR-5 one frame, so the reading stays in the page top frame"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m075-verdict-claims.test.mjs",
+        "node --test scripts/storybook-mutants.test.mjs"
+      ]
+    }
+  ]
+}
