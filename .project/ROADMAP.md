@@ -2591,7 +2591,7 @@ Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/076-storybook-story-gap
-Integrated: null
+Integrated: 74d427753283d182f40029108e9a5118d1844ef7
 
 Goal: The panel names the components a Storybook application covers with no story, and the stories that exist for a component it cannot find.
 
