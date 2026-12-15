@@ -42,6 +42,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/extension-playwright-assertions.test.mjs
+  - apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts
 ---
 
 # T009 — Land this milestone's recordings manifest row and prove the manifest
@@ -126,3 +127,5 @@ Heavy: yes
 
 - pending — sliced by the planner at M074's plan gate. This Log records the row added to `scripts/recordings.json`, the manifest suite's pass reading, the m059 record's before/after bytes and recorded head, and that no other record or suite was changed.
 - 2026-12-15: task reset to pending — plan-files closure: they read scripts/recordings.json and the probe record
+- 2026-12-15: task reset to pending — plan-files closure: reads scripts/recordings.json and the probe record
+- 2026-12-15: task reset to pending — plan-files closure: reads scripts/recordings.json and the probe record
