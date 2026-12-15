@@ -179,4 +179,4 @@ node --test scripts/storybook-mutants.test.mjs && npm run check && npx prettier 
 
 ## Log
 
-- pending — sliced by the planner at M075's plan gate. This Log records the declaration count of `scripts/storybook-mutants.test.mjs`, the search space the scan examined, and for each of the three mutants the exact message that reddened naming the number, the absence or the global it moved.
+- pending — sliced by the planner at M075's plan gate. This Log records the declaration count of this task's new suite, the search space the scan examined, and for each of the three mutants the exact message that reddened naming the number, the absence or the global it moved.

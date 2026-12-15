@@ -199,4 +199,4 @@ node --test extension/manifest.test.mjs extension/relay.test.mjs extension/backg
 
 ## Log
 
-- pending — sliced by the planner at M075's plan gate. This Log records the declaration count of `scripts/storybook-reader.test.mjs`, the answer the recorded fixture produced (source, count and order), the deadline the reader observed the global under, and that `extension/manifest.test.mjs`'s `all_frames` pin is unweakened.
+- pending — sliced by the planner at M075's plan gate. This Log records the declaration count of this task's new suite, the answer the recorded fixture produced (source, count and order), the deadline the reader observed the global under, and that `extension/manifest.test.mjs`'s `all_frames` pin is unweakened.
