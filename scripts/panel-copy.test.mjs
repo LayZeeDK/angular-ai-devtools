@@ -1219,3 +1219,84 @@ test('the story-index pane declares no sentence: its whole copy is a label table
       sentenceFailure.message,
   );
 });
+
+test('the story-gap pane declares no sentence: its whole copy is a label table', async () => {
+  // M076 T003's pane: it renders the join's answer under four labels and writes no sentence of its
+  // own, so the copy digest gains no row and the copy record gains no sentence. The row the armed
+  // copy-record writer derives for it names the same absence, and this pin keeps a sentence added
+  // to the pane from slipping past the copy suite by naming the string and the surface it wrote.
+  const storyGap = 'apps/angular-ai-devtools/src/app/panel-story-gap.ts';
+  const pane = await import(pathToFileURL(join(ROOT, storyGap)).href);
+  assert.deepEqual(
+    Object.values(pane.LABELS),
+    ['state', 'uncovered', 'unknown', 'reason'],
+    'the story-gap pane renders under exactly these four labels',
+  );
+  assert.deepEqual(
+    [...pane.FIELDS],
+    ['state', 'uncovered', 'unknown', 'reason'],
+    'the story-gap pane enumerates the join’s four rendered fields and no fifth',
+  );
+  assert.deepEqual(
+    [...pane.STATES],
+    [
+      'gap',
+      'covered',
+      'storybook-absent',
+      'index-unreadable',
+      'record-unreadable',
+    ],
+    'the story-gap pane enumerates the join’s five state words and no sixth',
+  );
+  assert.deepEqual(
+    codeScan(storyGap).sentences,
+    [],
+    `the story-gap pane writes no sentence-shaped literal, so its whole copy is a label table; it carries ${JSON.stringify(codeScan(storyGap).sentences)}`,
+  );
+  const census = JSON.parse(
+    readFileSync(join(ROOT, RECORD), 'utf8'),
+  ).surfaces.find(/** @param {any} row */ (row) => row.file === storyGap);
+  assert.ok(
+    census !== undefined,
+    'the surface census carries a row for the story-gap pane',
+  );
+  assert.equal(
+    census.id,
+    'story-gap',
+    'the census row is named by the surface’s key',
+  );
+
+  // Mutant: a remedy sentence added to the pane as a literal. The copy pin must redden naming the
+  // string it wrote and the surface it belongs to.
+  const sentence = 'install storybook to see every component story';
+  const mutated = sourceText(storyGap).replace(
+    'export const GAP = ',
+    `export const PANE_NOTE = '${sentence}';\nexport const GAP = `,
+  );
+  assert.notEqual(
+    mutated,
+    sourceText(storyGap),
+    'the sentence mutant must change the story-gap pane',
+  );
+  const sentenceFailure = reddens(
+    () =>
+      assert.deepEqual(
+        sentencesOf(mutated),
+        [],
+        `the ${census.id} pane writes no sentence-shaped literal; it carries ${JSON.stringify(sentencesOf(mutated))}`,
+      ),
+    'a sentence the join did not produce',
+  );
+  assert.match(
+    sentenceFailure.message,
+    /install storybook to see every component story/,
+    'the sentence mutant must redden the copy pin naming the sentence: ' +
+      sentenceFailure.message,
+  );
+  assert.match(
+    sentenceFailure.message,
+    /story-gap/,
+    'the sentence mutant must redden the copy pin naming the surface: ' +
+      sentenceFailure.message,
+  );
+});

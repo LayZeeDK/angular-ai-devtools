@@ -108,8 +108,8 @@ export const PRE_MILESTONE_INITIAL_KB = 535.44;
  * carries what every milestone since the measurement declared, and each milestone's share is stated, so
  * the next reader can still see an unexplained jump against the bytes this one bought. */
 export const MILESTONE_BUDGET_MOVE = {
-  milestone: 'M075',
-  costKb: 68.29,
+  milestone: 'M076',
+  costKb: 68.3,
   reason:
     'Cumulative declared move, each milestone’s share stated. ' +
     'M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css ' +
@@ -125,12 +125,12 @@ export const MILESTONE_BUDGET_MOVE = {
     'ceiling by 3 B, so the declared cost was the smallest two-decimal figure that contained the ' +
     'measurement: 535.44 kB + 68.28 kB = 603.72 kB. ' +
     'M075 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-index` route name in the eager route table, ' +
-    'so `extension/panel/main.js` grew 14 B (160,694 B → 160,708 B) and a plain ' +
-    '`npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at ' +
-    '603,727 B (603.73 kB) against the 603.72 kB ceiling — 7 B over because the two-decimal ceiling holds ' +
-    '603,720 B. The cumulative move is therefore declared as 68.29 kB: 535.44 kB + 68.29 kB = 603.73 kB, ' +
-    'which holds the measured 603,727 B with 3 B of slack rather than a widened tolerance. ' +
-    'PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.',
+    'so `extension/panel/main.js` grew 14 B (160,694 B → 160,708 B) and a plain `npx nx run angular-ai-devtools:build-extension` ' +
+    'measured the extension/panel initial total at 603,727 B (603.73 kB), 7 B over the 603.72 kB ceiling that holds 603,720 B, ' +
+    'so the cumulative move was declared 68.29 kB. ' +
+    'M076 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-gap` route name beside `story-index` in the ' +
+    'eager route table, so `extension/panel/main.js` grew 12 B (160,708 B → 160,720 B) and a plain ' +
+    '`npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at 603,739 B (603.74 kB) — 9 B over the 603.73 kB ceiling that holds 603,730 B. The cumulative move is declared 68.30 kB: 535.44 kB + 68.30 kB = 603.74 kB, which holds the measured 603,739 B with 1 B of slack rather than a widened tolerance. PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.',
 };
 
 /** The initial total this milestone holds itself to: the measurement plus the declared cost. A later

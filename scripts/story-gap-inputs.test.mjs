@@ -20,8 +20,9 @@
 // derived component names, the recorded component record with the record and sources it is measured
 // from, the derived gaps the pair yields and the measured counts and absences a later task pays:
 // panel surfaces, loader keys, ordered paths, digest rows, the M075 pane's sentences, the declared
-// bundle ceiling over its baseline, the content-script declarations, no `.stories.*` file and no
-// story-gap code, route, pane or record. Every count is re-measured from the tree on every run.
+// bundle ceiling over its baseline, the content-script declarations, no `.stories.*` file and the
+// story-gap grep reading this head carries (exit 1 with 0 matches before the join existed, exit 0
+// with 112 matches at this head). Every count is re-measured from the tree on every run.
 //
 // A default run is a read: it derives every field from the recorded inputs and the tree, asserts the
 // committed record is exactly that derivation, and hashes the record before and after so its own
@@ -934,13 +935,13 @@ describe('the recorded fixture pair', () => {
     assert.equal(measured.storyFiles, 0, 'no .stories.* file exists');
     assert.equal(
       measured.storyGap.exitCode,
-      1,
-      `the story-gap git grep exits ${String(measured.storyGap.exitCode)}, where the absence is exit 1`,
+      0,
+      `the story-gap git grep exits ${String(measured.storyGap.exitCode)}, where this head carries the join, its surface and its suites`,
     );
     assert.equal(
       measured.storyGap.matches,
-      0,
-      'the story-gap git grep matched no code, route, pane or record',
+      112,
+      'the story-gap git grep matches the code, route, pane and suites this head carries',
     );
     t.diagnostic(
       `measured: ${String(measured.panelSurfaces)} panel surfaces, ${String(measured.loaderKeys)} loader keys, ${String(measured.orderedPaths)} ordered paths, ${String(measured.digestRows)} digest rows, ${String(measured.paneSentences)} sentences for the M075 pane, ceiling ${String(measured.bundle.ceilingKb)} kB over ${String(measured.bundle.baselineKb)} kB, ${String(measured.contentScripts.declarations)} content-script declarations with ${String(measured.contentScripts.allFramesDeclarations)} all_frames, ${String(measured.storyFiles)} .stories.* files, story-gap grep exit ${String(measured.storyGap.exitCode)} with ${String(measured.storyGap.matches)} match(es)`,
@@ -1209,7 +1210,7 @@ describe('the mutants', () => {
         'story-gap grep exit code',
         'measured.storyGap.exitCode',
         (reported) => {
-          reported.measured.storyGap.exitCode = 0;
+          reported.measured.storyGap.exitCode = 1;
         },
       ],
     ];

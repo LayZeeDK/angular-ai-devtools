@@ -2,10 +2,10 @@
 id: T003
 title: Render the story gap on one panel surface, move every pin and declare the budget move
 wave: 3
-status: pending
+status: done
 deps: [T002]
-agent: null
-base: null
+agent: build_T003
+base: de05084d5954516c984ca2068576dc7b5fe9a555
 worktree: null
 task_branch: null
 files:

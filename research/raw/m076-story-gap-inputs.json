@@ -82,17 +82,17 @@
     ]
   },
   "measured": {
-    "panelSurfaces": 39,
-    "loaderKeys": 39,
-    "orderedPaths": 48,
+    "panelSurfaces": 40,
+    "loaderKeys": 40,
+    "orderedPaths": 49,
     "digestRows": 204,
     "pane": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
     "paneSentences": 0,
     "bundle": {
-      "milestone": "M075",
+      "milestone": "M076",
       "baselineKb": 535.44,
-      "declaredMoveKb": 68.29,
-      "ceilingKb": 603.73
+      "declaredMoveKb": 68.3,
+      "ceilingKb": 603.74
     },
     "contentScripts": {
       "declarations": 3,
@@ -106,8 +106,8 @@
         "scripts/recordings.json",
         "scripts/gate-integrity.test.mjs"
       ],
-      "exitCode": 1,
-      "matches": 0
+      "exitCode": 0,
+      "matches": 112
     }
   }
 }

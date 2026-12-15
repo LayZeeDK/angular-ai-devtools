@@ -38,6 +38,7 @@ const surfaces = [
   'head-state',
   'outlet',
   'story-index',
+  'story-gap',
   'visual-qa',
   'tutor-foundations',
   'tutor-signals',
@@ -86,8 +87,7 @@ function declaredSurfaces(source) {
 
 /**
  * The one object literal every panel route is built from: the argument of the `PANEL_SURFACES.map`
- * call in `appRoutes`. Twenty-one of these used to sit in the table, one per surface, which is the duplication the factory replaced; there is one now, and it is the only text that can carry a
- * route's shape.
+ * call in `appRoutes`. Twenty-one of these used to sit in the table, one per surface, which is the duplication the factory replaced; there is one now, and it is the only text that can carry a route's shape.
  */
 function routeLiteral(source) {
   const marker = source.indexOf('PANEL_SURFACES.map(');
@@ -332,8 +332,7 @@ test('E1: the panel routes are one list mapped over one literal, and every surfa
     'a second definition of the shared loader must fail naming the duplicate',
   );
 
-  // Mutant: the loader imports the demo but resolves no component out of it, so a route would
-  // install a module rather than a component.
+  // Mutant: the loader imports the demo but resolves no component out of it, so a route would install a module rather than a component.
   const componentless = source.replace(
     definition[0],
     "const loadPanelDemo = () => import('./panel-demo');",
@@ -366,8 +365,7 @@ test('E1: the panel routes are one list mapped over one literal, and every surfa
     'a route that no longer names its surface must fail naming it',
   );
 
-  // Mutant: a surface's route written out again as its own literal beside the factory — the shape
-  // every surface used to carry, and the duplication this factory exists to remove.
+  // Mutant: a surface's route written out again as its own literal beside the factory — the shape every surface used to carry, and the duplication this factory exists to remove.
   const spelledOut = source.replace(
     '  ...PANEL_SURFACES.map(',
     "  {\n    path: 'fields',\n    loadComponent: loadPanelDemo,\n    data: { surface: 'fields' },\n  },\n  ...PANEL_SURFACES.map(",
@@ -704,6 +702,7 @@ test('E2: the surface functions are still exported for their suites', () => {
     'field-binder': ['panel-field-binder', 'fieldBinderPanel'],
     'head-state': ['panel-head-state', 'headStatePanel'],
     'story-index': ['panel-story-index', 'storyIndexPanel'],
+    'story-gap': ['panel-story-gap', 'storyGapPanel'],
     components: ['panel-components', 'componentsPanel'],
     'copy-check': ['panel-copy-check', 'copyCheckPanel'],
     'interaction-story': ['panel-interaction-story', 'interactionStoryPanel'],
@@ -774,6 +773,7 @@ test('E3: the demo module renders the surface text it is handed', () => {
     'fieldBinderPanel(',
     'headStatePanel(',
     'storyIndexPanel(',
+    'storyGapPanel(',
   ]) {
     assert.ok(
       !source.includes(call),
@@ -1912,5 +1912,90 @@ test('E4: every declared route surface has a panel-demo LOADERS key', () => {
       ) &&
       String(err.message).includes('missing: story-index'),
     'removing the story-index loader must fail naming the missing surface story-index',
+  );
+
+  // The M076 surface, pinned here at the end of E4's body for the reason the M065..M075 blocks
+  // above state: the claims records count this suite's tests and cite the `E1:` and `E4:` lines by
+  // line, so no test is inserted between them. The route entry and the loader key are proved here
+  // instead, each by the mutant that drops it, and `story-gap`'s entry costs the list no cited line
+  // because its two lines are paid for out of the notes above them.
+  const storyGapSurfaceSource = readFileSync(
+    join(
+      ROOT,
+      'apps',
+      'angular-ai-devtools',
+      'src',
+      'app',
+      'panel-story-gap.ts',
+    ),
+    'utf8',
+  );
+
+  // Green first, on the real files: the route is one entry of the list the factory is handed, the
+  // key is one entry of the map, and the pane is a module the key can reach.
+  assert.ok(
+    declaredSurfaces(routesSource).includes('story-gap'),
+    'PANEL_SURFACES must carry the story-gap entry this surface answers at, and it does not',
+  );
+  assert.equal(
+    routesSource.split("  'story-gap',\n").length - 1,
+    1,
+    'the story-gap route is one entry of PANEL_SURFACES, and one only',
+  );
+  assert.equal(
+    demoSource.split(
+      "  'story-gap': () => import('./panel-story-gap') as never,\n",
+    ).length - 1,
+    1,
+    'the demo carries exactly one story-gap LOADERS key, importing this module',
+  );
+  assert.ok(
+    storyGapSurfaceSource.includes('export function storyGapPanel'),
+    'panel-story-gap.ts must export storyGapPanel, the function its loader key resolves',
+  );
+  // The property E3 holds for every pane it lists, held for this one where no cited line can move: the
+  // demo reaches the surface through its loader key and never calls the function itself, which is what
+  // keeps the pane out of the eager graph.
+  assert.ok(
+    !demoSource.includes('storyGapPanel('),
+    'the demo calls no surface directly — storyGapPanel( must arrive through its own loader',
+  );
+
+  // Mutant: the route dropped from the list the factory is handed. The route that named it goes with
+  // it, so the pin must fail naming the surface it left behind.
+  const withoutStoryGapRoute = routesSource.replace("  'story-gap',\n", '');
+  assert.notEqual(
+    withoutStoryGapRoute,
+    routesSource,
+    'the removed-story-gap-route mutant must change app.routes.ts',
+  );
+  assert.throws(
+    () => assertSurfaceRoutes(withoutStoryGapRoute),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes('route story-gap must exist'),
+    'a table without the story-gap route must fail naming the missing surface story-gap',
+  );
+
+  // Mutant: the loader key dropped from LOADERS. A route entry with no loader beside it renders
+  // nothing, so the check must fail naming the key rather than passing on the surfaces before it.
+  const withoutStoryGapLoader = demoSource.replace(
+    "  'story-gap': () => import('./panel-story-gap') as never,\n",
+    '',
+  );
+  assert.notEqual(
+    withoutStoryGapLoader,
+    demoSource,
+    'the story-gap loader mutant must change panel-demo.ts',
+  );
+  assert.throws(
+    () => assertAllSurfacesHaveLoaders(routesSource, withoutStoryGapLoader),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes(
+        'every app.routes.ts surface must have a panel-demo LOADERS key',
+      ) &&
+      String(err.message).includes('missing: story-gap'),
+    'removing the story-gap loader must fail naming the missing surface story-gap',
   );
 });
