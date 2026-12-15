@@ -39,6 +39,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m074-extension-probe.json
 ---
 
 # T008 — Re-derive the stability record and run the project verify
@@ -143,3 +144,4 @@ Heavy: yes
 ## Log
 
 - pending — sliced by the planner at M074's plan gate. This Log is written before the stability capture and states the record's before/after byte count and sha256, the recorded head, the claims record's unarmed check, the project verify's exit code and output tail, and whether `extension/panel/index.html` was restored with `git checkout -- extension/panel/index.html` or committed with its reason.
+- 2026-12-15: task reset to pending — plan-files closure: they read extension/panel/index.html and the probe record the milestone now writes
