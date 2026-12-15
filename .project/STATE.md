@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-playwright
-phase: build
+phase: plan
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: blocked
+status: done
 branch: gsd-path/M074
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1545,3 +1545,6 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — plan — plan approved
 - 2026-12-15 — build — build started
 - 2026-12-15 — build — build blocked: project verify red — recording-consistency non-vacuity on m074-extension-probe.json; navigation-blocking held-out table shape
+- 2026-12-15 — plan — build plan repair requested
+- 2026-12-15 — plan — build recovery: {"base": "7c99ed8ee2d3b0efaedd8b3c0bed3abfac7d42cc", "branch": "gsd-path/M074", "kind": "plan", "source": "build"}
+- 2026-12-15 — plan — plan approved
