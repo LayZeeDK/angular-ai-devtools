@@ -36,6 +36,7 @@ files:
   - scripts/outlet-record-shapes.test.mjs
   - scripts/outlet-verdict-claims.test.mjs
   - scripts/recordings-manifest.test.mjs
+  - scripts/storybook-mutants.test.mjs
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
   - scripts/token-baseline.test.mjs

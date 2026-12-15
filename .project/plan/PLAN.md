@@ -121,6 +121,16 @@ Review depth: full
 Goal: After this task's Log is written, `research/raw/m056-gate-stability.json` is re-derived at this head by `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs` with a second armed run moving no byte, and the project verify exits 0 at the head where every record it reads is current — with `research/raw/m075-verdict-claims.json` declared beside it because the verify's first leg opens that path, and with the tracked panel entry restored after the rebuild.
 Review depth: full
 
+## Wave 9 — T011: Repair the budget move, the held-out row mutant and the stale m054/m052 citations
+
+Goal: The panel budget moves by a declared `MILESTONE_BUDGET_MOVE` for M075's 14-B `story-index` route name with its measured byte cost stated and no silent raise; the outlet verdict-claims row-delete mutant anchors on the real `## Held-out checks` heading so deleting a mapping row reddens naming the edge; and `research/raw/m054-style-read.json` and `research/raw/m052-webmcp-api.json` are re-derived through a deterministic writer at this head, with every citation reading the line it quotes and both record suites and their readers green.
+Review depth: full
+
+## Wave 10 — T012: Re-derive the shape records the repairs stale
+
+Goal: `research/raw/m044-gate-shapes.json`, `research/raw/m059-record-shapes.json` and `research/raw/m055-record-shapes.json` are re-derived at this head by their own armed writers in dependency order, each byte-stable on a second armed run, with an armed second run moving no byte and every reader green; no record is hand-edited.
+Review depth: full
+
 ## Surface contract
 
 ### panel — T003
@@ -202,6 +212,7 @@ The titles the four held-out rows stand for, so the mapping is a test and not a 
 - T007 before T008: T008 lands the census record's row in `scripts/recordings.json` and proves the manifest, which it can only do once the record exists — a row for a record no suite writes would redden the manifest naming the row.
 - T008 before T009: `research/raw/m044-gate-shapes.json` enumerates the suites and `research/raw/m059-record-shapes.json` counts the records, and both counts move again when T008 adds a row; re-deriving them before the manifest row lands would pin stale numbers. T009 re-derives the M044 record first and the M059 record after it, because the M059 record cites lines of the M044 record.
 - T009 before T010: `research/raw/m056-gate-stability.json` records the gate stages that read both shape records; re-deriving it before they are current would pin stale counts. T010 writes its Log first, re-derives the stability record after every suite-changing task, and runs the project verify last (N7).
+- T009 and T010 were repaired by T011 and T012 before T010 was re-run: T011's suite edits and the m054/m052 re-derivation move the suite-diff and record-shape counts T012 re-derives, so T012 depends on T011 and runs after it; T010's stability record reads both shape records and its project verify reads every fixed suite, so both T011 and T012 land before T010.
 
 ## Log
 

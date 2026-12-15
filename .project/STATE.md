@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: storybook-story-index
-phase: build
+phase: plan
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: blocked
+status: done
 branch: gsd-path/M075
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1572,3 +1572,6 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — plan — plan approved
 - 2026-12-15 — build — build started
 - 2026-12-15 — build — build blocked: project verify red on four pre-existing defects — budget ceiling, stale m054/m052 citations, outlet held-out row mutant; a repair task T011 must land before T010
+- 2026-12-15 — plan — build plan repair requested
+- 2026-12-15 — plan — build recovery: {"base": "4eb6b337b21a23a521ecb397bf1db679f0c1342f", "branch": "gsd-path/M075", "kind": "plan", "source": "build"}
+- 2026-12-15 — plan — plan approved
