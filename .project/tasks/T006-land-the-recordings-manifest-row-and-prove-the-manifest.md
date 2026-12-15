@@ -52,6 +52,7 @@ files:
   - scripts/story-gap-inputs.test.mjs
   - research/raw/m076-story-gap-inputs.json
   - scripts/story-gap.test.mjs
+  - scripts/story-gap-mutants.test.mjs
 ---
 
 # T006 — Land this milestone's recordings-manifest row and prove the manifest
@@ -140,3 +141,4 @@ node --test scripts/recordings-manifest.test.mjs scripts/answer-record-shape.tes
 - 2026-12-15: task reset to pending — plan-files closure: T006 reads scripts/recordings.json via scripts/story-gap-inputs.test.mjs
 - 2026-12-15: task reset to pending — plan-files closure: T006 fixture pair research/raw/m076-story-gap-inputs.json is written by scripts/story-gap-inputs.test.mjs and read by scripts/story-gap.test.mjs
 - 2026-12-15: task reset to pending — plan-files closure: T006 reads research/raw/m076-story-gap-inputs.json via scripts/story-gap.test.mjs
+- 2026-12-15: task reset to pending — plan-files closure: T006 declares research/raw/m076-story-gap-inputs.json, and the landed suite scripts/story-gap-mutants.test.mjs reads that record
