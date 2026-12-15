@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: ds-harnesses
+milestone: ds-playwright
 phase: shipped
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
-branch: gsd-path/M073
-archive: .project/archive/073-ds-harnesses
+branch: gsd-path/M074
+archive: .project/archive/074-ds-playwright
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1536,4 +1536,24 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-14 — build — build started
 - 2026-12-15 — build — build done
 - 2026-12-15 — ship — build done; final review pending
+- 2026-12-15 — shipped — archive preflight passed; shipment recorded
+- 2026-12-15 — inspect — Promoted M074 ds-playwright to gsd-path/M074 from shipped M073 ds-harnesses; base fcce7502122a61babf2f95fe3984eea3a96fb69d; integration 2fd65e5d2991b4d87b9ed5f4ebabc97f9d556213
+- 2026-12-15 — inspect — inspection artifacts passed
+- 2026-12-15 — define — definition started
+- 2026-12-15 — define — milestone intent approved
+- 2026-12-15 — plan — planning started
+- 2026-12-15 — plan — plan approved
+- 2026-12-15 — build — build started
+- 2026-12-15 — build — build blocked: project verify red — recording-consistency non-vacuity on m074-extension-probe.json; navigation-blocking held-out table shape
+- 2026-12-15 — plan — build plan repair requested
+- 2026-12-15 — plan — build recovery: {"base": "7c99ed8ee2d3b0efaedd8b3c0bed3abfac7d42cc", "branch": "gsd-path/M074", "kind": "plan", "source": "build"}
+- 2026-12-15 — plan — plan approved
+- 2026-12-15 — build — build started
+- 2026-12-15 — ship — build done; final review pending
+- 2026-12-15 — ship — project verify failed in the verify sidecar: scripts/extension-profile-guard.test.mjs:905 requires .commandcode/worktrees/.browsers to exist, which a clean verify checkout lacks
+- 2026-12-15 — plan — patch plan reopened
+- 2026-12-15 — plan — plan approved
+- 2026-12-15 — build — build started
+- 2026-12-15 — ship — build done; final review pending
+- 2026-12-15 — ship — final gate passed; shipping approval pending
 - 2026-12-15 — shipped — archive preflight passed; shipment recorded

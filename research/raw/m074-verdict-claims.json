@@ -1,0 +1,1137 @@
+{
+  "schema": "m074-verdict-claims/v1",
+  "milestone": "M074",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M074\")) and planEdgeMapping(ROOT, \"M074\")",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 3 criteria it declares are [\"SC1\",\"SC2\",\"SC3\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read through scripts/verdict-claims-intent.mjs planEdgeMapping from the plan's ## Held-out checks bullets (10 row(s), 10 written) rather than stated by this census: [\"E1 -> apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"E2 -> apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"E3 -> apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"E4 -> apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"E5 -> apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"E6 -> scripts/extension-playwright-limit.test.mjs\",\"E7 -> scripts/extension-playwright-limit.test.mjs\",\"E8 -> scripts/extension-profile-guard.test.mjs\",\"E9 -> scripts/extension-profile-guard.test.mjs\",\"E10 -> scripts/extension-profile-guard.test.mjs\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 0 row(s) [], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 29 test-declaration citation(s) over [\"apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"scripts/extension-playwright-assertions.test.mjs\",\"scripts/extension-playwright-limit.test.mjs\",\"scripts/extension-profile-guard.test.mjs\"], each opened at the line it states and each held to the test title that line declares, and 83 further line citation(s) over the 10 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 3,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 3 criteria this milestone declares is written about is a fact about the built extension as an ordinary browser loads it, the bundle and baseHref its panel document fetches, the background relay and the profile guard before launch; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the extension and its suites.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E10",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "coverage": [
+        "SC1 T002 AC1",
+        "SC2 T003 AC1",
+        "SC3 T004 AC1"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "missingTasks": [],
+      "disagreements": [],
+      "edgeSuites": [
+        "E1 apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "E2 apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "E3 apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "E4 apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "E5 apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "E6 scripts/extension-playwright-limit.test.mjs",
+        "E7 scripts/extension-playwright-limit.test.mjs",
+        "E8 scripts/extension-profile-guard.test.mjs",
+        "E9 scripts/extension-profile-guard.test.mjs",
+        "E10 scripts/extension-profile-guard.test.mjs"
+      ]
+    },
+    "edges": {
+      "rows": 10,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "tests": 1,
+        "groups": 0
+      },
+      {
+        "path": "scripts/extension-playwright-assertions.test.mjs",
+        "tests": 19,
+        "groups": 0
+      },
+      {
+        "path": "scripts/extension-playwright-limit.test.mjs",
+        "tests": 18,
+        "groups": 0
+      },
+      {
+        "path": "scripts/extension-profile-guard.test.mjs",
+        "tests": 20,
+        "groups": 0
+      }
+    ],
+    "recordings": [
+      "research/raw/m074-extension-probe.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M074_CAPTURE=1 node --test scripts/m074-verdict-claims.test.mjs",
+    "check": "node --test scripts/m074-verdict-claims.test.mjs",
+    "records": "research/raw/m074-verdict-claims.json",
+    "head": "06d49afb27dbd44c7d47a9318faf2c57c7d74e24",
+    "armedBy": "M074_CAPTURE=1",
+    "capturedAt": "2026-12-15T05:11:17.787Z",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping through planEdgeMapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin. capture.head and capture.capturedAt are inputs: the armed capture takes them from the tree and from the record it replaces, and a default run takes both from the record it is holding to, so the head the record states is the head it was captured at rather than HEAD, and the later task that declares this record for the project verify does not re-capture it."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "The run loads the built extension and proves, in one run, each of these with its own assertion: **extension load** — a persistent context over Playwright's bundled Chromium with `--load-extension` registers a service worker at `chrome-extension://<id>/background.js` and its `manifest.json` answers 200 carrying the version `extension/manifest.json:4` declares (`0.3.0`); **panel bundle presence** — every script and stylesheet the committed `extension/panel/index.html` names (`styles.css` at `:9`, `main.js` and the eight modulepreloads at `:12`) answers 200 with a non-empty body from the extension origin; **`baseHref` resolution** — the panel document opened at `chrome-extension://<id>/panel/index.html` reports `document.baseURI` `chrome-extension://<id>/panel/`, resolves `main.js` to `chrome-extension://<id>/panel/main.js`, and fetches it 200 from that path, not from any path outside `/panel/`; **the relay path driven from an ordinary tab** — an extension page asks `chrome.tabs.query` for an ordinary tab's id, sends `angular-ai:state-request` naming that id, and the background answers `{ ok: true }` and re-emits `angular-detected` carrying that tab's id and the version the relay read from the page's `[ng-version]`, while the same request for a tab with no relay answers the named refusal. A mutant that drops any one assertion reddens naming the assertion it dropped.",
+      "criterionCharacters": 1385,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"The run loads the built extension and proves, in one run, each of these with its own assertion: **extension load** — a persistent context over Playwright's bundled Chromium with `--load-extension` registers a service worker at `chrome-extension://<id>/background.js` and its `manifest.json` answers 200 carrying the version `extension/manifest.json:4` declares (`0.3.0`); **panel bundle presence** — every script and stylesheet the committed `extension/panel/index.html` names (`styles.css` at `:9`, `main.js` and the eight modulepreloads at `:12`) answers 200 with a non-empty body from the extension origin; **`baseHref` resolution** — the panel document opened at `chrome-extension://<id>/panel/index.html` reports `document.baseURI` `chrome-extension://<id>/panel/`, resolves `main.js` to `chrome-extension://<id>/panel/main.js`, and fetches it 200 from that path, not from any path outside `/panel/`; **the relay path driven from an ordinary tab** — an extension page asks `chrome.tabs.query` for an ordinary tab's id, sends `angular-ai:state-request` naming that id, and the background answers `{ ok: true }` and re-emits `angular-detected` carrying that tab's id and the version the relay read from the page's `[ng-version]`, while the same request for a tab with no relay answers the named refusal. A mutant that drops any one assertion reddens naming the assertion it dropped.\" - a fact about this repository's own Playwright proof run, the built extension in an ordinary browser, the assertion catalogue, the limit scanner and the profile guard this milestone ships, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the built extension loaded, whether its committed panel bundle and baseHref fetched 200, whether the background relay answered an ordinary tab or refused a relay-less one, or how many times a shared profile was refused before launch, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent itself assigns the criterion, each held by [\"apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\",\"apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts\"] as the plan's own held-out mapping states, and the 9 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+      "test": "the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "test": "the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay",
+          "line": 460,
+          "lineText": "test('the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay'",
+          "holds": "the one Playwright run loads the built extension in a headed persistent context, reports the eight SC1 assertions through the pure catalogue and ends with assertAllAssertionsPresent(report), so dropping any assertion reddens naming the id dropped"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "the service worker assertion reads the id from the URL and refuses any other URL or a mismatched id (E4)",
+          "line": 397,
+          "lineText": "test('the service worker assertion reads the id from the URL and refuses any other URL or a mismatched id (E4)', () => {",
+          "holds": "the extension load assertion holds the service worker URL to the background.js shape, reads the extension id from that URL and refuses a mismatched id or any other URL"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "the bundle assertion reddens naming the URL it could not fetch and never on index.html being present (E1)",
+          "line": 491,
+          "lineText": "test('the bundle assertion reddens naming the URL it could not fetch and never on index.html being present (E1)', () => {",
+          "holds": "panel bundle presence is proved by a fetch of every asset the committed entry names from the extension origin, naming the URL it could not fetch and never passing on index.html being present"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "the baseHref assertions refuse a file:// load naming the resolved URL and the base it came from (E3)",
+          "line": 617,
+          "lineText": "test('the baseHref assertions refuse a file:// load naming the resolved URL and the base it came from (E3)', () => {",
+          "holds": "baseHref resolution holds document.baseURI to the panel base, main.js to the resolved path inside it and the fetch to 200, with a file:// load reddening naming the resolved URL and the base"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "the relay assertions redden naming the refusal when the request is pointed at an extension page (E2)",
+          "line": 693,
+          "lineText": "test('the relay assertions redden naming the refusal when the request is pointed at an extension page (E2)', () => {",
+          "holds": "the relay assertions hold the ordinary-tab reply and re-emission to their evidence and redden naming the refused reply when the request is pointed at an extension page"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "the ordinary-tab assertions require { ok: true } alone, version 20.0.0 and that tab’s id",
+          "line": 729,
+          "lineText": "test('the ordinary-tab assertions require { ok: true } alone, version 20.0.0 and that tab’s id', () => {",
+          "holds": "the ordinary-tab relay reply is required to be { ok: true } alone, and the re-emitted angular-detected is held to the version 20.0.0 and the ordinary tab’s own id"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "the no-relay assertion requires the refusal named for its own tab and nothing re-emitted",
+          "line": 788,
+          "lineText": "test('the no-relay assertion requires the refusal named for its own tab and nothing re-emitted', () => {",
+          "holds": "the absent half of the relay path requires the named refusal for that tab and zero re-emitted detections, so { ok: true } alone cannot satisfy it"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "the proof spec names every required id, calls the completeness checker and launches through the guarded helper",
+          "line": 888,
+          "lineText": "test('the proof spec names every required id, calls the completeness checker and launches through the guarded helper', () => {",
+          "holds": "the proof spec is read from disk and required to name every required id, call assertAllAssertionsPresent and launch through openExtensionContext rather than the raw launcher"
+        },
+        {
+          "suite": "scripts/extension-playwright-assertions.test.mjs",
+          "test": "SC1 mutant: the report passes first and a blank (whitespace-only) named evidence field reddens naming the id and the field",
+          "line": 1006,
+          "lineText": "test('SC1 mutant: the report passes first and a blank (whitespace-only) named evidence field reddens naming the id and the field', () => {",
+          "holds": "a passing report whose named evidence field is blank reddens naming the id and the field, so an assertion that reported nothing measured cannot pass"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "The boundary is between the committed entry and the ignored bundle: `git ls-files extension/panel` names only `favicon.ico` and `index.html`, `.gitignore:33-35` ignores the other 59 files, and the committed `index.html:12` names 8 `chunk-*.js` and `main.js` a fresh checkout does not have until `build-extension` runs. SC1 asserts each named script answers 200, so a missing or stale bundle reddens on the URL it cannot fetch instead of passing on `index.html` being present.",
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+        },
+        {
+          "edge": "E2",
+          "category": "empty",
+          "disposition": "criterion SC1",
+          "detail": "A page with no `[ng-version]` latches nothing (`extension/relay.js:96-106`) and `extension/background.js:70-84` then answers `{ ok: true }` with nothing re-emitted, so `{ ok: true }` alone is satisfied by a tab that proved nothing. SC1 requires the re-emission too, and the empty case is its own assertion: a tab with no relay answers `{ ok: false, reason: 'angular-ai:state-request: no relay answered for tab N' }` (`extension/background.js:61`); the mutant that points the relay assertion at an extension page reddens naming that refusal.",
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+        },
+        {
+          "edge": "E3",
+          "category": "adjacency",
+          "disposition": "criterion SC1",
+          "detail": "`main.js` is a relative URL (`extension/panel/index.html:12`) that resolves only through `<base href=\"/panel/\"/>` (`:6`): the same file loaded as `file:///D:/repo/extension/panel/index.html` resolves `main.js` to `file:///D:/panel/main.js` (measured with `new URL`), which exists nowhere. SC1 opens the panel at the `chrome-extension://` origin only; the mutant that loads the file path reddens naming the resolved URL and the base it came from.",
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+        },
+        {
+          "edge": "E4",
+          "category": "encoding",
+          "disposition": "criterion SC1",
+          "detail": "The extension id is the first 16 bytes of SHA-256 over the extension folder's absolute path in UTF-16LE (`.commandcode/skills/control-ai-browsers/scripts/control.mjs:911-920`), so a worktree checkout loads a different id; this checkout measured `mgkfgkdgobahfcgkdlokpoehblpbkfok`. SC1 reads the id from the service worker's URL and never hard-codes it; a pinned literal id reddens when the checkout path changes.",
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+        },
+        {
+          "edge": "E5",
+          "category": "ordering",
+          "disposition": "criterion SC1",
+          "detail": "The relay runs at `document_idle` (`extension/manifest.json:27`) and probes `[ng-version]` then observes mutations (`extension/relay.js:112-138`), so the latch lands after the page's load event and the window of time is not fixed. The suite polls the observable — the `angular-detected` message, or the named refusal — and never a fixed sleep, the rule `SKILL.md:216` already states for this repository's browser runs; a sleep that is too short reddens intermittently rather than proving anything.",
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+        }
+      ],
+      "artefactPath": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+      "artefact": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts (test \"the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay\" at line 460; edge [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] of the intent's own coverage: E1 boundary criterion SC1: The boundary is between the committed entry and the ignored bundle: `git ls-files extension/panel` names only `favicon.ico` and `index.html`, `.gitignore:33-35` ignores the other 59 files, and the committed `index.html:12` names 8 `chunk-*.js` and `main.js` a fresh checkout does not have until `build-extension` runs. SC1 asserts each named script answers 200, so a missing or stale bundle reddens on the URL it cannot fetch instead of passing on `index.html` being present.; E2 empty criterion SC1: A page with no `[ng-version]` latches nothing (`extension/relay.js:96-106`) and `extension/background.js:70-84` then answers `{ ok: true }` with nothing re-emitted, so `{ ok: true }` alone is satisfied by a tab that proved nothing. SC1 requires the re-emission too, and the empty case is its own assertion: a tab with no relay answers `{ ok: false, reason: 'angular-ai:state-request: no relay answered for tab N' }` (`extension/background.js:61`); the mutant that points the relay assertion at an extension page reddens naming that refusal.; E3 adjacency criterion SC1: `main.js` is a relative URL (`extension/panel/index.html:12`) that resolves only through `<base href=\"/panel/\"/>` (`:6`): the same file loaded as `file:///D:/repo/extension/panel/index.html` resolves `main.js` to `file:///D:/panel/main.js` (measured with `new URL`), which exists nowhere. SC1 opens the panel at the `chrome-extension://` origin only; the mutant that loads the file path reddens naming the resolved URL and the base it came from.; E4 encoding criterion SC1: The extension id is the first 16 bytes of SHA-256 over the extension folder's absolute path in UTF-16LE (`.commandcode/skills/control-ai-browsers/scripts/control.mjs:911-920`), so a worktree checkout loads a different id; this checkout measured `mgkfgkdgobahfcgkdlokpoehblpbkfok`. SC1 reads the id from the service worker's URL and never hard-codes it; a pinned literal id reddens when the checkout path changes.; E5 ordering criterion SC1: The relay runs at `document_idle` (`extension/manifest.json:27`) and probes `[ng-version]` then observes mutations (`extension/relay.js:112-138`), so the latch lands after the page's load event and the window of time is not fixed. The suite polls the observable — the `angular-detected` message, or the named refusal — and never a fixed sleep, the rule `SKILL.md:216` already states for this repository's browser runs; a sleep that is too short reddens intermittently rather than proving anything.; the suite carries 1 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] and the 8 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "9 test declaration citation(s) over 2 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "node --test scripts/extension-playwright-assertions.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "The suite states the DevTools-panel limit as one named constant — that `chrome.devtools` is undefined outside DevTools, so the panel cannot be driven — and no assertion claims it: the search space is every file of the new Playwright project, the check is a `node:test` suite under `scripts/` (run by `npm test`, `package.json:15`) that reads each file and requires `chrome.devtools` and `devtools://` to occur exactly once each, inside that constant, and zero times in any test title, assertion, fixture or `evaluate` body, and the absent result is zero occurrences outside the constant with the constant present once. A mutant that adds a claim — a `devtools://` navigation, a `chrome.devtools` call, or a test title asserting the panel — reddens naming the limit constant, the file and the line that contradicted it.",
+      "criterionCharacters": 818,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"The suite states the DevTools-panel limit as one named constant — that `chrome.devtools` is undefined outside DevTools, so the panel cannot be driven — and no assertion claims it: the search space is every file of the new Playwright project, the check is a `node:test` suite under `scripts/` (run by `npm test`, `package.json:15`) that reads each file and requires `chrome.devtools` and `devtools://` to occur exactly once each, inside that constant, and zero times in any test title, assertion, fixture or `evaluate` body, and the absent result is zero occurrences outside the constant with the constant present once. A mutant that adds a claim — a `devtools://` navigation, a `chrome.devtools` call, or a test title asserting the panel — reddens naming the limit constant, the file and the line that contradicted it.\" - a fact about this repository's own Playwright proof run, the built extension in an ordinary browser, the assertion catalogue, the limit scanner and the profile guard this milestone ships, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the built extension loaded, whether its committed panel bundle and baseHref fetched 200, whether the background relay answered an ordinary tab or refused a relay-less one, or how many times a shared profile was refused before launch, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E6\",\"E7\"] the intent itself assigns the criterion, each held by [\"scripts/extension-playwright-limit.test.mjs\",\"scripts/extension-playwright-limit.test.mjs\"] as the plan's own held-out mapping states, and the 10 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/extension-playwright-limit.test.mjs",
+      "test": "states the limit once: DEVTOOLS_PANEL_LIMIT carries each restricted token exactly once and the project carries zero outside it",
+      "citations": [
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "states the limit once: DEVTOOLS_PANEL_LIMIT carries each restricted token exactly once and the project carries zero outside it",
+          "line": 482,
+          "lineText": "test('states the limit once: DEVTOOLS_PANEL_LIMIT carries each restricted token exactly once and the project carries zero outside it', (t) => {",
+          "holds": "the scanner requires chrome.devtools and devtools:// each exactly once inside DEVTOOLS_PANEL_LIMIT’s initializer and zero times anywhere else in the Playwright project"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "enumerates every file of the Playwright project from disk, reports a non-empty search space and prints it (E7)",
+          "line": 451,
+          "lineText": "test('enumerates every file of the Playwright project from disk, reports a non-empty search space and prints it (E7)', (t) => {",
+          "holds": "the search space is every file of the Playwright project enumerated from disk, reported non-empty and printed with its directory and file count"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "locates the constant by identifier: moving it in memory opens no hole (E6)",
+          "line": 512,
+          "lineText": "test('locates the constant by identifier: moving it in memory opens no hole (E6)', (t) => {",
+          "holds": "the limit constant is located by its identifier and never by a line number or path, so moving it down its file or into another file opens no hole"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "a chrome.devtools call added to another file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6)",
+          "line": 567,
+          "lineText": "test('a chrome.devtools call added to another file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6)', (t) => {",
+          "holds": "a chrome.devtools call planted in another project file reddens naming the constant, the repository-relative file and the 1-based line"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "a devtools:// navigation added in an evaluate body reddens naming the constant, the file and the line (E6)",
+          "line": 605,
+          "lineText": "test('a devtools:// navigation added in an evaluate body reddens naming the constant, the file and the line (E6)', (t) => {",
+          "holds": "a devtools:// navigation planted inside an evaluate body reddens naming the constant, the file and the line"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "a panel-claiming test title carrying devtools:// reddens naming the constant, the file and the line (E6)",
+          "line": 646,
+          "lineText": "test('a panel-claiming test title carrying devtools:// reddens naming the constant, the file and the line (E6)', (t) => {",
+          "holds": "a test title claiming the DevTools panel with devtools:// reddens naming the constant, the file and the line"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "a missing project directory is an error naming the directory, never a pass (E7)",
+          "line": 842,
+          "lineText": "test('a missing project directory is an error naming the directory, never a pass (E7)', () => {",
+          "holds": "a missing project directory is an error naming the directory it looked for, never a pass over an empty search space"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "an empty project directory is an error naming the directory, never a pass (E7)",
+          "line": 873,
+          "lineText": "test('an empty project directory is an error naming the directory, never a pass (E7)', () => {",
+          "holds": "an empty project directory is an error naming the directory and the zero files it found, never agreement over nothing"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "a chrome.devtools.panels.create call planted in a fixture file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6)",
+          "line": 990,
+          "lineText": "test('a chrome.devtools.panels.create call planted in a fixture file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6)', (t) => {",
+          "holds": "a chrome.devtools.panels.create call planted in a fixture file reddens naming the constant, the fixture file and the line"
+        },
+        {
+          "suite": "scripts/extension-playwright-limit.test.mjs",
+          "test": "a chrome.devtools.panels.create call planted inside an evaluate body reddens naming the constant, the file and the line (E6)",
+          "line": 1040,
+          "lineText": "test('a chrome.devtools.panels.create call planted inside an evaluate body reddens naming the constant, the file and the line (E6)', (t) => {",
+          "holds": "a chrome.devtools.panels.create call planted inside an evaluate body reddens naming the constant, the file and the line"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E6",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "The boundary is between the one limit constant, allowed to write `chrome.devtools` and `devtools://`, and every other line of the project. The check excludes the constant by its identifier and not by a line number, so moving the constant opens no hole; the mutant that adds `chrome.devtools.panels.create` in a spec, a fixture or an `evaluate` body reddens naming the constant and the offending line.",
+          "suite": "scripts/extension-playwright-limit.test.mjs"
+        },
+        {
+          "edge": "E7",
+          "category": "empty",
+          "disposition": "criterion SC2",
+          "detail": "A check over an empty search space must be an error, never a pass — the rule `scripts/held-out-corpus.mjs:15-17` states (\"An empty corpus is an error, never a pass\"). The mutant empties the project directory, or moves it, and the check reddens naming the directory it found nothing in rather than reporting agreement.",
+          "suite": "scripts/extension-playwright-limit.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/extension-playwright-limit.test.mjs",
+      "artefact": "scripts/extension-playwright-limit.test.mjs (test \"states the limit once: DEVTOOLS_PANEL_LIMIT carries each restricted token exactly once and the project carries zero outside it\" at line 482; edge [\"E6\",\"E7\"] of the intent's own coverage: E6 boundary criterion SC2: The boundary is between the one limit constant, allowed to write `chrome.devtools` and `devtools://`, and every other line of the project. The check excludes the constant by its identifier and not by a line number, so moving the constant opens no hole; the mutant that adds `chrome.devtools.panels.create` in a spec, a fixture or an `evaluate` body reddens naming the constant and the offending line.; E7 empty criterion SC2: A check over an empty search space must be an error, never a pass — the rule `scripts/held-out-corpus.mjs:15-17` states (\"An empty corpus is an error, never a pass\"). The mutant empties the project directory, or moves it, and the check reddens naming the directory it found nothing in rather than reporting agreement.; the suite carries 18 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E6\",\"E7\"] and the 9 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "10 test declaration citation(s) over 1 suite(s) hold SC2 through the edge row(s) [\"E6\",\"E7\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-limit.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "The profile is throwaway and git-ignored, and a run that finds a shared browser profile refuses before driving: the profile is a directory created for this run under the ignored `tmp/` root (`.gitignore:17`) and removed when the run ends; before any browser launches, the run refuses with a message naming the path, the reason and the remedy for (a) a profile path that resolves inside the shared instance root `.browsers/` (`.gitignore:11`, `instances.json:2` `profilesRoot`) or an instance state directory, and (b) a profile whose `Default/Preferences` records an account entry or a completed sync setup, or cannot be read, judged by `accountState` from `.commandcode/skills/control-ai-browsers/scripts/control.mjs:844` rather than a second copy of the rule. A mutant that points the run at a `.browsers/` profile, or at a profile whose `Preferences` names an account or does not parse, reddens before the persistent context is launched, with no assertion driven.",
+      "criterionCharacters": 965,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"The profile is throwaway and git-ignored, and a run that finds a shared browser profile refuses before driving: the profile is a directory created for this run under the ignored `tmp/` root (`.gitignore:17`) and removed when the run ends; before any browser launches, the run refuses with a message naming the path, the reason and the remedy for (a) a profile path that resolves inside the shared instance root `.browsers/` (`.gitignore:11`, `instances.json:2` `profilesRoot`) or an instance state directory, and (b) a profile whose `Default/Preferences` records an account entry or a completed sync setup, or cannot be read, judged by `accountState` from `.commandcode/skills/control-ai-browsers/scripts/control.mjs:844` rather than a second copy of the rule. A mutant that points the run at a `.browsers/` profile, or at a profile whose `Preferences` names an account or does not parse, reddens before the persistent context is launched, with no assertion driven.\" - a fact about this repository's own Playwright proof run, the built extension in an ordinary browser, the assertion catalogue, the limit scanner and the profile guard this milestone ships, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the built extension loaded, whether its committed panel bundle and baseHref fetched 200, whether the background relay answered an ordinary tab or refused a relay-less one, or how many times a shared profile was refused before launch, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E8\",\"E9\",\"E10\"] the intent itself assigns the criterion, each held by [\"scripts/extension-profile-guard.test.mjs\",\"scripts/extension-profile-guard.test.mjs\",\"scripts/extension-profile-guard.test.mjs\"] as the plan's own held-out mapping states, and the 10 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/extension-profile-guard.test.mjs",
+      "test": "a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy",
+      "citations": [
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy",
+          "line": 244,
+          "lineText": "test('a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy', () => {",
+          "holds": "a profile path inside the shared instance root .browsers/ is refused before launch, naming the path, the shared root and the throwaway remedy, with the counting fake launch at zero"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "a path handed through a parent traversal that resolves inside .browsers/ is refused, not only a literal prefix",
+          "line": 279,
+          "lineText": "test('a path handed through a parent traversal that resolves inside .browsers/ is refused, not only a literal prefix', () => {",
+          "holds": "a path whose parent traversal resolves inside .browsers/ is refused by its resolved path and not only by a literal prefix"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "a profile path inside the shared instance state directory .commandcode/worktrees/tmp/control-ai-browsers is refused before launch",
+          "line": 324,
+          "lineText": "test('a profile path inside the shared instance state directory .commandcode/worktrees/tmp/control-ai-browsers is refused before launch', () => {",
+          "holds": "a profile path inside either shared instance state directory is refused before launch, naming the path and the state directory"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "a profile whose Default/Preferences records an account_info entry is refused before launch, naming the path, account reading and remedy",
+          "line": 396,
+          "lineText": "test('a profile whose Default/Preferences records an account_info entry is refused before launch, naming the path, account reading and remedy', () => {",
+          "holds": "a profile whose Default/Preferences records an account_info entry is refused before launch through the imported accountState, naming the path, the account reading and the remedy"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "a profile whose Default/Preferences records a completed sync setup is refused before launch",
+          "line": 452,
+          "lineText": "test('a profile whose Default/Preferences records a completed sync setup is refused before launch', () => {",
+          "holds": "a profile whose Default/Preferences records a completed sync setup is refused before launch with the launch count still zero"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "a profile whose Default/Preferences exists but cannot be parsed is refused as unreadable before launch",
+          "line": 498,
+          "lineText": "test('a profile whose Default/Preferences exists but cannot be parsed is refused as unreadable before launch', () => {",
+          "holds": "an existing Default/Preferences that cannot be parsed is refused as unreadable rather than assumed clean"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "createThrowawayProfile makes two distinct fresh directories under the ignored tmp/ root (E10)",
+          "line": 596,
+          "lineText": "test('createThrowawayProfile makes two distinct fresh directories under the ignored tmp/ root (E10)', () => {",
+          "holds": "two throwaway creations yield distinct fresh directories under the ignored tmp/ root, with .gitignore asserted still to ignore tmp/"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "removeThrowawayProfile removes the run profile and the empty throwaway root so nothing new remains under tmp/",
+          "line": 628,
+          "lineText": "test('removeThrowawayProfile removes the run profile and the empty throwaway root so nothing new remains under tmp/', () => {",
+          "holds": "removing the run profile deletes it and the empty throwaway root, and the entries under tmp/ are compared before and after"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "createThrowawayProfile refuses an existing explicit path naming it, so a second run never reuses the first profile (E9)",
+          "line": 657,
+          "lineText": "test('createThrowawayProfile refuses an existing explicit path naming it, so a second run never reuses the first profile (E9)', () => {",
+          "holds": "an existing explicit path is refused naming it and the tmp/ remedy, so a second run never reuses the first run’s profile"
+        },
+        {
+          "suite": "scripts/extension-profile-guard.test.mjs",
+          "test": "SC3 mutant (E8): a profile handed through a junction into the shared instance root is refused by its resolved target before launch",
+          "line": 903,
+          "lineText": "test('SC3 mutant (E8): a profile handed through a junction into the shared instance root is refused by its resolved target before launch', (t) => {",
+          "holds": "a profile handed through a junction into the shared instance root, carrying no .browsers segment itself, is refused by its resolved target before launch"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E8",
+          "category": "adjacency",
+          "disposition": "criterion SC3",
+          "detail": "Two ignored roots sit one line apart in `.gitignore` and mean opposite things: `tmp/` at `:17` is throwaway scratch and `.browsers/` at `:11` is the shared instance profiles root (`instances.json:2`). The mutant points the profile at `.browsers/chrome-stable-nano` and the refusal names the shared root and the path it was handed.",
+          "suite": "scripts/extension-profile-guard.test.mjs"
+        },
+        {
+          "edge": "E9",
+          "category": "idempotency",
+          "disposition": "criterion SC3",
+          "detail": "A second run must not reuse the first run's profile: a run that finds a profile left by an earlier run refuses naming it, or creates its own fresh directory, and the run deletes its own profile at the end so nothing is left under `tmp/`. A run that silently reuses a directory with state is the leak `.project/ROADMAP.md:2554` names as this milestone's risk.",
+          "suite": "scripts/extension-profile-guard.test.mjs"
+        },
+        {
+          "edge": "E10",
+          "category": "concurrency",
+          "disposition": "criterion SC3",
+          "detail": "Two runs started together must not share one profile directory: each run creates its own directory for the run under `tmp/`, and a directory already in use refuses rather than being launched a second time. A fixed profile path shared by parallel Playwright workers is the failure this row rules out.",
+          "suite": "scripts/extension-profile-guard.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/extension-profile-guard.test.mjs",
+      "artefact": "scripts/extension-profile-guard.test.mjs (test \"a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy\" at line 244; edge [\"E8\",\"E9\",\"E10\"] of the intent's own coverage: E8 adjacency criterion SC3: Two ignored roots sit one line apart in `.gitignore` and mean opposite things: `tmp/` at `:17` is throwaway scratch and `.browsers/` at `:11` is the shared instance profiles root (`instances.json:2`). The mutant points the profile at `.browsers/chrome-stable-nano` and the refusal names the shared root and the path it was handed.; E9 idempotency criterion SC3: A second run must not reuse the first run's profile: a run that finds a profile left by an earlier run refuses naming it, or creates its own fresh directory, and the run deletes its own profile at the end so nothing is left under `tmp/`. A run that silently reuses a directory with state is the leak `.project/ROADMAP.md:2554` names as this milestone's risk.; E10 concurrency criterion SC3: Two runs started together must not share one profile directory: each run creates its own directory for the run under `tmp/`, and a directory already in use refuses rather than being launched a second time. A fixed profile path shared by parallel Playwright workers is the failure this row rules out.; the suite carries 20 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E8\",\"E9\",\"E10\"] and the 9 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "10 test declaration citation(s) over 1 suite(s) hold SC3 through the edge row(s) [\"E8\",\"E9\",\"E10\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-profile-guard.test.mjs",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "boundary",
+      "disposition": "criterion SC1",
+      "detail": "The boundary is between the committed entry and the ignored bundle: `git ls-files extension/panel` names only `favicon.ico` and `index.html`, `.gitignore:33-35` ignores the other 59 files, and the committed `index.html:12` names 8 `chunk-*.js` and `main.js` a fresh checkout does not have until `build-extension` runs. SC1 asserts each named script answers 200, so a missing or stale bundle reddens on the URL it cannot fetch instead of passing on `index.html` being present.",
+      "claim": "The committed panel entry names a bundle that git ignores, so panel bundle presence is proved by fetching every named script and stylesheet from the extension origin and requiring 200 with a non-empty body; a missing or stale bundle reddens naming the URL it could not fetch instead of passing on index.html being present.",
+      "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+      "test": "the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 570,
+          "lineText": "const named = entryAssetsOf(readFileSync(PANEL_HTML_PATH, 'utf8'));",
+          "holds": "the entry-named assets are parsed from the committed extension/panel/index.html at run time, so the bundle assertion reads the tree rather than a list the spec typed"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 334,
+          "lineText": "the extension origin answered no asset for ${expected} — the bundle is missing or stale",
+          "holds": "a named asset the origin did not answer reddens naming the URL it could not fetch, so a missing or stale bundle fails the assertion"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 356,
+          "lineText": "if (asset.status !== 200) {",
+          "holds": "each fetched asset is held to status 200 before its byte count is read, so a 404 reddens on the status named beside the URL"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 360,
+          "lineText": "answered ${String(asset.status)} instead of 200",
+          "holds": "the refusal names the URL, the entry that named it and the status it answered instead of 200"
+        },
+        {
+          "file": "extension/panel/index.html",
+          "line": 12,
+          "lineText": "<script src=\"main.js\" type=\"module\"></script>",
+          "holds": "the committed entry names main.js and the eight modulepreloads, and every one of them is fetched from the extension origin"
+        },
+        {
+          "file": ".gitignore",
+          "line": 33,
+          "lineText": "extension/panel/*",
+          "holds": "the bundle files other than the two un-ignored ones are ignored, so a fresh checkout has no main.js until build-extension runs"
+        },
+        {
+          "file": "scripts/extension-playwright-assertions.test.mjs",
+          "line": 491,
+          "lineText": "test('the bundle assertion reddens naming the URL it could not fetch and never on index.html being present (E1)', () => {",
+          "holds": "the bundle assertion is exercised directly and reddens naming the URL it could not fetch, never on index.html being present"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-assertions.test.mjs",
+        "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "empty",
+      "disposition": "criterion SC1",
+      "detail": "A page with no `[ng-version]` latches nothing (`extension/relay.js:96-106`) and `extension/background.js:70-84` then answers `{ ok: true }` with nothing re-emitted, so `{ ok: true }` alone is satisfied by a tab that proved nothing. SC1 requires the re-emission too, and the empty case is its own assertion: a tab with no relay answers `{ ok: false, reason: 'angular-ai:state-request: no relay answered for tab N' }` (`extension/background.js:61`); the mutant that points the relay assertion at an extension page reddens naming that refusal.",
+      "claim": "A page with no relay latches nothing, so an ok reply alone cannot prove the relay path: the absent case is its own assertion, the same request naming the relay-less panel tab answers the named refusal for that tab and nothing is re-emitted for it.",
+      "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+      "test": "the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 694,
+          "lineText": "const panelReply = await requestStateReply(",
+          "holds": "the same state request is sent naming the panel tab, which carries no relay script, so the absent case is driven rather than assumed"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 715,
+          "lineText": "assertRelayNoRelayRefusal({",
+          "holds": "the reply and the zero re-emitted detections for the relay-less tab are recorded as the relay:no-relay-refusal assertion"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 576,
+          "lineText": "const expectedReason = `angular-ai:state-request: no relay answered for tab ${String(observation.tabId)}`;",
+          "holds": "the refusal the background must answer is named for that tab id, so { ok: true } cannot satisfy the absent case"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 603,
+          "lineText": "if (observation.angularDetectedMessages !== 0) {",
+          "holds": "nothing re-emitted for the relay-less tab is asserted, because a page with no relay latches nothing and the named refusal proves the absence"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 607,
+          "lineText": "a page with no relay latches nothing",
+          "holds": "the refusal states why a re-emitted detection for that tab would contradict the empty case"
+        },
+        {
+          "file": "extension/background.js",
+          "line": 61,
+          "lineText": "'angular-ai:state-request: no relay answered for tab ' + tabId,",
+          "holds": "the background names the relay-less refusal with the tab id, which is the reason string the assertion holds the reply to"
+        },
+        {
+          "file": "scripts/extension-playwright-assertions.test.mjs",
+          "line": 788,
+          "lineText": "test('the no-relay assertion requires the refusal named for its own tab and nothing re-emitted', () => {",
+          "holds": "the no-relay assertion is exercised without a browser and requires the refusal named for its own tab with nothing re-emitted"
+        },
+        {
+          "file": "scripts/extension-playwright-assertions.test.mjs",
+          "line": 693,
+          "lineText": "test('the relay assertions redden naming the refusal when the request is pointed at an extension page (E2)', () => {",
+          "holds": "the relay assertions are proven to redden naming the refusal when the request is pointed at an extension page"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-assertions.test.mjs",
+        "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC1",
+      "category": "adjacency",
+      "disposition": "criterion SC1",
+      "detail": "`main.js` is a relative URL (`extension/panel/index.html:12`) that resolves only through `<base href=\"/panel/\"/>` (`:6`): the same file loaded as `file:///D:/repo/extension/panel/index.html` resolves `main.js` to `file:///D:/panel/main.js` (measured with `new URL`), which exists nowhere. SC1 opens the panel at the `chrome-extension://` origin only; the mutant that loads the file path reddens naming the resolved URL and the base it came from.",
+      "claim": "main.js is a relative URL that resolves only through the panel’s own base href: the panel document opened at chrome-extension://<id>/panel/index.html reports document.baseURI chrome-extension://<id>/panel/, resolves main.js inside that base and fetches it 200, while a file:// load reddens naming the resolved file:// path and the base it came from.",
+      "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+      "test": "the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 540,
+          "lineText": "resolvedMain: new URL('main.js', document.baseURI).href,",
+          "holds": "main.js is resolved through document.baseURI in the panel document, so the base the page reports is the base the URL comes from"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 421,
+          "lineText": "observation.resolvedUrl !== new URL('main.js', observation.baseURI).href",
+          "holds": "the measured resolved URL is held to new URL(main.js, baseURI), so a URL resolved by another base reddens"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 434,
+          "lineText": "main.js resolves to ${observation.resolvedUrl} (${fromBase}) instead of ${observation.expectedUrl}",
+          "holds": "the refusal names the resolved URL and the base it came from, so a file:// load names the file:// path it resolved to"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 438,
+          "lineText": "if (!observation.resolvedUrl.startsWith(observation.baseURI)) {",
+          "holds": "the resolved main.js URL is held inside the panel base, so a path outside /panel/ cannot pass"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 458,
+          "lineText": "the resolved main.js URL ${observation.resolvedUrl} (${fromBase}) answered ${String(observation.status)} instead of 200",
+          "holds": "the fetch of the resolved URL is held to status 200 with the URL and base named in the refusal"
+        },
+        {
+          "file": "extension/panel/index.html",
+          "line": 6,
+          "lineText": "<base href=\"/panel/\"/>",
+          "holds": "the committed entry carries the base href that resolves main.js and the eight modulepreloads, so the base is a fact of the tree"
+        },
+        {
+          "file": "scripts/extension-playwright-assertions.test.mjs",
+          "line": 617,
+          "lineText": "test('the baseHref assertions refuse a file:// load naming the resolved URL and the base it came from (E3)', () => {",
+          "holds": "the baseHref assertions are exercised on a file:// load and redden naming the resolved URL and the base it came from"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-assertions.test.mjs",
+        "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC1",
+      "category": "encoding",
+      "disposition": "criterion SC1",
+      "detail": "The extension id is the first 16 bytes of SHA-256 over the extension folder's absolute path in UTF-16LE (`.commandcode/skills/control-ai-browsers/scripts/control.mjs:911-920`), so a worktree checkout loads a different id; this checkout measured `mgkfgkdgobahfcgkdlokpoehblpbkfok`. SC1 reads the id from the service worker's URL and never hard-codes it; a pinned literal id reddens when the checkout path changes.",
+      "claim": "The extension id is a function of the checkout path, so the run reads the id from the service worker URL it observed and never writes a literal one; a pinned id or another URL shape reddens naming the URL and the id mismatch.",
+      "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+      "test": "the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 485,
+          "lineText": "const extensionId = extensionWorkerId(serviceWorkerUrl);",
+          "holds": "the extension id is read from the service worker URL the run observed, never typed into the spec"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 495,
+          "lineText": "const panelUrl = `chrome-extension://${extensionId}/panel/index.html`;",
+          "holds": "the panel document is opened at the id the service worker registered, so a checkout path change moves the id with it"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 87,
+          "lineText": "export const WORKER_URL_PATTERN =",
+          "holds": "the one shape a service worker URL has is declared beside its assertion, and the id is captured from it and never pinned"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 88,
+          "lineText": "/^chrome-extension:\\/\\/([a-p]{32})\\/background\\.js$/;",
+          "holds": "the pattern captures the 32-character extension id from chrome-extension://<id>/background.js"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 220,
+          "lineText": "const match = WORKER_URL_PATTERN.exec(observation.serviceWorkerUrl);",
+          "holds": "the assertion reads the id from the observed URL and refuses a URL that does not match or an id that differs from the one handed in"
+        },
+        {
+          "file": "scripts/extension-playwright-assertions.test.mjs",
+          "line": 397,
+          "lineText": "test('the service worker assertion reads the id from the URL and refuses any other URL or a mismatched id (E4)', () => {",
+          "holds": "the service worker assertion is exercised without a browser and refuses any other URL or a mismatched id"
+        },
+        {
+          "file": "scripts/extension-playwright-assertions.test.mjs",
+          "line": 866,
+          "lineText": "test('the worker URL pattern is the one the extended context helper reads, and it is not a literal id', () => {",
+          "holds": "the worker URL pattern is held to the one the extended context helper reads and is not a literal id"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-assertions.test.mjs",
+        "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC1",
+      "category": "ordering",
+      "disposition": "criterion SC1",
+      "detail": "The relay runs at `document_idle` (`extension/manifest.json:27`) and probes `[ng-version]` then observes mutations (`extension/relay.js:112-138`), so the latch lands after the page's load event and the window of time is not fixed. The suite polls the observable — the `angular-detected` message, or the named refusal — and never a fixed sleep, the rule `SKILL.md:216` already states for this repository's browser runs; a sleep that is too short reddens intermittently rather than proving anything.",
+      "claim": "The relay runs at document_idle and latches after the page load, so the run polls the observable it emits with a deadline and never sleeps a fixed interval; the relay latch and the re-emitted detection are awaited as messages, and the report ends by requiring every assertion id present.",
+      "suite": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+      "test": "the built extension loads, its panel bundle resolves through document.baseURI, and the relay answers an ordinary tab and refuses a tab with no relay",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 68,
+          "lineText": "const DEADLINE_MS = 30_000;",
+          "holds": "every wait in the run is a deadline on an observable, stated once rather than a spread of fixed sleeps"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 320,
+          "lineText": "waiter.timer = setTimeout(() => {",
+          "holds": "the angular-detected message is awaited with a deadline timer and a predicate, not slept for a fixed interval"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 659,
+          "lineText": "const latch = await waitForAngularDetected(",
+          "holds": "the relay latch is polled with a deadline before the request is sent, so the document_idle timing is observed rather than assumed"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 724,
+          "lineText": "assertAllAssertionsPresent(report);",
+          "holds": "the run ends by requiring all eight assertion ids present, so no assertion can be dropped without the run reddening naming the id"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts",
+          "line": 84,
+          "lineText": "export const EXPECTED_NG_VERSION = '20.0.0';",
+          "holds": "the version the relay latches from [ng-version] is stated once and held by the ordinary-tab assertion"
+        },
+        {
+          "file": "extension/manifest.json",
+          "line": 27,
+          "lineText": "\"run_at\": \"document_idle\"",
+          "holds": "the relay runs at document_idle, which is why the observable is polled with a deadline and never waited out with a fixed sleep"
+        },
+        {
+          "file": "extension/relay.js",
+          "line": 106,
+          "lineText": "chrome.runtime.sendMessage({ type: 'angular-detected', version });",
+          "holds": "the relay emits angular-detected when it latches the version, which is the observable the run polls for"
+        },
+        {
+          "file": "scripts/extension-playwright-assertions.test.mjs",
+          "line": 888,
+          "lineText": "test('the proof spec names every required id, calls the completeness checker and launches through the guarded helper', () => {",
+          "holds": "the proof spec is read from disk and required to name every required id, call the completeness checker and launch through the guarded helper"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-assertions.test.mjs",
+        "npx playwright test --config apps/angular-ai-devtools-extension-e2e/playwright.config.mts apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts"
+      ]
+    },
+    {
+      "edge": "E6",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "The boundary is between the one limit constant, allowed to write `chrome.devtools` and `devtools://`, and every other line of the project. The check excludes the constant by its identifier and not by a line number, so moving the constant opens no hole; the mutant that adds `chrome.devtools.panels.create` in a spec, a fixture or an `evaluate` body reddens naming the constant and the offending line.",
+      "claim": "The boundary is between the one DEVTOOLS_PANEL_LIMIT constant and every other line of the Playwright project: both restricted tokens occur exactly once inside its initializer and zero times elsewhere, and the constant is excluded by its identifier rather than by a line number, so a planted call, navigation or panel-claiming title reddens naming the constant, the file and the line.",
+      "suite": "scripts/extension-playwright-limit.test.mjs",
+      "test": "states the limit once: DEVTOOLS_PANEL_LIMIT carries each restricted token exactly once and the project carries zero outside it",
+      "citations": [
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 45,
+          "lineText": "const CONSTANT_IDENTIFIER = 'DEVTOOLS_PANEL_LIMIT';",
+          "holds": "the constant is located by its identifier and never by a line number, so moving it opens no hole (E6)"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 46,
+          "lineText": "const CONSTANT_REL = `${PROJECT_REL}/src/devtools-limit.ts`;",
+          "holds": "the one file allowed to carry the restricted tokens is named once for the refusal messages"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 60,
+          "lineText": "const DECLARATION_PATTERN = /(?:^|[^\\w$])const\\s+DEVTOOLS_PANEL_LIMIT\\b/g;",
+          "holds": "the declaration is found by its identifier in every project file rather than pinned at a line"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 328,
+          "lineText": "occurs outside the constant at",
+          "holds": "an offending occurrence is refused naming the constant, the repository-relative file, its 1-based line and the line text"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 482,
+          "lineText": "test('states the limit once: DEVTOOLS_PANEL_LIMIT carries each restricted token exactly once and the project carries zero outside it', (t) => {",
+          "holds": "the scan requires each restricted token exactly once inside the constant and zero times outside it across the project"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 567,
+          "lineText": "test('a chrome.devtools call added to another file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6)', (t) => {",
+          "holds": "a chrome.devtools call planted in another file reddens naming the constant, the file and the line"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 990,
+          "lineText": "test('a chrome.devtools.panels.create call planted in a fixture file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6)', (t) => {",
+          "holds": "a chrome.devtools.panels.create call planted in a fixture file reddens naming the constant, the file and the line"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 1040,
+          "lineText": "test('a chrome.devtools.panels.create call planted inside an evaluate body reddens naming the constant, the file and the line (E6)', (t) => {",
+          "holds": "a chrome.devtools.panels.create call planted inside an evaluate body reddens naming the constant, the file and the line"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts",
+          "line": 8,
+          "lineText": "export const DEVTOOLS_PANEL_LIMIT =",
+          "holds": "the limit is stated once as one named constant whose initializer carries each restricted token once"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts",
+          "line": 9,
+          "lineText": "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.'",
+          "holds": "the one constant states both the chrome.devtools measurement and the devtools:// limit in one sentence"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-limit.test.mjs"
+      ]
+    },
+    {
+      "edge": "E7",
+      "criterion": "SC2",
+      "category": "empty",
+      "disposition": "criterion SC2",
+      "detail": "A check over an empty search space must be an error, never a pass — the rule `scripts/held-out-corpus.mjs:15-17` states (\"An empty corpus is an error, never a pass\"). The mutant empties the project directory, or moves it, and the check reddens naming the directory it found nothing in rather than reporting agreement.",
+      "claim": "A check over an empty search space is an error and never a pass: the scanner enumerates every file of the Playwright project from disk, reports the non-empty count it examined, and refuses a missing or empty directory by name rather than returning agreement over nothing.",
+      "suite": "scripts/extension-playwright-limit.test.mjs",
+      "test": "an empty project directory is an error naming the directory, never a pass (E7)",
+      "citations": [
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 85,
+          "lineText": "a check over a missing search space is an error, never a pass (E7)",
+          "holds": "a missing project directory throws naming the directory rather than returning agreement"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 109,
+          "lineText": "if (found.length === 0) {",
+          "holds": "the enumeration refuses an empty file list before any token is counted"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 111,
+          "lineText": "yielded 0 files, and a check over an empty search space is an error, never a pass (E7)",
+          "holds": "an empty search space is an error naming the directory and the zero file count, never a vacuous pass"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 237,
+          "lineText": "yielded 0 files, and a check over an empty search space is an error, never a pass (E7)",
+          "holds": "an in-memory empty source map is refused with the same error rather than treated as agreement"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 451,
+          "lineText": "test('enumerates every file of the Playwright project from disk, reports a non-empty search space and prints it (E7)', (t) => {",
+          "holds": "the suite enumerates the project from disk, reports the non-empty search space and prints it, and requires the expected files present"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 842,
+          "lineText": "test('a missing project directory is an error naming the directory, never a pass (E7)', () => {",
+          "holds": "a missing project directory is refused naming the directory, never a pass (E7)"
+        },
+        {
+          "file": "scripts/extension-playwright-limit.test.mjs",
+          "line": 873,
+          "lineText": "test('an empty project directory is an error naming the directory, never a pass (E7)', () => {",
+          "holds": "an empty project directory is refused naming the directory and the zero files, never a pass (E7)"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-playwright-limit.test.mjs"
+      ]
+    },
+    {
+      "edge": "E8",
+      "criterion": "SC3",
+      "category": "adjacency",
+      "disposition": "criterion SC3",
+      "detail": "Two ignored roots sit one line apart in `.gitignore` and mean opposite things: `tmp/` at `:17` is throwaway scratch and `.browsers/` at `:11` is the shared instance profiles root (`instances.json:2`). The mutant points the profile at `.browsers/chrome-stable-nano` and the refusal names the shared root and the path it was handed.",
+      "claim": "Two ignored roots sit one line apart in .gitignore and mean opposite things: tmp/ is throwaway scratch and .browsers/ is the shared instance profiles root the registry names, so a profile pointed at .browsers/chrome-stable-nano is refused before any launch with the shared root and the path it was handed named.",
+      "suite": "scripts/extension-profile-guard.test.mjs",
+      "test": "a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy",
+      "citations": [
+        {
+          "file": ".gitignore",
+          "line": 11,
+          "lineText": ".browsers/",
+          "holds": "the shared instance profiles root is ignored apart from tmp/, and both are ignored scratch with opposite meanings"
+        },
+        {
+          "file": ".gitignore",
+          "line": 17,
+          "lineText": "tmp/",
+          "holds": "the throwaway root is the ignored tmp/ directory, the only root a run may create its profile under"
+        },
+        {
+          "file": ".commandcode/skills/control-ai-browsers/instances.json",
+          "line": 2,
+          "lineText": "\"profilesRoot\": \".browsers\",",
+          "holds": "the registry states the shared profiles root as .browsers, which the guard reads rather than spelling a second time"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts",
+          "line": 184,
+          "lineText": "(instances.json profilesRoot ${JSON.stringify(profilesRoot)}, .gitignore:11)",
+          "holds": "the refusal states the shared root, the registry and the .gitignore line it comes from"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts",
+          "line": 230,
+          "lineText": "refused: profile path ${JSON.stringify(profileDir)} resolves to ${candidate}, inside ${shared.kind} ${shared.path}",
+          "holds": "the refusal names the path handed, the resolved path, the shared kind and the shared root before any launch"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts",
+          "line": 318,
+          "lineText": "refuseSharedProfilePath(profileDir, { repoRoot });",
+          "holds": "guardProfile refuses the shared path before it reads any account or launch is called"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 244,
+          "lineText": "test('a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy', () => {",
+          "holds": "a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 245,
+          "lineText": "const profileDir = join(ROOT, '.browsers', 'chrome-stable-nano');",
+          "holds": "the mutant profile is the shared root path the edge names, refused with the launch count still zero"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 261,
+          "lineText": "message.includes('.browsers'),",
+          "holds": "the refusal is held to name .browsers, the shared root"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 275,
+          "lineText": "the injected launch was called ${String(fake.calls.length)} time(s) for a refused profile",
+          "holds": "the counting fake launch is asserted at zero calls, so the refusal happens before launch"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 903,
+          "lineText": "test('SC3 mutant (E8): a profile handed through a junction into the shared instance root is refused by its resolved target before launch', (t) => {",
+          "holds": "a profile handed through a junction into the shared instance root is refused by its resolved target before launch (E8)"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-profile-guard.test.mjs"
+      ]
+    },
+    {
+      "edge": "E9",
+      "criterion": "SC3",
+      "category": "idempotency",
+      "disposition": "criterion SC3",
+      "detail": "A second run must not reuse the first run's profile: a run that finds a profile left by an earlier run refuses naming it, or creates its own fresh directory, and the run deletes its own profile at the end so nothing is left under `tmp/`. A run that silently reuses a directory with state is the leak `.project/ROADMAP.md:2554` names as this milestone's risk.",
+      "claim": "A run creates its own profile and removes it at the end: an existing explicit path left by an earlier run is refused naming it and the tmp/ remedy, and the run’s teardown deletes its own directory and the empty throwaway root so nothing new remains under tmp/.",
+      "suite": "scripts/extension-profile-guard.test.mjs",
+      "test": "createThrowawayProfile refuses an existing explicit path naming it, so a second run never reuses the first profile (E9)",
+      "citations": [
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 657,
+          "lineText": "test('createThrowawayProfile refuses an existing explicit path naming it, so a second run never reuses the first profile (E9)', () => {",
+          "holds": "an existing explicit path is refused naming it, so a second run never reuses the first profile (E9)"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 661,
+          "lineText": "createThrowawayProfile({ repoRoot: ROOT, explicitPath: first }),",
+          "holds": "the mutant hands the first run’s own directory back as an explicit path"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 668,
+          "lineText": "message.includes('already exists'),",
+          "holds": "the refusal is held to state that the path already exists, naming it and the remedy"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts",
+          "line": 346,
+          "lineText": "already exists, so a second run would reuse an earlier run's profile",
+          "holds": "createThrowawayProfile refuses an existing path naming it and the tmp/ remedy rather than reusing it"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 628,
+          "lineText": "test('removeThrowawayProfile removes the run profile and the empty throwaway root so nothing new remains under tmp/', () => {",
+          "holds": "removing the run profile leaves nothing new under tmp/ and removes the empty throwaway root"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 638,
+          "lineText": "existsSync(profileDir),",
+          "holds": "the removed profile is asserted gone after teardown"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 653,
+          "lineText": "the run left new entries under tmp/: ${afterEntries.join(', ')}",
+          "holds": "the entries under tmp/ are compared before and after, so a leftover profile reddens"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts",
+          "line": 432,
+          "lineText": "removeEmptyThrowawayRoot(target);",
+          "holds": "removal drops the empty throwaway root so nothing new remains under tmp/"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 738,
+          "lineText": "await closeExtensionRun(context, profileDir);",
+          "holds": "the proof run closes its context and removes its throwaway profile in finally"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+          "line": 741,
+          "lineText": "existsSync(profileDir),",
+          "holds": "the proof run asserts its own throwaway profile is gone after teardown"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-profile-guard.test.mjs"
+      ]
+    },
+    {
+      "edge": "E10",
+      "criterion": "SC3",
+      "category": "concurrency",
+      "disposition": "criterion SC3",
+      "detail": "Two runs started together must not share one profile directory: each run creates its own directory for the run under `tmp/`, and a directory already in use refuses rather than being launched a second time. A fixed profile path shared by parallel Playwright workers is the failure this row rules out.",
+      "claim": "Two runs started together must not share one profile directory: every run creates its own unique directory under the ignored tmp/ root with mkdtemp, and two creations are asserted distinct and both under the throwaway root.",
+      "suite": "scripts/extension-profile-guard.test.mjs",
+      "test": "createThrowawayProfile makes two distinct fresh directories under the ignored tmp/ root (E10)",
+      "citations": [
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 596,
+          "lineText": "test('createThrowawayProfile makes two distinct fresh directories under the ignored tmp/ root (E10)', () => {",
+          "holds": "two created profiles are distinct fresh directories under the ignored tmp/ root (E10)"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 600,
+          "lineText": "const first = createThrowawayProfile({ repoRoot: ROOT });",
+          "holds": "the first run creates its own profile under tmp/"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 602,
+          "lineText": "const second = createThrowawayProfile({ repoRoot: ROOT });",
+          "holds": "the second run creates its own profile rather than sharing a fixed path"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 605,
+          "lineText": "assert.notEqual(first, second, 'two runs shared one throwaway directory');",
+          "holds": "the two profiles are asserted different, so a fixed shared path reddens"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 612,
+          "lineText": "directory.startsWith(`${THROWAWAY_ROOT}${sep}`),",
+          "holds": "each profile is asserted under tmp/extension-playwright, the ignored throwaway root"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts",
+          "line": 354,
+          "lineText": "const parent = join(root, ...THROWAWAY_SEGMENTS);",
+          "holds": "the throwaway parent is derived from tmp/extension-playwright, the ignored root"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts",
+          "line": 356,
+          "lineText": "const created = mkdtempSync(join(parent, 'run-'));",
+          "holds": "the profile directory is made with mkdtemp so two concurrent runs never share a directory"
+        },
+        {
+          "file": "scripts/extension-profile-guard.test.mjs",
+          "line": 618,
+          "lineText": "/^tmp\\/$/m.test(gitignore),",
+          "holds": "the .gitignore is asserted still to ignore the throwaway tmp/ root"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m074-verdict-claims.test.mjs",
+        "node --test scripts/extension-profile-guard.test.mjs"
+      ]
+    }
+  ]
+}

@@ -8,8 +8,8 @@
   "archiveReferences": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps",
     "suiteSelection": "a tracked file under scripts/, extension/ or apps/ whose basename carries `.test.` or `.spec.` before its extension",
-    "filesExamined": 415,
-    "suitesExamined": 221,
+    "filesExamined": 427,
+    "suitesExamined": 227,
     "examined": 238,
     "movedSubtrees": [
       "build",
@@ -21,7 +21,7 @@
     ],
     "movedSubtreesDerivedFrom": {
       "command": "readdir .project\\archive/<NNN>-<slug>",
-      "archivesExamined": 72,
+      "archivesExamined": 73,
       "rule": "every directory name any archived milestone directory carries is a subtree the archive move relocates; a file the archive writes there (MANIFEST.md) is not"
     },
     "counts": {
@@ -2273,6 +2273,7 @@
           ".project/archive/070-ds-explainer-shell/research/SYNTHESIS.md",
           ".project/archive/071-recordings-manifest-truth/research/SYNTHESIS.md",
           ".project/archive/072-ds-services/research/SYNTHESIS.md",
+          ".project/archive/073-ds-harnesses/research/SYNTHESIS.md",
           "research/SYNTHESIS.md"
         ],
         "presentInTheTree": true
@@ -2513,9 +2514,35 @@
       "named": "d94502d1",
       "commit": "d94502d174aff31b0b1ebbab200d5e47939dec39"
     },
-    "examined": 251,
-    "filesListed": 590,
+    "examined": 257,
+    "filesListed": 602,
     "differing": [
+      {
+        "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 750,
+        "removedLines": 0,
+        "addedAssertionLines": 9,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M074 T002 proves SC1 in one Playwright run of the built extension — a headed persistent context launched through T004’s guarded openExtensionContext over Playwright’s bundled Chromium with --disable-extensions-except and --load-extension, no channel launch, no control-ai-browsers instance, no dev server and no config read standing in for a fetch — and reports eight assertions from the pure catalogue extension-assertions.ts, each recorded under the id this spec names for it: the service worker URL is chrome-extension://<a-p id>/background.js with the id read from that URL and never a literal (E4); manifest.json fetched through chrome.runtime.getURL from the panel page answers 200 carrying the version extension/manifest.json declares (0.3.0); every stylesheet, modulepreload and script the committed extension/panel/index.html names is fetched from the extension origin by the panel page and answers 200 with a non-empty body, naming the URL it could not fetch (E1); document.baseURI is chrome-extension://<id>/panel/ and main.js resolves to chrome-extension://<id>/panel/main.js inside the base, fetching 200, with a file:// load reddening naming the resolved URL and the base it came from (E3); chrome.tabs.query names the ordinary 127.0.0.1:0 tab, the panel service’s { type: angular-ai:state-request, tabId } answers { ok: true }, the re-emitted angular-detected carries that tab id and 20.0.0, and the same request naming the relay-less panel tab answers the named refusal angular-ai:state-request: no relay answered for tab <id> with nothing re-emitted (E2); the relay’s observable is polled with a deadline and never with a fixed sleep (E5); the run attaches DEVTOOLS_PANEL_LIMIT as a test annotation only, drives no DevTools panel and no assertion claims one, and ends with assertAllAssertionsPresent(report) so dropping any one assertion reddens naming the id dropped; the run creates no file in the repository except the git-ignored throwaway profile it removes in finally and asserts it is gone; a reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1092,
+        "removedLines": 0,
+        "addedAssertionLines": 76,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M074 T001 launches a headed persistent context over Playwright’s bundled Chromium with the built extension loaded from extension/, reads the extension id from the service worker URL rather than writing it as a literal, and publishes research/raw/m074-extension-probe.json behind M074_CAPTURE=1 — the normalized service worker URL, the manifest status and version, the panel document status, document.baseURI and resolved main.js URL, every script and stylesheet the committed panel entry names with its status and decoded byte count, and the ordinary tab relay exchange (reply { ok: true }, re-emitted angular-detected carrying version 20.0.0 and the ordinary tab id, and the named no-relay refusal for the panel tab) — with the extension id, tab ids and local port normalized to placeholders; the armed writer writes only when a value moved so a second armed run moves no byte, the default run re-observes the loaded extension, asserts the normalized observations equal the record and writes nothing, a mutant record that moves one observation reddens the pin naming panel.resolvedMain, and the writer leaves a candidate equal to the record unwritten; the suite observes only what the loaded browser answers, uses deadlines on observables rather than fixed sleeps, contains no token naming the unavailable panel API or its URL scheme, and creates no file in the repository except the armed record and the git-ignored throwaway profile it removes in finally; a reading the measured commit carries no file to edit"
+      },
       {
         "file": "apps/angular-ai-devtools/src/app/answer-block.component.spec.ts",
         "status": "A",
@@ -3056,9 +3083,9 @@
         "file": "scripts/copy-check.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 3649,
+        "addedLines": 4219,
         "removedLines": 0,
-        "addedAssertionLines": 395,
+        "addedAssertionLines": 416,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3212,6 +3239,45 @@
         "reason": "wholly added at this head: M062 T001 pins the manifest registration of the outlet record reader the milestone writes, `outlet-state.js` — it is declared by exactly one `content_scripts` entry, that entry is the MAIN-world declaration `agent-main.js` is declared in, at its shipped `document_idle`, listed before the script that reads it, and it is the only module the manifest registers whose name carries an outlet, because a second registration would be a second place an outlet name comes from (N3, E5); the second registration is applied to a copy of the parsed manifest and asserted to be the red, naming `outlet-mirror.js`, before the shipped pins are read again, so the mutant cannot be the object the pins read; nothing here builds and nothing writes, the assertion lines are all additions and none was removed, a reading the measured commit carries no file to edit"
       },
       {
+        "file": "scripts/extension-playwright-assertions.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1054,
+        "removedLines": 0,
+        "addedAssertionLines": 118,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M074 T002 exercises the proof run’s pure assertion catalogue without a browser — the catalogue imports no Playwright and opens no page, so this suite imports it directly and pins REQUIRED_ASSERTION_IDS as the contract’s eight ids, frozen, non-empty and distinct, with the evidence fields each id must measure; a complete synthetic report of the eight assertion functions passes every assertion and is accepted by assertAllAssertionsPresent, while each required id dropped, failed, duplicated or carrying an emptied evidence field is refused with a message naming the id and the field it is missing, an id the contract does not name is refused naming it, and a report that is not a list is refused; the refusals are driven directly: the service worker assertion refuses a URL that is not chrome-extension://<a-p id>/background.js and a mismatched id (E4), the manifest assertion refuses a status or version that is not the declared one naming what it answered, the bundle assertion reddens naming the URL it could not fetch or its empty body and never on index.html being present (E1), the baseHref assertions redden on a file:// load naming the resolved URL and the base it came from with the file:// adjacency measured by new URL (E3), and the relay assertions redden naming the refusal when the request is pointed at an extension page (E2); the proof spec is read from disk and required to name every required id, call assertAllAssertionsPresent, launch through openExtensionContext rather than the raw launcher, import and annotate DEVTOOLS_PANEL_LIMIT, and carry neither a pinned extension id nor a fixed sleep, and the declared manifest version, the ng version and the entry-named asset count are held to extension/manifest.json and the M074 probe record; nothing here opens a page, starts a browser or writes a file; a reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "scripts/extension-playwright-limit.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1095,
+        "removedLines": 0,
+        "addedAssertionLines": 96,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M074 T003 states the DevTools-panel limit once — the one constant DEVTOOLS_PANEL_LIMIT in apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts carries each restricted token exactly once — and scans every file of the new Playwright project enumerated from disk (skipping node_modules, .git and the Playwright output directories, refusing a missing or empty search space by name before returning agreement) so each restricted token is counted in each file’s whole text and required exactly once inside the declaration’s initializer, located by identifier and never by line number, and zero times anywhere else; every offending occurrence is refused with the constant identifier, its repository-relative file path, its 1-based line and the line’s text, an empty search space prints the directory and file count it examined and throws, and the mutants are applied to in-memory maps and throwaway OS-temp copies removed in finally with the real project hashed before and after; a reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "scripts/extension-profile-guard.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1002,
+        "removedLines": 0,
+        "addedAssertionLines": 91,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M074 T004 proves the Playwright profile guard before any browser launches — a pure guard module refuses a profile path resolving inside the shared instance root from instances.json profilesRoot at .browsers/ or an instance state directory (.commandcode/worktrees/tmp/control-ai-browsers and tmp/control-ai-browsers), including a path handed through a parent traversal, and refuses a Default/Preferences recording an account_info entry or sync.has_setup_completed true or one that exists but cannot be read, while a missing Preferences is clean and the account rule is accountState imported from .commandcode/skills/control-ai-browsers/scripts/control.mjs rather than a second copy; an injected counting fake launch proves every refusal leaves the launch call count at zero and a clean profile calls it once with headless false and the two extension switches, two createThrowawayProfile calls yield distinct directories under the ignored tmp/ root, an existing explicit path is refused naming it, removeThrowawayProfile deletes only a run-created or throwaway-root profile and removes the empty throwaway root so nothing new remains under tmp/, and the project spec scan refuses any direct launch call outside openExtensionContext with an in-memory mutant; temporary fixtures live under the ignored tmp/ or the OS temp directory and are removed in finally, and no tracked file is written; a reading the measured commit carries no file to edit"
+      },
+      {
         "file": "scripts/field-binder-record.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
@@ -3254,7 +3320,7 @@
         "file": "scripts/gate-integrity.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 6101,
+        "addedLines": 6152,
         "removedLines": 0,
         "addedAssertionLines": 348,
         "removedAssertionLines": 0,
@@ -3498,12 +3564,25 @@
         "reason": "wholly added at this head: M073 T004 writes the milestone claim list, research/raw/m073-verdict-claims.json, behind its own armed flag M073_CAPTURE=1 and reads it back unarmed — one claim per criterion the intent declares (each quoting that criterion character for character with the number of characters quoted), one claim per edge of the intent own five-column table carrying that row category, disposition and detail verbatim, and one row per criterion resolving the suite each of its edges is proved by through the plan section Held-out checks rather than through a table this file chose; every citation is re-opened on every run and held to the line that declares the test title it names, four cited suites are pinned to their declaration counts so an emptied suite reddens instead of passing vacuously, and the milestone is derived from the branch the state file binds, standing down as one skipped suite on a branch that binds another while its armed run refuses there; the mutants are a quote reworded, a citation whose line slid one, a claim that drops the suite its own edge is mapped to, and a held-out row deleted from a scratch plan, and each reddens the pin that names it; the writer derives through capture.head and capture.capturedAt read from the tree and re-uses the recorded instant, so a second armed run moves no byte and a default run asserts the record is exactly what this head derives and that its own bytes did not move; a reading the measured commit carries no file to edit"
       },
       {
+        "file": "scripts/m074-verdict-claims.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 3081,
+        "removedLines": 0,
+        "addedAssertionLines": 164,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M074 T006 is the milestone’s verdict-claims census — one claim per criterion the intent declares (SC1, SC2, SC3), each quoting the criterion character for character with the number of characters quoted and ruling not-required with a reason answering the charter’s portal clause by name, and one edge claim per edge E1-E10 of the intent’s own five-column table carrying category, disposition and detail verbatim, its suite read through planEdgeMapping from scripts/verdict-claims-intent.mjs over the plan’s ## Held-out checks bullets and its test title declared in this checkout; every criterion citation is opened on every run and held to the line that declares the test it names, every edge citation is re-opened and held to the text it quotes, and the four cited suites are pinned to their declaration counts at this head (1 proof spec, 19 assertion-catalogue tests, 18 limit-scanner tests, 20 profile-guard tests) so an emptied suite reddens instead of passing vacuously; the milestone is derived from the branch the state file binds, standing down as one skipped suite on a branch that binds another while the armed run refuses there; the mutants are a reworded quote, a citation one line off, a claim naming a test its suite does not declare, a claim dropping the suite its edge maps to, and a held-out row deleted from a scratch plan, each reddening naming the claim, field or edge that moved; M074_CAPTURE=1 re-derives research/raw/m074-verdict-claims.json only when a value moved, a second armed run moves no byte and the default run asserts the record is exactly what this head derives and that its own bytes did not move, with capture.head and capture.capturedAt held to the record so a later task does not re-capture it; a reading the measured commit carries no file to edit"
+      },
+      {
         "file": "scripts/navigation-blocking.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 2340,
+        "addedLines": 2352,
         "removedLines": 4,
-        "addedAssertionLines": 129,
+        "addedAssertionLines": 130,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3846,7 +3925,7 @@
         "file": "scripts/tutor-answer.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 2120,
+        "addedLines": 2124,
         "removedLines": 0,
         "addedAssertionLines": 136,
         "removedAssertionLines": 0,
@@ -3911,7 +3990,7 @@
         "file": "scripts/tutor-signals-shapes.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 900,
+        "addedLines": 904,
         "removedLines": 0,
         "addedAssertionLines": 94,
         "removedAssertionLines": 0,
@@ -4039,32 +4118,32 @@
       }
     ],
     "counts": {
-      "differing": 101,
+      "differing": 107,
       "edited": 19,
-      "added": 82,
+      "added": 88,
       "removedAssertionLines": 203,
       "recutAssertionLines": 203,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 10117
+      "addedAssertionLines": 10693
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
   "wholeTree": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps src .claude/skills .commandcode/skills",
-    "examined": 251,
-    "filesListed": 590,
+    "examined": 257,
+    "filesListed": 602,
     "suites": {
-      "scripts": 164,
+      "scripts": 168,
       "extension": 11,
-      "apps": 46,
+      "apps": 48,
       "src": 2,
       "skills": 28,
-      "total": 251
+      "total": 257
     },
     "declarations": {
-      "tests": 3237,
-      "describes": 446,
-      "total": 3683
+      "tests": 3320,
+      "describes": 448,
+      "total": 3768
     },
     "rule": "a suite is a file under one of the named roots whose basename carries `.test.` or `.spec.` before its extension; a declaration is a line whose first token is `test(`, `it(` or `describe(`",
     "run": {
@@ -4138,6 +4217,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-12-14T23:15:58.139Z"
+    "at": "2026-12-15T08:20:31.071Z"
   }
 }

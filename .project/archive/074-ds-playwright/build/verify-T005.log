@@ -1,0 +1,299 @@
+head: 73ab638bf93540325e29ec918e2b4ec1217af60d at 2026-12-15T05:00:45.489Z
+assertion ids: 8 -> extension-load:service-worker, extension-load:manifest, panel-bundle:entry-named-assets, baseHref:document-base, baseHref:resolved-main, relay:state-request-ok, relay:angular-detected-reemitted, relay:no-relay-refusal
+complete report accepted: extension-load:service-worker [serviceWorkerUrl, extensionId]; extension-load:manifest [manifestUrl, status, version, declaredVersion, expectedUrl]; panel-bundle:entry-named-assets [entryName, panelBase, assetCount, assets]; baseHref:document-base [baseURI, expectedBase]; baseHref:resolved-main [baseURI, resolvedUrl, expectedUrl, status, decodedBytes]; relay:state-request-ok [tabId, ordinaryTabUrl, reply]; relay:angular-detected-reemitted [tabId, type, version, messageTabId]; relay:no-relay-refusal [tabId, panelTabUrl, reply, angularDetectedMessages]
+drop-each mutant: 8 reports, each naming the id it dropped
+proof spec: apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts names 8 required ids and calls assertAllAssertionsPresent; catalogue apps/angular-ai-devtools-extension-e2e/src/extension-assertions.ts imports no Playwright
+versions: manifest 0.3.0, ng 20.0.0, entry-named assets 10
+blank-evidence refusal: 1 problem(s) in the proof run's assertion report of 8 result(s): evidence-less assertion extension-load:service-worker: the field serviceWorkerUrl is "   ", and a passing assertion must carry the values it measured
+blank-evidence mutant: 8 ids, every named field blanked, each refused naming the id and the field; the baseline report passed before and after
+✔ REQUIRED_ASSERTION_IDS is the contract’s eight ids, frozen, non-empty and distinct (1.4774ms)
+✔ every required id names the evidence fields its assertion must measure (0.1319ms)
+✔ a complete synthetic report passes every assertion and is accepted by assertAllAssertionsPresent (0.7088ms)
+✔ each required id dropped from the report is refused naming the id dropped (0.4398ms)
+✔ each required id reported as failed is refused naming the id and the failure (1.0445ms)
+✔ each required id reported twice is refused naming the id (0.4116ms)
+✔ each required id whose named evidence field is empty is refused naming the id and the field (0.9705ms)
+✔ a report that is not a list, and an id the contract does not name, are both refused naming them (0.2514ms)
+✔ the service worker assertion reads the id from the URL and refuses any other URL or a mismatched id (E4) (0.2016ms)
+✔ the manifest assertion requires 200 and the declared version, naming the status or version it answered (0.1718ms)
+✔ the bundle assertion reddens naming the URL it could not fetch and never on index.html being present (E1) (0.2214ms)
+✔ the baseHref assertions refuse a file:// load naming the resolved URL and the base it came from (E3) (0.1419ms)
+✔ the relay assertions redden naming the refusal when the request is pointed at an extension page (E2) (0.0835ms)
+✔ the ordinary-tab assertions require { ok: true } alone, version 20.0.0 and that tab’s id (0.123ms)
+✔ the no-relay assertion requires the refusal named for its own tab and nothing re-emitted (0.1244ms)
+✔ the worker URL pattern is the one the extended context helper reads, and it is not a literal id (1.3612ms)
+✔ the proof spec names every required id, calls the completeness checker and launches through the guarded helper (1.4047ms)
+✔ the manifest version and the ng version the run asserts are the ones declared in the tree (0.2842ms)
+✔ SC1 mutant: the report passes first and a blank (whitespace-only) named evidence field reddens naming the id and the field (0.693ms)
+search space: apps/angular-ai-devtools-extension-e2e/ (8 file(s)); DEVTOOLS_PANEL_LIMIT at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:8; chrome.devtools: 1 inside / 0 outside; devtools://: 1 inside / 0 outside
+DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:1074: "chrome.devtools.panels.create("Angular AI", "", "panel/index.html");" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:174: "await page.goto('devtools://devtools/bundled/panel.html');" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:921: "test('devtools:// panel is driven - the loaded extension is measured and the published record matches every normalized observation', async () => {" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:1: "// panel claim: devtools:// is driven here" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:10: "// panel claim: chrome.devtools is driven here" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+DEVTOOLS_PANEL_LIMIT must carry chrome.devtools exactly once inside its initializer, and apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9 is one of 2 occurrence(s): "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven. Call chrome.devtools to open the panel.';"
+DEVTOOLS_PANEL_LIMIT must carry chrome.devtools exactly once inside its initializer, and apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9 is one of 2 occurrence(s): "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven. Call chrome.devtools to open the panel.';"
+DEVTOOLS_PANEL_LIMIT is declared 2 times across apps/angular-ai-devtools-extension-e2e (apps/angular-ai-devtools-extension-e2e/src/devtools-limit-copy.ts:1, apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:8): exactly one declaration is required
+DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9: "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.';" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+DEVTOOLS_PANEL_LIMIT carries chrome.devtools 0 times inside its initializer: exactly one occurrence inside the constant is required
+DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9: "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.';" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+DEVTOOLS_PANEL_LIMIT carries devtools:// 0 times inside its initializer: exactly one occurrence inside the constant is required
+DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:1074: "const panel = chrome.devtools.panels.create("x", "", "y");" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension-fixture.ts:2: "export const panel = chrome.devtools.panels.create('Angular AI', '', 'panel/index.html');" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:174: "chrome.devtools.panels.create('Angular AI', '', 'panel/index.html');" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+✔ enumerates every file of the Playwright project from disk, reports a non-empty search space and prints it (E7) (4.2452ms)
+ℹ search space: apps/angular-ai-devtools-extension-e2e/ (8 file(s)); DEVTOOLS_PANEL_LIMIT at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:8; chrome.devtools: 1 inside / 0 outside; devtools://: 1 inside / 0 outside
+✔ states the limit once: DEVTOOLS_PANEL_LIMIT carries each restricted token exactly once and the project carries zero outside it (1.7187ms)
+ℹ search space: apps/angular-ai-devtools-extension-e2e/ (8 file(s)); DEVTOOLS_PANEL_LIMIT at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:8; chrome.devtools: 1 inside / 0 outside; devtools://: 1 inside / 0 outside
+✔ locates the constant by identifier: moving it in memory opens no hole (E6) (1.9872ms)
+ℹ search space: apps/angular-ai-devtools-extension-e2e/ (9 file(s)); DEVTOOLS_PANEL_LIMIT at apps/angular-ai-devtools-extension-e2e/src/devtools-limit-elsewhere.ts:1; chrome.devtools: 1 inside / 0 outside; devtools://: 1 inside / 0 outside
+✔ a chrome.devtools call added to another file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6) (1.627ms)
+ℹ DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:1074: "chrome.devtools.panels.create("Angular AI", "", "panel/index.html");" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+✔ a devtools:// navigation added in an evaluate body reddens naming the constant, the file and the line (E6) (1.7668ms)
+ℹ DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:174: "await page.goto('devtools://devtools/bundled/panel.html');" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+✔ a panel-claiming test title carrying devtools:// reddens naming the constant, the file and the line (E6) (1.3576ms)
+ℹ DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:921: "test('devtools:// panel is driven - the loaded extension is measured and the published record matches every normalized observation', async () => {" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+✔ a restricted token placed before the constant reddens naming the constant, the file and the line (E6) (0.9634ms)
+ℹ DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:1: "// panel claim: devtools:// is driven here" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+✔ a restricted token placed after the constant reddens naming the constant, the file and the line (E6) (1.1163ms)
+ℹ DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:10: "// panel claim: chrome.devtools is driven here" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+✔ a clause added inside DEVTOOLS_PANEL_LIMIT that carries no restricted token is permitted (1.5295ms)
+✔ a second occurrence of a restricted token inside DEVTOOLS_PANEL_LIMIT is refused, naming the constant, the file and the line (1.6689ms)
+ℹ DEVTOOLS_PANEL_LIMIT must carry chrome.devtools exactly once inside its initializer, and apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9 is one of 2 occurrence(s): "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven. Call chrome.devtools to open the panel.';"
+DEVTOOLS_PANEL_LIMIT must carry chrome.devtools exactly once inside its initializer, and apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9 is one of 2 occurrence(s): "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven. Call chrome.devtools to open the panel.';"
+✔ a second declaration of DEVTOOLS_PANEL_LIMIT is refused naming both declarations (1.169ms)
+ℹ DEVTOOLS_PANEL_LIMIT is declared 2 times across apps/angular-ai-devtools-extension-e2e (apps/angular-ai-devtools-extension-e2e/src/devtools-limit-copy.ts:1, apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:8): exactly one declaration is required
+DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9: "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.';" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+DEVTOOLS_PANEL_LIMIT carries chrome.devtools 0 times inside its initializer: exactly one occurrence inside the constant is required
+DEVTOOLS_PANEL_LIMIT: devtools:// occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts:9: "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.';" — DEVTOOLS_PANEL_LIMIT is the only place this project may write devtools://
+DEVTOOLS_PANEL_LIMIT carries devtools:// 0 times inside its initializer: exactly one occurrence inside the constant is required
+✔ a missing project directory is an error naming the directory, never a pass (E7) (0.9953ms)
+✔ an empty project directory is an error naming the directory, never a pass (E7) (1.5139ms)
+✔ a temporary disk copy of the project with a planted chrome.devtools call reddens naming the constant, the file and the line (E6) (7.006ms)
+ℹ DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:1074: "const panel = chrome.devtools.panels.create("x", "", "y");" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+✔ Playwright output directories and node_modules are skipped by the enumeration (7.6116ms)
+✔ a chrome.devtools.panels.create call planted in a fixture file reddens naming DEVTOOLS_PANEL_LIMIT, the file and the line (E6) (1.3465ms)
+ℹ DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension-fixture.ts:2: "export const panel = chrome.devtools.panels.create('Angular AI', '', 'panel/index.html');" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+✔ a chrome.devtools.panels.create call planted inside an evaluate body reddens naming the constant, the file and the line (E6) (1.4196ms)
+ℹ DEVTOOLS_PANEL_LIMIT: chrome.devtools occurs outside the constant at apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts:174: "chrome.devtools.panels.create('Angular AI', '', 'panel/index.html');" — DEVTOOLS_PANEL_LIMIT is the only place this project may write chrome.devtools
+✔ the scan is a read: the real project's bytes hash the same before and after (0.8198ms)
+ℹ apps/angular-ai-devtools-extension-e2e: 8 file(s) hashed before and after the run, unchanged
+refused: profile path "C:\\Users\\LARSGY~1\\AppData\\Local\\Temp\\m074-profile-junction-f0uXBC\\shared-profile-link\\chrome-stable-nano" resolves to D:\projects\sandbox\angular-ai-devtools\.commandcode\worktrees\.browsers\chrome-stable-nano, inside shared instance root D:\projects\sandbox\angular-ai-devtools\.commandcode\worktrees\.browsers — the shared instance root under D:\projects\sandbox\angular-ai-devtools\.commandcode\worktrees holds the shared browser profiles (instances.json profilesRoot ".browsers"). An instance profile must never be shared with a Playwright run; create a fresh throwaway profile under D:\projects\sandbox\angular-ai-devtools\tmp instead
+✔ a profile path inside .browsers/ is refused before launch, naming the path, the shared root and the remedy (1.49ms)
+✔ a path handed through a parent traversal that resolves inside .browsers/ is refused, not only a literal prefix (0.3335ms)
+✔ a profile path inside the shared instance state directory .commandcode/worktrees/tmp/control-ai-browsers is refused before launch (0.5448ms)
+✔ a .browsers/ path outside this checkout is refused by its resolved segments, naming the shared root (0.3461ms)
+✔ a profile whose Default/Preferences records an account_info entry is refused before launch, naming the path, account reading and remedy (1.7738ms)
+✔ a profile whose Default/Preferences records a completed sync setup is refused before launch (1.0786ms)
+✔ a profile whose Default/Preferences exists but cannot be parsed is refused as unreadable before launch (1.16ms)
+✔ a missing Default/Preferences is accepted as clean and the injected launch is called once (0.7977ms)
+✔ profile-guard.ts adopts accountState from control.mjs and carries no second copy of the account rule (0.6885ms)
+✔ createThrowawayProfile makes two distinct fresh directories under the ignored tmp/ root (E10) (8.1019ms)
+✔ removeThrowawayProfile removes the run profile and the empty throwaway root so nothing new remains under tmp/ (2.6558ms)
+✔ createThrowawayProfile refuses an existing explicit path naming it, so a second run never reuses the first profile (E9) (2.2623ms)
+✔ createThrowawayProfile refuses an explicit shared path via the path guard (E8) (0.3234ms)
+✔ removeThrowawayProfile refuses a directory it neither created nor found under the throwaway root (0.6364ms)
+✔ extensionWorkerId reads the id from a background.js URL and refuses any other URL naming it (0.1785ms)
+✔ waitForServiceWorker returns an existing extension worker or waits with the deadline (0.4305ms)
+✔ closeExtensionRun closes the context and removes the throwaway profile even when close throws (5.0026ms)
+✔ every spec launches through openExtensionContext and none calls launchPersistentContext directly (1.032ms)
+✔ the Playwright spec creates its profile throwaway and asserts in teardown that it is gone (0.2956ms)
+✔ SC3 mutant (E8): a profile handed through a junction into the shared instance root is refused by its resolved target before launch (1.353ms)
+ℹ refused: profile path "C:\\Users\\LARSGY~1\\AppData\\Local\\Temp\\m074-profile-junction-f0uXBC\\shared-profile-link\\chrome-stable-nano" resolves to D:\projects\sandbox\angular-ai-devtools\.commandcode\worktrees\.browsers\chrome-stable-nano, inside shared instance root D:\projects\sandbox\angular-ai-devtools\.commandcode\worktrees\.browsers — the shared instance root under D:\projects\sandbox\angular-ai-devtools\.commandcode\worktrees holds the shared browser profiles (instances.json profilesRoot ".browsers"). An instance profile must never be shared with a Playwright run; create a fresh throwaway profile under D:\projects\sandbox\angular-ai-devtools\tmp instead
+ℹ tests 57
+ℹ suites 0
+ℹ pass 57
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 294.3842
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M074; stages archive-paths
+gate-integrity: archive-paths clean - examined 24 live path reference(s) of 238 reference(s) in 226 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M074; stages fix-record
+gate-integrity: fix-record clean - examined 55 claim(s) in 9 task log(s) of .project/tasks (logs of M074) against 34 changed path(s) of bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d (rule ship: M073's ship commit, bfa070fc (ship: M073 — ds-harnesses); the head is this tree's HEAD, 73ab638b (T002: Prove extension load, the panel bundle, baseHref and the relay in one Playwright run); claims: declared)
+gate-integrity: fix-record pins - 104 declared path(s) byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as changes
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:217 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:218 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:218 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin research/raw/m070-answer-blocks.json at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:218 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin research/raw/m070-answer-blocks.json at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:219 (T001) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:215 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:216 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:216 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:217 (T002) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:152 (T003) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md:188 (T004) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T008-re-derive-the-stability-record-and-run-the-project-verify.md:145 (T008) - declared and byte-identical across bfa070fc29ab77b42c170535266da0428027214b..73ab638bf93540325e29ec918e2b4ec1217af60d, recorded and not judged as a change
+gate-integrity: mention main.js at .project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md:218 (T001) - recorded and not judged
+gate-integrity: mention manifest.json at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:216 (T002) - recorded and not judged
+gate-integrity: mention extension/manifest.json at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:216 (T002) - recorded and not judged
+gate-integrity: mention main.js at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:216 (T002) - recorded and not judged
+gate-integrity: mention styles.css at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:216 (T002) - recorded and not judged
+gate-integrity: mention main.js at .project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md:216 (T002) - recorded and not judged
+gate-integrity: mention playwright.config.mts at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:151 (T003) - recorded and not judged
+gate-integrity: mention project.json at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:151 (T003) - recorded and not judged
+gate-integrity: mention src/devtools-limit.ts at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:151 (T003) - recorded and not judged
+gate-integrity: mention src/extension.spec.ts at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:151 (T003) - recorded and not judged
+gate-integrity: mention apps/angular-ai-devtools-extension-e2e/playwright.config.mts at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:151 (T003) - recorded and not judged
+gate-integrity: mention apps/angular-ai-devtools-extension-e2e/project.json at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:151 (T003) - recorded and not judged
+gate-integrity: mention apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md:151 (T003) - recorded and not judged
+gate-integrity: pass - 0 finding(s), 13 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check scripts/extension-playwright-assertions.test.mjs scripts/extension-playwright-limit.test.mjs scripts/extension-profile-guard.test.mjs

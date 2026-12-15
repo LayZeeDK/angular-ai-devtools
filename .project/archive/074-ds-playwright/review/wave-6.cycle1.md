@@ -1,0 +1,37 @@
+# Review — wave 6, cycle 1
+
+Cycle: 1
+Depth: full
+Wave verdict: pass
+Tasks reviewed: 2
+Reviewed HEAD: a3ebc5f94420cefc4a904b185645a19e1d8ec262
+
+## T006 — Write this milestone's verdict-claims census and its record: pass
+
+- ✅ `M074_CAPTURE=1 node --test scripts/m074-verdict-claims.test.mjs && node --test scripts/guard-verdict-claims.test.mjs scripts/overlay-verdict-claims.test.mjs scripts/tutor-answer.test.mjs scripts/tutor-signals-shapes.test.mjs && M059_CAPTURE=1 node --experimental-strip-types --test scripts/teardown-leak-shapes.test.mjs && npm run check && npx prettier --check scripts/m074-verdict-claims.test.mjs scripts/gate-integrity.test.mjs scripts/tutor-answer.test.mjs scripts/tutor-signals-shapes.test.mjs` passed at d3a4ee95 (verify ledger, `.project/build/verify-ledger.jsonl:6`, result `pass`)
+- ✅ T006/AC1 — the census rules one claim per criterion and one per edge and rejects movement: `scripts/m074-verdict-claims.test.mjs` derives the intent through `intentPathForMilestone` and the plan's `## Held-out checks` bullets through `planEdgeMapping` from `scripts/verdict-claims-intent.mjs` (`scripts/m074-verdict-claims.test.mjs:68,94,1611-1617`), refusing a plan mapping that leaves an edge unmapped; one claim per criterion SC1–SC3 quoting the intent's criterion character for character with its character count and ruling `not-required` with a reason of at least sixty characters answering the charter's portal clause, and one edge claim per edge E1–E10 carrying the intent table's five cells verbatim; its mutants — a reworded quote, a citation one line off, a claim naming a test its suite does not declare, a claim dropping the suite its edge maps to, and a held-out E10 bullet deleted from a scratch plan — each redden naming the claim, field or edge that moved, and the suite stands down as one skipped suite on a branch binding another milestone while its armed run refuses there (`:39,94`)
+- ✅ T006/AC2 — every citation is re-opened on every run: the Log records 29 test-declaration citations over 4 suites, each held to `declaredTitle` and its line text, and 83 line citations over the 10 edge claims, each re-opened and held to the text it quotes; each claim row carries `citations` and `edges`, an existing `artefactPath` with its `artefact` naming it, and a `reading` of at least forty characters (guards `scripts/guard-verdict-claims.test.mjs` and `scripts/overlay-verdict-claims.test.mjs` both pass in the Verify row above, so the record's shape is what they require)
+- ✅ T006/AC3 — the record is written only by the armed run: `research/raw/m074-verdict-claims.json` read at this head carries `capture.command` `M074_CAPTURE=1 node --test scripts/m074-verdict-claims.test.mjs`, `capture.check` as its unarmed form, `capture.head` `06d49afb27dbd44c7d47a9318faf2c57c7d74e24`, `armedBy` `M074_CAPTURE=1` and a `capture.reading` holding the head to `capture.head` rather than HEAD; the write is one `writeFileSync` behind one `if (ARMED)` gate (pinned by `scripts/gate-integrity.test.mjs:2181-2192` scanning the source), a second armed run moves no byte and the default run asserts the record is exactly what this head derives; the Log records the capture at 90,347 bytes, sha256 `2f1fe5032b14edd8bf6270923baf55bed2875d598c7363f984e0244098ccf654`, later re-captured through the same armed command at the same size (Log, land-refusal entry)
+- ✅ T006/AC4 — `scripts/gate-integrity.test.mjs` carries the census suite's `SUITE_DIFF_REASONS` row in this task's diff (now at `scripts/gate-integrity.test.mjs:6151`), and `scripts/recordings.json` is untouched by this task's diff (`12aa92a4` lists no `scripts/recordings.json`) — T009 lands the row, as planned
+- ✅ T006/AC5 — the two claim-list enumerators name M074 and no earlier pin was loosened: `scripts/tutor-answer.test.mjs` adds `${RECORD_DIR}/m074-verdict-claims.json` to the self-held list with the comment naming M074 T006, and `scripts/tutor-signals-shapes.test.mjs` adds `{ milestone: 'M074', record: 'm074-verdict-claims.json' }` to `LANDED_SINCE` with the delta stated as the intent's ten-row edge table (`E1`–`E10`); both suites and the two readers pass in the Verify row above
+- ✅ T006/AC6 — `research/raw/m059-record-shapes.json` is re-derived at this head by its own armed command (`M059_CAPTURE=1 node --test scripts/teardown-leak-shapes.test.mjs`, `capture.head` at this landing's head in the record), its counts include the new census suite and claims record, and no record is hand-edited (N3)
+- ✅ T006/AC7 — the Verify ran the armed census, the four reader/census suites, the armed m059 capture, `npm run check` and `npx prettier --check` on every touched file; the Log records the capture output (before absent, after 90,347 bytes at head `d3a4ee956fca…`, three criterion claims, ten edge claims, four suites resolved and pinned: 1 proof spec, 19 assertion-catalogue tests, 18 limit-scanner tests, 20 profile-guard tests), and the new suite reaches the state file without a `.project/` literal (the archive-path gate in `npm run check` stays clean, gate-integrity's archive-reference scan reports the archive-paths check passing in the task Logs)
+
+## T009 — Land this milestone's recordings manifest row and prove the manifest: pass
+
+- ✅ `node --test scripts/recordings-manifest.test.mjs && M059_CAPTURE=1 node --experimental-strip-types --test scripts/teardown-leak-shapes.test.mjs && npm run check && npx prettier --check scripts/recordings.json` passed at 12aa92a4 (verify ledger, `.project/build/verify-ledger.jsonl:7`, result `pass`)
+- ✅ T009/AC1 — one new row and the manifest proved on all four sides: `scripts/recordings.json:146-150` adds `{ "recording": "research/raw/m074-verdict-claims.json", "suite": "scripts/m074-verdict-claims.test.mjs", "arm": "M074_CAPTURE=1" }` (30 rows total), `node --test scripts/recordings-manifest.test.mjs` passes 5 tests in 2 suites with the reverse derivation finding the M074 claims record, and the join holds both ways — the suite names the record's basename literally and reads `M074_CAPTURE` (`scripts/m074-verdict-claims.test.mjs:94`), and the record's `capture.command` names that suite and arm
+- ✅ T009/AC2 — no earlier row was edited or removed (the diff `5e4398fe` shows only the appended block) and no second row was added for `research/raw/m074-extension-probe.json`, which T001 already registered at `scripts/recordings.json:142-146`
+- ✅ T009/AC3 — `scripts/m074-verdict-claims.test.mjs` and `research/raw/m074-verdict-claims.json` are not changed by this task's diff, and `research/raw/m070-answer-blocks.json` is left un-captured, pinned by its own reading, per the Log
+- ✅ T009/AC4 — `research/raw/m059-record-shapes.json` is re-derived at this head by its own armed command; the Log records the move from head `d3a4ee956fca238e0a4d0c6d041088836b603c50` to `12aa92a45c0c7c63d5fe2d528a463f90faa1cfe1` at 59,302 bytes, and no record is hand-edited (N3)
+- ✅ T009/AC5 — the Verify ran the manifest suite, the armed m059 capture, `npm run check` and `npx prettier --check scripts/recordings.json` (row above); the Log records the row added, the manifest pass reading (30 rows, the M074 row found by the reverse derivation), and the m059 before/after bytes and heads
+
+Warnings (non-blocking):
+- none
+
+Contract violations (blocking):
+- none
+
+## Intent coverage
+
+- none — neither task of this wave owns an INTENT success criterion (both `## Intent coverage` sections are `None`); the census and the manifest row serve the whole milestone's evidence chain rather than a single criterion

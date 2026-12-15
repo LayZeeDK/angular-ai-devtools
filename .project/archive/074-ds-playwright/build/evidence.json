@@ -1,0 +1,248 @@
+{
+  "canonical_project_dir": ".project",
+  "command": "verify-landed",
+  "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+  "project_dir": ".project",
+  "tasks": [
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "e9f3b5a42d3154ba958d5f5ef8714844fd76c941",
+            "commit": "19fd5bbc9c648cda800b637cbf142327d250e004",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T001: Measure the loaded extension in Playwright and publish the probe record"
+      },
+      "landed_commit": "19fd5bbc9c648cda800b637cbf142327d250e004",
+      "reasons": [],
+      "task": {
+        "base": "e9f3b5a42d3154ba958d5f5ef8714844fd76c941",
+        "id": "T001",
+        "status": "done",
+        "task_file": ".project/tasks/T001-measure-the-loaded-extension-in-playwright-and-publish-the-p.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "bc367c4ba21b1169431e534f8a0cd17285e2810c",
+            "commit": "73ab638bf93540325e29ec918e2b4ec1217af60d",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T002: Prove extension load, the panel bundle, baseHref and the relay in one Playwright run"
+      },
+      "landed_commit": "73ab638bf93540325e29ec918e2b4ec1217af60d",
+      "reasons": [],
+      "task": {
+        "base": "bc367c4ba21b1169431e534f8a0cd17285e2810c",
+        "id": "T002",
+        "status": "done",
+        "task_file": ".project/tasks/T002-prove-extension-load-the-panel-bundle-basehref-and-the-relay.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "0addc6c23e97f851cc4043e923369c660c01ca5b",
+            "commit": "cc4ac718addd380ec4e92db926e0f1af468cd29d",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T003: State the DevTools-panel limit once and scan the Playwright project for it"
+      },
+      "landed_commit": "cc4ac718addd380ec4e92db926e0f1af468cd29d",
+      "reasons": [],
+      "task": {
+        "base": "0addc6c23e97f851cc4043e923369c660c01ca5b",
+        "id": "T003",
+        "status": "done",
+        "task_file": ".project/tasks/T003-state-the-devtools-panel-limit-once-and-scan-the-playwright-.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "9d511472115966fc0cc5147c0559fe0afd34796e",
+            "commit": "e418f924f92f90466fb43a973aada399345d6948",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T004: Give each run its own throwaway profile and refuse a shared profile before launch"
+      },
+      "landed_commit": "e418f924f92f90466fb43a973aada399345d6948",
+      "reasons": [],
+      "task": {
+        "base": "9d511472115966fc0cc5147c0559fe0afd34796e",
+        "id": "T004",
+        "status": "done",
+        "task_file": ".project/tasks/T004-give-each-run-its-own-throwaway-profile-and-refuse-a-shared-.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "54326c046a280f6dc6aca960edb7c3f6e28395b8",
+            "commit": "d7256842e4759acf90a7b010bfd2e9e003d6d2d3",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T005: Add the mutants that prove each criterion's check bites"
+      },
+      "landed_commit": "d7256842e4759acf90a7b010bfd2e9e003d6d2d3",
+      "reasons": [],
+      "task": {
+        "base": "54326c046a280f6dc6aca960edb7c3f6e28395b8",
+        "id": "T005",
+        "status": "done",
+        "task_file": ".project/tasks/T005-add-the-mutants-that-prove-each-criterion-s-check-bites.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "83bdd52ce292fa35a0bad4a7f348b791713d83da",
+            "commit": "12aa92a45c0c7c63d5fe2d528a463f90faa1cfe1",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T006: Write this milestone's verdict-claims census and its record"
+      },
+      "landed_commit": "12aa92a45c0c7c63d5fe2d528a463f90faa1cfe1",
+      "reasons": [],
+      "task": {
+        "base": "83bdd52ce292fa35a0bad4a7f348b791713d83da",
+        "id": "T006",
+        "status": "done",
+        "task_file": ".project/tasks/T006-write-this-milestone-s-verdict-claims-census-and-its-record.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "f34415901ad29d7fc2ef25b074ccca58d089b7bb",
+            "commit": "566b6a2f8d1ed7b2b7fd76d31cdcd2a9cc2a6f78",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T007: Re-derive the gate-shape and record-shape records the milestone stales"
+      },
+      "landed_commit": "566b6a2f8d1ed7b2b7fd76d31cdcd2a9cc2a6f78",
+      "reasons": [],
+      "task": {
+        "base": "f34415901ad29d7fc2ef25b074ccca58d089b7bb",
+        "id": "T007",
+        "status": "done",
+        "task_file": ".project/tasks/T007-re-derive-the-gate-shape-and-record-shape-records-the-milest.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "593fcf7fb5ef12784af6243dcd6f521891008a42",
+            "commit": "a3ebc5f94420cefc4a904b185645a19e1d8ec262",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T008: Re-derive the stability record and run the project verify"
+      },
+      "landed_commit": "a3ebc5f94420cefc4a904b185645a19e1d8ec262",
+      "reasons": [],
+      "task": {
+        "base": "593fcf7fb5ef12784af6243dcd6f521891008a42",
+        "id": "T008",
+        "status": "done",
+        "task_file": ".project/tasks/T008-re-derive-the-stability-record-and-run-the-project-verify.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "ae4c2306b02396c1a72b1f66890875e30923662f",
+            "commit": "5e4398fea09b9cbb4a7d9857273546cc75f1fa7b",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T009: Land this milestone's recordings manifest row and prove the manifest"
+      },
+      "landed_commit": "5e4398fea09b9cbb4a7d9857273546cc75f1fa7b",
+      "reasons": [],
+      "task": {
+        "base": "ae4c2306b02396c1a72b1f66890875e30923662f",
+        "id": "T009",
+        "status": "done",
+        "task_file": ".project/tasks/T009-land-this-milestone-s-recordings-manifest-row-and-prove-the-.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "054cfc23dfd9351fdad7089cef7455027aa99dd7",
+            "commit": "084bd18f07da0e17388877e6d957eb3b78436970",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T010: Make the junction mutant create the shared root it points at and remove only what it created"
+      },
+      "landed_commit": "084bd18f07da0e17388877e6d957eb3b78436970",
+      "reasons": [],
+      "task": {
+        "base": "054cfc23dfd9351fdad7089cef7455027aa99dd7",
+        "id": "T010",
+        "status": "done",
+        "task_file": ".project/tasks/T010-make-the-junction-mutant-create-the-shared-root-it-points-at-and-remove-only-what-it-created.md"
+      }
+    }
+  ]
+}

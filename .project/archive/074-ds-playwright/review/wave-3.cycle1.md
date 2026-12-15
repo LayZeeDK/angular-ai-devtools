@@ -1,0 +1,28 @@
+# Review — wave 3, cycle 1
+
+Cycle: 1
+Depth: full
+Wave verdict: pass
+Tasks reviewed: 1
+Reviewed HEAD: a3ebc5f94420cefc4a904b185645a19e1d8ec262
+
+## T004 — Give each run its own throwaway profile and refuse a shared profile before launch: pass
+
+- ✅ `node --test scripts/extension-profile-guard.test.mjs && M059_CAPTURE=1 node --experimental-strip-types --test scripts/teardown-leak-shapes.test.mjs && npm run check && npx prettier --check apps/angular-ai-devtools-extension-e2e/src/profile-guard.ts apps/angular-ai-devtools-extension-e2e/src/extension-context.ts apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts scripts/extension-profile-guard.test.mjs scripts/gate-integrity.test.mjs` passed at cc4ac718 (verify ledger, `.project/build/verify-ledger.jsonl:3`, result `pass`)
+- ✅ T004/AC1 — each run gets its own throwaway profile under the git-ignored `tmp/` root and removes it when it ends: `profile-guard.ts:327-385` (`createThrowawayProfile`) creates a fresh unique directory under `tmp/extension-playwright/` via `mkdtemp`, `profile-guard.ts:386-431` (`removeThrowawayProfile`) removes it with the bounded Windows `EPERM`/`EBUSY` retry and removes the empty throwaway root, the probe spec tears down with `closeExtensionRun(context, profileDir)` and asserts the directory is gone (`src/extension.spec.ts:709-712`); E9/E10 are proved by the guard suite — two `createThrowawayProfile` calls produce distinct directories and a second run handed an existing directory refuses naming it
+- ✅ T004/AC2 — before any browser launches, a profile path resolving inside the shared instance root `.browsers/` (the registry's `profilesRoot`, read from `instances.json` at `profile-guard.ts:149-150`) or an instance state directory is refused naming the path handed, the shared root/state reason and the remedy; the Log records the refusal `refused: profile path "D:\projects\sandbox\angular-ai-devtools\.browsers\chrome-stable-nano" ... inside shared instance root D:\projects\sandbox\angular-ai-devtools\.browsers` (E8), and paths are resolved including ancestor real paths, so a junction or a `.browsers/` path outside this checkout is also refused
+- ✅ T004/AC3 — the account rule is `accountState`'s, not a second copy: `profile-guard.ts:31` imports `accountState` from `.commandcode/skills/control-ai-browsers/scripts/control.mjs` and `:265` passes the parsed `Default/Preferences` through it, refusing `accounts > 0` or a completed sync, refusing a `Preferences` that exists but does not parse as unreadable (never "no account"), and accepting a missing `Preferences` as clean; the guard suite proves by a source check that reddens on a copied `accountState`
+- ✅ T004/AC4 — the guard runs before the launch call: `extension-context.ts:61` calls `guardProfile(profileDir, { repoRoot })` before the injected `launch` is invoked (`extension-context.ts:55-75`), the module carries no Playwright import, and `scripts/extension-profile-guard.test.mjs` (19 tests at T004's landing) drives a counting fake launch whose call count stays 0 on every refusal — shared path, account, sync, unreadable — and 1 on a clean profile; the suite's `:190-197` scan refuses any spec calling `launchPersistentContext` directly outside `extension-context.ts`, and both specs at this head launch through `openExtensionContext` (`src/extension.spec.ts:351`, `src/extension-proof.spec.ts:475`)
+- ✅ T004/AC5 — the Verify row above passes (`scripts/extension-profile-guard.test.mjs` green, `npm run check` green, `npx prettier --check` clean on every touched file); `scripts/gate-integrity.test.mjs` carries the guard suite's `SUITE_DIFF_REASONS` row in this task's diff (`e418f924`); `research/raw/m059-record-shapes.json` is re-derived at this head by its armed command with `capture.head` at this landing's head, never hand-edited (N3)
+
+Warnings (non-blocking):
+- none
+
+Contract violations (blocking):
+- none
+
+## Intent coverage
+
+### SC3 — The profile is throwaway and git-ignored, and a run that finds a shared browser profile refuses before driving: the profile is a directory created for this run under the ignored `tmp/` root (`.gitignore:17`) and removed when the run ends; before any browser launches, the run refuses with a message naming the path, the reason and the remedy for (a) a profile path that resolves inside the shared instance root `.browsers/` (`.gitignore:11`, `instances.json:2` `profilesRoot`) or an instance state directory, and (b) a profile whose `Default/Preferences` records an account entry or a completed sync setup, or cannot be read, judged by `accountState` from `.commandcode/skills/control-ai-browsers/scripts/control.mjs:844` rather than a second copy of the rule. A mutant that points the run at a `.browsers/` profile, or at a profile whose `Preferences` names an account or does not parse, reddens before the persistent context is launched, with no assertion driven.: pass
+
+- ✅ Verified at this head: the profile is a fresh `mkdtemp` directory under `tmp/extension-playwright/` removed at teardown with an asserted-gone check (`profile-guard.ts:327-431`, `src/extension.spec.ts:709-712`); the refusals run inside `guardProfile` before the injected launch (`extension-context.ts:61`), name the path, reason and remedy, judge accounts through `accountState` imported at `profile-guard.ts:31`, and the guard suite's counting fake launch proves each refusal — `.browsers/chrome-stable-nano` (E8), an `account_info` entry, `sync.has_setup_completed: true`, an unparseable `Preferences`, a directory left by an earlier run (E9), an already-in-use explicit path (E10) — leaves the launch call count at 0 with no assertion driven
