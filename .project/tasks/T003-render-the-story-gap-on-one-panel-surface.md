@@ -63,6 +63,8 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - tests/held-out/fixture-explainers-unchanged.test.mjs
+  - scripts/story-gap-inputs.test.mjs
+  - research/raw/m076-story-gap-inputs.json
 ---
 
 # T003 — Render the story gap on one panel surface, move every pin and declare the budget move
@@ -159,6 +161,12 @@ same eager table, so it adds bytes and must be declared the same way — never a
 - Every suite the pinned-file closure names on a file this task changes is declared here and re-run
   where its assertion moves, so a landing cannot red a suite it did not declare; no earlier assertion
   is weakened and no expected count is loosened.
+- Re-derive the fixture-pair record with its declared armed writer
+  (`M076_CAPTURE=1 node --test scripts/story-gap-inputs.test.mjs`) before touching the suite: the
+  recorded pre-join absence measurement (`storyGap.exitCode` 1, 0 grep matches) was taken before
+  `extension/story-gap.js` carried the join, so it is historical and changes once the join exists;
+  update the suite's fixed readings to match the re-derived record without weakening what the suite
+  asserts about the record's other readings.
 
 ## Interface contract
 
@@ -246,3 +254,5 @@ node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-ext
 ## Log
 
 - pending — sliced by the planner at M076's plan gate. This Log records the moved surface, loader key and ordered path counts, the copy census readings before and after, the armed command that re-derived the surface census, the declared budget move with its measured byte total, and the restore of the tracked panel entry.
+- 2026-12-15: task reset to pending — T001 suite scripts/story-gap-inputs.test.mjs is red at HEAD because its fixture-pair record research/raw/m076-story-gap-inputs.json measured storyGap.exitCode 1 before extension/story-gap.js existed; T003 owns re-deriving that record with its armed writer, so both belong in T003 declared files
+- 2026-12-15: task reset to pending — the fixture-pair record research/raw/m076-story-gap-inputs.json must be re-derived at this head by its armed writer M076_CAPTURE=1 node --test scripts/story-gap-inputs.test.mjs so T003 can update the suite to the re-derived readings
