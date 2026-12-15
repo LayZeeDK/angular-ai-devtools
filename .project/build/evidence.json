@@ -1,7 +1,7 @@
 {
   "canonical_project_dir": ".project",
   "command": "verify-landed",
-  "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+  "head": "f32fa9bbb446ea7849843533963d831b08da672c",
   "project_dir": ".project",
   "tasks": [
     {
@@ -16,7 +16,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T001: Measure the loaded extension in Playwright and publish the probe record"
       },
       "landed_commit": "19fd5bbc9c648cda800b637cbf142327d250e004",
@@ -40,7 +40,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T002: Prove extension load, the panel bundle, baseHref and the relay in one Playwright run"
       },
       "landed_commit": "73ab638bf93540325e29ec918e2b4ec1217af60d",
@@ -64,7 +64,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T003: State the DevTools-panel limit once and scan the Playwright project for it"
       },
       "landed_commit": "cc4ac718addd380ec4e92db926e0f1af468cd29d",
@@ -88,7 +88,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T004: Give each run its own throwaway profile and refuse a shared profile before launch"
       },
       "landed_commit": "e418f924f92f90466fb43a973aada399345d6948",
@@ -112,7 +112,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T005: Add the mutants that prove each criterion's check bites"
       },
       "landed_commit": "d7256842e4759acf90a7b010bfd2e9e003d6d2d3",
@@ -136,7 +136,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T006: Write this milestone's verdict-claims census and its record"
       },
       "landed_commit": "12aa92a45c0c7c63d5fe2d528a463f90faa1cfe1",
@@ -160,7 +160,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T007: Re-derive the gate-shape and record-shape records the milestone stales"
       },
       "landed_commit": "566b6a2f8d1ed7b2b7fd76d31cdcd2a9cc2a6f78",
@@ -184,7 +184,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T008: Re-derive the stability record and run the project verify"
       },
       "landed_commit": "a3ebc5f94420cefc4a904b185645a19e1d8ec262",
@@ -208,7 +208,7 @@
             "valid": true
           }
         ],
-        "head": "a9540db3071d280fc148b300b30ffa61b6cda7c9",
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
         "subject": "T009: Land this milestone's recordings manifest row and prove the manifest"
       },
       "landed_commit": "5e4398fea09b9cbb4a7d9857273546cc75f1fa7b",
@@ -218,6 +218,30 @@
         "id": "T009",
         "status": "done",
         "task_file": ".project/tasks/T009-land-this-milestone-s-recordings-manifest-row-and-prove-the-.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M074",
+        "candidates": [
+          {
+            "base": "054cfc23dfd9351fdad7089cef7455027aa99dd7",
+            "commit": "084bd18f07da0e17388877e6d957eb3b78436970",
+            "valid": true
+          }
+        ],
+        "head": "f32fa9bbb446ea7849843533963d831b08da672c",
+        "subject": "T010: Make the junction mutant create the shared root it points at and remove only what it created"
+      },
+      "landed_commit": "084bd18f07da0e17388877e6d957eb3b78436970",
+      "reasons": [],
+      "task": {
+        "base": "054cfc23dfd9351fdad7089cef7455027aa99dd7",
+        "id": "T010",
+        "status": "done",
+        "task_file": ".project/tasks/T010-make-the-junction-mutant-create-the-shared-root-it-points-at-and-remove-only-what-it-created.md"
       }
     }
   ]
