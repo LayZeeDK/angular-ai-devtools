@@ -2,7 +2,7 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-playwright
-phase: inspect
+phase: define
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: active
@@ -1538,3 +1538,5 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — ship — build done; final review pending
 - 2026-12-15 — shipped — archive preflight passed; shipment recorded
 - 2026-12-15 — inspect — Promoted M074 ds-playwright to gsd-path/M074 from shipped M073 ds-harnesses; base fcce7502122a61babf2f95fe3984eea3a96fb69d; integration 2fd65e5d2991b4d87b9ed5f4ebabc97f9d556213
+- 2026-12-15 — inspect — inspection artifacts passed
+- 2026-12-15 — define — definition started
