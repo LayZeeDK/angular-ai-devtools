@@ -40,6 +40,8 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - scripts/story-gap-inputs.test.mjs
+  - scripts/story-gap.test.mjs
 ---
 
 # T004 — Add the mutants that prove each criterion's check bites
@@ -182,3 +184,6 @@ node --test scripts/story-gap-mutants.test.mjs scripts/story-gap.test.mjs && npm
 ## Log
 
 - pending — sliced by the planner at M076's plan gate. This Log records every mutant that reddened and the file it reddened against, the byte-identity readings, the scanner's token readings and that every throwaway copy was removed.
+- 2026-12-15: task reset to pending — T004 declared files lacked the two script suites plan-files names in the fixture-pair closure; reset so files: can grow through the sanctioned verb
+- 2026-12-15: task reset to pending — plan-files closure: T004 reads research/raw/m076-story-gap-inputs.json via scripts/story-gap-inputs.test.mjs
+- 2026-12-15: task reset to pending — plan-files closure: T004 reads research/raw/m076-story-gap-inputs.json via scripts/story-gap.test.mjs
