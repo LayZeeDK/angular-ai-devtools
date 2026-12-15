@@ -2,7 +2,7 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: storybook-story-index
-phase: build
+phase: ship
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: active
@@ -1576,3 +1576,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — plan — build recovery: {"base": "4eb6b337b21a23a521ecb397bf1db679f0c1342f", "branch": "gsd-path/M075", "kind": "plan", "source": "build"}
 - 2026-12-15 — plan — plan approved
 - 2026-12-15 — build — build started
+- 2026-12-15 — ship — build done; final review pending
