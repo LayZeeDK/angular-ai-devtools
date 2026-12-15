@@ -107,7 +107,7 @@
         "scripts/gate-integrity.test.mjs"
       ],
       "exitCode": 0,
-      "matches": 112
+      "matches": 135
     }
   }
 }
