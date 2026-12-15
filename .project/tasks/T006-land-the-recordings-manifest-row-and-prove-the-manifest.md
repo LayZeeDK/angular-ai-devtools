@@ -48,6 +48,10 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m075-storybook-preview.json
+  - scripts/story-gap-inputs.test.mjs
+  - research/raw/m076-story-gap-inputs.json
+  - scripts/story-gap.test.mjs
 ---
 
 # T006 — Land this milestone's recordings-manifest row and prove the manifest
@@ -132,3 +136,7 @@ node --test scripts/recordings-manifest.test.mjs scripts/answer-record-shape.tes
 ## Log
 
 - pending — sliced by the planner at M076's plan gate. This Log records the row added, the manifest's four readings, the suites re-run, the census suite's unarmed reading and that no record was re-derived here.
+- 2026-12-15: task reset to pending — plan-files closure: recordings-manifest spec pins scripts/recordings.json and research/raw/m075-verdict-claims.json via research/raw/m075-storybook-preview.json
+- 2026-12-15: task reset to pending — plan-files closure: T006 reads scripts/recordings.json via scripts/story-gap-inputs.test.mjs
+- 2026-12-15: task reset to pending — plan-files closure: T006 fixture pair research/raw/m076-story-gap-inputs.json is written by scripts/story-gap-inputs.test.mjs and read by scripts/story-gap.test.mjs
+- 2026-12-15: task reset to pending — plan-files closure: T006 reads research/raw/m076-story-gap-inputs.json via scripts/story-gap.test.mjs
