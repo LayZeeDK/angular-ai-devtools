@@ -136,6 +136,17 @@ the last task re-derives `m056-gate-stability.json` after its own Log is written
 project verify to exit 0 at the head where every record it reads is current (T008).
 Review depth: full
 
+## Wave 8 — T010: Make the junction mutant create the shared root it points at and remove only what it created
+
+Goal: P001 from the patch finding set at the reviewed head `2c8b725b` is repaired: the SC3 junction
+mutant in `scripts/extension-profile-guard.test.mjs` no longer requires the ignored shared instance
+root `.commandcode/worktrees/.browsers` to pre-exist in the checkout — it creates the directory its
+junction points at when the tree lacks it and removes exactly the directories it created, so the suite
+is green in the primary checkout and in a clean verify sidecar with the mutant's red proof intact; the
+records the edit and the task's own Log stale are re-derived through their own armed writers at the
+head that ships.
+Review depth: full
+
 ## Surface contract
 
 ### extension — T002
@@ -247,3 +258,4 @@ that holds it and the suite its Verify runs):
 ## Log
 
 - pending — sliced by the planner at M074's plan gate
+- 2026-12-15 — patch wave 8 appended from the P001 patch finding (source `.project/review/final-gap-1.md`, risk: the project Verify) at the reviewed head `2c8b725b0f538a847cf8e91b154a37f83d9c394f`; waves 1-7 and every existing task are unchanged
