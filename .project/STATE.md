@@ -5,7 +5,7 @@ milestone: ds-playwright
 phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: blocked
 branch: gsd-path/M074
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1544,3 +1544,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — plan — planning started
 - 2026-12-15 — plan — plan approved
 - 2026-12-15 — build — build started
+- 2026-12-15 — build — build blocked: project verify red — recording-consistency non-vacuity on m074-extension-probe.json; navigation-blocking held-out table shape
