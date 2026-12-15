@@ -1,0 +1,113 @@
+{
+  "schema": "m076-story-gap-inputs/v1",
+  "milestone": "M076",
+  "task": "T001",
+  "question": "Which story index and component names does this head record, what component names does the join key rule derive from the recorded story ids, what gaps does the pair yield, and which panel, bundle and absence counts does this head measure?",
+  "capture": {
+    "command": "M076_CAPTURE=1 node --test scripts/story-gap-inputs.test.mjs",
+    "check": "node --test scripts/story-gap-inputs.test.mjs",
+    "records": "research/raw/m076-story-gap-inputs.json",
+    "head": "f76befa78cf3ef1e8f2d6ac48defc4975e1723f3",
+    "armedBy": "M076_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives every field from the two recorded inputs and the tree and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against this record rather than against its own head"
+  },
+  "storyIndex": {
+    "record": "research/raw/m075-storybook-preview.json",
+    "pointer": "fixture.storyIndex",
+    "entries": [
+      {
+        "id": "storybook-fixture--default",
+        "title": "Storybook Fixture — café <b>bold</b>",
+        "derivedComponent": "storybook-fixture"
+      },
+      {
+        "id": "storybook-fixture--labeled",
+        "title": "Storybook Fixture — café <b>bold</b>",
+        "derivedComponent": "storybook-fixture"
+      },
+      {
+        "id": "example--default",
+        "title": "storybook-fixture--labeled",
+        "derivedComponent": "example"
+      }
+    ]
+  },
+  "componentRecord": {
+    "record": "research/raw/m047-names-and-absences.json",
+    "measuredFrom": [
+      {
+        "id": "per-check-host-tag",
+        "pointer": "sources[id=per-check-host-tag].yields",
+        "name": "app-counter"
+      },
+      {
+        "id": "per-check-class-name",
+        "pointer": "sources[id=per-check-class-name].yields",
+        "name": "app"
+      }
+    ],
+    "components": [
+      {
+        "name": "app-counter",
+        "instanceCount": null
+      },
+      {
+        "name": "app",
+        "instanceCount": null
+      }
+    ],
+    "source": {
+      "state": "read"
+    }
+  },
+  "derived": {
+    "joinRule": "a story's derived component name is the leading segment of its id before the first --, or the whole id where it carries none; compared code-point for code-point with a component's name; the human title is never the key",
+    "uncoveredComponents": [
+      "app-counter",
+      "app"
+    ],
+    "unknownStories": [
+      {
+        "id": "storybook-fixture--default",
+        "component": "storybook-fixture"
+      },
+      {
+        "id": "storybook-fixture--labeled",
+        "component": "storybook-fixture"
+      },
+      {
+        "id": "example--default",
+        "component": "example"
+      }
+    ]
+  },
+  "measured": {
+    "panelSurfaces": 39,
+    "loaderKeys": 39,
+    "orderedPaths": 48,
+    "digestRows": 204,
+    "pane": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
+    "paneSentences": 0,
+    "bundle": {
+      "milestone": "M075",
+      "baselineKb": 535.44,
+      "declaredMoveKb": 68.29,
+      "ceilingKb": 603.73
+    },
+    "contentScripts": {
+      "declarations": 3,
+      "allFramesDeclarations": 0
+    },
+    "storyFiles": 0,
+    "storyGap": {
+      "command": "git grep --untracked -n -i -e story-gap -e \"story gap\" -- extension apps scripts :(exclude)scripts/story-gap-inputs.test.mjs :(exclude)scripts/recordings.json :(exclude)scripts/gate-integrity.test.mjs",
+      "excludedOwnFiles": [
+        "scripts/story-gap-inputs.test.mjs",
+        "scripts/recordings.json",
+        "scripts/gate-integrity.test.mjs"
+      ],
+      "exitCode": 1,
+      "matches": 0
+    }
+  }
+}
