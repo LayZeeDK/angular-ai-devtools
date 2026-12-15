@@ -2503,7 +2503,7 @@ Programme: Generation 4 · Batch: design system · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/073-ds-harnesses
-Integrated: null
+Integrated: 2fd65e5d2991b4d87b9ed5f4ebabc97f9d556213
 
 Goal: The design system ships the two panel harnesses the shipped surfaces need, and claims only those two.
 
