@@ -2,7 +2,7 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: ds-playwright
-phase: build
+phase: ship
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: active
@@ -1549,3 +1549,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-15 — plan — build recovery: {"base": "7c99ed8ee2d3b0efaedd8b3c0bed3abfac7d42cc", "branch": "gsd-path/M074", "kind": "plan", "source": "build"}
 - 2026-12-15 — plan — plan approved
 - 2026-12-15 — build — build started
+- 2026-12-15 — ship — build done; final review pending
