@@ -2559,7 +2559,7 @@ Open questions
 ### M075 — storybook-story-index
 Depends on: [M074]
 Programme: Generation 4 · Batch: Storybook · Group: panel
-Surfaces: panel
+Surfaces: panel, extension
 Status: pending
 Archive: null
 Integrated: null

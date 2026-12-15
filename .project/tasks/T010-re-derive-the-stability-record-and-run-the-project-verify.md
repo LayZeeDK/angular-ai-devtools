@@ -1,0 +1,145 @@
+---
+id: T010
+title: Re-derive the stability record and run the project verify
+wave: 8
+status: pending
+deps: [T009]
+agent: null
+base: null
+worktree: null
+task_branch: null
+files:
+  - apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts
+  - apps/angular-ai-devtools/src/app/panel-demo.spec.ts
+  - extension/panel/index.html
+  - research/raw/m056-gate-stability.json
+  - research/raw/m074-extension-probe.json
+  - research/raw/m075-verdict-claims.json
+  - scripts/chunk-failure-claims.test.mjs
+  - scripts/copy-check.test.mjs
+  - scripts/ds-tokens.test.mjs
+  - scripts/extension-playwright-assertions.test.mjs
+  - scripts/gate-integrity-default-tasks.test.mjs
+  - scripts/gate-integrity.test.mjs
+  - scripts/gate-stability-record.test.mjs
+  - scripts/guard-record-shapes.test.mjs
+  - scripts/guard-verdict-claims.test.mjs
+  - scripts/head-record.test.mjs
+  - scripts/locale-correctness-shapes.test.mjs
+  - scripts/m067-verdict-claims.test.mjs
+  - scripts/m068-verdict-claims.test.mjs
+  - scripts/m069-verdict-claims.test.mjs
+  - scripts/m072-verdict-claims.test.mjs
+  - scripts/m073-verdict-claims.test.mjs
+  - scripts/m074-verdict-claims.test.mjs
+  - scripts/navigation-blocking.test.mjs
+  - scripts/outlet-record-shapes.test.mjs
+  - scripts/outlet-verdict-claims.test.mjs
+  - scripts/recordings-manifest.test.mjs
+  - scripts/teardown-leak-shapes.test.mjs
+  - scripts/teardown-leak.test.mjs
+  - scripts/token-baseline.test.mjs
+  - scripts/tutor-answer.test.mjs
+  - scripts/tutor-record-shapes.test.mjs
+  - scripts/tutor-signals-shapes.test.mjs
+---
+
+# T010 — Re-derive the stability record and run the project verify
+
+## Context
+
+`research/raw/m056-gate-stability.json` is the last record this milestone stales. It is written by
+`M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs`, records the spawned gate stages
+and their counts at one head, and pins the head it was measured at rather than HEAD, so the commit
+that carries the record cannot move the range it pins. Every suite-changing task landed before this
+one: T007 added the census suite and moved the claim-list counts, T008 landed the manifest row, T009
+re-derived `research/raw/m044-gate-shapes.json` and `research/raw/m059-record-shapes.json`; this task
+changes no suite. It writes its Log first, then re-derives the stability record, then runs the project
+verify.
+
+`scripts/gate-stability-record.test.mjs` is declared here because its own reading and the record it
+writes are this task's subject, and the record is re-derived by that suite's armed run.
+
+`research/raw/m075-verdict-claims.json` is declared here because the project verify's `npm test`
+opens it: `scripts/overlay-verdict-claims.test.mjs` and `scripts/guard-verdict-claims.test.mjs`
+resolve the bound milestone's claim list and fail on a missing record, and `lars-gsd plan-lint`
+refuses a task that runs the project verify without declaring the verdict-claims record. Its
+`capture.reading` holds its head to `capture.head` rather than HEAD, so landing this declaration does
+not require re-capturing it; its unarmed check — the M075 verdict-claims census suite run by
+`node --test` on its own path — must pass at this head and is run before the project verify.
+
+`extension/panel/index.html` is tracked build output that no task owns and
+`npx nx run angular-ai-devtools:build-extension` rewrites it on every run. The project verify line
+rebuilds the panel first; after the verify the file is restored with
+`git checkout -- extension/panel/index.html` and the Log says so. It is not committed as a product
+change: this milestone's one panel surface is T003's and it has landed; the rebuild reproduces the
+committed bytes unless the build genuinely changed them, which the Log would state with the reason.
+
+## Approach
+
+1. Write this task's Log entry first with the claims it will make — the stability record re-derived,
+   the claims record's unarmed check green at this head, the project verify's exit code and the panel
+   restore decision. The stability record reads the tree and the task Logs, so a Log written after the
+   capture would leave it stale.
+2. Confirm the M075 verdict-claims census suite is green unarmed at this head and that
+   `research/raw/m075-verdict-claims.json` is exactly what the census derives; do not edit the record
+   here.
+3. `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs`, twice: the first armed run
+   re-derives `research/raw/m056-gate-stability.json` at this head, the second must move no byte, and
+   the unarmed run of the same suite must be green. Its `capture.head` is this landing's head and its
+   stage summaries are the ones this head prints. Neither shape record is re-declared here — T009
+   re-derived both at its own head, before this one.
+4. Run the project verify exactly as the plan's `Project verify:` line states it:
+   `node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test`.
+   It bridges dependencies first, builds the extension before anything measures it, then runs
+   `npm run check` and `npm test`, which includes the held-out corpus among the suites it runs.
+5. Restore `extension/panel/index.html` with `git checkout -- extension/panel/index.html` after the
+   project verify and say so in the Log; commit it only if the build genuinely changed it, which the
+   Log would state with the reason and the diff.
+6. Nothing is weakened to reach the green: no suite, tolerance, timeout, budget or pin is widened, no
+   record is hand-edited, no dependency is installed and no product source under
+   `apps/angular-ai-devtools/src` or `extension/` is changed. The project verify is the last task of
+   the plan (N7).
+
+- Every suite the pinned-file closure names on a file this task changes is declared here and
+  re-run where its assertion moves, so a landing cannot red a suite it did not declare; no earlier
+  assertion is weakened and no expected count is loosened.
+
+## Interface contract
+
+None
+
+## Intent coverage
+
+- None
+
+## Acceptance criteria
+
+1. `research/raw/m056-gate-stability.json` is re-derived at this head by
+   `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs` after this task's Log is
+   written; a second armed run moves no byte; an unarmed run is green; its stage runs and counts are
+   the ones this head produces and its recorded head is this landing's head.
+2. The M075 verdict-claims census suite is green unarmed at this head — the declared claims record is
+   exactly what the census derives and its bytes do not move in this task — and the record is
+   declared beside the project verify because `npm test` reads it.
+3. The project verify
+   `node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test`
+   exits 0 at this head, with the held-out corpus among the suites it runs and no suite, tolerance,
+   budget or pin weakened to get there.
+4. `extension/panel/index.html` is restored with `git checkout -- extension/panel/index.html` after
+   the rebuild, or the rebuild's genuine change is stated with the reason in the Log; the Log states
+   which.
+5. The Log records the stability record's before and after bytes and sha256 with the head recorded,
+   the claims check's reading, the project verify's exit status and tail, and that the panel entry was
+   restored; the Verify runs the armed stability capture, the project verify line, the restore and
+   `npx prettier --check` on every touched file.
+
+## Verify
+
+```bash
+M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test && git checkout -- extension/panel/index.html && npx prettier --check research/raw/m056-gate-stability.json research/raw/m075-verdict-claims.json scripts/gate-stability-record.test.mjs
+```
+
+## Log
+
+- pending — sliced by the planner at M075's plan gate. This Log records the stability record's bytes and sha256 before and after with the head recorded, the claims record's unarmed reading, the project verify's exit status and tail, and whether `extension/panel/index.html` was restored or committed and why.
