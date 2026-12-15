@@ -2,10 +2,10 @@
 id: T011
 title: Repair the budget move, the held-out row mutant and the stale m054/m052 citations
 wave: 9
-status: pending
+status: done
 deps: []
-agent: null
-base: null
+agent: build_T011
+base: 082a538b275b5f8dd1dc6c6a2df651349c11821f
 worktree: null
 task_branch: null
 files:
@@ -134,3 +134,5 @@ node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-ext
 ## Log
 
 - pending — sliced by the planner in the M075 build repair, wave 9. This Log records the red-before and green-after reading for each defect, the budget measurement, the m054/m052 citation counts and bytes/sha256 before and after, and that `extension/panel/index.html` was restored after the rebuild.
+- 2026-12-15 — build — T011 fixes the three source/record defects T010 named, measured red before and green after. (1) Budget: the measured extension/panel initial total is 603,727 B (603.73 kB) over 10 eager files with main.js 160,708 B (up 14 B from 160,694 B); the red was 603.73 kB against the 603.72 kB ceiling by 0.01 kB in scripts/panel-bundle-budget.test.mjs and scripts/image-budget.test.mjs, and MILESTONE_BUDGET_MOVE now declares M075 with the cumulative cost 68.29 kB (M072 68.28 kB + M075 0.01 kB) stating the 603,727 B measurement and the 3 B slack; node --test scripts/panel-bundle-budget.test.mjs scripts/image-budget.test.mjs scripts/outlet-verdict-claims.test.mjs reports tests 31, pass 31, fail 0; main.js 160,708 B was read from the fresh build and extension/panel/index.html was restored with git checkout -- extension/panel/index.html. (2) Held-out mutant: the red was the mutation passed on scripts/outlet-verdict-claims.test.mjs because planWithHeldOutRows found the mention in Wave 5 prose, not the heading; it now anchors on a line-start heading as scripts/guard-verdict-claims.test.mjs already does, so deleting E13 prints edge-mapping mutant: E13 deleted from a scratch plan -> the plan M075 binds maps ["E13"] to no suite; the suite reports tests 9, pass 9, fail 0. (3) m054-style-read: before 128058 bytes sha256 e8b509089d5abdb5cc3be2d6ce300023eb3b4d201a429cc7077936eaf1b074b3; after 128438 bytes sha256 949091252fa0072e70c4cdf3609664e78d6c7c3cc30ab63c48941051f981d297; a deterministic re-derivation writer moved the 24 stale citations into extension/background.js (lines 11-17), extension/relay.js (lines 63-107) and extension/manifest.json (line 41), updated the two prose background.js ranges and the one replay-response quotation the edit changed, and appended the re-read provenance to capture.how; the D2 mutant expectation now names extension/background.js:12; node --test scripts/visual-qa-style-read.test.mjs scripts/visual-qa-style.test.mjs scripts/webmcp-api.test.mjs scripts/webmcp-audit.test.mjs scripts/webmcp-execute-tool.test.mjs reports tests 72, pass 72, fail 0. (4) m052-webmcp-api: before 25023 bytes sha256 19462dc9700cd9bfbb71e725cb38cc82fe9d20e95e03e11511729f96a0c39f53; after 25023 bytes sha256 481cf35e6a2b2c277b53574ec614abcf453ee55d0320f84386eaab9aed1d2325; the writer moved the extension/manifest.json citation and both prose references from line 39 to line 41 quoting "world": "MAIN"; the suite is green including the doctored-citation mutant. npm run check exits 0 and npx prettier --check reports All matched files use Prettier code style.
+- Landed paths: `apps/angular-ai-devtools/src/app/panel-demo.spec.ts`, `research/raw/m052-webmcp-api.json`, `research/raw/m054-style-read.json`, `scripts/gate-integrity.test.mjs`, `scripts/image-budget.test.mjs`, `scripts/outlet-verdict-claims.test.mjs`, `scripts/panel-bundle-budget.test.mjs`, `scripts/visual-qa-style-read.test.mjs`, `scripts/visual-qa-style.test.mjs`, `scripts/webmcp-api.test.mjs`, `scripts/webmcp-audit.test.mjs`, `scripts/webmcp-execute-tool.test.mjs` — each is read from this tree, ready.

@@ -108,22 +108,29 @@ export const PRE_MILESTONE_INITIAL_KB = 535.44;
  * carries what every milestone since the measurement declared, and each milestone's share is stated, so
  * the next reader can still see an unexplained jump against the bytes this one bought. */
 export const MILESTONE_BUDGET_MOVE = {
-  milestone: 'M072',
-  costKb: 68.28,
+  milestone: 'M075',
+  costKb: 68.29,
   reason:
+    'Cumulative declared move, each milestone’s share stated. ' +
     'M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css ' +
     'stylesheet in the build-extension styles list so the panel confirm dialog is styled rather than ' +
     'transparent; measured after a plain `npx nx run angular-ai-devtools:build-extension`, whose ' +
     'target is uncacheable, the ' +
-    'extension/panel initial total is 603,713 B (603.71 kB) versus the 535.44 kB pre-milestone baseline. ' +
-    'This figure carries T002’s CDK share and T003’s three presentational services: PanelToastService ' +
+    'extension/panel initial total was 603,713 B (603.71 kB) versus the 535.44 kB pre-milestone baseline. ' +
+    'That figure carried T002’s CDK share and T003’s three presentational services: PanelToastService ' +
     'with its one outlet, PanelTooltipDirective and PanelClipboardService, plus the three controls the ' +
     'shell carries them on, which moved the total from T002’s 600,537 B (600.54 kB) by 3,176 B ' +
-    '(3.17 kB). The move is declared as 68.28 kB — 603.71 kB less 535.44 kB is 68.27 kB — because the ' +
+    '(3.17 kB). M072’s move was declared as 68.28 kB — 603.71 kB less 535.44 kB is 68.27 kB — because the ' +
     'ceiling is computed in the two decimals the build prints and 603.713 kB exceeds a 603.71 kB ' +
-    'ceiling by 3 B, so the declared cost is the smallest two-decimal figure that contains the ' +
-    'measurement: 535.44 kB + 68.28 kB = 603.72 kB, which leaves 7 B of slack rather than a widened ' +
-    'tolerance. PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.',
+    'ceiling by 3 B, so the declared cost was the smallest two-decimal figure that contained the ' +
+    'measurement: 535.44 kB + 68.28 kB = 603.72 kB. ' +
+    'M075 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-index` route name in the eager route table, ' +
+    'so `extension/panel/main.js` grew 14 B (160,694 B → 160,708 B) and a plain ' +
+    '`npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at ' +
+    '603,727 B (603.73 kB) against the 603.72 kB ceiling — 7 B over because the two-decimal ceiling holds ' +
+    '603,720 B. The cumulative move is therefore declared as 68.29 kB: 535.44 kB + 68.29 kB = 603.73 kB, ' +
+    'which holds the measured 603,727 B with 3 B of slack rather than a widened tolerance. ' +
+    'PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.',
 };
 
 /** The initial total this milestone holds itself to: the measurement plus the declared cost. A later

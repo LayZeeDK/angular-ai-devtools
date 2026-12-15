@@ -2154,37 +2154,37 @@
       "citations": [
         {
           "path": "extension/background.js",
-          "line": 12,
+          "line": 11,
           "text": "const RELAYED_TYPES = new Set(["
         },
         {
           "path": "extension/background.js",
-          "line": 13,
+          "line": 12,
           "text": "'angular-ai:record',"
         },
         {
           "path": "extension/background.js",
-          "line": 14,
+          "line": 13,
           "text": "'angular-ai:state',"
         },
         {
           "path": "extension/background.js",
-          "line": 15,
+          "line": 14,
           "text": "'angular-ai:di-graph',"
         },
         {
           "path": "extension/background.js",
-          "line": 16,
+          "line": 15,
           "text": "'angular-ai:error-capture',"
         },
         {
           "path": "extension/background.js",
-          "line": 17,
+          "line": 16,
           "text": "'angular-ai:picker-state',"
         },
         {
           "path": "extension/background.js",
-          "line": 18,
+          "line": 17,
           "text": "'angular-ai:picked',"
         },
         {
@@ -2333,22 +2333,22 @@
         },
         {
           "path": "extension/relay.js",
-          "line": 47,
+          "line": 63,
           "text": "'angular-ai:picker-state',"
         },
         {
           "path": "extension/relay.js",
-          "line": 50,
+          "line": 66,
           "text": "chrome.runtime.sendMessage({ type: 'angular-ai:picker-state', ...d });"
         },
         {
           "path": "extension/relay.js",
-          "line": 57,
+          "line": 73,
           "text": "chrome.runtime.sendMessage({"
         },
         {
           "path": "extension/relay.js",
-          "line": 59,
+          "line": 75,
           "text": "descriptor: e.detail,"
         }
       ]
@@ -2361,37 +2361,37 @@
       "citations": [
         {
           "path": "extension/relay.js",
-          "line": 66,
+          "line": 85,
           "text": "chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {"
         },
         {
           "path": "extension/relay.js",
-          "line": 67,
+          "line": 86,
           "text": "if (!msg) return false;"
         },
         {
           "path": "extension/relay.js",
-          "line": 68,
+          "line": 87,
           "text": "if (msg.type === 'angular-ai:replay-request') {"
         },
         {
           "path": "extension/relay.js",
-          "line": 69,
-          "text": "sendResponse({ state: lastState, version: lastVersion });"
+          "line": 88,
+          "text": "sendResponse({"
         },
         {
           "path": "extension/relay.js",
-          "line": 72,
+          "line": 95,
           "text": "if (msg.type === 'angular-ai:picker-command') {"
         },
         {
           "path": "extension/relay.js",
-          "line": 81,
+          "line": 104,
           "text": "sendResponse({ ok: true });"
         },
         {
           "path": "extension/relay.js",
-          "line": 84,
+          "line": 107,
           "text": "return false;"
         }
       ]
@@ -2404,7 +2404,7 @@
       "citations": [
         {
           "path": "extension/background.js",
-          "line": 12,
+          "line": 11,
           "text": "const RELAYED_TYPES = new Set(["
         },
         {
@@ -2424,17 +2424,17 @@
         },
         {
           "path": "extension/relay.js",
-          "line": 68,
+          "line": 87,
           "text": "if (msg.type === 'angular-ai:replay-request') {"
         },
         {
           "path": "extension/relay.js",
-          "line": 72,
+          "line": 95,
           "text": "if (msg.type === 'angular-ai:picker-command') {"
         },
         {
           "path": "extension/relay.js",
-          "line": 84,
+          "line": 107,
           "text": "return false;"
         }
       ]
@@ -2556,7 +2556,7 @@
         },
         {
           "path": "extension/manifest.json",
-          "line": 39,
+          "line": 41,
           "text": "\"world\": \"MAIN\""
         },
         {
@@ -2899,7 +2899,7 @@
   "capture": {
     "head": "f5d6a41c1f67420c88e083f4d2b930a7fb2a0601",
     "at": "2026-11-20T01:42Z-01:57Z, re-cited 2026-11-20T02:47Z",
-    "how": "composed from the two live answers and read from the working tree at this head; every citation text was written by reading the cited line, and scripts/visual-qa-style-read.test.mjs re-reads all of them. T003 re-read every citation at the head it lands and updated the one line the rebuild moved (extension/panel/index.html:9), which is why capture.head is the head it lands rather than the head T001 measured at. M072's T007 re-read every citation again at the head it lands: T002 prepended the CDK overlay sheet to the build-extension styles list, which moved \"apps/angular-ai-devtools/src/styles.css\" from project.json:75 to :76, so the two citations that name it follow it — no other line, quotation or reading of this record moved",
+    "how": "composed from the two live answers and read from the working tree at this head; every citation text was written by reading the cited line, and scripts/visual-qa-style-read.test.mjs re-reads all of them. T003 re-read every citation at the head it lands and updated the one line the rebuild moved (extension/panel/index.html:9), which is why capture.head is the head it lands rather than the head T001 measured at. M072's T007 re-read every citation again at the head it lands: T002 prepended the CDK overlay sheet to the build-extension styles list, which moved \"apps/angular-ai-devtools/src/styles.css\" from project.json:75 to :76, so the two citations that name it follow it — no other line, quotation or reading of this record moved M075's T011 re-read every citation at the tree it lands on after T004's storybook additions shifted extension/background.js, extension/relay.js and extension/manifest.json; a deterministic re-derivation writer moved the citations and prose line references, updating the one replay-response quotation the edit changed to the line that now carries it, and scripts/visual-qa-style-read.test.mjs re-reads every one of them.",
     "instanceClosed": true,
     "instanceClosedEvidence": "D:\\projects\\sandbox\\angular-ai-devtools\\.commandcode\\worktrees\\tmp\\control-ai-browsers\\evidence\\20261120-015259\\chrome-beta-nano-down-1795139586763.json",
     "teardown": "Both instances were closed with their skill's own down command and the closing result is recorded in instrument.commands; no browser window this task opened was left running."

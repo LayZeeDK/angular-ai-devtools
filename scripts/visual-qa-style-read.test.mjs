@@ -560,7 +560,7 @@ const MUTANTS = [
       return 'R6';
     },
     read: citationFailures,
-    expect: /R6 .*extension\/background\.js:13/,
+    expect: /R6 .*extension\/background\.js:12/,
   },
   {
     name: 'D3 a citation names a file this tree does not hold',
