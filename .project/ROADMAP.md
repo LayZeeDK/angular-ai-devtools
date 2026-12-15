@@ -2562,7 +2562,7 @@ Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel, extension
 Status: shipped
 Archive: .project/archive/075-storybook-story-index
-Integrated: null
+Integrated: 52e4e3e097a191904009b5c183d1421e9659d9e9
 
 Goal: The panel detects a Storybook application and lists its stories, naming the resume it used and the count it read.
 
@@ -2589,8 +2589,8 @@ Open questions
 Depends on: [M075]
 Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/076-storybook-story-gap
 Integrated: null
 
 Goal: The panel names the components a Storybook application covers with no story, and the stories that exist for a component it cannot find.

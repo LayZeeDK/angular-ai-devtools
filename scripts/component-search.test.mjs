@@ -489,6 +489,27 @@ test('the record does not claim a component tree the measured file does not hold
 
 test('the route table lists no components', () => {
   const routesSource = readFileSync(join(ROOT, ROUTES), 'utf8');
+  // The `appRoutes` declaration line the record cites is pinned here by line and text, so a
+  // surface entry added above it that moves the table reddens here rather than sliding the
+  // citation off its line, and the M076 `story-gap` surface is named once in the list above it.
+  const declaration = record.panelRoutes.declaration;
+  assert.equal(
+    routesSource.split('\n')[declaration.line - 1]?.trim(),
+    declaration.lineText,
+    `the appRoutes declaration the record cites is at ${ROUTES}:${String(declaration.line)}`,
+  );
+  const surfacesBlock = routesSource.slice(
+    routesSource.indexOf('const PANEL_SURFACES = ['),
+    routesSource.indexOf(
+      '\n];',
+      routesSource.indexOf('const PANEL_SURFACES = ['),
+    ),
+  );
+  assert.equal(
+    surfacesBlock.split("  'story-gap',\n").length - 1,
+    1,
+    'the panel surfaces list names story-gap once, beside story-index',
+  );
   const count = (/** @type {RegExp} */ pattern) =>
     [...routesSource.matchAll(pattern)].length;
   assert.equal(

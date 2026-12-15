@@ -4138,23 +4138,34 @@ describe('the claim list', () => {
       `a row the reader loses must redden naming the section and both counts; it produced ${JSON.stringify(unreadMessage.slice(0, 320))}`,
     );
 
-    // 2. The row deleted outright. The edge dropped is the bound intent's **last** one, read from the
-    // table above rather than written here as a literal: a milestone declares the edges it declares,
-    // and a mutant that plants an id the plan never writes plants nothing — the row is cut from a plan
+    // 2. The row deleted outright. The edge dropped is the **last** edge the plan's `## Held-out
+    // checks` writes as a bullet, read from the section rather than written here as a literal: a
+    // milestone declares the edges it declares, and a plan may hold its final edges out in the
+    // three-column table instead (M076 writes E19 and E21 as table rows and the other seventeen as
+    // bullets), so the last edge of the intent is not necessarily a bullet this mutant can cut. A
+    // mutant that plants an id the plan never writes plants nothing — the row is cut from a plan
     // whose `## Held-out checks` does not carry it, so the copy equals the original and the mutant
-    // reddens on its own fixture instead of on the behaviour it exists to prove. M069's intent declares
-    // E1..E8 and M070's declares E1..E4, so an `E5` written here would be a row M070's plan never
-    // writes. Nothing in the section says the edge was ever there once the row is gone, so no count can
-    // see it. The deletion also moves no citation: the edge the plan no longer names is resolved by the
-    // bound milestone's own claim census, which states that edge's suite and holds its table to the
-    // intent's rows. Both facts are read below — the row is gone from the map, and the claim for the
-    // criterion that edge is held by still cites the suite the census resolves it to — so the drift the
-    // plan cannot see does not change which suite a criterion cites, which is why the edge is resolved
-    // on the census rather than on whichever task the coverage table names first.
-    const droppedEdge = edges[edges.length - 1];
+    // reddens on its own fixture instead of on the behaviour it exists to prove. Nothing in the
+    // section says the edge was ever there once the row is gone, so no count can see it. The deletion
+    // also moves no citation: the edge the plan no longer names is resolved by the bound milestone's
+    // own claim census, which states that edge's suite and holds its table to the intent's rows. Both
+    // facts are read below — the row is gone from the map, and the claim for the criterion that edge
+    // is held by still cites the suite the census resolves it to — so the drift the plan cannot see
+    // does not change which suite a criterion cites, which is why the edge is resolved on the census
+    // rather than on whichever task the coverage table names first.
+    const bulletEdges = sectionOf(subject, '## Held-out checks')
+      .split(/\r?\n/)
+      .map((entry) => HELD_OUT_BULLET.exec(entry)?.[1])
+      .filter((id) => id !== undefined);
+    assert.ok(
+      bulletEdges.length > 0,
+      'the plan this test drives must write its mapping as bullets, so the dropped-row mutant has a row to drop',
+    );
+    const droppedId = bulletEdges[bulletEdges.length - 1];
+    const droppedEdge = edges.filter((edge) => edge.edge === droppedId)[0];
     assert.ok(
       droppedEdge,
-      'the intent must declare at least one edge, so there is a last one to drop',
+      `the plan this test drives writes the row ${String(droppedId)} is held by, and the intent declares no such edge`,
     );
     const droppedRow = sectionOf(subject, '## Held-out checks')
       .split(/\r?\n/)
@@ -4181,7 +4192,7 @@ describe('the claim list', () => {
     assert.notEqual(
       withoutRow,
       subject,
-      `the dropped-row mutant changes the plan it was planted on: it drops ${droppedEdge.edge}, the last edge the intent declares`,
+      `the dropped-row mutant changes the plan it was planted on: it drops ${droppedEdge.edge}, the last edge the plan holds out as a bullet`,
     );
     assert.equal(
       heldOutChecks(withoutRow).has(droppedEdge.edge),

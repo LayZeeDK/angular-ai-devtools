@@ -1,0 +1,1628 @@
+{
+  "schema": "m076-verdict-claims/v1",
+  "milestone": "M076",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M076\")) and planEdgeMapping(ROOT, \"M076\")",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 4 criteria it declares are [\"SC1\",\"SC2\",\"SC3\",\"SC4\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read through scripts/verdict-claims-intent.mjs planEdgeMapping from the plan's ## Held-out checks rows of both forms this plan writes (the four-row table and the seventeen bullets: 21 row(s), 21 written) rather than stated by this census: [\"E1 -> scripts/story-gap.test.mjs\",\"E2 -> scripts/story-gap.test.mjs\",\"E3 -> scripts/story-gap.test.mjs\",\"E4 -> scripts/story-gap.test.mjs\",\"E5 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E6 -> scripts/story-gap.test.mjs\",\"E7 -> scripts/story-gap.test.mjs\",\"E8 -> scripts/story-gap.test.mjs\",\"E9 -> scripts/story-gap.test.mjs\",\"E10 -> scripts/story-gap.test.mjs\",\"E11 -> scripts/story-gap.test.mjs\",\"E12 -> scripts/story-gap-mutants.test.mjs\",\"E13 -> scripts/story-gap-mutants.test.mjs\",\"E14 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E15 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E16 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E17 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E18 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E19 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E20 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"E21 -> apps/angular-ai-devtools/src/app/panel-demo.spec.ts\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 1 row(s) [\"E5 is held by T003 and SC1 is assigned to T002\"], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 16 test-declaration citation(s) over [\"scripts/story-gap.test.mjs\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"scripts/story-gap-mutants.test.mjs\"], each opened at the line it states and each held to the test title that line declares, and 127 further line citation(s) over the 21 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 4,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 4 criteria this milestone declares is written about is a fact about the story-gap join this milestone ships: the pure extension/story-gap.js that joins M075's story index answer to the component record over the recorded fixture pair research/raw/m076-story-gap-inputs.json, the panel surface story-gap rendered by panel-story-gap.ts, and the mutants that prove each criterion's check bites; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the story-gap join.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E2",
+        "E20",
+        "E21",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "coverage": [
+        "SC1 T002 AC2",
+        "SC2 T002 AC3",
+        "SC3 T004 AC2",
+        "SC4 T003 AC2"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4"
+      ],
+      "missingTasks": [],
+      "disagreements": [
+        {
+          "edge": "E5",
+          "criterion": "SC1",
+          "heldBy": "T003",
+          "assignedByCoverage": [
+            "T002"
+          ]
+        }
+      ],
+      "edgeSuites": [
+        "E1 scripts/story-gap.test.mjs",
+        "E2 scripts/story-gap.test.mjs",
+        "E3 scripts/story-gap.test.mjs",
+        "E4 scripts/story-gap.test.mjs",
+        "E5 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E6 scripts/story-gap.test.mjs",
+        "E7 scripts/story-gap.test.mjs",
+        "E8 scripts/story-gap.test.mjs",
+        "E9 scripts/story-gap.test.mjs",
+        "E10 scripts/story-gap.test.mjs",
+        "E11 scripts/story-gap.test.mjs",
+        "E12 scripts/story-gap-mutants.test.mjs",
+        "E13 scripts/story-gap-mutants.test.mjs",
+        "E14 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E15 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E16 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E17 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E18 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E19 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E20 apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "E21 apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+      ]
+    },
+    "edges": {
+      "rows": 21,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "scripts/story-gap.test.mjs",
+        "tests": 42,
+        "groups": 5
+      },
+      {
+        "path": "scripts/story-gap-mutants.test.mjs",
+        "tests": 21,
+        "groups": 7
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "tests": 61,
+        "groups": 16
+      }
+    ],
+    "recordings": [
+      "research/raw/m076-story-gap-inputs.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M076_CAPTURE=1 node --test scripts/m076-verdict-claims.test.mjs",
+    "check": "node --test scripts/m076-verdict-claims.test.mjs",
+    "records": "research/raw/m076-verdict-claims.json",
+    "head": "a8b76edb050c7c84656a0a478fb7162328022a18",
+    "armedBy": "M076_CAPTURE=1",
+    "capturedAt": "2026-12-15T19:55:12.416Z",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3",
+      "SC4"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping through planEdgeMapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin. capture.head and capture.capturedAt are inputs: the armed capture takes them from the tree and from the record it replaces, and a default run takes both from the record it is holding to, so the head the record states is the head it was captured at rather than HEAD, and the later task that declares this record for the project verify does not re-capture it."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "A component is named as having no story when the component record names it and no story in the story index answer matches it through the derived join key: the component record is the shape `extension/component-search.js` already reads (`{ components: [{ name, instanceCount }], source }` — the record the panel's `components` surface lists), each entry's `name` is the identifier the panel already carries (the host element's tag name lowercased, or the constructor's class name lowercased where no host element is available: `research/raw/m047-names-and-absences.json`; `extension/agent-main.js:1294-1311`), and the story index answer is the six-field answer M075 ships (`extension/storybook-index.js:198-207`) whose rows carry each story's own `id` and `title`. The join key is derived and asserted, never assumed: a story's derived component name is the leading segment of its `id` before the first `--` (the whole `id` where it carries no `--`), compared code-point for code-point with a component's `name` — no trimming, case-folding, Unicode normalisation, substring matching or title matching. A component the record names whose `name` no story's derived name equals is named on the join's answer and rendered by the panel surface `story-gap` (a route declared in `PANEL_SURFACES` and installed by the shared loader in `panel-demo.ts`, rendered by a display module with no runtime imports) with that component's own `name` as the record carries it, once per distinct name in the component record's own order; a component whose name a story's derived name equals is not named there. No component record in this repository carries a selector field at this head (measured in C3), so the roadmap's \"selector\" is the component `name` the record carries. A mutant that reports an uncovered component as covered — dropping it from the uncovered list or matching it by a title, a substring, a case-fold or any key other than the derived key — reddens naming the component.",
+      "criterionCharacters": 1971,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"A component is named as having no story when the component record names it and no story in the story index answer matches it through the derived join key: the component record is the shape `extension/component-search.js` already reads (`{ components: [{ name, instanceCount }], source }` — the record the panel's `components` surface lists), each entry's `name` is the identifier the panel already carries (the host element's tag name lowercased, or the constructor's class name lowercased where no host element is available: `research/raw/m047-names-and-absences.json`; `extension/agent-main.js:1294-1311`), and the story index answer is the six-field answer M075 ships (`extension/storybook-index.js:198-207`) whose rows carry each story's own `id` and `title`. The join key is derived and asserted, never assumed: a story's derived component name is the leading segment of its `id` before the first `--` (the whole `id` where it carries no `--`), compared code-point for code-point with a component's `name` — no trimming, case-folding, Unicode normalisation, substring matching or title matching. A component the record names whose `name` no story's derived name equals is named on the join's answer and rendered by the panel surface `story-gap` (a route declared in `PANEL_SURFACES` and installed by the shared loader in `panel-demo.ts`, rendered by a display module with no runtime imports) with that component's own `name` as the record carries it, once per distinct name in the component record's own order; a component whose name a story's derived name equals is not named there. No component record in this repository carries a selector field at this head (measured in C3), so the roadmap's \\\"selector\\\" is the component `name` the record carries. A mutant that reports an uncovered component as covered — dropping it from the uncovered list or matching it by a title, a substring, a case-fold or any key other than the derived key — reddens naming the component.\" - a fact about this repository's own Storybook story-gap join: the pure join extension/story-gap.js evaluated node-side from its committed text over the recorded fixture pair research/raw/m076-story-gap-inputs.json, the panel surface story-gap and its display module panel-story-gap.ts, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the join derived each story's component name from its id, which component no story covers, which story names an unknown component, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"] the intent itself assigns the criterion, each held by [\"scripts/story-gap.test.mjs\",\"scripts/story-gap.test.mjs\",\"scripts/story-gap.test.mjs\",\"scripts/story-gap.test.mjs\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"scripts/story-gap.test.mjs\"] as the plan's own held-out mapping states, and the 4 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC1/SC2: the recorded pair answers gap with app-counter and app uncovered and all three story ids unknown, in order",
+      "citations": [
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "SC1/SC2: the recorded pair answers gap with app-counter and app uncovered and all three story ids unknown, in order",
+          "line": 917,
+          "lineText": "  it('SC1/SC2: the recorded pair answers gap with app-counter and app uncovered and all three story ids unknown, in order', (t) => {",
+          "holds": "the recorded fixture pair answers gap with app-counter and app uncovered and all three story ids unknown, in the record order and the index order, while the story human title is never a key"
+        },
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "SC1: case, superstring, substring and title-only matches do not cover a component",
+          "line": 1034,
+          "lineText": "  it('SC1: case, superstring, substring and title-only matches do not cover a component', () => {",
+          "holds": "a case-only, superstring, substring or title-only match leaves the component uncovered and names the story id unknown, so no second key covers a component (E1)"
+        },
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "SC1: component names stay verbatim with whitespace, non-ASCII and markup, and whitespace-only is unreadable-record",
+          "line": 1177,
+          "lineText": "  it('SC1: component names stay verbatim with whitespace, non-ASCII and markup, and whitespace-only is unreadable-record', () => {",
+          "holds": "a component name keeps its leading and trailing whitespace, non-ASCII and markup code points verbatim and a whitespace-only name makes the record unreadable-record (E2)"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart",
+          "line": 11965,
+          "lineText": "  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {",
+          "holds": "the panel surface renders both gap kinds, the covered state, the zero-story and zero-components pairs and every named absence verbatim, with no row outside the gap state (E5)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "The join key boundary on the component side: a component `name` matches a story only when the name equals the leading segment of that story's `id` before the first `--`; a story whose derived name differs only in case, in a superstring or substring, or whose `title` alone equals the name, does not match the component. SC1 states the derived key and that it is asserted, not assumed.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E2",
+          "category": "encoding",
+          "disposition": "held-out",
+          "detail": "Component names are carried and rendered as the exact code points of the component record's strings — no trimming, case-folding, Unicode normalisation or HTML interpretation; a name carrying leading or trailing whitespace, non-ASCII characters or markup stays verbatim, and a whitespace-only name makes the record `unreadable-record`, never dropped. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E3",
+          "category": "ordering",
+          "disposition": "criterion SC1",
+          "detail": "Uncovered components are named in the component record's own order, one row per distinct name at its first occurrence; the order is the record's and never sorted, reversed or regrouped. SC1 states the record's own order and once per distinct name.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E4",
+          "category": "adjacency",
+          "disposition": "criterion SC1",
+          "detail": "Two component entries sharing a name collapse to one uncovered row at the first occurrence; a component name that is a prefix or superstring of another (for example `app` beside `app-counter`) is matched only by exact equality of the derived key, so `app` never matches a story whose derived name is `app-counter` and neither name is dropped. SC1 states exact comparison and one row per distinct name.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E5",
+          "category": "empty",
+          "disposition": "criterion SC4",
+          "detail": "A readable component record carrying zero components names no uncovered component row; the zero-components case is stated in SC4 and is a readable covered answer's empty list, never an absence and never an invented name. SC4 states the readable pair's empty and covered answers.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E6",
+          "category": "precision",
+          "disposition": "criterion SC1",
+          "detail": "Every component an uncovered answer names is a component the record carries that no story matches, and no component a story does match is named as uncovered; the roadmap's mutant that reports an uncovered component as covered reddens naming the component. SC1 states the naming and the mutant.",
+          "suite": "scripts/story-gap.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/story-gap.test.mjs",
+      "artefact": "scripts/story-gap.test.mjs (test \"SC1/SC2: the recorded pair answers gap with app-counter and app uncovered and all three story ids unknown, in order\" at line 917; edge [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"] of the intent's own coverage: E1 boundary criterion SC1: The join key boundary on the component side: a component `name` matches a story only when the name equals the leading segment of that story's `id` before the first `--`; a story whose derived name differs only in case, in a superstring or substring, or whose `title` alone equals the name, does not match the component. SC1 states the derived key and that it is asserted, not assumed.; E2 encoding held-out: Component names are carried and rendered as the exact code points of the component record's strings — no trimming, case-folding, Unicode normalisation or HTML interpretation; a name carrying leading or trailing whitespace, non-ASCII characters or markup stays verbatim, and a whitespace-only name makes the record `unreadable-record`, never dropped. Pinned by a named test in the plan's Held-out checks.; E3 ordering criterion SC1: Uncovered components are named in the component record's own order, one row per distinct name at its first occurrence; the order is the record's and never sorted, reversed or regrouped. SC1 states the record's own order and once per distinct name.; E4 adjacency criterion SC1: Two component entries sharing a name collapse to one uncovered row at the first occurrence; a component name that is a prefix or superstring of another (for example `app` beside `app-counter`) is matched only by exact equality of the derived key, so `app` never matches a story whose derived name is `app-counter` and neither name is dropped. SC1 states exact comparison and one row per distinct name.; E5 empty criterion SC4: A readable component record carrying zero components names no uncovered component row; the zero-components case is stated in SC4 and is a readable covered answer's empty list, never an absence and never an invented name. SC4 states the readable pair's empty and covered answers.; E6 precision criterion SC1: Every component an uncovered answer names is a component the record carries that no story matches, and no component a story does match is named as uncovered; the roadmap's mutant that reports an uncovered component as covered reddens naming the component. SC1 states the naming and the mutant.; the suite carries 42 test declaration(s) in 5 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"] and the 3 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "4 test declaration citation(s) over 2 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "A story in the story index answer whose derived component name matches no component `name` the component record carries is named with its own `id` verbatim on the join's answer and rendered by the panel surface `story-gap`, one row per index entry in the index's own order, never merged or dropped; two entries sharing an `id` or a `title` stay separate rows because they are separate entries, and the human `title` is never the join key (an entry whose `title` equals a component's `name` but whose id's derived name matches no component is named by its `id`, and an entry whose id's derived name matches a component is covered even when its `title` is unrelated). A story whose derived name equals a component's `name` is not named there, and a readable index carrying zero stories names no unknown-component story, stated as zero unknown stories and never as an input absence. A mutant that drops an unknown-component story reddens naming its `id`.",
+      "criterionCharacters": 951,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"A story in the story index answer whose derived component name matches no component `name` the component record carries is named with its own `id` verbatim on the join's answer and rendered by the panel surface `story-gap`, one row per index entry in the index's own order, never merged or dropped; two entries sharing an `id` or a `title` stay separate rows because they are separate entries, and the human `title` is never the join key (an entry whose `title` equals a component's `name` but whose id's derived name matches no component is named by its `id`, and an entry whose id's derived name matches a component is covered even when its `title` is unrelated). A story whose derived name equals a component's `name` is not named there, and a readable index carrying zero stories names no unknown-component story, stated as zero unknown stories and never as an input absence. A mutant that drops an unknown-component story reddens naming its `id`.\" - a fact about this repository's own Storybook story-gap join: the pure join extension/story-gap.js evaluated node-side from its committed text over the recorded fixture pair research/raw/m076-story-gap-inputs.json, the panel surface story-gap and its display module panel-story-gap.ts, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the join derived each story's component name from its id, which component no story covers, which story names an unknown component, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E7\",\"E8\",\"E9\",\"E10\",\"E11\"] the intent itself assigns the criterion, each held by [\"scripts/story-gap.test.mjs\",\"scripts/story-gap.test.mjs\",\"scripts/story-gap.test.mjs\",\"scripts/story-gap.test.mjs\",\"scripts/story-gap.test.mjs\"] as the plan's own held-out mapping states, and the 5 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC2: an unknown-component story is named by its own id in index order, never merged or dropped",
+      "citations": [
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "SC2: an unknown-component story is named by its own id in index order, never merged or dropped",
+          "line": 989,
+          "lineText": "  it('SC2: an unknown-component story is named by its own id in index order, never merged or dropped', () => {",
+          "holds": "an unknown-component story is named by its own id once per index entry in the index own order, two entries sharing an id and a title staying separate rows (E9)"
+        },
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "SC2: the title is never the key, and two entries sharing a title stay separate rows",
+          "line": 1087,
+          "lineText": "  it('SC2: the title is never the key, and two entries sharing a title stay separate rows', () => {",
+          "holds": "an entry whose title equals a component name is still unknown by its id and an entry whose id derives a component name is covered even when its title is unrelated (E11)"
+        },
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "SC1/SC2: the derived key is the segment before the first --, the whole id where it has none, and empty for a leading --",
+          "line": 1008,
+          "lineText": "  it('SC1/SC2: the derived key is the segment before the first --, the whole id where it has none, and empty for a leading --', () => {",
+          "holds": "the derived component name is the leading segment before the first --, the whole id where it carries none, and the empty string for an id beginning with -- (E7)"
+        },
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "SC2: story ids stay verbatim, case-only differences are unknown and markup is never interpreted",
+          "line": 1252,
+          "lineText": "  it('SC2: story ids stay verbatim, case-only differences are unknown and markup is never interpreted', () => {",
+          "holds": "a story id carrying markup, a combining code point or a case-only difference from a component name stays verbatim and is named unknown (E8)"
+        },
+        {
+          "suite": "scripts/story-gap.test.mjs",
+          "test": "a readable pair with zero stories, zero components or both answers the readable state and never an absence",
+          "line": 1132,
+          "lineText": "  it('a readable pair with zero stories, zero components or both answers the readable state and never an absence', () => {",
+          "holds": "a readable index carrying zero stories, a readable record carrying zero components and a pair with both lists empty answer gap or covered and never an absence (E10, E17)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E7",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "The derived-name boundaries on the story side: an `id` carrying no `--` has the whole `id` as its derived component name; an `id` with more than one `--` uses only the segment before the first `--`; an `id` beginning with `--` has an empty derived name that matches no component name and is therefore named as an unknown-component story by its own `id`. SC2 states the derivation.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E8",
+          "category": "encoding",
+          "disposition": "held-out",
+          "detail": "Story ids are carried and rendered as the exact code points the index answer carries — no trimming, case-folding, Unicode normalisation or HTML interpretation; an id such as `example--default` and one carrying non-ASCII or markup characters stay verbatim, and a story id whose derived name differs from a component name only in case is an unknown-component story because the comparison is verbatim. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E9",
+          "category": "ordering",
+          "disposition": "criterion SC2",
+          "detail": "Unknown-component stories are named in the story index's own order, one row per index entry; two entries sharing an `id` or a `title` stay separate rows because they are separate entries, and no entry is merged, deduplicated or dropped. SC2 states the index's own order and one row per entry.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E10",
+          "category": "empty",
+          "disposition": "criterion SC2",
+          "detail": "A readable index carrying zero stories names no unknown-component story, and a readable index whose every story's derived name matches a component has an empty unknown list stated as zero unknown stories; neither is an input absence. SC2 states zero stories as zero unknown stories.",
+          "suite": "scripts/story-gap.test.mjs"
+        },
+        {
+          "edge": "E11",
+          "category": "precision",
+          "disposition": "criterion SC2",
+          "detail": "The human `title` is never the join key: an entry whose `title` equals a component `name` but whose id's derived name matches no component is named by its `id`, and an entry whose id's derived name matches a component is covered even when its `title` is unrelated; a mutant that joins by title reddens naming the id and title it matched. SC2 states the title is never the key.",
+          "suite": "scripts/story-gap.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/story-gap.test.mjs",
+      "artefact": "scripts/story-gap.test.mjs (test \"SC2: an unknown-component story is named by its own id in index order, never merged or dropped\" at line 989; edge [\"E7\",\"E8\",\"E9\",\"E10\",\"E11\"] of the intent's own coverage: E7 boundary criterion SC2: The derived-name boundaries on the story side: an `id` carrying no `--` has the whole `id` as its derived component name; an `id` with more than one `--` uses only the segment before the first `--`; an `id` beginning with `--` has an empty derived name that matches no component name and is therefore named as an unknown-component story by its own `id`. SC2 states the derivation.; E8 encoding held-out: Story ids are carried and rendered as the exact code points the index answer carries — no trimming, case-folding, Unicode normalisation or HTML interpretation; an id such as `example--default` and one carrying non-ASCII or markup characters stay verbatim, and a story id whose derived name differs from a component name only in case is an unknown-component story because the comparison is verbatim. Pinned by a named test in the plan's Held-out checks.; E9 ordering criterion SC2: Unknown-component stories are named in the story index's own order, one row per index entry; two entries sharing an `id` or a `title` stay separate rows because they are separate entries, and no entry is merged, deduplicated or dropped. SC2 states the index's own order and one row per entry.; E10 empty criterion SC2: A readable index carrying zero stories names no unknown-component story, and a readable index whose every story's derived name matches a component has an empty unknown list stated as zero unknown stories; neither is an input absence. SC2 states zero stories as zero unknown stories.; E11 precision criterion SC2: The human `title` is never the join key: an entry whose `title` equals a component `name` but whose id's derived name matches no component is named by its `id`, and an entry whose id's derived name matches a component is covered even when its `title` is unrelated; a mutant that joins by title reddens naming the id and title it matched. SC2 states the title is never the key.; the suite carries 42 test declaration(s) in 5 group(s)) -> the plan's ## Held-out checks row for [\"E7\",\"E8\",\"E9\",\"E10\",\"E11\"] and the 4 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "5 test declaration citation(s) over 1 suite(s) hold SC2 through the edge row(s) [\"E7\",\"E8\",\"E9\",\"E10\",\"E11\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "The join's answer and the panel surface `story-gap` name no remedy, no suggested story, no scaffolded file and no generated file — and no cause, template or instruction to write one: every line the pane writes is a label or a value the answer carries, a gap row carries only the component `name` or the story `id`, and a named absence carries only its reason word. A mutant that adds a remedy, a suggested story or a generated file to the answer or the pane reddens naming it; the charter veto \"No code generation of any kind\" stands (`.project/CHARTER.md:58-60`).",
+      "criterionCharacters": 564,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"The join's answer and the panel surface `story-gap` name no remedy, no suggested story, no scaffolded file and no generated file — and no cause, template or instruction to write one: every line the pane writes is a label or a value the answer carries, a gap row carries only the component `name` or the story `id`, and a named absence carries only its reason word. A mutant that adds a remedy, a suggested story or a generated file to the answer or the pane reddens naming it; the charter veto \\\"No code generation of any kind\\\" stands (`.project/CHARTER.md:58-60`).\" - a fact about this repository's own Storybook story-gap join: the pure join extension/story-gap.js evaluated node-side from its committed text over the recorded fixture pair research/raw/m076-story-gap-inputs.json, the panel surface story-gap and its display module panel-story-gap.ts, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the join derived each story's component name from its id, which component no story covers, which story names an unknown component, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E12\",\"E13\"] the intent itself assigns the criterion, each held by [\"scripts/story-gap-mutants.test.mjs\",\"scripts/story-gap-mutants.test.mjs\"] as the plan's own held-out mapping states, and the 2 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/story-gap-mutants.test.mjs",
+      "test": "SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states",
+      "citations": [
+        {
+          "suite": "scripts/story-gap-mutants.test.mjs",
+          "test": "SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states",
+          "line": 979,
+          "lineText": "  it('SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states', async (t) => {",
+          "holds": "every line the pane writes across all five states is a label from its own LABELS table and a value the answer carries, a gap row carrying only the component name or the story id and an absence only its reason word (E12, E13)"
+        },
+        {
+          "suite": "scripts/story-gap-mutants.test.mjs",
+          "test": "AC1: the committed join answers the recorded fixture pair and the committed pane renders it before any mutant runs",
+          "line": 921,
+          "lineText": "  it('AC1: the committed join answers the recorded fixture pair and the committed pane renders it before any mutant runs', async (t) => {",
+          "holds": "the committed join answers the recorded fixture pair and the committed pane renders it under node type stripping before any mutant runs (E12, E13)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E12",
+          "category": "encoding",
+          "disposition": "criterion SC3",
+          "detail": "The panel surface `story-gap` writes no sentence of its own beyond its labels and the values the answer carries: no line names a remedy, a suggested story, a scaffolded file, a generated file, a template, a cause or a command; a mutant that adds a remedy, a suggested story or a generated file to the answer or the pane reddens naming it. SC3 states the absence of each and the mutant.",
+          "suite": "scripts/story-gap-mutants.test.mjs"
+        },
+        {
+          "edge": "E13",
+          "category": "boundary",
+          "disposition": "criterion SC3",
+          "detail": "A gap row carries only the component `name` or the story `id`, and a named absence carries only its reason word; no file path, suggested story id, scaffolded file, template or command stands beside either. SC3 states that every line is a label or an answer value and that no file is generated or suggested.",
+          "suite": "scripts/story-gap-mutants.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/story-gap-mutants.test.mjs",
+      "artefact": "scripts/story-gap-mutants.test.mjs (test \"SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states\" at line 979; edge [\"E12\",\"E13\"] of the intent's own coverage: E12 encoding criterion SC3: The panel surface `story-gap` writes no sentence of its own beyond its labels and the values the answer carries: no line names a remedy, a suggested story, a scaffolded file, a generated file, a template, a cause or a command; a mutant that adds a remedy, a suggested story or a generated file to the answer or the pane reddens naming it. SC3 states the absence of each and the mutant.; E13 boundary criterion SC3: A gap row carries only the component `name` or the story `id`, and a named absence carries only its reason word; no file path, suggested story id, scaffolded file, template or command stands beside either. SC3 states that every line is a label or an answer value and that no file is generated or suggested.; the suite carries 21 test declaration(s) in 7 group(s)) -> the plan's ## Held-out checks row for [\"E12\",\"E13\"] and the 1 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "2 test declaration citation(s) over 1 suite(s) hold SC3 through the edge row(s) [\"E12\",\"E13\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap-mutants.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC4",
+      "criterionText": "An input the join cannot read answers a named absence, never an empty gap answer, and a readable pair answers its gap or covered state, never an absence: a story index answer in M075's `storybook-absent` or `index-unreadable` state answers that state's own reason word (`no-storybook-preview-global`, `story-index-unreadable`, or `reading-not-taken` where the join was given no readable story index answer) with no component row and no story row and never every component uncovered; a component record whose `source` is not readable answers its own closed reason word (`agent-not-installed`, `no-profiler`, `enumerate-without-getter`, `unreadable-source`, `unreadable-record` — `extension/component-search.js:48-54`) with no row of either kind, and a record entry with no usable `name` makes the record `unreadable-record`, never dropped; where both inputs are unreadable the story index absence is answered first; a readable index carrying zero stories names every component the record carries as having no story; a readable record carrying zero components names every story as naming an unknown component; a readable pair where every component matches a story and every story matches a component answers both lists empty as a stated covered answer and never as an absence. The join reads only the two inputs it is handed — no DOM, no page global, no URL, no network, no third record — and the pane reads no page, record or global. The panel surface `story-gap` renders each of these states and both gap rows verbatim, and its sample fact is the shipped join's own answer over a recorded fixture pair — the recorded story index `research/raw/m075-storybook-preview.json` (`fixture.storyIndex`) beside a recorded component record — re-derived node-side by `panel-demo.spec.ts` and carrying at least one component with no story and at least one story naming an unknown component.",
+      "criterionCharacters": 1878,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC4 is \"An input the join cannot read answers a named absence, never an empty gap answer, and a readable pair answers its gap or covered state, never an absence: a story index answer in M075's `storybook-absent` or `index-unreadable` state answers that state's own reason word (`no-storybook-preview-global`, `story-index-unreadable`, or `reading-not-taken` where the join was given no readable story index answer) with no component row and no story row and never every component uncovered; a component record whose `source` is not readable answers its own closed reason word (`agent-not-installed`, `no-profiler`, `enumerate-without-getter`, `unreadable-source`, `unreadable-record` — `extension/component-search.js:48-54`) with no row of either kind, and a record entry with no usable `name` makes the record `unreadable-record`, never dropped; where both inputs are unreadable the story index absence is answered first; a readable index carrying zero stories names every component the record carries as having no story; a readable record carrying zero components names every story as naming an unknown component; a readable pair where every component matches a story and every story matches a component answers both lists empty as a stated covered answer and never as an absence. The join reads only the two inputs it is handed — no DOM, no page global, no URL, no network, no third record — and the pane reads no page, record or global. The panel surface `story-gap` renders each of these states and both gap rows verbatim, and its sample fact is the shipped join's own answer over a recorded fixture pair — the recorded story index `research/raw/m075-storybook-preview.json` (`fixture.storyIndex`) beside a recorded component record — re-derived node-side by `panel-demo.spec.ts` and carrying at least one component with no story and at least one story naming an unknown component.\" - a fact about this repository's own Storybook story-gap join: the pure join extension/story-gap.js evaluated node-side from its committed text over the recorded fixture pair research/raw/m076-story-gap-inputs.json, the panel surface story-gap and its display module panel-story-gap.ts, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether the join derived each story's component name from its id, which component no story covers, which story names an unknown component, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E14\",\"E15\",\"E16\",\"E17\",\"E18\",\"E19\",\"E20\",\"E21\"] the intent itself assigns the criterion, each held by [\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\",\"apps/angular-ai-devtools/src/app/panel-demo.spec.ts\"] as the plan's own held-out mapping states, and the 5 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries",
+      "citations": [
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries",
+          "line": 11765,
+          "lineText": "  it(\"is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries\", async () => {",
+          "holds": "the story-gap sample fact is the shipped join own answer over the recorded fixture pair, reached by its lazy route and its loader key, carrying at least one uncovered component and at least one unknown story (E18)"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart",
+          "line": 11965,
+          "lineText": "  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {",
+          "holds": "the pane renders the gap and covered states, the zero-story and zero-components answers and each absence with its own reason word and no row, never an empty list standing in for an absence (E14, E15, E16, E17)"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "enumerates the five state words and the four keys it renders, and reddens naming the surface and the sentence a pane invents",
+          "line": 11873,
+          "lineText": "  it('enumerates the five state words and the four keys it renders, and reddens naming the surface and the sentence a pane invents', () => {",
+          "holds": "the pane enumerates its five state words and four rendered keys and a remedy sentence added to an in-memory copy of the pane reddens naming the surface and the string (E12)"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read",
+          "line": 12167,
+          "lineText": "  it('is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read', () => {",
+          "holds": "the join is idempotent over the recorded pair, writes nothing into either input and answers deep-equal on a second run, and a DOM, URL or network read added to an in-memory copy reddens naming it (E19, E20, E21)"
+        },
+        {
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "test": "renders no cause, no remedy, no suggested story and no key the answer did not carry, in every answer the join gives",
+          "line": 12246,
+          "lineText": "  it('renders no cause, no remedy, no suggested story and no key the answer did not carry, in every answer the join gives', () => {",
+          "holds": "no line the pane writes across every answer the join gives names a cause, a remedy, a suggested story, a generated file, a template or a command, and a smuggled sixth key renders no line (E12, E13)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E14",
+          "category": "empty",
+          "disposition": "criterion SC4",
+          "detail": "No story index answer at all — a missing or non-answer input — answers `reading-not-taken` with no component row and no story row, never every component uncovered and never an empty gap list standing in for the absence. SC4 states the missing-input absence.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E15",
+          "category": "boundary",
+          "disposition": "criterion SC4",
+          "detail": "A M075 `storybook-absent` answer (`no-storybook-preview-global`) or `index-unreadable` answer (`story-index-unreadable`) answers that state's own reason word with no row of either kind and never the other absence's word or an empty list; a story index answer in a state or shape outside M075's closed set answers `reading-not-taken`; where both inputs are unreadable the story index absence is answered first. SC4 states each.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E16",
+          "category": "boundary",
+          "disposition": "criterion SC4",
+          "detail": "A component record whose `source` is not readable answers its own closed reason word (`agent-not-installed`, `no-profiler`, `enumerate-without-getter`, `unreadable-source`, `unreadable-record`), a record whose `source.state` is `read` answers the gap or covered state, and an entry with no usable `name` makes the record `unreadable-record` rather than being dropped. SC4 states the closed set and the usable-name rule.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E17",
+          "category": "empty",
+          "disposition": "criterion SC4",
+          "detail": "A readable story index carrying zero stories names every component the record carries as having no story; a readable component record carrying zero components names every story as naming an unknown component; a readable pair where every component matches a story and every story matches a component answers both lists empty as a stated covered answer, never an absence. SC4 states each.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E18",
+          "category": "precision",
+          "disposition": "criterion SC4",
+          "detail": "The panel surface `story-gap`'s sample fact is the shipped join's own answer over the recorded fixture pair (the recorded M075 story index beside a recorded component record), re-derived node-side by `panel-demo.spec.ts`, carrying at least one component with no story and at least one story naming an unknown component; the surface is a route in `PANEL_SURFACES` installed by `loadPanelDemo`, its display module has no runtime imports, and the pane reads no page, record or global. SC4 states the surface and its fact.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E19",
+          "category": "idempotency",
+          "disposition": "held-out",
+          "detail": "Running the join twice over the same two inputs answers equal values — the same state, the same rows in the same order, the same absence word — and the join writes nothing into either input; a second run with the inputs unchanged is deep-equal to the first. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E20",
+          "category": "concurrency",
+          "disposition": "dismissed",
+          "detail": "The join is a pure synchronous function of two already-captured inputs — it schedules no timer, opens no network, reads no live page and latches nothing across calls — so no interleaving exists to guard; its purity is pinned by the held-out edge E21.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        },
+        {
+          "edge": "E21",
+          "category": "boundary",
+          "disposition": "held-out",
+          "detail": "The join reads only the two inputs it is handed and the pane reads no page, record or global: the join's committed text contains no DOM access, no page global, no URL pattern, no network call and no third record, and a mutant adding a DOM, URL or network read reddens naming it. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts"
+        }
+      ],
+      "artefactPath": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "artefact": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts (test \"is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries\" at line 11765; edge [\"E14\",\"E15\",\"E16\",\"E17\",\"E18\",\"E19\",\"E20\",\"E21\"] of the intent's own coverage: E14 empty criterion SC4: No story index answer at all — a missing or non-answer input — answers `reading-not-taken` with no component row and no story row, never every component uncovered and never an empty gap list standing in for the absence. SC4 states the missing-input absence.; E15 boundary criterion SC4: A M075 `storybook-absent` answer (`no-storybook-preview-global`) or `index-unreadable` answer (`story-index-unreadable`) answers that state's own reason word with no row of either kind and never the other absence's word or an empty list; a story index answer in a state or shape outside M075's closed set answers `reading-not-taken`; where both inputs are unreadable the story index absence is answered first. SC4 states each.; E16 boundary criterion SC4: A component record whose `source` is not readable answers its own closed reason word (`agent-not-installed`, `no-profiler`, `enumerate-without-getter`, `unreadable-source`, `unreadable-record`), a record whose `source.state` is `read` answers the gap or covered state, and an entry with no usable `name` makes the record `unreadable-record` rather than being dropped. SC4 states the closed set and the usable-name rule.; E17 empty criterion SC4: A readable story index carrying zero stories names every component the record carries as having no story; a readable component record carrying zero components names every story as naming an unknown component; a readable pair where every component matches a story and every story matches a component answers both lists empty as a stated covered answer, never an absence. SC4 states each.; E18 precision criterion SC4: The panel surface `story-gap`'s sample fact is the shipped join's own answer over the recorded fixture pair (the recorded M075 story index beside a recorded component record), re-derived node-side by `panel-demo.spec.ts`, carrying at least one component with no story and at least one story naming an unknown component; the surface is a route in `PANEL_SURFACES` installed by `loadPanelDemo`, its display module has no runtime imports, and the pane reads no page, record or global. SC4 states the surface and its fact.; E19 idempotency held-out: Running the join twice over the same two inputs answers equal values — the same state, the same rows in the same order, the same absence word — and the join writes nothing into either input; a second run with the inputs unchanged is deep-equal to the first. Pinned by a named test in the plan's Held-out checks.; E20 concurrency dismissed: The join is a pure synchronous function of two already-captured inputs — it schedules no timer, opens no network, reads no live page and latches nothing across calls — so no interleaving exists to guard; its purity is pinned by the held-out edge E21.; E21 boundary held-out: The join reads only the two inputs it is handed and the pane reads no page, record or global: the join's committed text contains no DOM access, no page global, no URL pattern, no network call and no third record, and a mutant adding a DOM, URL or network read reddens naming it. Pinned by a named test in the plan's Held-out checks.; the suite carries 61 test declaration(s) in 16 group(s)) -> the plan's ## Held-out checks row for [\"E14\",\"E15\",\"E16\",\"E17\",\"E18\",\"E19\",\"E20\",\"E21\"] and the 4 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "5 test declaration citation(s) over 1 suite(s) hold SC4 through the edge row(s) [\"E14\",\"E15\",\"E16\",\"E17\",\"E18\",\"E19\",\"E20\",\"E21\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "boundary",
+      "disposition": "criterion SC1",
+      "detail": "The join key boundary on the component side: a component `name` matches a story only when the name equals the leading segment of that story's `id` before the first `--`; a story whose derived name differs only in case, in a superstring or substring, or whose `title` alone equals the name, does not match the component. SC1 states the derived key and that it is asserted, not assumed.",
+      "claim": "A component matches a story only when the component name equals the leading segment of that story id before the first --; a story whose derived name differs only in case, is a superstring or substring of the name, or carries a title equal to the name covers no component, so the component stays uncovered and the story stays unknown.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC1: case, superstring, substring and title-only matches do not cover a component",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1034,
+          "lineText": "  it('SC1: case, superstring, substring and title-only matches do not cover a component', () => {",
+          "holds": "the test declaration that drives the case-only, superstring, substring and title-only match cases"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1039,
+          "lineText": "        [{ id: 'App-Counter--default', title: 'App-Counter' }],",
+          "holds": "a case-only id App-Counter--default against app-counter stays uncovered and unknown, so the comparison is verbatim"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1060,
+          "lineText": "        [{ id: 'other--default', title: 'app' }],",
+          "holds": "a story whose title equals app but whose id derives other leaves app uncovered and other--default unknown, so the title is no key"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 322,
+          "lineText": "  function derivedComponentName(id) {",
+          "holds": "the join derives a story component name in one function from its id alone"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 335,
+          "lineText": "    return left === right;",
+          "holds": "the one comparison is code-point equality of two strings, with no fold, trim or substring match"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "encoding",
+      "disposition": "held-out",
+      "detail": "Component names are carried and rendered as the exact code points of the component record's strings — no trimming, case-folding, Unicode normalisation or HTML interpretation; a name carrying leading or trailing whitespace, non-ASCII characters or markup stays verbatim, and a whitespace-only name makes the record `unreadable-record`, never dropped. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Component names are carried and rendered as the exact code points of the component record strings: a name carrying leading or trailing whitespace, non-ASCII characters or markup stays verbatim, no normalisation, case-fold or HTML interpretation matches it, and a whitespace-only name makes the record unreadable-record rather than being dropped.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC1: component names stay verbatim with whitespace, non-ASCII and markup, and whitespace-only is unreadable-record",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1177,
+          "lineText": "  it('SC1: component names stay verbatim with whitespace, non-ASCII and markup, and whitespace-only is unreadable-record', () => {",
+          "holds": "the test declaration that drives the exact-code-point cases on the component side"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1179,
+          "lineText": "    const markupName = '  Café <b>bold</b> 😀  ';",
+          "holds": "the markup component name carries leading and trailing spaces, non-ASCII and markup characters"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1193,
+          "lineText": "      answer.uncovered[0],",
+          "holds": "the uncovered row prints the component name as the exact code points the record carries"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1203,
+          "lineText": "      answer.uncovered[0].includes('<b>bold</b>'),",
+          "holds": "markup in a component name is carried as characters and never interpreted as HTML"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1238,
+          "lineText": "    for (const whitespaceOnly of ['   ', '\\t\\n', ' \\u00a0 ']) {",
+          "holds": "a whitespace-only component name is the case that makes the record unreadable-record"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 308,
+          "lineText": "      if (trimmed.length === 0) {",
+          "holds": "a trimmed-empty component name takes the absence branch instead of being dropped"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 311,
+          "lineText": "      names.push(name);",
+          "holds": "a usable name is pushed verbatim with no trim, fold or normalisation"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC1",
+      "category": "ordering",
+      "disposition": "criterion SC1",
+      "detail": "Uncovered components are named in the component record's own order, one row per distinct name at its first occurrence; the order is the record's and never sorted, reversed or regrouped. SC1 states the record's own order and once per distinct name.",
+      "claim": "Uncovered components are named in the component record own order, one row per distinct name at its first occurrence; the order is the record own and is never sorted, reversed or regrouped.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC1/SC2: an uncovered component is one row per distinct name at its first occurrence in the record order",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 969,
+          "lineText": "  it('SC1/SC2: an uncovered component is one row per distinct name at its first occurrence in the record order', () => {",
+          "holds": "the test declaration that drives the record-order uncovered list with duplicated component names"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 982,
+          "lineText": "      ['zeta', 'beta'],",
+          "holds": "the duplicated component names zeta, alpha, zeta, beta, alpha answer uncovered zeta then beta in the record own order"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 379,
+          "lineText": "    for (let i = 0; i < names.length; i += 1) {",
+          "holds": "the join walks the component names in the record own order from 0 to its own length"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 383,
+          "lineText": "      if (!includesName(derived, name)) uncovered.push(name);",
+          "holds": "the first occurrence of each name is pushed to the uncovered list and a later duplicate is not"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC1",
+      "category": "adjacency",
+      "disposition": "criterion SC1",
+      "detail": "Two component entries sharing a name collapse to one uncovered row at the first occurrence; a component name that is a prefix or superstring of another (for example `app` beside `app-counter`) is matched only by exact equality of the derived key, so `app` never matches a story whose derived name is `app-counter` and neither name is dropped. SC1 states exact comparison and one row per distinct name.",
+      "claim": "Two component entries sharing a name collapse to one uncovered row at the first occurrence, and a component name that is a prefix or superstring of another is matched only by exact equality of the derived key, so app never matches a story whose derived name is app-counter and neither name is dropped.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC1/SC2: an uncovered component is one row per distinct name at its first occurrence in the record order",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 969,
+          "lineText": "  it('SC1/SC2: an uncovered component is one row per distinct name at its first occurrence in the record order', () => {",
+          "holds": "the test declaration that drives the duplicate component names and the first-occurrence row"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 982,
+          "lineText": "      ['zeta', 'beta'],",
+          "holds": "zeta appears twice and beta once, and the answer names each distinct name once in the record order"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1046,
+          "lineText": "        [{ id: 'app-counter--default', title: 'Counter' }],",
+          "holds": "a story deriving app-counter leaves the shorter component name app uncovered, so a prefix match covers nothing"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 381,
+          "lineText": "      if (includesName(seenNames, name)) continue;",
+          "holds": "a name already seen in the record is skipped, so duplicate entries collapse to the first occurrence"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 345,
+          "lineText": "    for (let i = 0; i < names.length; i += 1) {",
+          "holds": "the membership test walks the derived names and compares each by exact equality of strings"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC1",
+      "category": "empty",
+      "disposition": "criterion SC4",
+      "detail": "A readable component record carrying zero components names no uncovered component row; the zero-components case is stated in SC4 and is a readable covered answer's empty list, never an absence and never an invented name. SC4 states the readable pair's empty and covered answers.",
+      "claim": "A readable component record carrying zero components names no uncovered component row: the zero-components answer names every story as an unknown component and never invents a component name, and a readable pair whose two lists are both empty answers the covered state rather than an absence.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11965,
+          "lineText": "  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {",
+          "holds": "the test declaration that renders the zero-story, zero-components and covered answers"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12055,
+          "lineText": "    expect(zeroComponentsAnswer.uncovered).toEqual([]);",
+          "holds": "a readable record carrying zero components answers uncovered [] and never an invented name"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12056,
+          "lineText": "    expect(zeroComponentsAnswer.unknown).toEqual(['app-counter--default']);",
+          "holds": "the same zero-components answer names its one story as an unknown component"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12071,
+          "lineText": "    expect(bothEmpty.state).toBe('covered');",
+          "holds": "a readable pair whose two lists are both empty answers the covered state, never an absence"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 394,
+          "lineText": "    const state = uncovered.length > 0 || unknown.length > 0 ? GAP : COVERED;",
+          "holds": "the state is covered exactly when both the uncovered and unknown lists are empty"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1169,
+          "lineText": "    assert.deepEqual(bothEmpty.uncovered, []);",
+          "holds": "the zero-story zero-component pair asserts an empty uncovered list and a covered state"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E6",
+      "criterion": "SC1",
+      "category": "precision",
+      "disposition": "criterion SC1",
+      "detail": "Every component an uncovered answer names is a component the record carries that no story matches, and no component a story does match is named as uncovered; the roadmap's mutant that reports an uncovered component as covered reddens naming the component. SC1 states the naming and the mutant.",
+      "claim": "Every component an uncovered answer names is a component the record carries that no story matches, and no component a story does match is named uncovered; a mutant that reports an uncovered component as covered reddens naming the component.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "AC2/SC1 mutant: reporting an uncovered component as covered reddens the gap pin, naming app-counter",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1785,
+          "lineText": "  it('AC2/SC1 mutant: reporting an uncovered component as covered reddens the gap pin, naming app-counter', (t) => {",
+          "holds": "the test declaration of the mutant that reports an uncovered component as covered"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 930,
+          "lineText": "    assert.deepEqual(",
+          "holds": "the recorded pair carries the two component names app-counter and app in the record own order"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 932,
+          "lineText": "      ['app-counter', 'app'],",
+          "holds": "the recorded component names are app-counter and app in the record own order"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 383,
+          "lineText": "      if (!includesName(derived, name)) uncovered.push(name);",
+          "holds": "a component is named uncovered only when no story derived name equals it exactly"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 391,
+          "lineText": "      if (!includesName(names, derived[i])) unknown.push(index.rows[i].id);",
+          "holds": "a story is named unknown only when no component name equals its derived name"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E7",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "The derived-name boundaries on the story side: an `id` carrying no `--` has the whole `id` as its derived component name; an `id` with more than one `--` uses only the segment before the first `--`; an `id` beginning with `--` has an empty derived name that matches no component name and is therefore named as an unknown-component story by its own `id`. SC2 states the derivation.",
+      "claim": "A story id carrying no -- has the whole id as its derived component name, an id carrying more than one -- uses only the segment before the first --, and an id beginning with -- derives the empty string, which matches no component name and is therefore named as an unknown-component story by its own id.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC1/SC2: the derived key is the segment before the first --, the whole id where it has none, and empty for a leading --",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1008,
+          "lineText": "  it('SC1/SC2: the derived key is the segment before the first --, the whole id where it has none, and empty for a leading --', () => {",
+          "holds": "the test declaration that drives the derived-name boundaries on the story side"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1015,
+          "lineText": "      { id: '--orphan', title: 'Orphan' },",
+          "holds": "an id beginning with -- is exercised as a derived-name boundary"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1016,
+          "lineText": "      { id: 'whole--id', title: 'Whole' },",
+          "holds": "a whole id carrying no -- later in the run is exercised as the other boundary"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1028,
+          "lineText": "      ['--orphan', 'whole--id'],",
+          "holds": "the leading -- id --orphan is named unknown while the component whole--id stays uncovered"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 324,
+          "lineText": "    return cut === -1 ? id : id.slice(0, cut);",
+          "holds": "the derived name is the whole id where no -- occurs and the leading segment before the first one otherwise"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E8",
+      "criterion": "SC2",
+      "category": "encoding",
+      "disposition": "held-out",
+      "detail": "Story ids are carried and rendered as the exact code points the index answer carries — no trimming, case-folding, Unicode normalisation or HTML interpretation; an id such as `example--default` and one carrying non-ASCII or markup characters stay verbatim, and a story id whose derived name differs from a component name only in case is an unknown-component story because the comparison is verbatim. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Story ids are carried and rendered as the exact code points the index answer carries: example--default, an id carrying non-ASCII or markup characters and an id differing from a component name only in case stay verbatim and are named as unknown-component stories, because the comparison is verbatim.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC2: story ids stay verbatim, case-only differences are unknown and markup is never interpreted",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1252,
+          "lineText": "  it('SC2: story ids stay verbatim, case-only differences are unknown and markup is never interpreted', () => {",
+          "holds": "the test declaration that drives the exact-code-point cases on the story side"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1254,
+          "lineText": "    const markupId = '<b>markup</b>--default';",
+          "holds": "a markup id is exercised verbatim in the index answer"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1274,
+          "lineText": "      [markupId, decomposedId, caseId],",
+          "holds": "the exact unknown list carries the markup, combining and case-differing ids in index order"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1289,
+          "lineText": "      answer.unknown[1],",
+          "holds": "a combining code point in an id is not normalised into its precomposed form"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 187,
+          "lineText": "      rows.push({ id: id });",
+          "holds": "each story row is reduced to its own string id, carried verbatim"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E9",
+      "criterion": "SC2",
+      "category": "ordering",
+      "disposition": "criterion SC2",
+      "detail": "Unknown-component stories are named in the story index's own order, one row per index entry; two entries sharing an `id` or a `title` stay separate rows because they are separate entries, and no entry is merged, deduplicated or dropped. SC2 states the index's own order and one row per entry.",
+      "claim": "Unknown-component stories are named in the story index own order, one row per index entry; two entries sharing an id or a title stay separate rows because they are separate entries, and no entry is merged, deduplicated or dropped.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC2: an unknown-component story is named by its own id in index order, never merged or dropped",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 989,
+          "lineText": "  it('SC2: an unknown-component story is named by its own id in index order, never merged or dropped', () => {",
+          "holds": "the test declaration that drives the index-order unknown list with duplicates"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1002,
+          "lineText": "      ['orphan--one', 'orphan--one', 'orphan--two'],",
+          "holds": "two entries sharing both an id and a title stay two rows beside a third, so no entry is merged or dropped"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 390,
+          "lineText": "    for (let i = 0; i < index.rows.length; i += 1) {",
+          "holds": "the join walks the index rows in the index own order from 0 to its own length"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 391,
+          "lineText": "      if (!includesName(names, derived[i])) unknown.push(index.rows[i].id);",
+          "holds": "one unknown row is pushed per index entry with no dedupe and no merge"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E10",
+      "criterion": "SC2",
+      "category": "empty",
+      "disposition": "criterion SC2",
+      "detail": "A readable index carrying zero stories names no unknown-component story, and a readable index whose every story's derived name matches a component has an empty unknown list stated as zero unknown stories; neither is an input absence. SC2 states zero stories as zero unknown stories.",
+      "claim": "A readable index carrying zero stories names no unknown-component story, and a readable index whose every story derives a component name the record carries has an empty unknown list stated as zero unknown stories; neither is an input absence.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "a readable pair with zero stories, zero components or both answers the readable state and never an absence",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1132,
+          "lineText": "  it('a readable pair with zero stories, zero components or both answers the readable state and never an absence', () => {",
+          "holds": "the test declaration that drives the zero-story, zero-component and both-empty readable pairs"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1138,
+          "lineText": "      ['app-counter', 'app'],",
+          "holds": "a readable index carrying zero stories names every component uncovered and no unknown story"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1158,
+          "lineText": "      [],",
+          "holds": "the both-empty answer names an empty uncovered list"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1159,
+          "lineText": "      [],",
+          "holds": "the both-empty answer names an empty unknown list"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1165,
+          "lineText": "      'covered',",
+          "holds": "the both-empty answer is the covered state, never an absence"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 394,
+          "lineText": "    const state = uncovered.length > 0 || unknown.length > 0 ? GAP : COVERED;",
+          "holds": "a readable pair whose two lists are empty answers covered"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E11",
+      "criterion": "SC2",
+      "category": "precision",
+      "disposition": "criterion SC2",
+      "detail": "The human `title` is never the join key: an entry whose `title` equals a component `name` but whose id's derived name matches no component is named by its `id`, and an entry whose id's derived name matches a component is covered even when its `title` is unrelated; a mutant that joins by title reddens naming the id and title it matched. SC2 states the title is never the key.",
+      "claim": "The human title is never the join key: an entry whose title equals a component name but whose id derived name matches no component is named by its id, and an entry whose id derived name matches a component is covered even when its title is unrelated; a mutant that joins by title reddens naming the id it covered.",
+      "suite": "scripts/story-gap.test.mjs",
+      "test": "SC2: the title is never the key, and two entries sharing a title stay separate rows",
+      "citations": [
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1087,
+          "lineText": "  it('SC2: the title is never the key, and two entries sharing a title stay separate rows', () => {",
+          "holds": "the test declaration that drives the title-equals-component and unrelated-title cases"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1089,
+          "lineText": "    const titleOnly = indexAnswerOf([{ id: 'other--default', title: 'app' }]);",
+          "holds": "a story titled with the component name app but whose id derives other is exercised as the title-equals case"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1094,
+          "lineText": "      ['other--default'],",
+          "holds": "the title-only match still leaves the component app uncovered and the story other--default unknown"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1098,
+          "lineText": "    const unrelatedTitle = indexAnswerOf([",
+          "holds": "a story whose id derives app is exercised with a title unrelated to any component"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1971,
+          "lineText": "  it('AC3/SC2 mutant: joining by title reddens the gap pin, naming the story id it covered', (t) => {",
+          "holds": "the mutant that joins by title reddens the gap pin naming the story id it covered"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 371,
+          "lineText": "    const derived = index.rows.map((row) => derivedComponentName(row.id));",
+          "holds": "the derived names are read from each story id alone, and no title is read anywhere"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E12",
+      "criterion": "SC3",
+      "category": "encoding",
+      "disposition": "criterion SC3",
+      "detail": "The panel surface `story-gap` writes no sentence of its own beyond its labels and the values the answer carries: no line names a remedy, a suggested story, a scaffolded file, a generated file, a template, a cause or a command; a mutant that adds a remedy, a suggested story or a generated file to the answer or the pane reddens naming it. SC3 states the absence of each and the mutant.",
+      "claim": "The panel surface story-gap writes no sentence of its own beyond its labels and the values the answer carries: no line names a remedy, a suggested story, a scaffolded file, a generated file, a template, a cause or a command, and a mutant adding one to the answer or the pane reddens naming it.",
+      "suite": "scripts/story-gap-mutants.test.mjs",
+      "test": "SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states",
+      "citations": [
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 979,
+          "lineText": "  it('SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states', async (t) => {",
+          "holds": "the test declaration that holds every rendered line to the pane own labels and the values the answer carries"
+        },
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 996,
+          "lineText": "    const labels = Object.values(pane.LABELS);",
+          "holds": "the pane labels are read from its own LABELS table, so every rendered line is one of them or a value the answer carries"
+        },
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 1061,
+          "lineText": "      assert.equal(",
+          "holds": "the pane text over every named absence names no generation word"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11952,
+          "lineText": "    const withSentence = source.replace(",
+          "holds": "a remedy sentence is planted in an in-memory copy of the pane source"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11958,
+          "lineText": "      () => assertStoryGapNoSentence(withSentence),",
+          "holds": "the invented sentence reddens the pane copy pin naming the surface and the string"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-gap.ts",
+          "line": 101,
+          "lineText": "export const LABELS = {",
+          "holds": "the pane labels are one table and every line it writes takes a label from it"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E13",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "criterion SC3",
+      "detail": "A gap row carries only the component `name` or the story `id`, and a named absence carries only its reason word; no file path, suggested story id, scaffolded file, template or command stands beside either. SC3 states that every line is a label or an answer value and that no file is generated or suggested.",
+      "claim": "A gap row carries only the component name or the story id, and a named absence carries only its reason word: no file path, suggested story id, scaffolded file, template or command stands beside either, and every line the pane writes is a label or a value the answer carries.",
+      "suite": "scripts/story-gap-mutants.test.mjs",
+      "test": "SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states",
+      "citations": [
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 979,
+          "lineText": "  it('SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states', async (t) => {",
+          "holds": "the test declaration that holds gap rows and absences to the label table and the answer values"
+        },
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 1013,
+          "lineText": "    assert.deepEqual(",
+          "holds": "the gap lines over the recorded pair are asserted one per component name and one per story id"
+        },
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 1017,
+          "lineText": "        ...fixtureComponentNames().map((name) => `uncovered: ${name}`),",
+          "holds": "the uncovered rows are the fixture component names each printed under its own label"
+        },
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 1058,
+          "lineText": "        [`state: ${state}`, `reason: ${reason}`],",
+          "holds": "a named absence renders only the state line and the reason line"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-gap.ts",
+          "line": 148,
+          "lineText": "function line(label: string, value: string): string {",
+          "holds": "the one line helper prints a label and a value and nothing else"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "node --test scripts/story-gap-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E14",
+      "criterion": "SC4",
+      "category": "empty",
+      "disposition": "criterion SC4",
+      "detail": "No story index answer at all — a missing or non-answer input — answers `reading-not-taken` with no component row and no story row, never every component uncovered and never an empty gap list standing in for the absence. SC4 states the missing-input absence.",
+      "claim": "No story index answer at all, a missing or non-answer input, answers reading-not-taken with no component row and no story row, never every component uncovered and never an empty gap list standing in for the absence.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11965,
+          "lineText": "  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {",
+          "holds": "the test declaration that renders every named absence the shipped join answers"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12120,
+          "lineText": "      JSON.stringify(join.storyGap(undefined, pair.componentRecord)),",
+          "holds": "an undefined story index answer is handed to the join"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12122,
+          "lineText": "    expect(notTaken.state).toBe('index-unreadable');",
+          "holds": "the answer state for no readable story index answer is index-unreadable"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12123,
+          "lineText": "    expect(notTaken.reason).toBe('reading-not-taken');",
+          "holds": "the reason word is reading-not-taken"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 203,
+          "lineText": "        reason: READING_NOT_TAKEN,",
+          "holds": "a non-answer story index value answers reading-not-taken"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 363,
+          "lineText": "      return answer(index.state, null, null, index.reason, observed);",
+          "holds": "the absence answer carries null for both row lists and the reason word, never an empty list"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E15",
+      "criterion": "SC4",
+      "category": "boundary",
+      "disposition": "criterion SC4",
+      "detail": "A M075 `storybook-absent` answer (`no-storybook-preview-global`) or `index-unreadable` answer (`story-index-unreadable`) answers that state's own reason word with no row of either kind and never the other absence's word or an empty list; a story index answer in a state or shape outside M075's closed set answers `reading-not-taken`; where both inputs are unreadable the story index absence is answered first. SC4 states each.",
+      "claim": "A story index answer in M075 storybook-absent answers no-storybook-preview-global and one in index-unreadable answers its own reason word, with no row of either kind and never the other absence word; a story index answer outside M075 closed set answers reading-not-taken, and where both inputs are unreadable the story index absence is answered first.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11965,
+          "lineText": "  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {",
+          "holds": "the test declaration that renders both story index absences and the component record absences apart"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12081,
+          "lineText": "    expect(absent.reason).toBe('no-storybook-preview-global');",
+          "holds": "the storybook-absent answer carries no-storybook-preview-global"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12102,
+          "lineText": "    expect(unreadable.reason).toBe('story-index-unreadable');",
+          "holds": "the index-unreadable answer carries story-index-unreadable"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12110,
+          "lineText": "    expect(unreadablePane.text).not.toContain('no-storybook-preview-global');",
+          "holds": "the index-unreadable pane carries none of the non-Storybook absence word"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 207,
+          "lineText": "    if (state === M075_STORYBOOK_ABSENT) {",
+          "holds": "a storybook-absent input answers the storybook-absent state with no-storybook-preview-global"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 214,
+          "lineText": "    if (state === M075_INDEX_UNREADABLE) {",
+          "holds": "an index-unreadable input answers its own reason word from its closed set"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 362,
+          "lineText": "    if (index.kind === 'absence') {",
+          "holds": "the story index absence is answered before the component record is read"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1513,
+          "lineText": "  it('where both inputs are unreadable the story index absence is answered first', () => {",
+          "holds": "where both inputs are unreadable the story index absence is answered first"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E16",
+      "criterion": "SC4",
+      "category": "boundary",
+      "disposition": "criterion SC4",
+      "detail": "A component record whose `source` is not readable answers its own closed reason word (`agent-not-installed`, `no-profiler`, `enumerate-without-getter`, `unreadable-source`, `unreadable-record`), a record whose `source.state` is `read` answers the gap or covered state, and an entry with no usable `name` makes the record `unreadable-record` rather than being dropped. SC4 states the closed set and the usable-name rule.",
+      "claim": "A component record whose source is not readable answers its own closed reason word, a record whose source.state is read answers the gap or covered state, and an entry with no usable name makes the record unreadable-record rather than being dropped.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11965,
+          "lineText": "  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {",
+          "holds": "the test declaration that renders the component record absence and the unreadable-record case"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12139,
+          "lineText": "    expect(recordUnreadable.reason).toBe('no-profiler');",
+          "holds": "an unreadable component source carrying no-profiler answers that closed reason word"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12160,
+          "lineText": "    expect(unreadableRecord.reason).toBe('unreadable-record');",
+          "holds": "a component entry carrying a whitespace-only name makes the whole record unreadable-record"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 60,
+          "lineText": "  const COMPONENT_REASONS = Object.freeze([",
+          "holds": "the closed set of component record reason words is stated once in the join"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 250,
+          "lineText": "    if (state === READ) return null;",
+          "holds": "a component source is readable exactly at its own read state"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 309,
+          "lineText": "        return { kind: 'absence', reason: 'unreadable-record' };",
+          "holds": "an entry with no usable name makes the whole record unreadable-record rather than being dropped"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1469,
+          "lineText": "  it('an entry with no usable name makes the whole record unreadable-record rather than being dropped', () => {",
+          "holds": "an entry with no usable name makes the whole record unreadable-record rather than being dropped"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E17",
+      "criterion": "SC4",
+      "category": "empty",
+      "disposition": "criterion SC4",
+      "detail": "A readable story index carrying zero stories names every component the record carries as having no story; a readable component record carrying zero components names every story as naming an unknown component; a readable pair where every component matches a story and every story matches a component answers both lists empty as a stated covered answer, never an absence. SC4 states each.",
+      "claim": "A readable story index carrying zero stories names every component the record carries as having no story, a readable component record carrying zero components names every story as naming an unknown component, and a readable pair where every component matches a story and every story matches a component answers both lists empty as the stated covered answer, never an absence.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11965,
+          "lineText": "  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {",
+          "holds": "the test declaration that renders the zero-story, zero-components and covered answers"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12034,
+          "lineText": "    expect(zeroStories.uncovered).toEqual(['app-counter', 'app']);",
+          "holds": "a zero-story readable index names every recorded component uncovered"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12056,
+          "lineText": "    expect(zeroComponentsAnswer.unknown).toEqual(['app-counter--default']);",
+          "holds": "a zero-component readable record names every story unknown"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12071,
+          "lineText": "    expect(bothEmpty.state).toBe('covered');",
+          "holds": "a readable pair where everything matches answers the covered state"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 394,
+          "lineText": "    const state = uncovered.length > 0 || unknown.length > 0 ? GAP : COVERED;",
+          "holds": "a readable pair with both lists empty answers covered"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 1169,
+          "lineText": "    assert.deepEqual(bothEmpty.uncovered, []);",
+          "holds": "the both-empty readable pair answers covered with an empty uncovered list"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E18",
+      "criterion": "SC4",
+      "category": "precision",
+      "disposition": "criterion SC4",
+      "detail": "The panel surface `story-gap`'s sample fact is the shipped join's own answer over the recorded fixture pair (the recorded M075 story index beside a recorded component record), re-derived node-side by `panel-demo.spec.ts`, carrying at least one component with no story and at least one story naming an unknown component; the surface is a route in `PANEL_SURFACES` installed by `loadPanelDemo`, its display module has no runtime imports, and the pane reads no page, record or global. SC4 states the surface and its fact.",
+      "claim": "The panel surface story-gap sample fact is the shipped join own answer over the recorded fixture pair, re-derived node-side by panel-demo.spec.ts, carrying at least one component with no story and at least one story naming an unknown component; the surface is a route in PANEL_SURFACES installed by the shared loader, its display module has no runtime imports, and the pane reads no page, record or global.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11765,
+          "lineText": "  it(\"is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries\", async () => {",
+          "holds": "the test declaration that re-derives the sample fact from the shipped join over the recorded fixture pair"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11782,
+          "lineText": "    expect(expected.state).toBe('gap');",
+          "holds": "the sample fact answers the gap state"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11790,
+          "lineText": "    expect(expected.uncovered?.length ?? 0).toBeGreaterThan(0);",
+          "holds": "the sample fact carries at least one component with no story"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11791,
+          "lineText": "    expect(expected.unknown?.length ?? 0).toBeGreaterThan(0);",
+          "holds": "the sample fact carries at least one story naming an unknown component"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11852,
+          "lineText": "    const route = appRoutes.find((candidate) => candidate.path === 'story-gap');",
+          "holds": "the route story-gap is found in the panel surface table"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 11858,
+          "lineText": "    expect(route.data?.['surface']).toBe('story-gap');",
+          "holds": "the route carries its own data surface name story-gap"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
+          "line": 79,
+          "lineText": "  'story-gap',",
+          "holds": "the panel surface table declares the story-gap route name"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-gap.ts",
+          "line": 20,
+          "lineText": " * it reads no page, opens no record, sniffs no URL, fetches no index and imports nothing at runtime",
+          "holds": "the pane reads no page, opens no record, sniffs no URL, fetches no index and imports nothing at runtime"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 359,
+          "lineText": "  function storyGap(storyIndexAnswer, componentRecord) {",
+          "holds": "the join is one pure function over the two inputs it is handed"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test"
+      ]
+    },
+    {
+      "edge": "E19",
+      "criterion": "SC4",
+      "category": "idempotency",
+      "disposition": "held-out",
+      "detail": "Running the join twice over the same two inputs answers equal values — the same state, the same rows in the same order, the same absence word — and the join writes nothing into either input; a second run with the inputs unchanged is deep-equal to the first. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Running the join twice over the same two inputs answers deep-equal values, the same state, the same rows in the same order and the same absence word, and the join writes nothing into either input, so a second run over unchanged inputs is deep-equal to the first.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12167,
+          "lineText": "  it('is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read', () => {",
+          "holds": "the test declaration that runs the join twice over the recorded pair and compares the two answers"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12186,
+          "lineText": "    expect(second).toEqual(first);",
+          "holds": "a second run of the join over the recorded pair is equal to the first"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12187,
+          "lineText": "    expect(JSON.stringify(pair)).toBe(inputsBefore);",
+          "holds": "the recorded pair bytes are unchanged after both runs"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12188,
+          "lineText": "    expect(JSON.stringify(record)).toBe(recordBefore);",
+          "holds": "the recorded record bytes are unchanged after both runs"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 754,
+          "lineText": "  it('writes nothing into either input, copies observed and answers deep-equal on two runs over the same pair', () => {",
+          "holds": "the join writes nothing into either input and answers deep-equal on two runs over the same pair"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 770,
+          "lineText": "    assert.deepEqual(",
+          "holds": "two calls over the same pair answer deep-equal values"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 359,
+          "lineText": "  function storyGap(storyIndexAnswer, componentRecord) {",
+          "holds": "the one join function holds no state between calls"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/story-gap.test.mjs"
+      ]
+    },
+    {
+      "edge": "E20",
+      "criterion": "SC4",
+      "category": "concurrency",
+      "disposition": "dismissed",
+      "detail": "The join is a pure synchronous function of two already-captured inputs — it schedules no timer, opens no network, reads no live page and latches nothing across calls — so no interleaving exists to guard; its purity is pinned by the held-out edge E21.",
+      "claim": "The join is a pure synchronous function of the two already-captured inputs: it schedules no timer, opens no network, reads no live page and latches nothing across calls, so no interleaving exists to guard; its purity is pinned by the E21 scan and the second-run equality E19 names.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12167,
+          "lineText": "  it('is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read', () => {",
+          "holds": "the test declaration whose purity scan is the dismissed concurrency edge own pin"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12191,
+          "lineText": "    // pane's committed text carries no page, record or global read (E20, E21).",
+          "holds": "the purity check names the pane and the join against page, record and global reads"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12195,
+          "lineText": "    assertStoryGapPanePurity(paneSource);",
+          "holds": "the pane committed text is held to the purity scan"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 656,
+          "lineText": "  it('is pure: no DOM, no page global, no URL, no clock, no network and no third record', () => {",
+          "holds": "the join is pure: no DOM, no page global, no URL, no clock, no network and no third record"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 359,
+          "lineText": "  function storyGap(storyIndexAnswer, componentRecord) {",
+          "holds": "the join is one synchronous function of the two inputs it is handed"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-story-gap.ts",
+          "line": 185,
+          "lineText": "export function storyGapPanel(answer?: unknown): StoryGapSurface {",
+          "holds": "the pane is one pure function of the answer it is handed"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/story-gap-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E21",
+      "criterion": "SC4",
+      "category": "boundary",
+      "disposition": "held-out",
+      "detail": "The join reads only the two inputs it is handed and the pane reads no page, record or global: the join's committed text contains no DOM access, no page global, no URL pattern, no network call and no third record, and a mutant adding a DOM, URL or network read reddens naming it. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "The join reads only the two inputs it is handed and the pane reads no page, record or global: the join committed text contains no DOM access, no page global, no URL pattern, no network call and no third record, and a mutant adding a DOM, URL or network read reddens naming it.",
+      "suite": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+      "test": "is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read",
+      "citations": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12167,
+          "lineText": "  it('is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read', () => {",
+          "holds": "the test declaration that scans the join and pane committed text and plants the three mutants"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12193,
+          "lineText": "    assertStoryGapJoinPurity(source);",
+          "holds": "the join committed text is held to the purity scan"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12207,
+          "lineText": "    expect(domFailure.message).toContain('document');",
+          "holds": "a DOM read added to the join reddens naming document"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12219,
+          "lineText": "    expect(urlFailure.message).toContain('iframe');",
+          "holds": "a URL pattern added to the join reddens naming iframe"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12231,
+          "lineText": "    expect(networkFailure.message).toMatch(/fetch|https/);",
+          "holds": "a network call added to the join reddens naming fetch or https"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+          "line": 12243,
+          "lineText": "    expect(paneFailure.message).toContain('window');",
+          "holds": "a page read added to the pane reddens naming window"
+        },
+        {
+          "file": "scripts/story-gap-mutants.test.mjs",
+          "line": 1742,
+          "lineText": "  it('E21: the committed join and pane pass the purity scan with comments stripped and no findings', (t) => {",
+          "holds": "the purity scan passes over the committed join and pane with comments stripped and refuses an empty search space"
+        },
+        {
+          "file": "extension/story-gap.js",
+          "line": 33,
+          "lineText": "// The join reads only the two inputs it is handed: no DOM, no page global, no URL, no clock, no",
+          "holds": "the join reads only the two inputs it is handed: no DOM, no page global, no URL, no clock, no network"
+        },
+        {
+          "file": "scripts/story-gap.test.mjs",
+          "line": 683,
+          "lineText": "  it('reads nothing but the two inputs it is handed: trapped-global contexts answer identically and a third argument moves nothing', () => {",
+          "holds": "the join reads nothing but the two inputs it is handed and a third argument moves nothing"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m076-verdict-claims.test.mjs",
+        "npx nx run angular-ai-devtools:test",
+        "node --test scripts/story-gap-mutants.test.mjs"
+      ]
+    }
+  ]
+}

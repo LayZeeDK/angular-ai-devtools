@@ -119,6 +119,7 @@ import { ActivatedRoute } from '@angular/router';
 import { describe, expect, it, vi } from 'vitest';
 import { appRoutes } from './app.routes';
 import { FACTS, PanelDemoComponent } from './panel-demo';
+import * as StoryGap from './panel-story-gap';
 import {
   CANNOT_TELL as SCHEMA_CANNOT_TELL,
   DECLARED as SCHEMA_DECLARED,
@@ -3047,9 +3048,7 @@ describe('the panel demo', () => {
    * capture in the shape `research/raw/m045-console-shapes.json` records `captureErrorPayload`
    * dispatching. The fact is held to the join and to the shipped digest rather than to a copy of the
    * join's answer written here: the matched code must print the digest's own title, and the code the
-   * digest lacks must be printed by name with `no-digest-entry`. Nothing the capture does not record
-   * reaches the pane — no cause, no element and no remedy — and no absence is rendered as a count
-   * (E7).
+   * digest lacks must be printed by name with `no-digest-entry`. Nothing the capture does not record reaches the pane — no cause, no element and no remedy — and no absence is rendered as a count (E7).
    */
   it('E7: renders the join’s state and findings, never a cause, an element, a remedy or a count', async () => {
     const { recording } = readConsoleShapesRecording();
@@ -3070,7 +3069,7 @@ describe('the panel demo', () => {
     }
     expect(surfaceName).toBe('console');
 
-    // The whole table, in order and to the count — forty-eight paths, the same ordered list
+    // The whole table, in order and to the count — forty-nine paths, the same ordered list
     // `app.spec.ts`, `chat-entry.component.spec.ts` and `page-picker.component.spec.ts` pin. This
     // suite reads the table for this one route, so without it an appended route would leave it
     // green while the other suites reddened (M045 T007, M047 T003).
@@ -3107,6 +3106,7 @@ describe('the panel demo', () => {
       'head-state', // M068 SC4 surface: one head entry's state against the entry still present for the navigation the record read it at — the state, the entry, the entry still present with the page that carries it, the writing navigation and the reason the comparison could not be made, each absence under the label of the fact it is about, and no cause, no remedy and no navigation the record did not carry
       'outlet', // M062 SC4 surface: the outlet the route configuration requested, the name the router state matched, that route's own path and each absence the record states, or the state that names why it cannot be told
       'story-index', // M075 SC2 surface: the story index one page's main frame carries — the named source `window.__STORYBOOK_PREVIEW__`, the count the index itself states and one row per story carrying that story's own id and title in the index's own order — or the named absence the join answered, with no story row, no count, no remedy and no sentence of its own
+      'story-gap', // M076 SC4 surface: the components no story names and the stories naming an unknown component — each uncovered component `name` and each unknown-component story `id` verbatim in its own order — or the named absence the join answered, with no row of either kind, no remedy and no sentence of its own
       'visual-qa', // M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart
       'tutor-foundations', // M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
       'tutor-signals', // M057 SC1, SC3 surface: the effect node by label and index, its upstream nodes, the ordering absence, or the three absences named apart
@@ -3124,7 +3124,7 @@ describe('the panel demo', () => {
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
     ]);
-    expect(appRoutes).toHaveLength(48);
+    expect(appRoutes).toHaveLength(49);
 
     // The capture's own payload shape, and the digest the join reads: both are the recording's.
     expect(recording.capture.payload.keys).toEqual([
@@ -11475,5 +11475,886 @@ describe('the story-index surface', () => {
       StoryIndex.storyIndexPanel(filled).text,
     );
     expect(JSON.stringify(filled)).toBe(before);
+  });
+});
+
+/** The part of T001's M076 story-gap-inputs record this spec reads. */
+interface StoryGapInputsRecording {
+  storyIndex: {
+    entries: { id: string; title: string }[];
+  };
+  componentRecord: {
+    record: string;
+    measuredFrom: { id: string; pointer: string; name: string }[];
+    components: { name: string; instanceCount: number | null }[];
+    source: { state: string; reason?: string };
+  };
+}
+
+/** The story-gap join's answer: the five contract fields and no sixth. */
+interface StoryGapAnswer {
+  state: string;
+  uncovered: string[] | null;
+  unknown: string[] | null;
+  reason: string | null;
+  observed: unknown;
+}
+
+/** The story-gap namespace, as `extension/story-gap.js` publishes it. */
+interface StoryGapNamespace {
+  storyGap(storyIndexAnswer: unknown, componentRecord: unknown): StoryGapAnswer;
+}
+
+/** T001's M076 record and its text, inlined from disk the way every recording in this spec arrives. */
+function readStoryGapInputs(): {
+  record: StoryGapInputsRecording;
+  text: string;
+} {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../research/raw/m076-story-gap-inputs.json',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  const text = inlinedText(modules, 'research/raw/m076-story-gap-inputs.json');
+  return { record: JSON.parse(text) as StoryGapInputsRecording, text };
+}
+
+/** The committed text of the shipped story-gap join, inlined from disk. */
+function storyGapSource(): string {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../extension/story-gap.js',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  return inlinedText(modules, 'extension/story-gap.js');
+}
+
+/** The committed text of the story-gap pane, inlined from disk. */
+function storyGapPaneSource(): string {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../apps/angular-ai-devtools/src/app/panel-story-gap.ts',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  return inlinedText(
+    modules,
+    'apps/angular-ai-devtools/src/app/panel-story-gap.ts',
+  );
+}
+
+/**
+ * The join `extension/story-gap.js` publishes on the global, evaluated from its own committed text:
+ * the demo's sample fact is held to the join's answer for the recorded pair, not to a copy of it.
+ * The module is an IIFE with no imports, so running it is the whole of loading it.
+ */
+function storyGapJoin(): StoryGapNamespace {
+  const source = storyGapSource();
+  new Function(source)();
+  const join = (globalThis as unknown as { angularAiStoryGap?: unknown })
+    .angularAiStoryGap;
+  if (typeof join !== 'function') {
+    throw new Error('extension/story-gap.js published no angularAiStoryGap');
+  }
+  return {
+    storyGap: join as (
+      storyIndexAnswer: unknown,
+      componentRecord: unknown,
+    ) => StoryGapAnswer,
+  };
+}
+
+/**
+ * The two inputs the recorded fixture pair supplies: M075's readable `index` answer over the
+ * recorded story entries, and the recorded component record the join reads.
+ */
+function storyGapPair(record: StoryGapInputsRecording): {
+  storyIndexAnswer: {
+    state: string;
+    source: string;
+    count: number;
+    stories: { id: string; title: string }[];
+    reason: null;
+    observed: null;
+  };
+  componentRecord: StoryGapInputsRecording['componentRecord'];
+} {
+  const stories = record.storyIndex.entries.map((entry) => ({
+    id: entry.id,
+    title: entry.title,
+  }));
+  return {
+    storyIndexAnswer: {
+      state: 'index',
+      source: 'window.__STORYBOOK_PREVIEW__',
+      count: stories.length,
+      stories,
+      reason: null,
+      observed: null,
+    },
+    componentRecord: record.componentRecord,
+  };
+}
+
+/**
+ * The pin the story-gap fact is held to: the fact is the join's own answer over the recorded
+ * pair, field for field, and a difference names the component name or story id it dropped rather
+ * than only as a diff of two objects. Kept callable with a doctored answer, so a mutant that drops
+ * one id or one name reddens naming what it dropped.
+ */
+function assertStoryGapFact(
+  fact: unknown,
+  expected: StoryGapAnswer,
+  what: string,
+): void {
+  const got = fact as Partial<StoryGapAnswer> | null | undefined;
+  if (got === null || got === undefined || typeof got !== 'object') {
+    throw new Error(`${what}: the story-gap fact is not an answer object`);
+  }
+  if (got.state !== expected.state) {
+    throw new Error(
+      `${what}: the story-gap fact reports state ${JSON.stringify(got.state)} where the join answered ${JSON.stringify(expected.state)}`,
+    );
+  }
+  if (got.reason !== expected.reason) {
+    throw new Error(
+      `${what}: the story-gap fact reports reason ${JSON.stringify(got.reason)} where the join answered ${JSON.stringify(expected.reason)}`,
+    );
+  }
+  for (const key of ['uncovered', 'unknown'] as const) {
+    const kind = key === 'uncovered' ? 'component name' : 'story id';
+    const recorded = got[key];
+    const derived = expected[key];
+    if (recorded === null || derived === null) {
+      if (recorded !== derived) {
+        throw new Error(
+          `${what}: the story-gap fact carries ${JSON.stringify(recorded)} for ${key} where the join answered ${JSON.stringify(derived)}`,
+        );
+      }
+      continue;
+    }
+    if (!Array.isArray(recorded) || !Array.isArray(derived)) {
+      throw new Error(`${what}: the story-gap fact carries no ${key} list`);
+    }
+    for (const value of derived) {
+      if (!recorded.includes(value)) {
+        throw new Error(
+          `${what}: the story-gap fact dropped ${kind} ${JSON.stringify(value)}; the join answered ${JSON.stringify(derived)}`,
+        );
+      }
+    }
+    for (const value of recorded) {
+      if (!derived.includes(value)) {
+        throw new Error(
+          `${what}: the join dropped ${kind} ${JSON.stringify(value)}; the fact carries ${JSON.stringify(recorded)}`,
+        );
+      }
+    }
+    if (JSON.stringify(recorded) !== JSON.stringify(derived)) {
+      throw new Error(
+        `${what}: the story-gap fact lists ${key} as ${JSON.stringify(recorded)} where the join answered ${JSON.stringify(derived)}`,
+      );
+    }
+  }
+  if (JSON.stringify(got.observed) !== JSON.stringify(expected.observed)) {
+    throw new Error(
+      `${what}: the story-gap fact's observed quote is not the two inputs the join was handed`,
+    );
+  }
+}
+
+/**
+ * The pin the story-gap pane's state table is held to: the state words the join answers, in the
+ * join's own order and no sixth. Kept callable with a doctored list, so a state list that lost a
+ * word reddens naming the surface.
+ */
+function assertStoryGapStates(
+  states: readonly string[],
+  expected: readonly string[],
+): void {
+  if (JSON.stringify([...states]) !== JSON.stringify([...expected])) {
+    throw new Error(
+      `the story-gap pane must enumerate the join's ${expected.length} states (${expected.join(', ')}) in that order; it enumerates ${JSON.stringify([...states])}`,
+    );
+  }
+}
+
+/** The sentence-shaped string literals one source writes, with its comments stripped. */
+function storyGapSentences(source: string): string[] {
+  const code = source
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/[^\n]*/g, '');
+  const literals = [...code.matchAll(/(['"])([^'"\n]*)\1/g)].map(
+    (match) => match[2] ?? '',
+  );
+  return literals.filter((literal) => /\s/.test(literal));
+}
+
+/**
+ * The pin the story-gap pane's copy is held to: its whole copy is a label table, so its code
+ * writes no sentence-shaped literal. Kept callable with a doctored source, so a sentence added to
+ * the pane reddens naming the surface and the string it wrote.
+ */
+function assertStoryGapNoSentence(source: string): void {
+  const sentences = storyGapSentences(source);
+  if (sentences.length > 0) {
+    throw new Error(
+      `the story-gap pane declares no sentence — its whole copy is a label table — and it writes ${JSON.stringify(sentences)}; a sentence here is a string the copy digest has no row for`,
+    );
+  }
+}
+
+/** One source file's code, comments stripped, for the purity scans. */
+function storyGapCodeOf(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+}
+
+/** What the story-gap join must never read: DOM, page globals, URLs and network calls (E21). */
+const STORY_GAP_JOIN_FORBIDDEN: readonly {
+  readonly pattern: RegExp;
+  readonly what: string;
+}[] = [
+  { pattern: /\bdocument\b/, what: 'a DOM read' },
+  { pattern: /\bwindow\b/, what: 'a page global read' },
+  { pattern: /\bfetch\s*\(/, what: 'a network call' },
+  { pattern: /\bXMLHttpRequest\b/, what: 'a network call' },
+  { pattern: /\bsendBeacon\b/, what: 'a network call' },
+  { pattern: /https?:\/\//, what: 'a URL' },
+  { pattern: /\biframe\.html\b/, what: 'a URL pattern' },
+  { pattern: /\bindex\.json\b/, what: 'a URL pattern' },
+  { pattern: /\bstories\.json\b/, what: 'a URL pattern' },
+];
+
+/** What the story-gap pane must never read: a page, a record or a global (E20, E21). */
+const STORY_GAP_PANE_FORBIDDEN: readonly {
+  readonly pattern: RegExp;
+  readonly what: string;
+}[] = [
+  { pattern: /\bwindow\b/, what: 'a page read' },
+  { pattern: /\bdocument\b/, what: 'a page read' },
+  { pattern: /\bnavigator\b/, what: 'a page read' },
+  { pattern: /\blocalStorage\b/, what: 'a page read' },
+  { pattern: /\bglobalThis\b/, what: 'a global read' },
+  { pattern: /research\/raw/, what: 'a record read' },
+  { pattern: /\.json\b/, what: 'a record read' },
+  { pattern: /\bfetch\s*\(/, what: 'a network call' },
+  { pattern: /\bchrome\./, what: 'an extension global read' },
+];
+
+/** The join reads only the two inputs it is handed; a DOM, URL or network read reddens naming it. */
+function assertStoryGapJoinPurity(source: string): void {
+  const code = storyGapCodeOf(source);
+  for (const { pattern, what } of STORY_GAP_JOIN_FORBIDDEN) {
+    if (pattern.test(code)) {
+      throw new Error(
+        `the story-gap join reads no DOM, page global, URL or network and its code carries ${what} matched by ${String(pattern)}`,
+      );
+    }
+  }
+}
+
+/** The pane reads no page, record or global; a read reddens naming it. */
+function assertStoryGapPanePurity(source: string): void {
+  const code = storyGapCodeOf(source);
+  for (const { pattern, what } of STORY_GAP_PANE_FORBIDDEN) {
+    if (pattern.test(code)) {
+      throw new Error(
+        `the story-gap pane ${what} and its code carries ${what} matched by ${String(pattern)}`,
+      );
+    }
+  }
+}
+
+describe('the story-gap surface', () => {
+  it("is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries", async () => {
+    const { record, text: recordText } = readStoryGapInputs();
+    const join = storyGapJoin();
+    const pair = storyGapPair(record);
+    const expected = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+
+    // The sample fact is the join's own answer over the recorded pair, field for field, key for
+    // key. The record carries at least one component with no story and at least one story naming
+    // an unknown component.
+    assertStoryGapFact(FACTS['story-gap'], expected, 'the story-gap fact');
+    expect(Object.keys(FACTS['story-gap'] as object)).toEqual(
+      Object.keys(expected),
+    );
+    expect(expected.state).toBe('gap');
+    expect(expected.uncovered).toEqual(['app-counter', 'app']);
+    expect(expected.unknown).toEqual([
+      'storybook-fixture--default',
+      'storybook-fixture--labeled',
+      'example--default',
+    ]);
+    expect(expected.reason).toBeNull();
+    expect(expected.uncovered?.length ?? 0).toBeGreaterThan(0);
+    expect(expected.unknown?.length ?? 0).toBeGreaterThan(0);
+    expect(record.storyIndex.entries.length).toBe(3);
+    expect(record.componentRecord.components.map((row) => row.name)).toEqual([
+      'app-counter',
+      'app',
+    ]);
+    expect(recordText.includes('"storyIndex"')).toBe(true);
+    expect(recordText.includes('"componentRecord"')).toBe(true);
+
+    // Mutant: one story id dropped from an in-memory copy of the recorded index. The pin must
+    // redden naming the id it dropped.
+    const droppedStory = pair.storyIndexAnswer.stories[0]?.id ?? '';
+    const withoutStory = {
+      ...pair.storyIndexAnswer,
+      count: pair.storyIndexAnswer.stories.length - 1,
+      stories: pair.storyIndexAnswer.stories.filter(
+        (story) => story.id !== droppedStory,
+      ),
+    };
+    const droppedStoryAnswer = JSON.parse(
+      JSON.stringify(join.storyGap(withoutStory, pair.componentRecord)),
+    ) as StoryGapAnswer;
+    expect(droppedStoryAnswer.unknown).not.toContain(droppedStory);
+    const storyFailure = reddens(
+      () =>
+        assertStoryGapFact(
+          FACTS['story-gap'],
+          droppedStoryAnswer,
+          'a dropped story id',
+        ),
+      'a dropped story id',
+    );
+    expect(storyFailure.message).toContain(droppedStory);
+    expect(storyFailure.message).toContain('dropped story id');
+
+    // Mutant: one component name dropped from an in-memory copy of the recorded component record.
+    // The pin must redden naming the name it dropped.
+    const droppedComponent = 'app-counter';
+    const withoutComponent = {
+      ...pair.componentRecord,
+      components: pair.componentRecord.components.filter(
+        (component) => component.name !== droppedComponent,
+      ),
+    };
+    const droppedNameAnswer = JSON.parse(
+      JSON.stringify(join.storyGap(pair.storyIndexAnswer, withoutComponent)),
+    ) as StoryGapAnswer;
+    expect(droppedNameAnswer.uncovered).not.toContain(droppedComponent);
+    const nameFailure = reddens(
+      () =>
+        assertStoryGapFact(
+          FACTS['story-gap'],
+          droppedNameAnswer,
+          'a dropped component name',
+        ),
+      'a dropped component name',
+    );
+    expect(nameFailure.message).toContain(droppedComponent);
+    expect(nameFailure.message).toContain('dropped component name');
+
+    // The route is the one the user clicks: lazy, installed through the demo, named in route data.
+    const route = appRoutes.find((candidate) => candidate.path === 'story-gap');
+    if (route === undefined || route.loadComponent === undefined) {
+      throw new Error('the story-gap surface must exist and load lazily');
+    }
+    expect(route.component).toBeUndefined();
+    expect(await route.loadComponent()).toBe(PanelDemoComponent);
+    expect(route.data?.['surface']).toBe('story-gap');
+    // Its own name, so a copy of another surface's route cannot stand in for it.
+    expect(route.data?.['surface']).not.toBe('story-index');
+    expect(
+      appRoutes.filter((candidate) => candidate.path === 'story-gap'),
+    ).toHaveLength(1);
+
+    // The demo renders the pane the module answers, and the pane is the loader key's own module.
+    const demo = await renderDemo('story-gap');
+    const pane = StoryGap.storyGapPanel(FACTS['story-gap']);
+    expect(demo.state()).toBe(expected.state);
+    expect(demo.lines()).toEqual(pane.lines);
+    expect(demo.text()).toBe(demo.lines().join('\n'));
+  });
+
+  it('enumerates the five state words and the four keys it renders, and reddens naming the surface and the sentence a pane invents', () => {
+    const join = storyGapJoin();
+    const { record } = readStoryGapInputs();
+    const pair = storyGapPair(record);
+    const answer = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+    const answerKeys = Object.keys(answer);
+
+    // The join's own key list is the five contract fields in the contract's order and no sixth.
+    expect(answerKeys).toEqual([
+      'state',
+      'uncovered',
+      'unknown',
+      'reason',
+      'observed',
+    ]);
+    // The pane renders the four keys above the record quote, in that order, and never `observed`.
+    expect([...StoryGap.FIELDS]).toEqual(
+      answerKeys.filter((key) => key !== 'observed'),
+    );
+    expect(Object.values(StoryGap.LABELS)).toEqual([
+      'state',
+      'uncovered',
+      'unknown',
+      'reason',
+    ]);
+    expect([...StoryGap.STATES]).toEqual([
+      'gap',
+      'covered',
+      'storybook-absent',
+      'index-unreadable',
+      'record-unreadable',
+    ]);
+    assertStoryGapStates(StoryGap.STATES, [
+      'gap',
+      'covered',
+      'storybook-absent',
+      'index-unreadable',
+      'record-unreadable',
+    ]);
+    expect(StoryGap.GAP).toBe(answer.state);
+
+    // Mutant: one state word dropped from the enumeration. The pin must redden naming the surface
+    // and the word it lost.
+    const droppedState = reddens(
+      () =>
+        assertStoryGapStates(
+          [...StoryGap.STATES].filter((state) => state !== 'record-unreadable'),
+          [
+            'gap',
+            'covered',
+            'storybook-absent',
+            'index-unreadable',
+            'record-unreadable',
+          ],
+        ),
+      'a state dropped from the enumeration',
+    );
+    expect(droppedState.message).toContain('story-gap');
+    expect(droppedState.message).toContain('record-unreadable');
+
+    // Copy pin: the pane's whole copy is a label table, so its code writes no sentence-shaped
+    // literal. The scan reads code and not comments, so a sentence in a comment renders nothing.
+    const source = storyGapPaneSource();
+    assertStoryGapNoSentence(source);
+    const sentence =
+      'install storybook on the page to see every component story';
+    const withComment = source.replace(
+      'export const GAP = ',
+      `// ${sentence}\nexport const GAP = `,
+    );
+    expect(withComment).not.toBe(source);
+    expect(storyGapSentences(withComment)).toEqual([]);
+
+    // Mutant: a remedy sentence added to the pane as a literal. The copy pin must redden naming
+    // the surface and the string it wrote.
+    const withSentence = source.replace(
+      'export const GAP = ',
+      `export const PANE_NOTE = '${sentence}';\nexport const GAP = `,
+    );
+    expect(withSentence).not.toBe(source);
+    const invented = reddens(
+      () => assertStoryGapNoSentence(withSentence),
+      'a sentence the join did not produce',
+    );
+    expect(invented.message).toContain('story-gap');
+    expect(invented.message).toContain(sentence);
+  });
+
+  it('renders the gap, covered, zero and each named absence the shipped join answers, verbatim and apart', () => {
+    const join = storyGapJoin();
+    const { record } = readStoryGapInputs();
+    const pair = storyGapPair(record);
+    const gap = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+
+    // gap: both gap kinds apart, each row verbatim in the answer's own order.
+    expect(gap.state).toBe('gap');
+    const gapPane = StoryGap.storyGapPanel(gap);
+    expect(gapPane.state).toBe('gap');
+    expect(gapPane.kind).toBe('gap');
+    expect(gapPane.text).toBe(gapPane.lines.join('\n'));
+    expect(gapPane.lines).toEqual([
+      'state: gap',
+      'uncovered: app-counter',
+      'uncovered: app',
+      'unknown: storybook-fixture--default',
+      'unknown: storybook-fixture--labeled',
+      'unknown: example--default',
+    ]);
+    expect(
+      gapPane.lines.filter((line) => line.startsWith('uncovered: ')),
+    ).toHaveLength(2);
+    expect(
+      gapPane.lines.filter((line) => line.startsWith('unknown: ')),
+    ).toHaveLength(3);
+    expect(gapPane.lines.some((line) => line.startsWith('reason: '))).toBe(
+      false,
+    );
+
+    // covered: the state word with no row of either kind and never an absence.
+    const covered = JSON.parse(
+      JSON.stringify(
+        join.storyGap(
+          {
+            state: 'index',
+            stories: [
+              { id: 'app-counter--default', title: 'Counter' },
+              { id: 'app--default', title: 'App' },
+            ],
+          },
+          {
+            components: [{ name: 'app-counter' }, { name: 'app' }],
+            source: { state: 'read' },
+          },
+        ),
+      ),
+    ) as StoryGapAnswer;
+    expect(covered.state).toBe('covered');
+    expect(covered.uncovered).toEqual([]);
+    expect(covered.unknown).toEqual([]);
+    expect(covered.reason).toBeNull();
+    const coveredPane = StoryGap.storyGapPanel(covered);
+    expect(coveredPane.lines).toEqual(['state: covered']);
+    expect(coveredPane.text).not.toContain('uncovered:');
+    expect(coveredPane.text).not.toContain('unknown:');
+    expect(coveredPane.text).not.toContain('reason:');
+
+    // zero stories: every component is uncovered, no story is unknown.
+    const zeroStories = JSON.parse(
+      JSON.stringify(
+        join.storyGap({ state: 'index', stories: [] }, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+    expect(zeroStories.state).toBe('gap');
+    expect(zeroStories.uncovered).toEqual(['app-counter', 'app']);
+    expect(zeroStories.unknown).toEqual([]);
+    expect(StoryGap.storyGapPanel(zeroStories).lines).toEqual([
+      'state: gap',
+      'uncovered: app-counter',
+      'uncovered: app',
+    ]);
+
+    // zero components: no component is uncovered, every story is unknown.
+    const zeroComponentsAnswer = JSON.parse(
+      JSON.stringify(
+        join.storyGap(
+          {
+            state: 'index',
+            stories: [{ id: 'app-counter--default', title: 'x' }],
+          },
+          { components: [], source: { state: 'read' } },
+        ),
+      ),
+    ) as StoryGapAnswer;
+    expect(zeroComponentsAnswer.state).toBe('gap');
+    expect(zeroComponentsAnswer.uncovered).toEqual([]);
+    expect(zeroComponentsAnswer.unknown).toEqual(['app-counter--default']);
+    expect(StoryGap.storyGapPanel(zeroComponentsAnswer).lines).toEqual([
+      'state: gap',
+      'unknown: app-counter--default',
+    ]);
+
+    // both sides empty: covered, never an absence and never an empty gap list.
+    const bothEmpty = JSON.parse(
+      JSON.stringify(
+        join.storyGap(
+          { state: 'index', stories: [] },
+          { components: [], source: { state: 'read' } },
+        ),
+      ),
+    ) as StoryGapAnswer;
+    expect(bothEmpty.state).toBe('covered');
+    expect(StoryGap.storyGapPanel(bothEmpty).lines).toEqual(['state: covered']);
+
+    // storybook-absent: its own reason word verbatim, with no row of either kind.
+    const absent = JSON.parse(
+      JSON.stringify(
+        join.storyGap({ state: 'storybook-absent' }, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+    expect(absent.state).toBe('storybook-absent');
+    expect(absent.reason).toBe('no-storybook-preview-global');
+    expect(absent.uncovered).toBeNull();
+    expect(absent.unknown).toBeNull();
+    const absentPane = StoryGap.storyGapPanel(absent);
+    expect(absentPane.lines).toEqual([
+      'state: storybook-absent',
+      'reason: no-storybook-preview-global',
+    ]);
+    expect(absentPane.text).not.toContain('uncovered:');
+    expect(absentPane.text).not.toContain('unknown:');
+
+    // index-unreadable: its own reason word, never the non-Storybook word, never an empty list.
+    const unreadable = JSON.parse(
+      JSON.stringify(
+        join.storyGap(
+          { state: 'index-unreadable', reason: 'story-index-unreadable' },
+          pair.componentRecord,
+        ),
+      ),
+    ) as StoryGapAnswer;
+    expect(unreadable.state).toBe('index-unreadable');
+    expect(unreadable.reason).toBe('story-index-unreadable');
+    expect(unreadable.uncovered).toBeNull();
+    expect(unreadable.unknown).toBeNull();
+    const unreadablePane = StoryGap.storyGapPanel(unreadable);
+    expect(unreadablePane.lines).toEqual([
+      'state: index-unreadable',
+      'reason: story-index-unreadable',
+    ]);
+    expect(unreadablePane.text).not.toContain('no-storybook-preview-global');
+    expect(
+      unreadablePane.lines.some((line) => line.startsWith('uncovered: ')),
+    ).toBe(false);
+    expect(
+      unreadablePane.lines.some((line) => line.startsWith('unknown: ')),
+    ).toBe(false);
+
+    // reading-not-taken: the join's own answer for a story index it was not handed.
+    const notTaken = JSON.parse(
+      JSON.stringify(join.storyGap(undefined, pair.componentRecord)),
+    ) as StoryGapAnswer;
+    expect(notTaken.state).toBe('index-unreadable');
+    expect(notTaken.reason).toBe('reading-not-taken');
+    expect(StoryGap.storyGapPanel(notTaken).lines).toEqual([
+      'state: index-unreadable',
+      'reason: reading-not-taken',
+    ]);
+
+    // record-unreadable: its own closed reason word with no row of either kind.
+    const recordUnreadable = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, {
+          components: [],
+          source: { state: 'unreadable', reason: 'no-profiler' },
+        }),
+      ),
+    ) as StoryGapAnswer;
+    expect(recordUnreadable.state).toBe('record-unreadable');
+    expect(recordUnreadable.reason).toBe('no-profiler');
+    expect(recordUnreadable.uncovered).toBeNull();
+    expect(recordUnreadable.unknown).toBeNull();
+    const recordPane = StoryGap.storyGapPanel(recordUnreadable);
+    expect(recordPane.lines).toEqual([
+      'state: record-unreadable',
+      'reason: no-profiler',
+    ]);
+    expect(recordPane.text).not.toContain('uncovered:');
+    expect(recordPane.text).not.toContain('unknown:');
+
+    // unreadable-record: an entry carrying no usable name makes the whole record unreadable.
+    const unreadableRecord = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, {
+          components: [{ name: '  ' }],
+          source: { state: 'read' },
+        }),
+      ),
+    ) as StoryGapAnswer;
+    expect(unreadableRecord.state).toBe('record-unreadable');
+    expect(unreadableRecord.reason).toBe('unreadable-record');
+    expect(StoryGap.storyGapPanel(unreadableRecord).lines).toEqual([
+      'state: record-unreadable',
+      'reason: unreadable-record',
+    ]);
+  });
+
+  it('is idempotent over the recorded pair, reads only what it is handed, and reddens naming a DOM, URL or network read', () => {
+    const join = storyGapJoin();
+    const { record } = readStoryGapInputs();
+    const pair = storyGapPair(record);
+
+    // Running the join twice over the same recorded pair answers deep-equal values and moves no
+    // byte of either input (E19).
+    const inputsBefore = JSON.stringify(pair);
+    const recordBefore = JSON.stringify(record);
+    const first = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+    const second = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+    expect(second).toEqual(first);
+    expect(JSON.stringify(pair)).toBe(inputsBefore);
+    expect(JSON.stringify(record)).toBe(recordBefore);
+
+    // Purity: the join's committed text carries no DOM, page global, URL or network read, and the
+    // pane's committed text carries no page, record or global read (E20, E21).
+    const source = storyGapSource();
+    assertStoryGapJoinPurity(source);
+    const paneSource = storyGapPaneSource();
+    assertStoryGapPanePurity(paneSource);
+
+    // Mutant: a DOM read added to an in-memory copy of the join. The scan must redden naming it.
+    const domMutant = source.replace(
+      "  'use strict';",
+      "  'use strict';\n  document.querySelectorAll('*');",
+    );
+    expect(domMutant).not.toBe(source);
+    const domFailure = reddens(
+      () => assertStoryGapJoinPurity(domMutant),
+      'a DOM read',
+    );
+    expect(domFailure.message).toContain('document');
+
+    // Mutant: a URL pattern added to an in-memory copy of the join. The scan must redden naming it.
+    const urlMutant = source.replace(
+      "  'use strict';",
+      "  'use strict';\n  var url = 'iframe.html';",
+    );
+    expect(urlMutant).not.toBe(source);
+    const urlFailure = reddens(
+      () => assertStoryGapJoinPurity(urlMutant),
+      'a URL pattern',
+    );
+    expect(urlFailure.message).toContain('iframe');
+
+    // Mutant: a network call added to an in-memory copy of the join. The scan must redden naming it.
+    const networkMutant = source.replace(
+      "  'use strict';",
+      "  'use strict';\n  fetch('https://example.test/story-gap');",
+    );
+    expect(networkMutant).not.toBe(source);
+    const networkFailure = reddens(
+      () => assertStoryGapJoinPurity(networkMutant),
+      'a network call',
+    );
+    expect(networkFailure.message).toMatch(/fetch|https/);
+
+    // Mutant: a page read added to an in-memory copy of the pane. The scan must redden naming it.
+    const paneMutant = paneSource.replace(
+      'export const GAP = ',
+      'export const PANE_LEAK = window.location.href;\nexport const GAP = ',
+    );
+    expect(paneMutant).not.toBe(paneSource);
+    const paneFailure = reddens(
+      () => assertStoryGapPanePurity(paneMutant),
+      'a page read in the pane',
+    );
+    expect(paneFailure.message).toContain('window');
+  });
+
+  it('renders no cause, no remedy, no suggested story and no key the answer did not carry, in every answer the join gives', () => {
+    const join = storyGapJoin();
+    const { record } = readStoryGapInputs();
+    const pair = storyGapPair(record);
+    const gap = JSON.parse(
+      JSON.stringify(
+        join.storyGap(pair.storyIndexAnswer, pair.componentRecord),
+      ),
+    ) as StoryGapAnswer;
+    const gapLines = StoryGap.storyGapPanel(gap).lines;
+
+    // A sixth key smuggled beside the answer renders no line at all.
+    const smuggled = {
+      ...gap,
+      remedy: 'install storybook',
+      suggestedStory: 'app--default',
+      generatedFile: 'src/app/app.stories.ts',
+      cause: 'no component story',
+      template: 'component-template',
+      command: 'npx storybook init',
+    };
+    expect(StoryGap.storyGapPanel(smuggled).lines).toEqual(gapLines);
+
+    const covered = JSON.parse(
+      JSON.stringify(
+        join.storyGap(
+          {
+            state: 'index',
+            stories: [{ id: 'app--default', title: 'App' }],
+          },
+          { components: [{ name: 'app' }], source: { state: 'read' } },
+        ),
+      ),
+    ) as StoryGapAnswer;
+    const answers: StoryGapAnswer[] = [
+      gap,
+      covered,
+      FACTS['story-gap'] as StoryGapAnswer,
+      JSON.parse(
+        JSON.stringify(
+          join.storyGap({ state: 'storybook-absent' }, pair.componentRecord),
+        ),
+      ) as StoryGapAnswer,
+      JSON.parse(
+        JSON.stringify(
+          join.storyGap(
+            { state: 'index-unreadable', reason: 'story-index-unreadable' },
+            pair.componentRecord,
+          ),
+        ),
+      ) as StoryGapAnswer,
+      JSON.parse(
+        JSON.stringify(join.storyGap(undefined, pair.componentRecord)),
+      ) as StoryGapAnswer,
+      JSON.parse(
+        JSON.stringify(
+          join.storyGap(pair.storyIndexAnswer, {
+            components: [],
+            source: { state: 'unreadable', reason: 'no-profiler' },
+          }),
+        ),
+      ) as StoryGapAnswer,
+    ];
+
+    // Every line is a label from the pane's own table and a value the answer carried.
+    const labels: readonly string[] = Object.values(StoryGap.LABELS);
+    for (const answer of answers) {
+      for (const line of StoryGap.storyGapPanel(answer).lines) {
+        const label = line.slice(0, line.indexOf(': '));
+        expect(labels).toContain(label);
+        expect(line.slice(line.indexOf(': ') + 2).length).toBeGreaterThan(0);
+      }
+      const pane = StoryGap.storyGapPanel(answer);
+      expect(pane.lines[0]).toBe(`state: ${answer.state}`);
+    }
+
+    // No cause, no remedy, no advice, no suggested story, no generated file and no command: the
+    // words a pane would have to write for itself, scanned over every answer it renders.
+    const rendered = answers
+      .map((answer) => StoryGap.storyGapPanel(answer).text)
+      .join('\n');
+    for (const word of [
+      'fix',
+      'remedy',
+      'schematic',
+      'suggestion',
+      'suggest',
+      'cause',
+      'because',
+      'should',
+      'install',
+      'generate',
+      'scaffold',
+      'template',
+      'command',
+    ]) {
+      expect(new RegExp(`\\b${word}\\b`, 'i').test(rendered)).toBe(false);
+    }
+
+    // A value that is no answer at all and a state word nobody wrote.
+    expect(StoryGap.storyGapPanel(undefined).lines).toEqual([
+      'state: index-unreadable',
+    ]);
+    expect(StoryGap.storyGapPanel({ state: 'derived' }).lines).toEqual([
+      'state: derived',
+    ]);
+
+    // The same answer twice renders the same bytes, and the pane writes nothing into the answer.
+    const before = JSON.stringify(gap);
+    expect(StoryGap.storyGapPanel(gap).text).toBe(
+      StoryGap.storyGapPanel(gap).text,
+    );
+    expect(JSON.stringify(gap)).toBe(before);
   });
 });

@@ -1713,15 +1713,20 @@ describe('the claim list', () => {
       );
     }
     // Both directions: the disagreement this head derives is the one the record states, and a record
-    // that dropped one or invented another is refused above rather than tolerated. The head this file
-    // was written for carried one (E7 held out at T003 under SC1); this head's plan gives every
-    // held-out row's task the criterion its coverage table assigns that edge, so the derivation is the
-    // empty list and the moved-row check below proves the reading is not vacuous.
-    assert.deepEqual(
-      derived.map((one) => `${one.edge} ${one.criterion} ${one.heldBy}`),
-      [],
-      `this head's plan holds out no edge under a task its coverage table gives another criterion; it derives ${JSON.stringify(derived)}`,
-    );
+    // that dropped one or invented another is refused above rather than tolerated. The bound plan is
+    // required to derive none only where this file derives the record itself: the head this file was
+    // written for carried one (E7 held out at T003 under SC1), while a bound milestone whose record
+    // names another census states its own plan's cross-table disagreements in its record — M076 holds
+    // E5 out at T003 while its coverage table assigns SC1 to T002, and its record states that row
+    // under evidence.plan.disagreements, which the record-state comparison above and the moved-row
+    // check below hold in both directions.
+    if (!CLAIMS_OWNED_ELSEWHERE) {
+      assert.deepEqual(
+        derived.map((one) => `${one.edge} ${one.criterion} ${one.heldBy}`),
+        [],
+        `this head's plan holds out no edge under a task its coverage table gives another criterion; it derives ${JSON.stringify(derived)}`,
+      );
+    }
 
     // The reading is non-vacuous. Where the plan writes a held-out row, that row is moved to a task the
     // coverage table does not assign its edge's criterion. Where it writes none — this head's plan

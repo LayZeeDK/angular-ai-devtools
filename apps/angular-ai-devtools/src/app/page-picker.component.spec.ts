@@ -440,6 +440,7 @@ describe('PagePickerComponent', () => {
     expect(lazy).toContain('head-state');
     expect(lazy).toContain('outlet');
     expect(lazy).toContain('story-index');
+    expect(lazy).toContain('story-gap');
     expect(lazy).toContain('visual-qa');
     expect(lazy).toContain('tutor-foundations');
     expect(lazy).toContain('tutor-signals');
@@ -484,6 +485,7 @@ describe('PagePickerComponent', () => {
       'head-state',
       'outlet',
       'story-index',
+      'story-gap',
       'visual-qa',
       'tutor-foundations',
       'tutor-signals',
@@ -539,6 +541,7 @@ describe('PagePickerComponent', () => {
       'head-state', // M068 SC4 surface: one head entry's state against the entry still present for the navigation the record read it at — the state, the entry, the entry still present with the page that carries it, the writing navigation and the reason the comparison could not be made, each absence under the label of the fact it is about, and no cause, no remedy and no navigation the record did not carry
       'outlet', // M062 SC4 surface: the outlet the route configuration requested, the name the router state matched, that route's own path and each absence the record states, or the state that names why it cannot be told
       'story-index', // M075 SC2 surface: the story index one page's main frame carries — the named source `window.__STORYBOOK_PREVIEW__`, the count the index itself states and one row per story carrying that story's own id and title in the index's own order — or the named absence the join answered, with no story row, no count, no remedy and no sentence of its own
+      'story-gap', // M076 SC4 surface: the components no story names and the stories naming an unknown component — each uncovered component `name` and each unknown-component story `id` verbatim in its own order — or the named absence the join answered, with no row of either kind, no remedy and no sentence of its own
       'visual-qa', // M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart
       'tutor-foundations', // M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
       'tutor-signals', // M057 SC1, SC3 surface: the effect node by label and index, its upstream nodes, the ordering absence, or the three absences named apart
@@ -556,7 +559,7 @@ describe('PagePickerComponent', () => {
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
     ]);
-    expect(appRoutes).toHaveLength(48);
+    expect(appRoutes).toHaveLength(49);
   });
 });
 

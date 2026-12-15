@@ -81,7 +81,7 @@ function validateRow(row) {
     const actualArm = commandArm || '(unknown)';
     throw new Error(
       `row ${recording}: named suite ${suite} never mentions ${basenameRecord} (${mentions} mentions); ` +
-        `the record's capture.command runs ${actualSuite} with ${actualArm}`,
+        `the row states arm ${arm} and the record's capture.command runs ${actualSuite} with ${actualArm}`,
     );
   }
   return true;
@@ -213,15 +213,65 @@ describe('recordings-manifest', () => {
   });
 });
 
+function validateReverse(manifest) {
+  const derived = reverseDerivedRecords();
+  for (const d of derived) {
+    const row = manifest.find((r) => r.recording === d.recording);
+    assert.ok(row, 'missing row for ' + d.recording);
+    assert.equal(row.suite, d.suite, 'suite mismatch for ' + d.recording);
+    assert.equal(
+      row.arm,
+      d.arm,
+      `arm mismatch for ${d.recording}: the row states ${row.arm} and the record's capture.command states ${d.arm}`,
+    );
+  }
+  return true;
+}
+
 describe('recordings-manifest reverse', () => {
   it('every capture-backed record on disk has a row stating its derived suite and arm', () => {
     const manifest = readJson(MANIFEST_PATH);
-    const derived = reverseDerivedRecords();
-    for (const d of derived) {
-      const row = manifest.find((r) => r.recording === d.recording);
-      assert.ok(row, 'missing row for ' + d.recording);
-      assert.equal(row.suite, d.suite, 'suite mismatch for ' + d.recording);
-      assert.equal(row.arm, d.arm, 'arm mismatch for ' + d.recording);
+    validateReverse(manifest);
+  });
+
+  it('mutant: the m076 verdict-claims row deleted in memory reddens naming the record it orphaned', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    const without = manifest.filter(
+      (r) => r.recording !== 'research/raw/m076-verdict-claims.json',
+    );
+    let failure = null;
+    try {
+      validateReverse(without);
+    } catch (e) {
+      failure = e;
     }
+    assert.ok(failure instanceof Error, 'mutant must redden');
+    assert.match(
+      failure.message,
+      /missing row for research\/raw\/m076-verdict-claims\.json/,
+    );
+    // restore: the committed manifest still passes with no row dropped
+    validateReverse(manifest);
+  });
+
+  it('mutant: an arm disagreeing with its record capture reddens naming the arm', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    const mutated = manifest.map((r) =>
+      r.recording === 'research/raw/m076-verdict-claims.json'
+        ? { ...r, arm: 'M075_CAPTURE=1' }
+        : r,
+    );
+    let failure = null;
+    try {
+      validateManifest(mutated);
+    } catch (e) {
+      failure = e;
+    }
+    assert.ok(failure instanceof Error, 'mutant must redden');
+    assert.match(failure.message, /research\/raw\/m076-verdict-claims\.json/);
+    assert.match(failure.message, /M075_CAPTURE=1/);
+    assert.match(failure.message, /M076_CAPTURE=1/);
+    // restore: the committed manifest still passes
+    validateManifest(manifest);
   });
 });

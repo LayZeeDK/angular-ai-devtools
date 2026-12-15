@@ -1,0 +1,527 @@
+head: e2dd54a47b058042f88d35ac35f1be392e0dfd6e at 2026-12-15T20:10:01.954Z
+research/raw/m070-answer-blocks.json: 6 surface(s) — n1-update-cause 3, n2-signal-provenance 2, n3-di-doctor 1, error-explainer 1, interop 1, stale-view 1 — carrying 9 site(s)
+classed: n1-update-cause#explain#cached-answer, n1-update-cause#explain#prompt-answer, n1-update-cause#ai-explain#prompt-answer, n2-signal-provenance#explain#cached-answer, n2-signal-provenance#explain#prompt-answer; unclassed: n3-di-doctor#explain#answer, error-explainer#explain#answer, interop#explain#answer, stale-view#explain#answer
+n1-update-cause: 0 of [data-testid="ai-answer"] in app-n1-update-cause mounted with nothing driven; n2-signal-provenance: 0 of [data-testid="ai-answer"] in app-n2-signal-provenance mounted with nothing driven; n3-di-doctor: 0 of [data-testid="ai-answer"] in app-n3-di-doctor mounted with nothing driven; error-explainer: 0 of [data-testid="ai-answer"] in app-error-explainer mounted with nothing driven; interop: 0 of [data-testid="ai-answer"] in app-interop mounted with nothing driven; stale-view: 0 of [data-testid="ai-answer"] in app-stale-view mounted with nothing driven
+counts: {"surfaces":6,"sites":9,"classedSites":5,"unclassedSites":4,"sitesByAffordance":{"ai-explain":1,"explain":8},"pristineAnswerParagraphs":0}
+scripts/recordings.json: {"recording":"research/raw/m070-answer-blocks.json","suite":"apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts","arm":"M070_CAPTURE=1"}
+surface-without-site mutant: defect: interop carries no site, so one of the six surfaces' answer paragraphs is unrecorded
+site-without-testid mutant: defect: sites[n1-update-cause#explain#cached-answer].answer.testid is "", and a site with no test id cannot be selected by any reader
+missing-class mutant: defect: sites[n1-update-cause#explain#cached-answer] claims the class "ai-answer" and its markup carries null: a markup that omits the class it claims is the defect this pin exists for
+invented-class mutant: defect: sites[n3-di-doctor#explain#answer] claims the class null and its markup carries "ai-answer": a markup that omits the class it claims is the defect this pin exists for
+dropped-row mutant: defect: the record states the counts {"surfaces":6,"sites":9,"classedSites":5,"unclassedSites":4,"sitesByAffordance":{"ai-explain":1,"explain":8},"pristineAnswerParagraphs":0} and its own rows carry {"surfaces":6,"sites":8,"classedSites":5,"unclassedSites":3,"sitesByAffordance":{"ai-explain":1,"explain":7},"pristineAnswerParagraphs":0}: ["n1-update-cause#explain#cached-answer","n1-update-cause#explain#prompt-answer","n1-update-cause#ai-explain#prompt-answer","n2-signal-provenance#explain#cached-answer","n2-signal-provenance#explain#prompt-answer","n3-di-doctor#explain#answer","error-explainer#explain#answer","interop#explain#answer"]
+softened-absence mutant: defect: surfaces[n1-update-cause].pristine.read is true, and a pristine mount renders no answer paragraph
+unread-harness mutant: defect: the record states that no markup was read, and a record without one is no record
+▶ the answer-block record
+  ✔ is the canonical serialisation of its own record (1.066ms)
+  ✔ names six surfaces and nine sites, each of them carried by the surface it names (1.5932ms)
+  ✔ carries the class, the data-testid and the markup every site rendered (0.5813ms)
+  ✔ states each surface's null answer as an absence with what was searched (0.3089ms)
+  ✔ agrees with its own rows on every count (0.2877ms)
+  ✔ is the record the manifest of recordings names, with the suite and the arm that write it (0.2283ms)
+  ✔ is not the record this suite writes: this suite writes nothing (1.6712ms)
+✔ the answer-block record (6.7004ms)
+▶ the mutants
+  ✔ a surface with no site reddens the surface pin, naming the surface (0.6074ms)
+  ✔ a site with no testid reddens the markup pin, naming the site (0.4213ms)
+  ✔ a markup that omits the class it claims reddens the markup pin, naming the site and the class (0.4202ms)
+  ✔ a class no site claims reddens the markup pin, so the check holds both ways (0.3919ms)
+  ✔ a row dropped from the record reddens the counts pin, naming the sites it still carries (0.3755ms)
+  ✔ a pristine absence softened into a value reddens the absence pin, naming the surface (0.2464ms)
+  ✔ a harness claimed but not read reddens the shape pin, so the two facts are load-bearing (0.5498ms)
+✔ the mutants (3.2736ms)
+research/raw/m065-title-record.json: 3 navigation(s) ["/home","/contract","/claim"], 3 read(s), writesSeen 0; the document carried "Insurance Portal" when the observation began at 2026-11-24T01:04:13.599Z
+AC1: 1 entry(ies); the four facts read for all of them; not read: ["title.writtenBy","title.duplicate"]
+research/raw/m068-head-record.json: one writer behind M068_CAPTURE=1; research/raw/m065-title-record.json unchanged at sha256 fc35ebc62db0
+scripts/recordings.json: {"recording":"research/raw/m068-head-record.json","suite":"scripts/head-record.test.mjs","arm":"M068_CAPTURE=1"}; scripts/gate-integrity.test.mjs: row present
+research/raw/m068-head-record.json at load and after the run: 11802 characters, sha256 2f14440cfdb5b03e2d8f964cb52d057c6f427cc7baa02643ac331264ee4b2f57
+research/raw/m068-head-record.json: re-derived fact for fact; a moved value names its path
+entry title: name {"element":"title"}, first seen at navigation 0 (/home) at 2026-11-24T01:04:13.599Z; remained {"element":"title","text":"Insurance Portal","navigationsCarrying":[0,1,2],"sameTextAtEveryRead":true}; carried by navigation 2 (/claim) at 2026-11-24T01:04:13.785Z
+not read: title.writtenBy (the title entry's writing navigation was not read: research/raw/m065-title-record.json#observation.writesSeen is 0 and 0 of its 3 read(s) recorded one, and the 1 entry its `writes` list holds carries observed [false], navigationIndex [null] and author [null], on the record's own basis "the title the document carried when the observation began at 2026-11-24T01:04:13.599Z; the observer saw no write for it, so the record carries no author and no navigation for it"; the record is the only source of a writing navigation and it attributes none, so none is named and no route is inferred from the entry's text) | title.duplicate (the title entry's duplicate was not read: research/raw/m065-title-record.json states 2 reading(s) at most for one navigation, each a single title value rather than a list of elements, and none of its 444 key path(s) names a count of entries carrying a name; a second `<title>` would be invisible to a reading shaped that way, so no second entry is named and no duplicate is invented)
+identity: ["title"] from extension/title-input.js via globalThis.angularAiTitleInput; RECORD_INPUTS carries 17 field(s)
+invented-writer mutant: defect: entries[title].writtenBy names navigation 1 as the navigation that wrote the title entry, and research/raw/m065-title-record.json's writes list carries 0 observed write(s) and attributes none of them to a navigation: the record is the only source of a writing navigation, and this one carries none
+invented-duplicate mutant: defect: entries[title].duplicate names 2 entr(ies) carrying the name and research/raw/m065-title-record.json carries no count of entries: a second entry the record did not count is the duplicate this pin refuses to believe
+invented-route mutant: defect: entries[title].carriedBy names navigation 3 ("/policy") and research/raw/m065-title-record.json carries [0,1,2]: a route the record did not carry is never named
+moved-first-sight mutant: defect: entries[title].firstSeenAt.value.index is 2 and the observation began after navigation 0 with the document already carrying the entry: that is the first navigation at which it was read
+second-identity mutant: defect: entries[titleName] is keyed by an identity extension/title-input.js does not read: RECORD_INPUTS carries ["navigations","index","strategy","resolved","className","route","data","state","keys","titleDeclared","titles","phase","value","writes","observed","title","navigationIndex"], and a second identity for an entry is the defect this pin exists for
+invented-name mutant: defect: entries[title].name.value.element is "meta" and research/raw/m065-title-record.json#observation records ["title"]: the name is the element the observation recorded, never one derived from the entry's text
+research/raw/m068-head-record.json: 8 pins hold 1 entry(ies) over 3 navigation(s)
+▶ measurement
+  ✔ reads the observation first: one head element, three navigations and three reads, no write seen (2.1017ms)
+  ✔ AC1: states each of the four facts per entry, and states which were not read and why (5.1143ms)
+  ✔ AC2: the writer is one place behind the arm, and a default run writes nothing (1.4506ms)
+  ✔ AC3: names the recording in the manifest and the suite in the census, both read at capture (1.3969ms)
+✔ measurement (11.0577ms)
+▶ the head record
+  ✔ is a read: a default run hashes the record the same before and after (0.3264ms)
+  ✔ is exactly what this head derives, and a value that moved is named (2.0188ms)
+  ✔ is serialized as the capture writes it, so a re-capture would move no byte (0.4134ms)
+  ✔ names the entry, the navigation it was first seen at, the entry that remained and the page carrying it (0.497ms)
+  ✔ states the writing navigation and the duplicate as not read, each with the reason it could not be (0.8928ms)
+  ✔ carries the identity the shipped reader of the same observation reads (0.3977ms)
+✔ the head record (4.8822ms)
+▶ the mutants
+  ✔ an invented writing navigation reddens the written-by pin, naming the entry and the source (0.5014ms)
+  ✔ a duplicate invented beside the observed entry reddens the duplicate pin, naming the entry (1.3284ms)
+  ✔ a route the record did not carry reddens the carried-by pin, naming the navigation and the record (0.3133ms)
+  ✔ a first sight moved to a later navigation reddens the first-seen pin (0.1924ms)
+  ✔ a second identity for the entry reddens the identity pin, naming the reader it is not in (0.1743ms)
+  ✔ a name taken from the entry text reddens the name pin, naming both elements (0.2043ms)
+  ✔ the six mutants are six different defects, and each is proved against the same record (0.4722ms)
+✔ the mutants (3.3739ms)
+M068: 4 criteria, 8 edge claim(s), 0 held-out row(s), 14 coverage row(s), suites {"SC1":"scripts/head-state.test.mjs","SC2":"scripts/head-state.test.mjs","SC3":"scripts/head-record.test.mjs","SC4":"apps/angular-ai-devtools/src/app/app.spec.ts"}
+M068: held to .project/archive/068-head-state/intent/INTENT.md and .project/archive/068-head-state/plan/PLAN.md; the record research/raw/m068-head-record.json, the join extension/head-state.js and the pane apps/angular-ai-devtools/src/app/panel-head-state.ts are here
+research/raw/m068-verdict-claims.json at load and after the run: 46499 characters, sha256 84901fc45403065111b782476fa132a8c3f720ff86a59f338ecb39a3b32b9e9d
+research/raw/m068-verdict-claims.json is exactly what this head derives: 4 claim(s) and 8 edge claim(s) over 4 suite(s)
+research/raw/m068-verdict-claims.json: [["SC1",190,["E1","E2"]],["SC2",229,["E3","E4"]],["SC3",187,["E5","E6"]],["SC4",233,["E7","E8"]]]
+research/raw/m068-verdict-claims.json: 17 test-declaration citation(s), tests ["AC1: a name present twice is duplicate, and both entries are named","AC2: an entry one navigation wrote and another page carries is stale, naming both navigations","carries the identity the shipped reader of the same observation reads","appends the panel surfaces last and installs each through the demo component"]
+research/raw/m068-verdict-claims.json: plan disagreements []; resolved ["SC1 scripts/head-state.test.mjs","SC2 scripts/head-state.test.mjs","SC3 scripts/head-record.test.mjs","SC4 apps/angular-ai-devtools/src/app/app.spec.ts"]
+research/raw/m068-verdict-claims.json: 8 edge claim(s), absences on ["E2","E4"], 35 line citation(s)
+quote mutant: SC1 must quote the intent character for character: claims[0].criterionText is "A head entry present twice produces a finding naming both the entry the record observed being written and the entry still present; a mutant that reports only the first occurrence reddens it. (reworded here)" and the intent states "A head entry present twice produces a finding naming both the entry the record observed being written and the entry still present; a mutant that reports only the first occurrence reddens it."
+citation mutants: SC1 cites scripts/head-state.test.mjs:935 as the line that declares "AC1: a name present twice is duplicate, and both entries are named", and that line declares null: a citation whose suite declares no such test at this head names a test that is not there | SC1 cites scripts/head-state.test.mjs:934 as the line that declares "a test no suite in this checkout declares", and that line declares "AC1: a name present twice is duplicate, and both entries are named": a citation whose suite declares no such test at this head names a test that is not there
+dropped-plan-suite mutant: SC1 is resolved by the plan to scripts/head-state.test.mjs, and the claim cites ["scripts/head-record.test.mjs"]: the suite the milestone's own plan assigns the criterion must be among its citations
+edge-detail mutant: SC1's E1 must carry the detail the intent's edge row states: it carries "a detail this record wrote for itself" and the intent states "A head with one entry of each name reports no finding, never a finding with an empty comparison."
+absence mutants: the record must carry exactly the two absences this head measured - E2 (duplicate) and E4 (writtenBy) - and it carries ["E4"] | E2 records an absence and does not state its searched: "nothing was searched"
+stand-down: scripts/m069-verdict-claims.test.mjs owns research/raw/m068-verdict-claims.json and must name that record — literally, or as the research/raw/<milestone>-verdict-claims.json template keyed on the bound milestone — and it names neither
+research/raw/m068-verdict-claims.json: 7 pins hold the committed record at once
+writer: one write behind M068_CAPTURE, deriving through the recorded document and the pin
+▶ measurement
+  ✔ reads the criteria, the edge rows, the plan coverage and the suites the plan resolves (1242.3212ms)
+  ✔ the join answers with the six fields the intent names, and the artefacts this milestone ships are here (0.5274ms)
+✔ measurement (1243.7996ms)
+▶ the claim record
+  ✔ is a read: a default run hashes the record the same before and after (0.6586ms)
+  ✔ is exactly what this head derives, and a value that moved is named (2.5792ms)
+  ✔ rules every criterion the intent declares, quotes it verbatim, and carries the edges it is held by (1.3094ms)
+  ✔ names a test this head declares for every citation, and a line that states what the citation says (5.8591ms)
+  ✔ cites the suite the plan resolves for every criterion, and states the plan evidence it read (1.6124ms)
+  ✔ carries one claim per edge, with its lines read back and the two absences this head measured (9.4052ms)
+✔ the claim record (21.9618ms)
+▶ the mutants
+  ✔ a claim quoting its criterion in its own words reddens naming the claim and the field (1.9963ms)
+  ✔ a citation whose line does not state what it says reddens naming the file and the line (7.8477ms)
+  ✔ a claim that drops the suite the plan resolves reddens naming the criterion and both suites (0.9741ms)
+  ✔ a claim whose edge cells are not the intent’s reddens naming the criterion and the edge (0.7089ms)
+  ✔ a measured absence softened to prose reddens naming the edge and the field it lost (24.6338ms)
+  ✔ a record another census owns is held to the ownership chain instead of derived here (3.64ms)
+  ✔ the pins are different checks rather than one check listed twice (12.7404ms)
+✔ the mutants (52.9356ms)
+▶ the writer
+  ✔ writes only behind its own arm, and derives the candidate through the recorded document (0.7056ms)
+✔ the writer (0.7774ms)
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (16.6955ms)
+  ✔ refuses an empty manifest (0.242ms)
+  ✔ refuses a manifest with the m068 row dropped (9.8868ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (13.6457ms)
+✔ recordings-manifest (41.4121ms)
+▶ recordings-manifest reverse
+  ✔ every capture-backed record on disk has a row stating its derived suite and arm (23.9991ms)
+  ✔ mutant: the m076 verdict-claims row deleted in memory reddens naming the record it orphaned (38.9795ms)
+  ✔ mutant: an arm disagreeing with its record capture reddens naming the arm (20.8052ms)
+✔ recordings-manifest reverse (84.0637ms)
+panel-styles: measured extension/panel/styles.css at 7246 bytes against the 1024-byte floor, and its computed readings apply to the demo surface
+token-baseline: 24 rule(s), 126 declaration(s), 7 in the dark block
+AC1: 126 declaration(s) over 18 selector(s) and 75 property(ies); 137 computed value(s), 3 named absence(s)
+AC1 not resolved: font-family under "body" [policy] `font-family` under "body" was not resolved: the style suite refuses `font-family` as a discriminator on purpose, because Chrome injects `font-family: "Segoe UI"` into a `chrome-extension://` document and a reading on it passes on a pane with no typography of its own — so this record states the absence rather than writing a value the browser would not agree with
+AC1 not resolved: font under "button,\nselect" [policy] `font` under "button,\nselect" was not resolved: `font` is the shorthand that carries `font-family`, so it inherits that refusal: the only reading jsdom offers for it here is `inherit`, which is the declaration echoed back rather than the font the panel paints — so this record states the absence rather than writing a value the browser would not agree with
+AC1 not resolved: outline under "button:focus-visible,\nselect:focus-visible" [unmatched-selector] `outline` under "button:focus-visible,\nselect:focus-visible" was not resolved: in this document "button:focus-visible" matched no element; "select:focus-visible" matched no element, so no element carries the declaration and a computed value would have to be invented rather than read
+AC1 not rendered: selector part "h1" of "h1,\nh2,\nh3" is recorded as rendered by nothing: in the document this record reads it matched no element, so no element of this record was measured through it
+AC1 not rendered: selector part "h3" of "h1,\nh2,\nh3" is recorded as rendered by nothing: in the document this record reads it matched no element, so no element of this record was measured through it
+AC1 not rendered: selector part "button:focus-visible" of "button:focus-visible,\nselect:focus-visible" is recorded as rendered by nothing: in the document this record reads it matched no element, so no element of this record was measured through it
+AC1 not rendered: selector part "select:focus-visible" of "button:focus-visible,\nselect:focus-visible" is recorded as rendered by nothing: in the document this record reads it matched no element, so no element of this record was measured through it
+AC1 not rendered: selector part "h1" of "h1,\n  h2,\n  h3" is recorded as rendered by nothing: in the document this record reads it matched no element, so no element of this record was measured through it
+AC1 not rendered: selector part "h3" of "h1,\n  h2,\n  h3" is recorded as rendered by nothing: in the document this record reads it matched no element, so no element of this record was measured through it
+AC1: scripts/panel-styles.test.mjs measures heading h2, row p.line, surface section.panel-demo, control button on padding, borderTopWidth, backgroundColor, and every one of those readings is a value this record carries
+research/raw/m069-token-baseline.json: one writer behind M069_CAPTURE=1; the sheet is sha256 4926ba86a855 and unchanged
+scripts/recordings.json: {"recording":"research/raw/m069-token-baseline.json","suite":"scripts/token-baseline.test.mjs","arm":"M069_CAPTURE=1"}; scripts/gate-integrity.test.mjs: row present
+research/raw/m069-token-baseline.json at load and after the run: 78229 characters, sha256 0b7a0b15dcf682c12dd75500db476b651e7db2f9fa697417a79db362629539e5
+research/raw/m069-token-baseline.json: re-derived declaration for declaration; a moved value names its path and its value
+not resolved: font-family under "body" [policy] | font under "button,\nselect" [policy] | outline under "button:focus-visible,\nselect:focus-visible" [unmatched-selector]
+research/raw/m069-token-baseline.json: 126 row(s) held to apps/angular-ai-devtools/src/styles.css sha256 4926ba86a855
+retuned-value mutant: defect: declarations[17].declared is "#1b1f25" and apps/angular-ai-devtools/src/styles.css declares "#1b1f24" for ":root" — the --ds-color-ink value at that selector moved, and a re-expression is re-captured rather than retyped
+moved-rendered-value mutant: defect: the rendered value of "--ds-density-flush" under ":root" moved in the "all" context: [0].value: "rgb(0, 0, 0)" -> "0" (recorded -> derived) — the record is a measurement of what the panel renders, so a value is re-captured with M069_CAPTURE=1 node --test scripts/token-baseline.test.mjs rather than retyped
+invented-font-family mutant: defect: "font-family" under "body" carries the computed value "serif", and a value the panel does not render is not invented here
+dropped-row mutant: defect: the record carries 125 row(s) and apps/angular-ai-devtools/src/styles.css declares 126 value(s): a declaration the record does not carry is a value the token layer is not held to
+softened-absence mutant: defect: declarations[61] carries a resolved reading with the keys ["element","kind","probed","property","read","reason","value"]
+moved-counts mutant: defect: the record states the counts {"rules":24,"darkRules":7,"mediaBlocks":3,"selectors":18,"properties":75,"declarations":126,"darkDeclarations":16,"readings":140,"readingsRead":138,"readingsAbsent":3,"policyAbsences":2,"unresolvedValues":0,"unmatchedSelectors":1,"selectorPartsNotRendered":6,"documents":7} and its own rows carry {"rules":24,"darkRules":7,"mediaBlocks":3,"selectors":18,"properties":75,"declarations":126,"darkDeclarations":16,"readings":140,"readingsRead":137,"readingsAbsent":3,"policyAbsences":2,"unresolvedValues":0,"unmatchedSelectors":1,"selectorPartsNotRendered":6,"documents":7}
+refusal path: defect: the rendered value of "--ds-density-flush" under ":root" moved in the "all" context: [0].value: "rgb(1, 2, 3)" -> "0" (recorded -> derived) — the record is a measurement of what the panel renders, so a value is re-captured with M069_CAPTURE=1 node --test scripts/token-baseline.test.mjs rather than retyped — research/raw/m069-token-baseline.json unchanged at sha256 0b7a0b15dcf6
+research/raw/m069-token-baseline.json: 6 pins hold 126 row(s) over 18 selector(s)
+AC1: 63 of 66 rendering declaration(s) read a token from the token block, and 3 stay literal because M5 and M7 and M8 anchor them
+AC1 mutant: dropping --ds-density-flush reddens — token: `margin` under "body" in "all" is unresolved — its margin reads "var(--ds-density-flush)", so the token it names is declared nowhere the seam resolves
+AC2: @media "(prefers-reduced-motion: reduce)" restates 3 motion token(s): --ds-motion-duration-fast: 0ms, --ds-motion-duration-base: 0ms, --ds-motion-easing-standard: linear
+AC2 mutant: motion: apps/angular-ai-devtools/src/styles.css carries no @media (prefers-reduced-motion: reduce) block — the motion tokens are declared and never restated, so a reader who asks for less motion is told nothing
+AC2: 3 token(s) are read by no declaration — --ds-motion-duration-base, --ds-motion-duration-fast, --ds-motion-easing-standard — and the sheet carries no transition or animation to consume them
+✔ the source stylesheet is a baseline, not the CLI placeholder (1.3604ms)
+✔ the pin reads computed style, and reads no font-family (138.552ms)
+✔ the applied stylesheet gives the heading, the row, the surface and the controls a padding, a border and a background (58.8177ms)
+ℹ panel-styles: heading h2 {"padding":"8px 0px 6px","borderTopWidth":"2px","backgroundColor":"rgb(246, 248, 250)","color":"rgb(16, 21, 27)"}
+ℹ panel-styles: row p.line {"padding":"5px 10px","borderTopWidth":"1px","backgroundColor":"rgb(247, 248, 250)","color":"rgb(27, 31, 36)"}
+ℹ panel-styles: surface section.panel-demo {"padding":"16px 18px 18px","borderTopWidth":"1px","backgroundColor":"rgb(251, 252, 253)","color":"rgb(27, 31, 36)"}
+ℹ panel-styles: control button {"padding":"5px 10px","borderTopWidth":"1px","backgroundColor":"rgb(255, 255, 255)","color":"rgb(27, 31, 36)"}
+✔ the four states do not share a colour treatment (132.398ms)
+ℹ panel-styles: state finding {"state":"rgb(11, 74, 140)","block":"rgb(11, 74, 140)"}
+ℹ panel-styles: state differing {"state":"rgb(138, 75, 6)","block":"rgb(138, 75, 6)"}
+ℹ panel-styles: state cannot-tell {"state":"rgb(107, 82, 0)","block":"rgb(107, 82, 0)"}
+ℹ panel-styles: state idle {"state":"rgb(86, 94, 107)","block":"rgb(86, 94, 107)"}
+✔ the dark-scheme block restates the colours rather than inverting the page (107.4127ms)
+ℹ panel-styles: dark block "(prefers-color-scheme: dark)" with body, h1, h2, h3, section.panel-demo[data-surface][data-state], p.state, section.panel-block[data-block-kind][data-block-state], p.line, button, select
+ℹ panel-styles: dark body body light rgb(255, 255, 255) dark rgb(20, 23, 28)
+ℹ panel-styles: dark surface section.panel-demo light rgb(251, 252, 253) dark rgb(26, 30, 36)
+ℹ panel-styles: dark block section.panel-block light rgb(255, 255, 255) dark rgb(34, 39, 47)
+ℹ panel-styles: dark row p.line light rgb(247, 248, 250) dark rgb(35, 40, 48)
+ℹ panel-styles: dark state p.state light rgb(238, 241, 245) dark rgb(35, 40, 48)
+ℹ panel-styles: dark control button light rgb(255, 255, 255) dark rgb(38, 44, 53)
+✔ the pin is not vacuous: the untouched stylesheet names the property it lost (21.3105ms)
+ℹ panel-styles: untouched heading h2 {"padding":"","borderTopWidth":"","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)"}
+ℹ panel-styles: untouched row p.line {"padding":"","borderTopWidth":"","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)"}
+ℹ panel-styles: untouched surface section.panel-demo {"padding":"","borderTopWidth":"","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)"}
+ℹ panel-styles: untouched control button {"padding":"","borderTopWidth":"","backgroundColor":"rgba(0, 0, 0, 0)","color":"rgb(0, 0, 0)"}
+✔ mutant M1 the heading loses its padding: the pin names the defect (21.4642ms)
+✔ mutant M2 the row loses its top border: the pin names the defect (22.8452ms)
+✔ mutant M3 the row loses its background: the pin names the defect (20.8145ms)
+✔ mutant M4 the surface loses its border: the pin names the defect (29.6982ms)
+✔ mutant M5 cannot-tell borrows the finding colour: the pin names the defect (68.6705ms)
+✔ mutant M6 the dark block is dropped: the pin names the defect (13.5773ms)
+✔ mutant M7 the dark block restates the light background: the pin names the defect (63.313ms)
+✔ mutant M8 every font-family declaration is dropped: the pin names the defect (21.1825ms)
+✔ the extension build emits a stylesheet the baseline applies from (151.9604ms)
+ℹ panel-styles: extension/panel/styles.css is 7246 bytes
+▶ measurement
+  ✔ reads the stylesheet `panel-styles.test.mjs` measures, and its rules are the rules the CSSOM carries (89.3579ms)
+  ℹ token-baseline: apps/angular-ai-devtools/src/styles.css parses to 24 rule(s) and 126 declaration(s), the CSSOM carries the same, and 7 of the rules sit inside (prefers-color-scheme: dark)
+  ✔ AC1: records each selector and property with its declared text and its computed value or a named absence (139.2678ms)
+  ℹ token-baseline: {"rules":24,"darkRules":7,"mediaBlocks":3,"selectors":18,"properties":75,"declarations":126,"darkDeclarations":16,"readings":140,"readingsRead":137,"readingsAbsent":3,"policyAbsences":2,"unresolvedValues":0,"unmatchedSelectors":1,"selectorPartsNotRendered":6,"documents":7}; 6 selector part(s) rendered by nothing
+  ✔ AC1: describes the same surface `panel-styles.test.mjs` measures, read through that suite’s own functions (78.2388ms)
+  ℹ token-baseline: heading h2 {"padding":"8px 0px 6px","borderTopWidth":"2px","backgroundColor":"rgb(246, 248, 250)","color":"rgb(16, 21, 27)"}
+  ℹ token-baseline: row p.line {"padding":"5px 10px","borderTopWidth":"1px","backgroundColor":"rgb(247, 248, 250)","color":"rgb(27, 31, 36)"}
+  ℹ token-baseline: surface section.panel-demo {"padding":"16px 18px 18px","borderTopWidth":"1px","backgroundColor":"rgb(251, 252, 253)","color":"rgb(27, 31, 36)"}
+  ℹ token-baseline: control button {"padding":"5px 10px","borderTopWidth":"1px","backgroundColor":"rgb(255, 255, 255)","color":"rgb(27, 31, 36)"}
+  ✔ AC2: the writer is one place behind the arm, and a default run writes nothing (54.9607ms)
+  ✔ AC3: names the recording in the manifest and the suite in the census, both read at capture (60.6807ms)
+✔ measurement (422.9589ms)
+▶ the token baseline
+  ✔ is a read: a default run hashes the record the same before and after (0.43ms)
+  ✔ is exactly what this head derives, and a value that moved is named (62.6904ms)
+  ✔ is serialized as the capture writes it, so a re-capture would move no byte (0.8249ms)
+  ✔ states the values it could not resolve as named absences, each with its reason (27.0679ms)
+  ✔ derives the recorded value from the stylesheet rather than from itself (34.0867ms)
+✔ the token baseline (125.3525ms)
+▶ the mutants
+  ✔ a declared value retuned in the record reddens the declared pin, naming the selector and the property (2.8738ms)
+  ✔ a computed value moved in the record reddens the rendered-value pin, naming both values (104.6928ms)
+  ✔ a computed value invented for a policy-refused property reddens the absence pin (90.8264ms)
+  ✔ a declaration dropped from the record reddens the declared pin, naming the count (2.0581ms)
+  ✔ an absence softened into a value reddens the shape pin (57.8996ms)
+  ✔ a counts block moved reddens the shape pin, naming the field (81.3963ms)
+  ✔ the armed writer refuses a candidate that is not the fixed point of its pin, and writes nothing (291.9398ms)
+  ✔ the six pins hold one record, and every mutant above reddened a different one (99.0036ms)
+✔ the mutants (731.2162ms)
+▶ the token layer
+  ✔ AC1: every rendering declaration reads a token, apart from the three the style suite anchors (9.6589ms)
+  ℹ token-baseline: 63 of 66 rendering declaration(s) read a token; 3 stay literal at M5, M7, M8
+  ✔ AC1 mutant: a dropped token reddens naming the property it left unresolved (82.4023ms)
+  ℹ token-baseline: dropped --ds-density-flush -> token: `margin` under "body" in "all" is unresolved — its margin reads "var(--ds-density-flush)", so the token it names is declared nowhere the seam resolves
+  ✔ AC2: the reduced-motion block exists as a block and restates every motion token (0.869ms)
+  ℹ token-baseline: reduced motion ["--ds-motion-duration-fast: 0ms","--ds-motion-duration-base: 0ms","--ds-motion-easing-standard: linear"]
+  ✔ AC2 mutant: deleting the reduced-motion block reddens naming it (2.4116ms)
+  ℹ token-baseline: reduced motion dropped -> motion: apps/angular-ai-devtools/src/styles.css carries no @media (prefers-reduced-motion: reduce) block — the motion tokens are declared and never restated, so a reader who asks for less motion is told nothing
+  ✔ AC2: the motion tokens are read by no declaration, and that is recorded rather than animated (0.7885ms)
+  ℹ token-baseline: unread tokens ["--ds-motion-duration-base","--ds-motion-duration-fast","--ds-motion-easing-standard"]
+✔ the token layer (96.3892ms)
+ℹ tests 92
+ℹ suites 15
+ℹ pass 92
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2755.7246
+scripts/m076-verdict-claims.test.mjs: bound to M076 by the state file's branch line, and a branch naming another milestone is refused
+M076: 4 criteria, 21 edge claim(s), 21 plan row(s), 4 coverage row(s), suites ["scripts/story-gap.test.mjs","scripts/story-gap-mutants.test.mjs","apps/angular-ai-devtools/src/app/panel-demo.spec.ts"]
+M076: held to .project/intent/INTENT.md and .project/plan/PLAN.md; the fixture pair research/raw/m076-story-gap-inputs.json is here
+research/raw/m076-verdict-claims.json at load and after the run: 121637 bytes, sha256 dc84f6d495de32eaf8349af047e3ad0048a5d1c929623411fcfa387d415c86cf
+research/raw/m076-verdict-claims.json is exactly what this head derives: 4 claim(s) and 21 edge claim(s) over 3 suite(s), captured at a98f64e810bc9ad5d9b2a3c16c8527b9811d733b
+research/raw/m076-verdict-claims.json: [["SC1",1971,["E1","E2","E3","E4","E5","E6"]],["SC2",951,["E7","E8","E9","E10","E11"]],["SC3",564,["E12","E13"]],["SC4",1878,["E14","E15","E16","E17","E18","E19","E20","E21"]]]
+research/raw/m076-verdict-claims.json: 16 test-declaration citation(s), tests ["SC1/SC2: the recorded pair answers gap with app-counter and app uncovered and all three story ids unknown, in order","SC2: an unknown-component story is named by its own id in index order, never merged or dropped","SC3: every line the pane writes is a label from its own table or a value the answer carries across all five states","is the join's own answer over T001's recorded fixture pair, reached by the route and loader key the table carries"]
+research/raw/m076-verdict-claims.json: edge suites ["E1 scripts/story-gap.test.mjs","E2 scripts/story-gap.test.mjs","E3 scripts/story-gap.test.mjs","E4 scripts/story-gap.test.mjs","E5 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E6 scripts/story-gap.test.mjs","E7 scripts/story-gap.test.mjs","E8 scripts/story-gap.test.mjs","E9 scripts/story-gap.test.mjs","E10 scripts/story-gap.test.mjs","E11 scripts/story-gap.test.mjs","E12 scripts/story-gap-mutants.test.mjs","E13 scripts/story-gap-mutants.test.mjs","E14 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E15 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E16 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E17 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E18 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E19 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E20 apps/angular-ai-devtools/src/app/panel-demo.spec.ts","E21 apps/angular-ai-devtools/src/app/panel-demo.spec.ts"]; missing tasks []
+research/raw/m076-verdict-claims.json: 21 edge claim(s), absences on [], 127 line citation(s)
+research/raw/m076-verdict-claims.json: 7 pins hold the committed record at once
+quote mutant: SC1 must quote the intent character for character: claims[0].criterionText is "A component is named as having no story when the component record names it and no story in the story index answer matches it through the derived join key: the component record is the shape `extension/component-search.js` already reads (`{ components: [{ name, instanceCount }], source }` — the record the panel's `components` surface lists), each entry's `name` is the identifier the panel already carries (the host element's tag name lowercased, or the constructor's class name lowercased where no host element is available: `research/raw/m047-names-and-absences.json`; `extension/agent-main.js:1294-1311`), and the story index answer is the six-field answer M075 ships (`extension/storybook-index.js:198-207`) whose rows carry each story's own `id` and `title`. The join key is derived and asserted, never assumed: a story's derived component name is the leading segment of its `id` before the first `--` (the whole `id` where it carries no `--`), compared code-point for code-point with a component's `name` — no trimming, case-folding, Unicode normalisation, substring matching or title matching. A component the record names whose `name` no story's derived name equals is named on the join's answer and rendered by the panel surface `story-gap` (a route declared in `PANEL_SURFACES` and installed by the shared loader in `panel-demo.ts`, rendered by a display module with no runtime imports) with that component's own `name` as the record carries it, once per distinct name in the component record's own order; a component whose name a story's derived name equals is not named there. No component record in this repository carries a selector field at this head (measured in C3), so the roadmap's \"selector\" is the component `name` the record carries. A mutant that reports an uncovered component as covered — dropping it from the uncovered list or matching it by a title, a substring, a case-fold or any key other than the derived key — reddens naming the component. (reworded here)" and the intent states "A component is named as having no story when the component record names it and no story in the story index answer matches it through the derived join key: the component record is the shape `extension/component-search.js` already reads (`{ components: [{ name, instanceCount }], source }` — the record the panel's `components` surface lists), each entry's `name` is the identifier the panel already carries (the host element's tag name lowercased, or the constructor's class name lowercased where no host element is available: `research/raw/m047-names-and-absences.json`; `extension/agent-main.js:1294-1311`), and the story index answer is the six-field answer M075 ships (`extension/storybook-index.js:198-207`) whose rows carry each story's own `id` and `title`. The join key is derived and asserted, never assumed: a story's derived component name is the leading segment of its `id` before the first `--` (the whole `id` where it carries no `--`), compared code-point for code-point with a component's `name` — no trimming, case-folding, Unicode normalisation, substring matching or title matching. A component the record names whose `name` no story's derived name equals is named on the join's answer and rendered by the panel surface `story-gap` (a route declared in `PANEL_SURFACES` and installed by the shared loader in `panel-demo.ts`, rendered by a display module with no runtime imports) with that component's own `name` as the record carries it, once per distinct name in the component record's own order; a component whose name a story's derived name equals is not named there. No component record in this repository carries a selector field at this head (measured in C3), so the roadmap's \"selector\" is the component `name` the record carries. A mutant that reports an uncovered component as covered — dropping it from the uncovered list or matching it by a title, a substring, a case-fold or any key other than the derived key — reddens naming the component."
+citation mutant: SC1 (claims[0]) cites scripts/story-gap.test.mjs:918 as the line that declares "SC1/SC2: the recorded pair answers gap with app-counter and app uncovered and all three story ids unknown, in order", and that line declares null: a citation that declares no such test at this head names a test that is not there
+missing-test mutant: SC1 (claims[0]) cites scripts/story-gap.test.mjs:917 as the line that declares "a test no suite in this checkout declares", and that line declares "SC1/SC2: the recorded pair answers gap with app-counter and app uncovered and all three story ids unknown, in order": a citation that declares no such test at this head names a test that is not there
+dropped-edge-suite mutant: SC1 is held by E1, which the plan maps to scripts/story-gap.test.mjs, and the claim cites ["apps/angular-ai-devtools/src/app/panel-demo.spec.ts"]: a criterion must cite the suite that proves each of its edges
+plan-row mutant: E13 deleted from a scratch plan -> the plan's ## Held-out checks maps no suite for ["E13"]: every edge of ["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20","E21"] must be held by a row of the plan, or the edge cites a test the milestone never assigned
+writer: one write behind M076_CAPTURE, deriving through the recorded document and the pin
+▶ measurement
+  ✔ derives the milestone from the branch the state file binds, and refuses another (2.2818ms)
+  ✔ reads the criteria, the edge rows, the plan coverage and the suites this milestone ships (12.6872ms)
+  ✔ reads the plan and the intent through the resolver, and no other milestone’s document (0.2944ms)
+✔ measurement (16.3436ms)
+▶ the claim record
+  ✔ is a read: a default run hashes the record the same before and after (0.8304ms)
+  ✔ is exactly what this head derives, and a value that moved is named (167.8676ms)
+  ✔ rules every criterion the intent declares, quotes it verbatim, and carries the edges it is held by (18.0193ms)
+  ✔ names a test this head declares for every citation, and a line that states what the citation says (8.9181ms)
+  ✔ cites the suite the plan maps each edge to, and states the plan evidence it read (22.9503ms)
+  ✔ carries one claim per edge, with its lines read back and no absence stated (112.2129ms)
+  ✔ the pins are different checks rather than one check listed twice (143.8797ms)
+✔ the claim record (475.2805ms)
+▶ the mutants
+  ✔ a claim quoting its criterion in its own words reddens naming the claim and the field (2.3736ms)
+  ✔ a citation one line off reddens naming the file and the line (21.1143ms)
+  ✔ a claim naming a test its suite does not declare reddens naming the test and the suite (15.1419ms)
+  ✔ a claim that drops the suite the plan maps its edge to reddens naming the criterion and both suites (30.1277ms)
+  ✔ a plan held-out row deleted in a scratch copy reddens naming the edge it lost (280.6226ms)
+✔ the mutants (349.7574ms)
+▶ the writer
+  ✔ writes only behind its own arm, and derives the candidate through the recorded document (0.9824ms)
+✔ the writer (1.1208ms)
+ℹ tests 16
+ℹ suites 4
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1002.3845
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M076; stages archive-paths
+gate-integrity: archive-paths clean - examined 24 live path reference(s) of 238 reference(s) in 236 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M076; stages fix-record
+gate-integrity: fix-record clean - examined 82 claim(s) in 8 task log(s) of .project/tasks (logs of M076) against 39 changed path(s) of ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e (rule ship: M075's ship commit, ac4852d4 (ship: M075 — storybook-story-index); the head is this tree's HEAD, e2dd54a4 (T005: Write this milestone's verdict-claims census and its record); claims: declared)
+gate-integrity: fix-record pins - 166 declared path(s) byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as changes
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-reader.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-outlet.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-copy.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/field-binder-record.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/image-budget.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/locale-correctness-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/nx-config-policy.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/panel-confirm-gate.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/panel-styles.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin tests/held-out/fixture-explainers-unchanged.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md:191 (T004) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/console-panel-record.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/console-panel-render.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/error-boundary-capture.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/overlay-verdict-claims.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/stability-capture.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md:184 (T005) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-reader.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: pin research/raw/m075-storybook-preview.json at .project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md:146 (T006) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..e2dd54a47b058042f88d35ac35f1be392e0dfd6e, recorded and not judged as a change
+gate-integrity: mention extension/component-search.js at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:175 (T001) - recorded and not judged
+gate-integrity: mention apps/angular-ai-devtools/src/app/panel-story-index.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:175 (T001) - recorded and not judged
+gate-integrity: mention iframe.html at .project/tasks/T002-publish-the-pure-story-gap-join.md:207 (T002) - recorded and not judged
+gate-integrity: pass - 0 finding(s), 3 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check scripts/recordings.json scripts/recordings-manifest.test.mjs scripts/answer-record-shape.test.mjs scripts/head-record.test.mjs scripts/m068-verdict-claims.test.mjs scripts/token-baseline.test.mjs scripts/m076-verdict-claims.test.mjs
