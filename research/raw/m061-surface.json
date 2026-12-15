@@ -370,6 +370,20 @@
       "declares": "nothing",
       "sentences": 0,
       "statement": "the fourteenth surface recorded by this file, M072 T003’s one tooltip directive, recorded by M072 T006: it declares no sentence at all, and it is the one surface here whose name carries no kind suffix — `panel-tooltip.ts` is the shape the pin’s filter already admitted. The text it draws is the value of the `[appPanelTooltip]` attribute its host writes, so the directive owns no prose of its own: every literal it carries is a class name, an attribute name or a single word (`span`, `role`, `tooltip`, `id`, `textContent`, `aria-describedby`). It is recorded here rather than in the M048 copy record for the reason the thirteen entries above are: that record measures the copy each surface declares for itself, and a directive that renders the string it was handed declares none. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record."
+    },
+    {
+      "id": "harnesses",
+      "file": "apps/angular-ai-devtools/src/app/panel-harnesses.ts",
+      "declares": "nothing",
+      "sentences": 0,
+      "statement": "the fifteenth surface recorded by this file, M073 T002’s one harness declaration, recorded by M073 T005: it declares no sentence at all. It carries one constant, `PANEL_HARNESSES`, whose two rows name a harness class, the component it drives, the element the tree mounts it on and the claim it carries — `PanelShellHarness` on `section.panel-shell` for `HAR-1`, `AnswerBlockHarness` on `app-answer` for `HAR-2` — every one a single token, and its remaining literals are property names. Nothing here is rendered to a reader: the file is the declaration the harness suites read instead of spelling a claim id, which is the same shape `app.routes.ts` gives `PANEL_SURFACES`. It is recorded here rather than in the M048 copy record for the reason the fourteen entries above are: that record measures the copy each surface declares for itself, and a declaration that renders nothing has nothing to add to it. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record."
+    },
+    {
+      "id": "shell-harness",
+      "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.ts",
+      "declares": "nothing",
+      "sentences": 0,
+      "statement": "the sixteenth surface recorded by this file, M073 T002’s one shell harness, recorded by M073 T005: it declares no sentence a reader ever sees. `PanelShellHarness` reads the rendered DOM inside the mount its declaration carries and returns text another surface drew — the shell’s `Confirm answer: true` and `Confirm answer: false`, the toast outlet’s message — so the words it compares are the shell’s rather than its own, and every literal it carries is a CSS selector, a property name or one of the developer-facing `Error` messages it throws when the declaration names no shell row or the shell renders a confirm result it cannot read, the same class of throw the M048 record states it does not record. It is recorded here rather than in the M048 copy record for the reason the fifteen entries above are: that record measures the copy each surface declares for itself, and a harness that renders nothing declares none. This list is the coverage record `scripts/copy-check.test.mjs` reads beside that record, so every `panel-*.ts` surface on disk is named by one copy record; the file’s name carries the `.harness` kind suffix, which is the shape the pin’s name filter already admits."
     }
   ],
   "fieldsAt": {

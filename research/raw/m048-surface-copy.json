@@ -25,7 +25,7 @@
     "inlineSentences": 34,
     "inlineLabels": 195,
     "inlineWords": 7,
-    "citations": 581
+    "citations": 582
   },
   "surfaces": [
     {
@@ -4982,6 +4982,12 @@
       "line": 15,
       "lineText": "import { afterEach, describe, expect, it } from 'vitest';",
       "why": "a vitest spec, not a surface, and one of the five M072 T002 and T003 shipped with their surfaces: it renders a host under the one tooltip directive and holds the element it draws, the text it carries and the `aria-describedby` it sets to that element's own id, and it renders no copy of its own. It matches `panel-*.ts` but is a spec, so the coverage pin counts it here rather than as a surface, exactly as M062's and M063's specs are named."
+    },
+    {
+      "file": "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+      "line": 16,
+      "lineText": "import { afterEach, describe, expect, it } from 'vitest';",
+      "why": "a vitest spec, not a surface, and M073 T002's own spec for the shell harness: it drives the mounted `PanelShellComponent` through `PanelShellHarness` obtained from `TestbedHarnessEnvironment.loader(fixture)` in the app's nx/vitest run and reads the rendered DOM inside `section.panel-shell`, so it renders no copy of its own. It matches `panel-*.ts` but is a spec, so the coverage pin counts it here rather than as a surface, exactly as M062's, M063's and M072's specs are named."
     }
   ],
   "measurements": [
@@ -5192,6 +5198,12 @@
         "head": "the working tree at M063 T003, whose base is the commit this record’s `head` names plus that task’s own edits",
         "why": "M063’s T003 ships `panel-guard-phase.spec.ts` beside the pane it measures, and the spec is a `panel-*.ts` file that renders nothing: the record must name it in `excluded` or the coverage pin reads a surface nobody measured. The pane itself declares no sentence, and its own copy row is owed by that milestone’s surface record (`research/raw/m061-surface.json`) rather than by this one — for the reason the M062 row states",
         "what": "one `excluded` row added for `panel-guard-phase.spec.ts` with the vitest line it is a spec by, the citation count recomputed from the entries (575 to 576), and nothing else moved: no surface row, no sentence, no label and no count about the panel"
+      },
+      {
+        "task": "T005",
+        "head": "the working tree at M073 T005, whose base is the commit this record’s `head` names plus that milestone’s own commits",
+        "why": "M073’s T002 ships `panel-shell.harness.spec.ts` beside the harness it drives, and the spec is a `panel-*.ts` file that renders nothing: the record must name it in `excluded` or the coverage pin reads a surface nobody measured. The two surfaces that milestone’s T002 ships — `panel-harnesses.ts` and `panel-shell.harness.ts` — declare no sentence, so their own copy rows are owed by this milestone’s surface record (`research/raw/m061-surface.json`) rather than by this one, for the reason the M062 row states",
+        "what": "one `excluded` row added for `panel-shell.harness.spec.ts` with the vitest line it is a spec by, the citation count recomputed from the entries (581 to 582), and nothing else moved: no surface row, no sentence, no label and no count about the panel"
       }
     ]
   }
