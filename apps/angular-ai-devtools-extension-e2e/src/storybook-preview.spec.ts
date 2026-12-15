@@ -1,13 +1,17 @@
 /**
- * M075 T001 — measure what a page carrying the Storybook global and the loaded extension show at
- * this head, and publish the one record every later task reads.
+ * M075 T001/T006 — measure what a page carrying the Storybook global and the loaded extension show
+ * at this head, observe the answer the reading path announces in the loaded browser, and publish
+ * the one record every later task reads.
  *
- * No Storybook application, package or configuration exists in this repository, so the page this
- * milestone measures is a fixture page this spec serves itself from a plain Node `http` server
+ * No Storybook application, package or configuration exists in this repository, so the pages this
+ * milestone measures are fixture pages this spec serves itself from a plain Node `http` server
  * bound to `127.0.0.1:0`. `/iframe.html?id=storybook-fixture--default` assigns
  * `window.__STORYBOOK_PREVIEW__` to an object whose `storyStore` carries the story index the
- * record stores verbatim; `/plain` carries no such global. Nothing of `spikes/ng222-app` is read
- * or written, and no page-side addon, decorator or export is added.
+ * record stores verbatim; `/plain` carries no such global; `/iframe.html?id=example--default` is a
+ * page served at a Storybook-looking URL that carries no global; and
+ * `/iframe.html?id=storybook-fixture--unreadable` carries the global with no readable story index.
+ * Nothing of `spikes/ng222-app` is read or written, and no page-side addon, decorator or export is
+ * added.
  *
  * The run launches a headed persistent context over Playwright's bundled Chromium through
  * `openExtensionContext` from `./extension-context.ts` (the guarded helper that refuses a shared
@@ -24,12 +28,15 @@
  *   the manifest        the loaded extension's own manifest, fetched through
  *                       `chrome.runtime.getURL`, with its three content-script declarations as
  *                       measured: the files, the world, and `all_frames` absent from every one;
- *   what is published   `chrome.tabs.query` names the fixture tab, a `chrome.runtime.onMessage`
- *                       listener is registered before the fixture tab loads, the
- *                       `angular-ai:state-request` for that tab answers `{ ok: true }` and the
- *                       re-emitted `angular-detected` arrives for that tab's id, and an
- *                       `angular-ai:storybook-index` message is counted as an absence under a
- *                       deadline rather than as a skipped wait.
+ *   what is published   `chrome.tabs.query` names the fixture tabs, a `chrome.runtime.onMessage`
+ *                       listener is registered before the fixture tabs load, the
+ *                       `angular-ai:state-request` for the fixture tab answers `{ ok: true }` and
+ *                       the re-emitted `angular-detected` arrives for that tab's id; and the
+ *                       re-broadcast `angular-ai:storybook-index` answer arrives for each of the
+ *                       four fixture pages with that page's own tab id — the index answer for the
+ *                       page carrying the global, the named absence for the plain page and for
+ *                       the `iframe.html?id=` page carrying no global, and the index-unreadable
+ *                       reason for the page whose global carries no readable index.
  *
  * The record normalizes the extension id, the tab ids and the fixture port to placeholders, so its
  * bytes hold in any checkout. It is written only by its armed run:
@@ -77,10 +84,9 @@ const CHECK_COMMAND =
 const QUESTION =
   'What does a page carrying the Storybook global and the loaded extension show at this head — which world reads window.__STORYBOOK_PREVIEW__, which content scripts the manifest declares and in which world, what the extension publishes for that tab over chrome.runtime, and does any angular-ai:storybook-index message reach an extension page?';
 const READING =
-  'the record is read back by its unarmed run, which re-measures the same two fixture pages and the same loaded extension and asserts every normalized observation equals these bytes while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the observations against this record rather than against its own head';
+  'the record is read back by its unarmed run, which re-measures the same four fixture pages and the same loaded extension and asserts every normalized observation equals these bytes while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the observations against this record rather than against its own head';
 
 const DEADLINE_MS = 30_000;
-const ABSENCE_DEADLINE_MS = 8_000;
 const EXPECTED_NG_VERSION = '20.0.0';
 const EXPECTED_CONTENT_SCRIPT_COUNT = 3;
 const EXPECTED_CONTENT_SCRIPT_WORLDS = ['ISOLATED', 'MAIN', 'ISOLATED'];
@@ -94,6 +100,23 @@ const WORLD_EXPRESSION = 'typeof globalThis.__STORYBOOK_PREVIEW__';
 const STORYBOOK_INDEX_MESSAGE = 'angular-ai:storybook-index';
 const STORYBOOK_FIXTURE_PATH = '/iframe.html?id=storybook-fixture--default';
 const PLAIN_PATH = '/plain';
+const IFRAME_URL_ONLY_PATH = '/iframe.html?id=example--default';
+const UNREADABLE_FIXTURE_PATH = '/iframe.html?id=storybook-fixture--unreadable';
+
+/** The three join states, the two reason words the fixture pages answer, and the six answer keys. */
+const STATE_INDEX = 'index';
+const STATE_STORYBOOK_ABSENT = 'storybook-absent';
+const STATE_INDEX_UNREADABLE = 'index-unreadable';
+const REASON_NO_GLOBAL = 'no-storybook-preview-global';
+const REASON_INDEX_UNREADABLE = 'story-index-unreadable';
+const ANSWER_FIELDS = [
+  'count',
+  'observed',
+  'reason',
+  'source',
+  'state',
+  'stories',
+];
 const ARMED = String(process.env.M075_CAPTURE ?? '').trim() === '1';
 
 /**
@@ -166,24 +189,53 @@ const PLAIN_HTML =
   '<!doctype html><html><head><meta charset="utf-8"><title>plain</title></head>' +
   '<body><p>plain page carrying no storybook global</p></body></html>';
 
+/** The page served at an `iframe.html?id=` URL carrying no global: the boundary is the global. */
+const IFRAME_URL_ONLY_HTML =
+  '<!doctype html><html><head><meta charset="utf-8"><title>iframe url fixture</title></head>' +
+  '<body><p>page served at an iframe.html?id= URL carrying no storybook global</p></body></html>';
+
+/** The page whose global is carried with no readable story index. */
+function unreadableFixtureHtml(): string {
+  return (
+    '<!doctype html><html><head><meta charset="utf-8">' +
+    '<title>Storybook fixture without a readable index</title></head><body>' +
+    '<p>page whose storybook preview global carries no readable index</p>' +
+    '<script>window.__STORYBOOK_PREVIEW__ = { storyStore: {} };</script>' +
+    '</body></html>'
+  );
+}
+
 async function serveFixtures(): Promise<{
   server: Server;
   port: number;
   storybookUrl: string;
   plainUrl: string;
+  iframeUrlOnlyUrl: string;
+  unreadableUrl: string;
 }> {
   const server = createServer((request, response) => {
     const url = new URL(request.url ?? '/', 'http://127.0.0.1');
     if (url.pathname === '/iframe.html') {
-      if (url.searchParams.get('id') !== 'storybook-fixture--default') {
-        response.writeHead(404, {
-          'content-type': 'text/plain; charset=utf-8',
-        });
-        response.end('no such story in this fixture');
+      const id = url.searchParams.get('id');
+      if (id === 'storybook-fixture--default') {
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        response.end(storybookFixtureHtml());
         return;
       }
-      response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-      response.end(storybookFixtureHtml());
+      if (id === 'example--default') {
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        response.end(IFRAME_URL_ONLY_HTML);
+        return;
+      }
+      if (id === 'storybook-fixture--unreadable') {
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+        response.end(unreadableFixtureHtml());
+        return;
+      }
+      response.writeHead(404, {
+        'content-type': 'text/plain; charset=utf-8',
+      });
+      response.end('no such story in this fixture');
       return;
     }
     if (url.pathname === PLAIN_PATH) {
@@ -204,11 +256,14 @@ async function serveFixtures(): Promise<{
       `the fixture server did not answer with a numeric port: ${String(address)}`,
     );
   }
+  const base = `http://127.0.0.1:${address.port}`;
   return {
     server,
     port: address.port,
-    storybookUrl: `http://127.0.0.1:${address.port}${STORYBOOK_FIXTURE_PATH}`,
-    plainUrl: `http://127.0.0.1:${address.port}${PLAIN_PATH}`,
+    storybookUrl: `${base}${STORYBOOK_FIXTURE_PATH}`,
+    plainUrl: `${base}${PLAIN_PATH}`,
+    iframeUrlOnlyUrl: `${base}${IFRAME_URL_ONLY_PATH}`,
+    unreadableUrl: `${base}${UNREADABLE_FIXTURE_PATH}`,
   };
 }
 
@@ -291,20 +346,54 @@ async function readStoryIndex(
   return JSON.parse(String(json));
 }
 
+/** One runtime message the extension page's collector recorded, with the storybook answer fields. */
+interface BridgeMessage {
+  type: string | null;
+  tabId: number | null;
+  version: string | null;
+  state: string | null;
+  source: string | null;
+  count: number | null;
+  reason: string | null;
+  stories: unknown;
+  observed: unknown;
+  keys: string[];
+}
+
 /**
  * Install the one collector the run reads every runtime message through, before any fixture tab
- * exists, so a message the extension publishes at a page load cannot be missed.
+ * exists, so a message the extension publishes at a page load cannot be missed. Each recorded
+ * message keeps the answer fields it carried beside the type and the sender's tab id.
  */
 async function installCollector(panelPage: any): Promise<void> {
   await panelPage.evaluate(() => {
     const chromeApi = (globalThis as any).chrome;
     const state = { messages: [] as any[], waiters: [] as any[] };
+    const recordOf = (value: any) => {
+      if (value === undefined) return null;
+      try {
+        return JSON.parse(JSON.stringify(value));
+      } catch (error) {
+        return null;
+      }
+    };
     (globalThis as any).__m075Bridge = state;
     chromeApi.runtime.onMessage.addListener((message: any) => {
+      const object =
+        message !== null && typeof message === 'object' ? message : null;
       const entry = {
-        type: typeof message?.type === 'string' ? message.type : null,
-        tabId: typeof message?.tabId === 'number' ? message.tabId : null,
-        version: typeof message?.version === 'string' ? message.version : null,
+        type: typeof object?.type === 'string' ? object.type : null,
+        tabId: typeof object?.tabId === 'number' ? object.tabId : null,
+        version: typeof object?.version === 'string' ? object.version : null,
+        state: typeof object?.state === 'string' ? object.state : null,
+        source: typeof object?.source === 'string' ? object.source : null,
+        count: typeof object?.count === 'number' ? object.count : null,
+        reason: typeof object?.reason === 'string' ? object.reason : null,
+        stories: Array.isArray(object?.stories)
+          ? recordOf(object.stories)
+          : null,
+        observed: recordOf(object?.observed),
+        keys: object === null ? [] : Object.keys(object).sort(),
       };
       state.messages.push(entry);
       for (const waiter of [...state.waiters]) {
@@ -325,7 +414,7 @@ async function waitForBridgeMessage(
   panelPage: any,
   wanted: { type: string; tabId: number },
   timeoutMs: number,
-): Promise<{ type: string; tabId: number | null; version: string | null }> {
+): Promise<BridgeMessage> {
   return panelPage.evaluate(
     ({
       type,
@@ -336,11 +425,7 @@ async function waitForBridgeMessage(
       tabId: number;
       timeoutMs: number;
     }) =>
-      new Promise<{
-        type: string;
-        tabId: number | null;
-        version: string | null;
-      }>((resolve, reject) => {
+      new Promise<any>((resolve, reject) => {
         const state = (globalThis as any).__m075Bridge;
         const matches = (entry: any) =>
           entry.type === type && entry.tabId === tabId;
@@ -372,141 +457,242 @@ async function waitForBridgeMessage(
 
 /**
  * Send the one `angular-ai:state-request` for a tab and collect the background's answer and the
- * re-emitted `angular-detected`, under a deadline. `countFrom` is the collector's index just
- * before the request left, so the absence window below counts exactly what arrived after it.
+ * re-emitted `angular-detected`, under a deadline.
  */
 async function requestState(
   panelPage: any,
   tabId: number,
   timeoutMs: number,
-): Promise<{ reply: any; detected: any; countFrom: number }> {
+): Promise<{ reply: any; detected: any }> {
   return panelPage.evaluate(
     ({ tabId, timeoutMs }: { tabId: number; timeoutMs: number }) =>
-      new Promise<{ reply: any; detected: any; countFrom: number }>(
-        (resolve, reject) => {
-          const chromeApi = (globalThis as any).chrome;
-          const state = (globalThis as any).__m075Bridge;
-          const countFrom = state.messages.length;
-          let reply: any = null;
-          let detected: any = null;
-          let finished = false;
-          let timer: ReturnType<typeof setTimeout>;
-          const cleanup = () => {
-            clearTimeout(timer);
-            chromeApi.runtime.onMessage.removeListener(listener);
-          };
-          const done = () => {
-            if (finished) return;
-            finished = true;
-            cleanup();
-            resolve({ reply, detected, countFrom });
-          };
-          const maybeDone = () => {
-            if (reply !== null && (reply.ok !== true || detected !== null)) {
-              done();
-            }
-          };
-          const listener = (message: any) => {
-            if (
-              detected === null &&
-              message !== null &&
-              typeof message === 'object' &&
-              message.type === 'angular-detected' &&
-              message.tabId === tabId
-            ) {
-              detected = {
-                type: message.type,
-                version: message.version,
-                tabId: message.tabId,
-              };
-              maybeDone();
-            }
-          };
-          timer = setTimeout(() => {
-            if (finished) return;
-            finished = true;
-            cleanup();
-            reject(
-              new Error(
-                `deadline after ${timeoutMs} ms waiting for the angular-ai:state-request reply and the re-emitted angular-detected for tab ${tabId}`,
-              ),
-            );
-          }, timeoutMs);
-          chromeApi.runtime.onMessage.addListener(listener);
-          chromeApi.runtime.sendMessage(
-            { type: 'angular-ai:state-request', tabId },
-            (response: any) => {
-              reply = response ?? null;
-              maybeDone();
-            },
+      new Promise<{ reply: any; detected: any }>((resolve, reject) => {
+        const chromeApi = (globalThis as any).chrome;
+        let reply: any = null;
+        let detected: any = null;
+        let finished = false;
+        let timer: ReturnType<typeof setTimeout>;
+        const cleanup = () => {
+          clearTimeout(timer);
+          chromeApi.runtime.onMessage.removeListener(listener);
+        };
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          resolve({ reply, detected });
+        };
+        const maybeDone = () => {
+          if (reply !== null && (reply.ok !== true || detected !== null)) {
+            done();
+          }
+        };
+        const listener = (message: any) => {
+          if (
+            detected === null &&
+            message !== null &&
+            typeof message === 'object' &&
+            message.type === 'angular-detected' &&
+            message.tabId === tabId
+          ) {
+            detected = {
+              type: message.type,
+              version: message.version,
+              tabId: message.tabId,
+            };
+            maybeDone();
+          }
+        };
+        timer = setTimeout(() => {
+          if (finished) return;
+          finished = true;
+          cleanup();
+          reject(
+            new Error(
+              `deadline after ${timeoutMs} ms waiting for the angular-ai:state-request reply and the re-emitted angular-detected for tab ${tabId}`,
+            ),
           );
-        },
-      ),
+        }, timeoutMs);
+        chromeApi.runtime.onMessage.addListener(listener);
+        chromeApi.runtime.sendMessage(
+          { type: 'angular-ai:state-request', tabId },
+          (response: any) => {
+            reply = response ?? null;
+            maybeDone();
+          },
+        );
+      }),
     { tabId, timeoutMs },
   );
 }
 
-/**
- * Wait on the collector under a deadline for any message of the named type, counting what was
- * examined in the window: an observable that arrives ends the wait, and the deadline is what
- * makes an absence a counted observation rather than a skipped wait.
- */
-async function observeMessageAbsence(
+/** The number of messages of one type the collector recorded for one tab. */
+async function countBridgeMessages(
   panelPage: any,
-  countFrom: number,
-  messageType: string,
-  deadlineMs: number,
-): Promise<{
-  observed: boolean;
-  count: number;
-  messagesExamined: number;
-  deadlineMs: number;
-}> {
+  wanted: { type: string; tabId: number },
+): Promise<number> {
   return panelPage.evaluate(
-    ({
-      countFrom,
-      messageType,
-      deadlineMs,
-    }: {
-      countFrom: number;
-      messageType: string;
-      deadlineMs: number;
-    }) =>
-      new Promise<{
-        observed: boolean;
-        count: number;
-        messagesExamined: number;
-        deadlineMs: number;
-      }>((resolve) => {
-        const state = (globalThis as any).__m075Bridge;
-        const startedAt = Date.now();
-        const examined = () => state.messages.slice(countFrom);
-        const finish = () => {
-          const seen = examined();
-          const matches = seen.filter(
-            (entry: any) => entry.type === messageType,
-          );
-          resolve({
-            observed: matches.length > 0,
-            count: matches.length,
-            messagesExamined: seen.length,
-            deadlineMs,
-          });
-        };
-        const poll = () => {
-          if (examined().some((entry: any) => entry.type === messageType)) {
-            finish();
-            return;
-          }
-          if (Date.now() - startedAt >= deadlineMs) {
-            finish();
-            return;
-          }
-          setTimeout(poll, 50);
-        };
-        poll();
-      }),
-    { countFrom, messageType, deadlineMs },
+    ({ type, tabId }: { type: string; tabId: number }) => {
+      const state = (globalThis as any).__m075Bridge;
+      return state.messages.filter(
+        (entry: any) => entry.type === type && entry.tabId === tabId,
+      ).length;
+    },
+    wanted,
+  );
+}
+
+/** The re-broadcast message carries the type, the source tab's own id and the six answer keys. */
+function assertAnswerEnvelope(
+  message: BridgeMessage,
+  tabId: number,
+  what: string,
+): void {
+  assert.equal(
+    message.type,
+    STORYBOOK_INDEX_MESSAGE,
+    `${what}: the extension page received the message type ${JSON.stringify(message.type)} instead of ${JSON.stringify(STORYBOOK_INDEX_MESSAGE)}`,
+  );
+  assert.equal(
+    message.tabId,
+    tabId,
+    `${what}: the re-broadcast ${STORYBOOK_INDEX_MESSAGE} message carries tab id ${JSON.stringify(message.tabId)} instead of the page's own tab id ${String(tabId)}`,
+  );
+  const answerKeys = message.keys.filter(
+    (key) => key !== 'type' && key !== 'tabId',
+  );
+  assert.deepEqual(
+    answerKeys,
+    ANSWER_FIELDS,
+    `${what}: the re-broadcast message carries the keys ${JSON.stringify(answerKeys)} beside type and tabId instead of the contract's six ${JSON.stringify(ANSWER_FIELDS)}`,
+  );
+}
+
+/** SC1: the fixture page carrying the global answers the index in the index's own order. */
+function assertIndexAnswerMessage(
+  message: BridgeMessage,
+  index: ReadonlyArray<{ id: string; title: string }>,
+  tabId: number,
+  what: string,
+): void {
+  assertAnswerEnvelope(message, tabId, what);
+  assert.equal(
+    message.state,
+    STATE_INDEX,
+    `${what}: the answer's state is ${JSON.stringify(message.state)} instead of ${JSON.stringify(STATE_INDEX)}`,
+  );
+  assert.equal(
+    message.source,
+    STORYBOOK_GLOBAL_NAME,
+    `${what}: the answer names the source ${JSON.stringify(message.source)} instead of ${JSON.stringify(STORYBOOK_GLOBAL_NAME)}`,
+  );
+  assert.equal(
+    message.count,
+    index.length,
+    `${what}: the answer reports count ${JSON.stringify(message.count)} where the index carries ${String(index.length)} stories`,
+  );
+  assert.equal(
+    message.reason,
+    null,
+    `${what}: the index answer names the reason ${JSON.stringify(message.reason)} instead of null`,
+  );
+  const expected = index.map((entry) => ({
+    id: entry.id,
+    title: entry.title,
+  }));
+  assert.deepEqual(
+    message.stories,
+    expected,
+    `${what}: the answer carries the rows ${JSON.stringify(message.stories)} instead of the index's own ${JSON.stringify(expected)} in the index's own order`,
+  );
+  assert.deepEqual(
+    message.observed,
+    { carried: true, storyStore: { index: expected } },
+    `${what}: the answer's observed reading is ${JSON.stringify(message.observed)} instead of the reading the join was given`,
+  );
+}
+
+/** SC2: a page carrying no global answers one named reason word, no row and no count. */
+function assertAbsentAnswerMessage(
+  message: BridgeMessage,
+  reasonWord: string,
+  tabId: number,
+  what: string,
+): void {
+  assertAnswerEnvelope(message, tabId, what);
+  assert.equal(
+    message.state,
+    STATE_STORYBOOK_ABSENT,
+    `${what}: the answer's state is ${JSON.stringify(message.state)} instead of ${JSON.stringify(STATE_STORYBOOK_ABSENT)}`,
+  );
+  assert.equal(
+    message.reason,
+    reasonWord,
+    `${what}: the answer names the reason ${JSON.stringify(message.reason)} instead of ${JSON.stringify(reasonWord)}`,
+  );
+  assert.equal(
+    message.source,
+    null,
+    `${what}: an absence names the source ${JSON.stringify(message.source)} instead of null`,
+  );
+  assert.equal(
+    message.count,
+    null,
+    `${what}: an absence reports count ${JSON.stringify(message.count)} instead of null and never count 0`,
+  );
+  assert.equal(
+    message.stories,
+    null,
+    `${what}: an absence carries the story rows ${JSON.stringify(message.stories)} instead of null and never an empty story list`,
+  );
+  assert.deepEqual(
+    message.observed,
+    { carried: false },
+    `${what}: the answer's observed reading is ${JSON.stringify(message.observed)} instead of { carried: false }`,
+  );
+}
+
+/** SC2: a carried global with no readable index answers its own named reason word. */
+function assertUnreadableAnswerMessage(
+  message: BridgeMessage,
+  tabId: number,
+  what: string,
+): void {
+  assertAnswerEnvelope(message, tabId, what);
+  assert.equal(
+    message.state,
+    STATE_INDEX_UNREADABLE,
+    `${what}: the answer's state is ${JSON.stringify(message.state)} instead of ${JSON.stringify(STATE_INDEX_UNREADABLE)}`,
+  );
+  assert.equal(
+    message.reason,
+    REASON_INDEX_UNREADABLE,
+    `${what}: the answer names the reason ${JSON.stringify(message.reason)} instead of ${JSON.stringify(REASON_INDEX_UNREADABLE)}`,
+  );
+  assert.notEqual(
+    message.reason,
+    REASON_NO_GLOBAL,
+    `${what}: a carried global with no readable index is never answered as the non-Storybook absence`,
+  );
+  assert.equal(
+    message.source,
+    null,
+    `${what}: an absence names the source ${JSON.stringify(message.source)} instead of null`,
+  );
+  assert.equal(
+    message.count,
+    null,
+    `${what}: an absence reports count ${JSON.stringify(message.count)} instead of null and never count 0`,
+  );
+  assert.equal(
+    message.stories,
+    null,
+    `${what}: an absence carries the story rows ${JSON.stringify(message.stories)} instead of null and never an empty story list`,
+  );
+  assert.deepEqual(
+    message.observed,
+    { carried: true, storyStore: {} },
+    `${what}: the answer's observed reading is ${JSON.stringify(message.observed)} instead of the carried global with no readable index`,
   );
 }
 
@@ -654,13 +840,39 @@ async function observeLoadedBrowser(): Promise<{
       `the plain fixture ${fixtures.plainUrl} answered ${String(plainResponse?.status())} instead of 200`,
     );
 
+    const iframeUrlOnlyPage = await context.newPage();
+    const iframeUrlOnlyResponse = await iframeUrlOnlyPage.goto(
+      fixtures.iframeUrlOnlyUrl,
+      { waitUntil: 'load', timeout: DEADLINE_MS },
+    );
+    assert.equal(
+      iframeUrlOnlyResponse?.status(),
+      200,
+      `the iframe.html?id= fixture carrying no global ${fixtures.iframeUrlOnlyUrl} answered ${String(iframeUrlOnlyResponse?.status())} instead of 200`,
+    );
+
+    const unreadablePage = await context.newPage();
+    const unreadableResponse = await unreadablePage.goto(
+      fixtures.unreadableUrl,
+      { waitUntil: 'load', timeout: DEADLINE_MS },
+    );
+    assert.equal(
+      unreadableResponse?.status(),
+      200,
+      `the fixture page whose global carries no readable index ${fixtures.unreadableUrl} answered ${String(unreadableResponse?.status())} instead of 200`,
+    );
+
     const tabIds = await panelPage.evaluate(
       async ({
         storybookUrl,
         plainUrl,
+        iframeUrlOnlyUrl,
+        unreadableUrl,
       }: {
         storybookUrl: string;
         plainUrl: string;
+        iframeUrlOnlyUrl: string;
+        unreadableUrl: string;
       }) => {
         const chromeApi = (globalThis as any).chrome;
         const tabs = await new Promise<any[]>((resolve) =>
@@ -670,35 +882,47 @@ async function observeLoadedBrowser(): Promise<{
           tabs.find(
             (tab: any) => typeof tab?.url === 'string' && tab.url === url,
           );
-        const storybook = byUrl(storybookUrl);
-        const plain = byUrl(plainUrl);
+        const idOf = (url: string) => {
+          const tab = byUrl(url);
+          return tab !== undefined && typeof tab?.id === 'number'
+            ? tab.id
+            : null;
+        };
         return {
-          storybookTabId:
-            storybook !== undefined && typeof storybook?.id === 'number'
-              ? storybook.id
-              : null,
-          plainTabId:
-            plain !== undefined && typeof plain?.id === 'number'
-              ? plain.id
-              : null,
+          storybookTabId: idOf(storybookUrl),
+          plainTabId: idOf(plainUrl),
+          iframeUrlOnlyTabId: idOf(iframeUrlOnlyUrl),
+          unreadableTabId: idOf(unreadableUrl),
         };
       },
-      { storybookUrl: fixtures.storybookUrl, plainUrl: fixtures.plainUrl },
+      {
+        storybookUrl: fixtures.storybookUrl,
+        plainUrl: fixtures.plainUrl,
+        iframeUrlOnlyUrl: fixtures.iframeUrlOnlyUrl,
+        unreadableUrl: fixtures.unreadableUrl,
+      },
     );
+    for (const [what, id, url] of [
+      ['fixture', tabIds.storybookTabId, fixtures.storybookUrl],
+      ['plain', tabIds.plainTabId, fixtures.plainUrl],
+      ['iframe.html?id=', tabIds.iframeUrlOnlyTabId, fixtures.iframeUrlOnlyUrl],
+      ['unreadable', tabIds.unreadableTabId, fixtures.unreadableUrl],
+    ] as const) {
+      assert.equal(
+        typeof id,
+        'number',
+        `chrome.tabs.query({}) found no ${what} tab for ${url}`,
+      );
+    }
     assert.equal(
-      typeof tabIds.storybookTabId,
-      'number',
-      `chrome.tabs.query({}) found no fixture tab for ${fixtures.storybookUrl}`,
-    );
-    assert.equal(
-      typeof tabIds.plainTabId,
-      'number',
-      `chrome.tabs.query({}) found no plain tab for ${fixtures.plainUrl}`,
-    );
-    assert.notEqual(
-      tabIds.storybookTabId,
-      tabIds.plainTabId,
-      'the fixture tab and the plain tab answered the same tab id',
+      new Set([
+        tabIds.storybookTabId,
+        tabIds.plainTabId,
+        tabIds.iframeUrlOnlyTabId,
+        tabIds.unreadableTabId,
+      ]).size,
+      4,
+      'the four fixture pages did not answer four distinct tab ids',
     );
 
     const mainStorybook = await readWorldType(
@@ -790,26 +1014,77 @@ async function observeLoadedBrowser(): Promise<{
       'the re-emitted angular-detected does not carry the fixture tab id',
     );
 
-    const absence = await observeMessageAbsence(
+    const indexMessage = await waitForBridgeMessage(
       panelPage,
-      exchange.countFrom,
-      STORYBOOK_INDEX_MESSAGE,
-      ABSENCE_DEADLINE_MS,
+      { type: STORYBOOK_INDEX_MESSAGE, tabId: tabIds.storybookTabId },
+      DEADLINE_MS,
     );
-    assert.equal(
-      absence.observed,
-      false,
-      `an ${STORYBOOK_INDEX_MESSAGE} message reached the extension page, and this head publishes none`,
+    assertIndexAnswerMessage(
+      indexMessage,
+      STORY_INDEX,
+      tabIds.storybookTabId,
+      'the fixture page carrying window.__STORYBOOK_PREVIEW__',
     );
-    assert.equal(
-      absence.count,
-      0,
-      `the absence window counted ${String(absence.count)} ${STORYBOOK_INDEX_MESSAGE} message(s) for a head that publishes none`,
+
+    const plainMessage = await waitForBridgeMessage(
+      panelPage,
+      { type: STORYBOOK_INDEX_MESSAGE, tabId: tabIds.plainTabId },
+      DEADLINE_MS,
     );
-    assert.ok(
-      absence.messagesExamined > 0,
-      `the absence window examined ${String(absence.messagesExamined)} message(s), so the counted absence would be a silent wait`,
+    assertAbsentAnswerMessage(
+      plainMessage,
+      REASON_NO_GLOBAL,
+      tabIds.plainTabId,
+      'the plain fixture page carrying no global',
     );
+
+    const iframeUrlOnlyMessage = await waitForBridgeMessage(
+      panelPage,
+      { type: STORYBOOK_INDEX_MESSAGE, tabId: tabIds.iframeUrlOnlyTabId },
+      DEADLINE_MS,
+    );
+    assertAbsentAnswerMessage(
+      iframeUrlOnlyMessage,
+      REASON_NO_GLOBAL,
+      tabIds.iframeUrlOnlyTabId,
+      'the fixture page served at /iframe.html?id=example--default carrying no global',
+    );
+
+    const unreadableMessage = await waitForBridgeMessage(
+      panelPage,
+      { type: STORYBOOK_INDEX_MESSAGE, tabId: tabIds.unreadableTabId },
+      DEADLINE_MS,
+    );
+    assertUnreadableAnswerMessage(
+      unreadableMessage,
+      tabIds.unreadableTabId,
+      'the fixture page whose global carries no readable index',
+    );
+
+    for (const [what, tabId] of [
+      ['fixture', tabIds.storybookTabId],
+      ['plain', tabIds.plainTabId],
+      ['iframe.html?id=', tabIds.iframeUrlOnlyTabId],
+      ['unreadable', tabIds.unreadableTabId],
+    ] as const) {
+      const counted = await countBridgeMessages(panelPage, {
+        type: STORYBOOK_INDEX_MESSAGE,
+        tabId,
+      });
+      assert.ok(
+        counted >= 1,
+        `the ${what} tab answered ${String(counted)} ${STORYBOOK_INDEX_MESSAGE} message(s), so no counted answer arrived for it`,
+      );
+    }
+
+    const answerOf = (message: BridgeMessage) => ({
+      state: message.state,
+      source: message.source,
+      count: message.count,
+      stories: message.stories,
+      reason: message.reason,
+      observed: message.observed,
+    });
 
     const observations = {
       fixture: {
@@ -822,6 +1097,14 @@ async function observeLoadedBrowser(): Promise<{
           plain: {
             url: 'http://127.0.0.1:<port>/plain',
             status: plainResponse?.status() ?? null,
+          },
+          iframeUrlOnly: {
+            url: 'http://127.0.0.1:<port>/iframe.html?id=example--default',
+            status: iframeUrlOnlyResponse?.status() ?? null,
+          },
+          unreadable: {
+            url: 'http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--unreadable',
+            status: unreadableResponse?.status() ?? null,
           },
         },
         storyIndex,
@@ -881,10 +1164,26 @@ async function observeLoadedBrowser(): Promise<{
         },
         storybookIndex: {
           messageType: STORYBOOK_INDEX_MESSAGE,
-          observed: absence.observed,
-          count: absence.count,
-          messagesExamined: absence.messagesExamined,
-          deadlineMs: absence.deadlineMs,
+          fixture: {
+            page: 'http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--default',
+            tabId: '<tabId>',
+            answer: answerOf(indexMessage),
+          },
+          plain: {
+            page: 'http://127.0.0.1:<port>/plain',
+            tabId: '<tabId>',
+            answer: answerOf(plainMessage),
+          },
+          iframeUrlOnly: {
+            page: 'http://127.0.0.1:<port>/iframe.html?id=example--default',
+            tabId: '<tabId>',
+            answer: answerOf(iframeUrlOnlyMessage),
+          },
+          unreadable: {
+            page: 'http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--unreadable',
+            tabId: '<tabId>',
+            answer: answerOf(unreadableMessage),
+          },
         },
       },
     };
@@ -902,6 +1201,17 @@ async function observeLoadedBrowser(): Promise<{
       !serialized.includes(String(tabIds.storybookTabId)),
       'the normalized observations still carry the raw fixture tab id',
     );
+    for (const [what, tabId] of [
+      ['fixture', tabIds.storybookTabId],
+      ['plain', tabIds.plainTabId],
+      ['iframe.html?id=', tabIds.iframeUrlOnlyTabId],
+      ['unreadable', tabIds.unreadableTabId],
+    ] as const) {
+      assert.ok(
+        !new RegExp(`"tabId":"${String(tabId)}"`).test(serialized),
+        `the normalized observations still carry the raw ${what} tab id`,
+      );
+    }
 
     return { observations };
   } finally {
@@ -928,6 +1238,11 @@ function describeReadings(observations: Record<string, any>): string {
   const plain = observations.worldSplit?.plain ?? {};
   const scripts = observations.manifest?.contentScripts ?? {};
   const published = observations.published ?? {};
+  const answers = published.storybookIndex ?? {};
+  const indexAnswer = answers.fixture?.answer ?? {};
+  const plainAnswer = answers.plain?.answer ?? {};
+  const iframeAnswer = answers.iframeUrlOnly?.answer ?? {};
+  const unreadableAnswer = answers.unreadable?.answer ?? {};
   return (
     `the fixture page's main frame answers ${String(storybook.main?.answered)} in the MAIN world and ` +
     `${String(storybook.isolated?.answered)} in the ISOLATED world for ${String(observations.worldSplit?.expression)} on one tab, ` +
@@ -935,8 +1250,11 @@ function describeReadings(observations: Record<string, any>): string {
     `${String(Array.isArray(observations.fixture?.storyIndex) ? observations.fixture.storyIndex.length : 'no')} stories in the index the record holds verbatim; ` +
     `the manifest declares ${String(scripts.count)} content-script declaration(s) with all_frames absent from each (${String(scripts.allFramesAbsent)}); ` +
     `the extension answers the ${String(published.request?.type)} for the fixture tab with { ok: ${String(published.reply?.ok)} } and re-emits ` +
-    `${String(published.angularDetected?.type)} ${String(published.angularDetected?.version)}, and ${String(published.storybookIndex?.count)} ` +
-    `${String(published.storybookIndex?.messageType)} message(s) were counted among ${String(published.storybookIndex?.messagesExamined)} examined under a ${String(published.storybookIndex?.deadlineMs)} ms deadline`
+    `${String(published.angularDetected?.type)} ${String(published.angularDetected?.version)}; the re-broadcast ${String(answers.messageType)} answer ` +
+    `for the fixture tab is state ${String(indexAnswer.state)} naming the source ${String(indexAnswer.source)} with count ${String(indexAnswer.count)} ` +
+    `and the index's own rows in its own order, the plain page answers state ${String(plainAnswer.state)} with reason ${String(plainAnswer.reason)} and no count or story row, ` +
+    `the page served at an iframe.html?id= URL without the global answers state ${String(iframeAnswer.state)} with reason ${String(iframeAnswer.reason)}, ` +
+    `and the page whose global carries no readable index answers state ${String(unreadableAnswer.state)} with reason ${String(unreadableAnswer.reason)}`
   );
 }
 
@@ -1016,6 +1334,28 @@ function assertRecordShape(record: any): void {
     'http://127.0.0.1:<port>/plain',
     `fixture.pages.plain.url is ${JSON.stringify(record.fixture?.pages?.plain?.url)}`,
   );
+  assert.equal(
+    record.fixture?.pages?.iframeUrlOnly?.url,
+    'http://127.0.0.1:<port>/iframe.html?id=example--default',
+    `fixture.pages.iframeUrlOnly.url is ${JSON.stringify(record.fixture?.pages?.iframeUrlOnly?.url)}`,
+  );
+  assert.equal(
+    record.fixture?.pages?.unreadable?.url,
+    'http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--unreadable',
+    `fixture.pages.unreadable.url is ${JSON.stringify(record.fixture?.pages?.unreadable?.url)}`,
+  );
+  for (const page of [
+    'storybook',
+    'plain',
+    'iframeUrlOnly',
+    'unreadable',
+  ] as const) {
+    assert.equal(
+      record.fixture?.pages?.[page]?.status,
+      200,
+      `fixture.pages.${page}.status is ${JSON.stringify(record.fixture?.pages?.[page]?.status)}`,
+    );
+  }
   const index = Array.isArray(record.fixture?.storyIndex)
     ? record.fixture.storyIndex
     : [];
@@ -1143,23 +1483,116 @@ function assertRecordShape(record: any): void {
     STORYBOOK_INDEX_MESSAGE,
     `published.storybookIndex.messageType is ${JSON.stringify(record.published?.storybookIndex?.messageType)}`,
   );
-  assert.equal(
-    record.published?.storybookIndex?.observed,
-    false,
-    `published.storybookIndex.observed is ${JSON.stringify(record.published?.storybookIndex?.observed)}`,
-  );
-  assert.equal(
-    record.published?.storybookIndex?.count,
-    0,
-    `published.storybookIndex.count is ${JSON.stringify(record.published?.storybookIndex?.count)}`,
-  );
-  assert.ok(
-    record.published?.storybookIndex?.messagesExamined > 0,
-    `published.storybookIndex.messagesExamined is ${String(record.published?.storybookIndex?.messagesExamined)}, so the counted absence would be a silent wait`,
-  );
-  assert.ok(
-    record.published?.storybookIndex?.deadlineMs > 0,
-    `published.storybookIndex.deadlineMs is ${String(record.published?.storybookIndex?.deadlineMs)}`,
+  const storybookIndexBlock = record.published?.storybookIndex ?? {};
+  const expectedAnswers = [
+    {
+      key: 'fixture',
+      page: 'http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--default',
+      state: STATE_INDEX,
+      source: STORYBOOK_GLOBAL_NAME,
+      count: index.length,
+      reason: null,
+      observed: { carried: true, storyStore: { index } },
+    },
+    {
+      key: 'plain',
+      page: 'http://127.0.0.1:<port>/plain',
+      state: STATE_STORYBOOK_ABSENT,
+      source: null,
+      count: null,
+      reason: REASON_NO_GLOBAL,
+      observed: { carried: false },
+    },
+    {
+      key: 'iframeUrlOnly',
+      page: 'http://127.0.0.1:<port>/iframe.html?id=example--default',
+      state: STATE_STORYBOOK_ABSENT,
+      source: null,
+      count: null,
+      reason: REASON_NO_GLOBAL,
+      observed: { carried: false },
+    },
+    {
+      key: 'unreadable',
+      page: 'http://127.0.0.1:<port>/iframe.html?id=storybook-fixture--unreadable',
+      state: STATE_INDEX_UNREADABLE,
+      source: null,
+      count: null,
+      reason: REASON_INDEX_UNREADABLE,
+      observed: { carried: true, storyStore: {} },
+    },
+  ];
+  for (const expected of expectedAnswers) {
+    const block = storybookIndexBlock[expected.key];
+    assert.ok(
+      isObject(block),
+      `published.storybookIndex.${expected.key} is ${JSON.stringify(block)} instead of the observed answer it names`,
+    );
+    assert.equal(
+      block.page,
+      expected.page,
+      `published.storybookIndex.${expected.key}.page is ${JSON.stringify(block.page)}`,
+    );
+    assert.equal(
+      block.tabId,
+      '<tabId>',
+      `published.storybookIndex.${expected.key}.tabId is ${JSON.stringify(block.tabId)}`,
+    );
+    const answer = block.answer;
+    assert.ok(
+      isObject(answer),
+      `published.storybookIndex.${expected.key}.answer is ${JSON.stringify(answer)} instead of the six-field answer`,
+    );
+    assert.deepEqual(
+      Object.keys(answer).sort(),
+      ANSWER_FIELDS,
+      `published.storybookIndex.${expected.key}.answer carries the keys ${JSON.stringify(Object.keys(answer).sort())} instead of the contract's six ${JSON.stringify(ANSWER_FIELDS)}`,
+    );
+    assert.equal(
+      answer.state,
+      expected.state,
+      `published.storybookIndex.${expected.key}.answer.state is ${JSON.stringify(answer.state)} instead of ${JSON.stringify(expected.state)}`,
+    );
+    assert.equal(
+      answer.source,
+      expected.source,
+      `published.storybookIndex.${expected.key}.answer.source is ${JSON.stringify(answer.source)} instead of ${JSON.stringify(expected.source)}`,
+    );
+    assert.equal(
+      answer.count,
+      expected.count,
+      `published.storybookIndex.${expected.key}.answer.count is ${JSON.stringify(answer.count)} instead of ${JSON.stringify(expected.count)}`,
+    );
+    assert.equal(
+      answer.reason,
+      expected.reason,
+      `published.storybookIndex.${expected.key}.answer.reason is ${JSON.stringify(answer.reason)} instead of ${JSON.stringify(expected.reason)}`,
+    );
+    assert.deepEqual(
+      answer.observed,
+      expected.observed,
+      `published.storybookIndex.${expected.key}.answer.observed is ${JSON.stringify(answer.observed)} instead of the reading the join was given`,
+    );
+    if (expected.key === 'fixture') {
+      assert.deepEqual(
+        answer.stories,
+        index.map((entry: any) => ({ id: entry.id, title: entry.title })),
+        `published.storybookIndex.fixture.answer.stories is ${JSON.stringify(answer.stories)} instead of the fixture page's story index verbatim`,
+      );
+    } else {
+      assert.equal(
+        answer.stories,
+        null,
+        `published.storybookIndex.${expected.key}.answer.stories is ${JSON.stringify(answer.stories)} instead of null and never an empty story list`,
+      );
+    }
+  }
+  assert.deepEqual(
+    Object.keys(storybookIndexBlock)
+      .filter((key) => key !== 'messageType')
+      .sort(),
+    ['fixture', 'iframeUrlOnly', 'plain', 'unreadable'],
+    `published.storybookIndex carries the state blocks ${JSON.stringify(Object.keys(storybookIndexBlock))} beside its message type`,
   );
 }
 
@@ -1388,6 +1821,170 @@ test('a mutant record that moves one normalized observation reddens the pin, nam
   console.log(
     `mutant worldSplit.storybook.isolated.answered -> ${failure.message.split('\n')[0]}`,
   );
+});
+
+test('the re-derived record names the observed answer for each of the four states, each with its own evidence', () => {
+  const record = JSON.parse(readFileSync(RECORD_PATH, 'utf8'));
+  assertRecordShape(record);
+  const states = record.published.storybookIndex;
+  const index = record.fixture.storyIndex;
+
+  const fixture = states.fixture.answer;
+  assert.equal(
+    fixture.state,
+    STATE_INDEX,
+    `the fixture page's recorded answer is state ${JSON.stringify(fixture.state)} instead of the index answer`,
+  );
+  assert.equal(
+    fixture.source,
+    STORYBOOK_GLOBAL_NAME,
+    `the fixture page's recorded answer names the source ${JSON.stringify(fixture.source)} instead of the documented global`,
+  );
+  assert.equal(
+    fixture.count,
+    index.length,
+    `the fixture page's recorded answer reports count ${JSON.stringify(fixture.count)} where the recorded index carries ${String(index.length)} stories`,
+  );
+  assert.deepEqual(
+    fixture.stories,
+    index,
+    `the fixture page's recorded answer carries the rows ${JSON.stringify(fixture.stories)} instead of the recorded index verbatim`,
+  );
+  assert.equal(
+    fixture.reason,
+    null,
+    `the fixture page's recorded index answer names the reason ${JSON.stringify(fixture.reason)} instead of null`,
+  );
+
+  const plain = states.plain.answer;
+  assert.equal(
+    plain.state,
+    STATE_STORYBOOK_ABSENT,
+    `the plain page's recorded answer is state ${JSON.stringify(plain.state)} instead of the non-Storybook absence`,
+  );
+  assert.equal(
+    plain.reason,
+    REASON_NO_GLOBAL,
+    `the plain page's recorded answer names the reason ${JSON.stringify(plain.reason)} instead of ${JSON.stringify(REASON_NO_GLOBAL)}`,
+  );
+  assert.equal(
+    plain.count,
+    null,
+    `the plain page's recorded answer reports count ${JSON.stringify(plain.count)} instead of null`,
+  );
+  assert.equal(
+    plain.stories,
+    null,
+    `the plain page's recorded answer carries the story rows ${JSON.stringify(plain.stories)} instead of null and never an empty story list`,
+  );
+
+  const iframeUrlOnly = states.iframeUrlOnly.answer;
+  assert.equal(
+    iframeUrlOnly.state,
+    STATE_STORYBOOK_ABSENT,
+    `the iframe.html?id= page's recorded answer is state ${JSON.stringify(iframeUrlOnly.state)} instead of the non-Storybook absence`,
+  );
+  assert.equal(
+    iframeUrlOnly.reason,
+    REASON_NO_GLOBAL,
+    `the iframe.html?id= page's recorded answer names the reason ${JSON.stringify(iframeUrlOnly.reason)} instead of ${JSON.stringify(REASON_NO_GLOBAL)}`,
+  );
+  assert.equal(
+    iframeUrlOnly.stories,
+    null,
+    `the iframe.html?id= page's recorded answer carries the story rows ${JSON.stringify(iframeUrlOnly.stories)} instead of null and never an empty story list`,
+  );
+  assert.equal(
+    iframeUrlOnly.count,
+    null,
+    `the iframe.html?id= page's recorded answer reports count ${JSON.stringify(iframeUrlOnly.count)} instead of null`,
+  );
+
+  const unreadable = states.unreadable.answer;
+  assert.equal(
+    unreadable.state,
+    STATE_INDEX_UNREADABLE,
+    `the unreadable global page's recorded answer is state ${JSON.stringify(unreadable.state)} instead of the index-unreadable absence`,
+  );
+  assert.equal(
+    unreadable.reason,
+    REASON_INDEX_UNREADABLE,
+    `the unreadable global page's recorded answer names the reason ${JSON.stringify(unreadable.reason)} instead of ${JSON.stringify(REASON_INDEX_UNREADABLE)}`,
+  );
+  assert.equal(
+    unreadable.count,
+    null,
+    `the unreadable global page's recorded answer reports count ${JSON.stringify(unreadable.count)} instead of null`,
+  );
+  assert.equal(
+    unreadable.stories,
+    null,
+    `the unreadable global page's recorded answer carries the story rows ${JSON.stringify(unreadable.stories)} instead of null and never an empty story list`,
+  );
+  console.log(
+    `recorded answers: fixture ${String(fixture.state)} (${String(fixture.source)}, count ${String(fixture.count)}); plain ${String(plain.reason)}; iframe.html?id= ${String(iframeUrlOnly.reason)}; unreadable ${String(unreadable.reason)}`,
+  );
+});
+
+test('a mutant record that moves one observation in each state answer reddens the pin, naming the field it moved', () => {
+  const record = JSON.parse(readFileSync(RECORD_PATH, 'utf8'));
+  const live = JSON.parse(JSON.stringify(record));
+  assertRecordMatches(record, live);
+  const mutants: Array<[string, (mutant: any) => void]> = [
+    [
+      'published.storybookIndex.fixture.answer.count',
+      (mutant: any) => {
+        mutant.published.storybookIndex.fixture.answer.count = 4;
+      },
+    ],
+    [
+      'published.storybookIndex.plain.answer.reason',
+      (mutant: any) => {
+        mutant.published.storybookIndex.plain.answer.reason =
+          REASON_INDEX_UNREADABLE;
+      },
+    ],
+    [
+      'published.storybookIndex.iframeUrlOnly.answer.state',
+      (mutant: any) => {
+        mutant.published.storybookIndex.iframeUrlOnly.answer.state =
+          STATE_INDEX;
+      },
+    ],
+    [
+      'published.storybookIndex.unreadable.answer.reason',
+      (mutant: any) => {
+        mutant.published.storybookIndex.unreadable.answer.reason =
+          REASON_NO_GLOBAL;
+      },
+    ],
+  ];
+  let firstRed = '';
+  for (const [field, mutate] of mutants) {
+    const mutant = JSON.parse(JSON.stringify(record));
+    mutate(mutant);
+    let failure: Error | null = null;
+    try {
+      assertRecordMatches(mutant, live);
+    } catch (error) {
+      failure = error instanceof Error ? error : new Error(String(error));
+    }
+    assert.ok(
+      failure !== null,
+      `the mutant moving ${field} passed the pin, so the mutation is not caught`,
+    );
+    assert.ok(
+      failure.message.includes(field),
+      `the mutant moving ${field} reddened without naming it: ${failure.message}`,
+    );
+    assert.ok(
+      failure.message.includes(CAPTURE_COMMAND),
+      `the mutant moving ${field} does not name the re-capture command: ${failure.message}`,
+    );
+    firstRed = firstRed === '' ? failure.message.split('\n')[0] : firstRed;
+  }
+  assertRecordMatches(record, live);
+  console.log(`state answer mutant red: ${firstRed}`);
 });
 
 test('the writer leaves a candidate equal to the record unwritten, and writes only when a value moved', () => {
