@@ -149,8 +149,8 @@
         "scripts/gate-integrity.test.mjs"
       ],
       "excludedProjectDir": ".project",
-      "exitCode": 1,
-      "matches": 0
+      "exitCode": 0,
+      "matches": 6
     }
   }
 }
