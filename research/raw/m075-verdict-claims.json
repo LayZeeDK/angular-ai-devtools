@@ -121,7 +121,7 @@
     "command": "M075_CAPTURE=1 node --test scripts/m075-verdict-claims.test.mjs",
     "check": "node --test scripts/m075-verdict-claims.test.mjs",
     "records": "research/raw/m075-verdict-claims.json",
-    "head": "96cbed67c8f74df5d722cd75cacf8ceffc5f37ec",
+    "head": "87367f3c80dd5ba9004174672a31125d27124ce5",
     "armedBy": "M075_CAPTURE=1",
     "capturedAt": "2026-12-15T13:18:29.865Z",
     "criteria": [
