@@ -1,0 +1,503 @@
+head: 6903ca43446b47ff437025600fd2c181fa83235d at 2026-12-15T19:18:35.212Z
+[7m[1m[36m NX [39m[22m[27m  [36mRunning target [1mbuild-extension[22m for project angular-ai-devtools and [1m1[22m task it depends on:[39m
+
+[2m[36m[39m[22m
+
+[2m> [22m[2mnx run[22m angular-ai-devtools:generate-error-digest  [2m[existing outputs match the cache, left as is][22m
+
+[2m> [22mnode scripts/generate-error-digest.mjs
+
+wrote [33m64[39m entries to extension/error-digest.json
+
+[2m> [22m[2mnx run[22m angular-ai-devtools:build-extension
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37m[1mInitial chunk files[22m[2m | [22m[1mNames[22m                  [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-NYPT0f17.js[37m  [2m | [22m[2m-[22m                      [2m | [22m[36m329.58 kB[37m[2m | [22m               [36m94.41 kB[37m
+[32mmain.js[37m            [2m | [22m[2mmain[22m                   [2m | [22m[36m160.72 kB[37m[2m | [22m               [36m40.71 kB[37m
+[32mchunk-7XOsC4vL.js[37m  [2m | [22m[2m-[22m                      [2m | [22m [36m88.17 kB[37m[2m | [22m               [36m22.48 kB[37m
+[32mchunk-B-LkMrvR.js[37m  [2m | [22m[2m-[22m                      [2m | [22m  [36m8.95 kB[37m[2m | [22m                [36m3.02 kB[37m
+[32mstyles.css[37m         [2m | [22m[2mstyles[22m                 [2m | [22m  [36m7.25 kB[37m[2m | [22m                [36m1.56 kB[37m
+[32mchunk-BIj8ACTj.js[37m  [2m | [22m[2m-[22m                      [2m | [22m  [36m4.71 kB[37m[2m | [22m                [36m1.63 kB[37m
+[32mchunk-C_d_REJH.js[37m  [2m | [22m[2m-[22m                      [2m | [22m  [36m2.60 kB[37m[2m | [22m              [36m941 bytes[37m
+[32mchunk-Cr4qBomr.js[37m  [2m | [22m[2m-[22m                      [2m | [22m[36m657 bytes[37m[2m | [22m              [36m657 bytes[37m
+[32mchunk-Bd1k9ovA.js[37m  [2m | [22m[2m-[22m                      [2m | [22m[36m645 bytes[37m[2m | [22m              [36m645 bytes[37m
+[32mchunk-DJVAsKa_.js[37m  [2m | [22m[2m-[22m                      [2m | [22m[36m464 bytes[37m[2m | [22m              [36m464 bytes[37m
+[1m [22m                  [2m | [22m[1mInitial total[22m          [2m | [22m[1m[93m603.74 kB[37m[22m[2m | [22m              [1m166.53 kB[22m
+[1mLazy chunk files[22m   [2m | [22m[1mNames[22m                  [2m | [22m [1mRaw size[22m[2m | [22m[1mEstimated transfer size[22m
+[32mchunk-BqgC-F8s.js[37m  [2m | [22m[2mpa[39m
+[37mnel-demo[22m             [2m | [22m [36m25.72 kB[37m[2m | [22m                [36m7.52 kB[37m
+[32mchunk-Cy-V8b9c.js[37m  [2m | [22m[2mcore[22m                   [2m | [22m [36m17.92 kB[37m[2m | [22m                [36m5.48 kB[37m
+[32mchunk-Di6j5cBf.js[37m  [2m | [22m[2mchat-entry-component[22m   [2m | [22m [36m16.42 kB[37m[2m | [22m                [36m4.82 kB[37m
+[32mchunk-DcjMx9Nt2.js[37m [2m | [22m[2mpage-picker-component[22m  [2m | [22m  [36m7.17 kB[37m[2m | [22m                [36m2.12 kB[37m
+[32mchunk-DUS2vC9S2.js[37m [2m | [22m[2mpanel-tutor-routing[22m    [2m | [22m  [36m6.99 kB[37m[2m | [22m                [36m2.22 kB[37m
+[32mchunk-Ia5h4MhU2.js[37m [2m | [22m[2mpanel-dead-click[22m       [2m | [22m  [36m6.73 kB[37m[2m | [22m                [36m2.00 kB[37m
+[32mchunk-bKVBKtnc2.js[37m [2m | [22m[2minterop-component[22m      [2m | [22m  [36m6.52 kB[37m[2m | [22m                [36m2.38 kB[37m
+[32mchunk-CR66fmfE.js[37m  [2m | [22m[2mpanel-webmcp-rehearsal[22m [2m | [22m  [36m5.92 kB[37m[2m | [22m                [36m1.92 kB[37m
+[32mchunk-BBCO5qwI2.js[37m [2m | [22m[2mpanel-error-boundary[22m   [2m | [22m  [36m5.60 kB[37m[2m | [22m                [36m1.73 kB[37m
+[32mchunk-n9bOoi47.js[37m  [2m | [22m[2mpanel-tutor-signals[22m    [2m | [22m  [36m5.00 kB[37m[2m | [22m                [36m1.67 kB[37m
+[32mchunk-DdLcS6n3.js[37m  [2m | [22m[2mpanel-stability[22m        [2m | [22m  [36m4.72 kB[37m[2m | [22m                [36m1.67 kB[37m
+[32mchunk-80XCxlnE.js[37m  [2m | [22m[2mpanel-console[22m          [2m | [22m  [36m4.70 kB[37m[2m | [22m                [36m1.50 kB[37m
+[32mchunk-CeMoq-ym2.js[37m [2m | [22m[2mpanel-interaction-story[22m[2m | [22m  [36m4.68 kB[37m[2m | [22m                [36m1.51 kB[37m
+[32mchunk-Cg_a8sST2.js[37m [2m | [22m[2mpanel-what-changed[22m     [2m | [22m  [36m4.68 [39m[37mkB[39m[2m | [22m                [36m1.56 kB[37m
+[32mchunk-Dei7y31T2.js[37m [2m | [22m[2mpanel-teardown-leak[22m    [2m | [22m  [36m4.61 kB[37m[2m | [22m                [36m1.62 kB[37m
+[2m...and 35 more lazy chunks files. Use "--verbose" to show all the files.[22m
+Application bundle generation complete. [2.313 seconds] - 2026-12-15T19:17:48.187Z
+[39m
+[37mOutput location: D:\projects\sandbox\angular-ai-devtools\extension\panel
+[39m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mbuild-extension[22m for project angular-ai-devtools and [1m1[22m task it depends on[39m
+
+[2mNx read the output from the cache instead of running the command for 1 out of 2 tasks.[22m
+
+  Run duration:      3.1s
+  Cache:             1/2 hit (50%)
+  Critical path:     3.1s (2 tasks)
+  Recoverable time:  <1ms
+T002 substring: a case-sensitive match -> the filter matches a case-insensitive substring: APP keeps app-counter, and app
+T002 nothing matched: a name completed from framework knowledge -> the filter never completes a name from framework knowledge: a query for the framework’s app-root keeps nothing, because this record does not carry it
+T002 rows: a row the record does not carry -> the filter emits no row the record does not carry, and copies the count the record states | a count the record does not state -> a count the record does not state is null, never a count the record lacks
+T002 cannot-tell: a cause the record invented, repeated as though measured -> the filter never repeats a cause the record invented: the reason is a member of the closed set
+E4 empty beside cannot-tell: empty reported where the source is unreadable -> an unreadable source is cannot-tell with its reason, never an empty list presented as a result
+T002 idempotency: rows reordered out of the record’s order -> identical rows in identical order, in the order the record carries them
+T002 one implementation: the list is read from the record, and no caller reads the DOM to build it
+T002 closed set: 5 reasons, 2 of them the filter’s own
+✔ the record is a head, its sources, its absences and what it does not claim (16.3479ms)
+✔ every cited path and line is the one the record read (14.0193ms)
+✔ every yieldsName claim is the shape of the line it cites (0.1275ms)
+✔ the fallback word is on a path a null instance cannot reach (2.4313ms)
+✔ the record does not claim a component tree the measured file does not hold (1.0539ms)
+✔ the route table lists no components (0.2824ms)
+✔ a record that names a component where the code names none is refused (44.6824ms)
+✔ a citation that slid off its line is refused (3.2908ms)
+✔ T002 — a query keeps the names the record carries, matched case-insensitively (5.4792ms)
+✔ T002 — a query that names no recorded name matches nothing and invents none (1.7081ms)
+✔ T002 — the rows are the record’s rows, and no row or count is invented (3.1979ms)
+✔ T002 — an unreadable source is cannot-tell with a reason from the closed set (1.0137ms)
+✔ E4 — an empty list that is stated is not a source that could not be read (1.1107ms)
+✔ T002 — the same record and query answer identical rows in identical order (2.9101ms)
+✔ T002 — the filter is one implementation and it reads the record, never the page (9.632ms)
+✔ T002 — the closed reason set is the one the record names, and every cause is measured (2.1168ms)
+T001 surfaces: 31 surfaces, 179 declared sentences, 34 inline sentences, 1 absence
+T001 citations: 582 lines re-read
+T001 verbatim: 251 sentences found in their files
+armed run: nothing moved, nothing written
+copy records: 59 panel-*.ts files on disk — 31 measured by research/raw/m048-surface-copy.json, 10 specs excluded there, 18 surfaces recorded by research/raw/m061-surface.json; sha256 41f462bfdfd6 and e5d47301792e
+T001 coverage: 49 surfaces and 10 specs on disk, 31 measured by research/raw/m048-surface-copy.json and 18 by a later surface record
+T006 filter: 8 surfaces admitted in both conventions, 8 paths refused, and the exclusion-less filter admits a spec
+T003 later surface: locale-correctness declares 8 literal(s) and no sentence; copyCheck → cannot-tell (surface-declares-nothing)
+T001 absence: context declares nothing, 13 single-token literals, 0 templates, and cites 5 lines
+T001 boundary: the copy is measured and the digest is T002’s, not this record’s
+T002 digest: 204 rows for 213 sentences (9 repeat(s)), 43641 bytes against the record's 279376
+T002 scope: 179 declared + 34 inline sentences read, 274 labels and value words read past
+T002 not digested: sanitizer "${count} ${noun}${count === 1 ? '' : 's'}" (composed-at-render)
+T002 per surface: components: clean, 9 sentences | console: clean, 11 sentences | console-read: clean, 7 sentences | stability: clean, 15 sentences | error-boundary: clean, 14 sentences | fields: clean, 6 sentences | navigation: clean, 6 sentences | performance: clean, 2 sentences | render-phase: clean, 7 sentences | linked-state: clean, 2 sentences | lint: clean, 3 sentences | router: clean, 3 sentences | resource: clean, 3 sentences | onpush: clean, 3 sentences | legacy: clean, 3 sentences | redirect: clean, 6 sentences | sanitizer: clean, 11 sentences | panel-demo: clean, 2 sentences | context: cannot-tell (surface-declares-nothing) | copy-check: clean, 9 sentences | interaction-story: clean, 13 sentences | dead-click: clean, 19 sentences | what-changed: clean, 11 sentences | webmcp: clean, 9 sentences | webmcp-rehearsal: clean, 10 sentences | visual-qa: clean, 5 sentences | tutor-foundations: clean, 6 sentences | tutor-signals: clean, 6 sentences | tutor-routing: clean, 5 sentences | teardown-leak: clean, 6 sentences | error-routing: clean, 1 sentences
+T002 record: clean, 213 sentences compared, 0 unexplained; context row: cannot-tell (surface-declares-nothing)
+T002 precedence: no digest → cannot-tell (no-digest), checked 0
+T002 precedence: zero strings → cannot-tell (surface-declares-nothing), checked 0
+T002 precedence: one unexplained string → unexplained, naming "listed: the record names…" (components)
+T002 precedence: fully explained record → clean (213 compared), context row → cannot-tell (surface-declares-nothing)
+T002 exact text: "filtered: the typed text kept the rows below, and the count states how many rows match" and "unstable: the page's isStable emitted false" are reported rather than explained
+T002 idempotency: 13 rows, twice, identical and in record order
+T002 mutants: digest-entry-dropped: every sentence the copy-bearing surfaces declare is in the digest, and the answer is "unexplained" naming "listed: the record names these components, and every row below is one the record carries" (components) as unexplained || similarity-match: a sentence is explained by the digest's own text and never by similarity, and this near-miss was explained: "filtered: the typed text kept the rows below, and the count states how many rows match" (components) || invented-row: an invented row is not an explanation, and this module explains "cannot tell: no panel copy can be named", which no surface in the record renders || missing-digest-reported-clean: a surface with strings and no digest reports cannot-tell with the reason "no-digest", because nobody compared the strings; this reported "clean"
+T004 surface: copy-check declares 9 sentences and builds 7 labels; the digest holds 204 rows for 213 sentences, nine of them one text
+T004 route record: 58 citations re-read, 3 states, loader key "copy-check", fields ["state","checked","unexplained","unexplained[].string","unexplained[].surface","reason"]
+T004 interaction-story record: 72 citations re-read, 2 states, loader key "interaction-story", fields ["state","steps","steps[].stream","steps[].at","steps[].fields","cannotTell","reason","bounded"]
+T004 dead-click record: 97 citations re-read, 3 states, loader key "dead-click", fields ["state","findings","findings[].chain","findings[].event","findings[].window","findings[].window.field","findings[].window.kind","findings[].window.length","findings[].window.final","considered","refusals","reason","chain"]
+✔ the record is every panel surface, the copy each declares, and the absence (11.4795ms)
+✔ every cited path and line is the one the record read (4.1295ms)
+✔ every declared sentence appears verbatim in the file it is cited in (1.4065ms)
+✔ ARMED (M061_CAPTURE=1) — the later surface record is written from the walk of disk, and a second run changes no byte (4.7617ms)
+✔ the two copy records are the rows the walk derives, and a default run writes neither (8.3102ms)
+✔ every surface on disk is in a copy record, and the specs are named as excluded (10.4225ms)
+✔ T006 — the surface filter admits both naming conventions and still refuses specs and artefacts (0.5211ms)
+✔ T003 — the later surface record states a copy this suite can check, and its answer is the absence (1.7631ms)
+✔ the counts the record states are the counts its entries carry (0.3072ms)
+✔ a surface that declares no sentences is recorded as an absence, not skipped (0.5978ms)
+✔ the record states what it does not claim (0.1744ms)
+✔ a citation that slid off its line, or lost its text, is refused (0.7697ms)
+✔ a surface that declares copy cannot be recorded as declaring nothing (2.6848ms)
+✔ the record names the task that authors the digest, and measures no join itself (0.2045ms)
+✔ T002 — the digest is the record’s sentences, under the surface and key each is declared under (2.395ms)
+✔ T002 — the scope reads the sentences and reads past the labels and value words by count (1.3081ms)
+✔ T002 — the pluralised word the pane never renders whole is a recorded decision, not a digest row (1.5062ms)
+✔ T002 — every sentence a surface declares is explained, and the surface that renders no copy is cannot-tell (10.5189ms)
+✔ T002 — the record as measured is clean, and the surface that renders no copy is its own row (1.7956ms)
+✔ T002 / precedence 1 — a missing digest is cannot-tell with "no-digest", before anything else (2.9739ms)
+✔ T002 / precedence 2 — zero strings compared is cannot-tell with "surface-declares-nothing" (1.1933ms)
+✔ T002 / precedence 3 — one unexplained string is "unexplained" even when a surface renders no copy (1.586ms)
+✔ T002 / precedence 4 — a fully explained record with an absent surface is clean, and its absent row is cannot-tell (8.9326ms)
+✔ T002 — the states and the reasons are closed lists the module publishes (5.9082ms)
+✔ T002 / E4 — a surface with strings and no digest is cannot-tell, and the same surface beside a stale digest is reported (1.3089ms)
+✔ T002 — a match is the digest’s own text: a near-miss sentence and a respelled apostrophe are reported (1.3742ms)
+✔ T002 / E6 — the same record and digest answer identical rows in identical order, and the join writes neither (9.1052ms)
+✔ T002 — the join is one implementation, reads no page, and reads no file (4.2096ms)
+✔ T002 mutants — every anchor is one place in the shipped module and really changes it (0.1545ms)
+✔ T002 mutants — each defect reddens its pin, and the failure names the defect by string (13.7165ms)
+✔ T004 — the twentieth surface is measured, and the digest explains every sentence the record carries (3.2898ms)
+✔ T004 — the route record names the route, the loader key, the three states and what each reads (1.6203ms)
+✔ T004 — the interaction-story route record names the route, the loader key, the two states, what each reads and the fifth field (1.6062ms)
+✔ T004 — the dead-click route record names the route, the loader key, the three states, what each reads and the fifth field (1.3993ms)
+panel-bundle-budget: build-extension initial budget {"maximumWarning":"520kb","maximumError":"1mb"} into extension/panel
+panel-bundle-budget: recorded pre-milestone baseline is 535.44 kB
+panel-bundle-budget: M076 declares 68.30 kB over the 535.44 kB measurement — Cumulative declared move, each milestone’s share stated. M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css stylesheet in the build-extension styles list so the panel confirm dialog is styled rather than transparent; measured after a plain `npx nx run angular-ai-devtools:build-extension`, whose target is uncacheable, the extension/panel initial total was 603,713 B (603.71 kB) versus the 535.44 kB pre-milestone baseline. That figure carried T002’s CDK share and T003’s three presentational services: PanelToastService with its one outlet, PanelTooltipDirective and PanelClipboardService, plus the three controls the shell carries them on, which moved the total from T002’s 600,537 B (600.54 kB) by 3,176 B (3.17 kB). M072’s move was declared as 68.28 kB — 603.71 kB less 535.44 kB is 68.27 kB — because the ceiling is computed in the two decimals the build prints and 603.713 kB exceeds a 603.71 kB ceiling by 3 B, so the declared cost was the smallest two-decimal figure that contained the measurement: 535.44 kB + 68.28 kB = 603.72 kB. M075 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-index` route name in the eager route table, so `extension/panel/main.js` grew 14 B (160,694 B → 160,708 B) and a plain `npx nx run angular-ai-devtools:build-extension` measured the extension/panel initial total at 603,727 B (603.73 kB), 7 B over the 603.72 kB ceiling that holds 603,720 B, so the cumulative move was declared 68.29 kB. M076 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-gap` route name beside `story-index` in the eager route table, so `extension/panel/main.js` grew 12 B (160,708 B → 160,720 B) and a plain `npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at 603,739 B (603.74 kB) — 9 B over the 603.73 kB ceiling that holds 603,730 B. The cumulative move is declared 68.30 kB: 535.44 kB + 68.30 kB = 603.74 kB, which holds the measured 603,739 B with 1 B of slack rather than a widened tolerance. PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.
+panel-bundle-budget: synthetic output measured 3.11 kB from 4 eager files, ignoring the icon and the lazy chunk
+panel-bundle-budget: extension/panel/index.html is current — written at 2026-12-15T19:17:48.265Z, after apps/angular-ai-devtools/src/app/panel-story-gap.ts, the newest source the build reads (2026-12-15T19:17:28.180Z)
+panel-bundle-budget: measured initial total 603.74 kB (603739 B over 10 eager files) against the 535.44 kB baseline
+panel-bundle-budget: freshness reddens a copy of the build's index.html made older than apps/angular-ai-devtools/src/app/panel-story-gap.ts and passes a current one
+image-budget: measured initial total 603.74 kB (603739 B over 10 eager files) against the 603.74 kB ceiling (535.44 kB measured + M076's declared move); margin 0.00 kB
+image-budget: eager files: chunk-7XOsC4vL.js 88175 B, chunk-B-LkMrvR.js 8949 B, chunk-BIj8ACTj.js 4706 B, chunk-Bd1k9ovA.js 645 B, chunk-C_d_REJH.js 2600 B, chunk-Cr4qBomr.js 657 B, chunk-DJVAsKa_.js 464 B, chunk-NYPT0f17.js 329577 B, main.js 160720 B, styles.css 7246 B
+✔ build-extension keeps the initial budget at 520kb warning and 1mb error (2.8732ms)
+✔ the pre-milestone baseline is recorded as a named constant of 535.44 kB (0.478ms)
+✔ a budget move is declared with its milestone and its measured cost (0.2228ms)
+✔ the initial total counts every eagerly loaded file and excludes the lazy ones (7.0421ms)
+✔ the measured initial total does not exceed the 535.44 kB baseline (7.3725ms)
+✔ a present build older than the newest source file it must carry is refused as stale (13.5293ms)
+✔ empty state when no finding is recorded (0.3027ms)
+✔ loading state shows the fact list being assembled (0.1154ms)
+✔ unknown code renders the unknown state, naming the code (0.5029ms)
+✔ held-out E5: an unknown code renders unknown rather than invented text (0.1895ms)
+✔ success renders finding, code, binding and fix from the digest entry (0.5053ms)
+✔ success fix comes from the digest entry, not invented (mutant) (0.3221ms)
+✔ alias export works (0.0819ms)
+✔ unknown when digest lacks the code even with a finding (0.1389ms)
+✔ image-budget: the initial total stays inside the declared ceiling (0.7957ms)
+✔ image-budget: the budget assertion reddens when the total exceeds the ceiling (0.2863ms)
+panel-bundle-budget: build-extension initial budget {"maximumWarning":"520kb","maximumError":"1mb"} into extension/panel
+panel-bundle-budget: recorded pre-milestone baseline is 535.44 kB
+panel-bundle-budget: M076 declares 68.30 kB over the 535.44 kB measurement — Cumulative declared move, each milestone’s share stated. M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css stylesheet in the build-extension styles list so the panel confirm dialog is styled rather than transparent; measured after a plain `npx nx run angular-ai-devtools:build-extension`, whose target is uncacheable, the extension/panel initial total was 603,713 B (603.71 kB) versus the 535.44 kB pre-milestone baseline. That figure carried T002’s CDK share and T003’s three presentational services: PanelToastService with its one outlet, PanelTooltipDirective and PanelClipboardService, plus the three controls the shell carries them on, which moved the total from T002’s 600,537 B (600.54 kB) by 3,176 B (3.17 kB). M072’s move was declared as 68.28 kB — 603.71 kB less 535.44 kB is 68.27 kB — because the ceiling is computed in the two decimals the build prints and 603.713 kB exceeds a 603.71 kB ceiling by 3 B, so the declared cost was the smallest two-decimal figure that contained the measurement: 535.44 kB + 68.28 kB = 603.72 kB. M075 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-index` route name in the eager route table, so `extension/panel/main.js` grew 14 B (160,694 B → 160,708 B) and a plain `npx nx run angular-ai-devtools:build-extension` measured the extension/panel initial total at 603,727 B (603.73 kB), 7 B over the 603.72 kB ceiling that holds 603,720 B, so the cumulative move was declared 68.29 kB. M076 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-gap` route name beside `story-index` in the eager route table, so `extension/panel/main.js` grew 12 B (160,708 B → 160,720 B) and a plain `npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at 603,739 B (603.74 kB) — 9 B over the 603.73 kB ceiling that holds 603,730 B. The cumulative move is declared 68.30 kB: 535.44 kB + 68.30 kB = 603.74 kB, which holds the measured 603,739 B with 1 B of slack rather than a widened tolerance. PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.
+panel-bundle-budget: synthetic output measured 3.11 kB from 4 eager files, ignoring the icon and the lazy chunk
+panel-bundle-budget: extension/panel/index.html is current — written at 2026-12-15T19:17:48.265Z, after apps/angular-ai-devtools/src/app/panel-story-gap.ts, the newest source the build reads (2026-12-15T19:17:28.180Z)
+panel-bundle-budget: measured initial total 603.74 kB (603739 B over 10 eager files) against the 535.44 kB baseline
+panel-bundle-budget: freshness reddens a copy of the build's index.html made older than apps/angular-ai-devtools/src/app/panel-story-gap.ts and passes a current one
+✔ build-extension keeps the initial budget at 520kb warning and 1mb error (1.945ms)
+✔ the pre-milestone baseline is recorded as a named constant of 535.44 kB (0.4717ms)
+✔ a budget move is declared with its milestone and its measured cost (0.2411ms)
+✔ the initial total counts every eagerly loaded file and excludes the lazy ones (6.7902ms)
+✔ the measured initial total does not exceed the 535.44 kB baseline (7.1389ms)
+✔ a present build older than the newest source file it must carry is refused as stale (26.2787ms)
+✔ every citation the record makes is the line it names, and the line says what the record says it does (3.7209ms)
+✔ the record names the route, the loader key and the sample fact the tree carries (2.6638ms)
+✔ the four states and the four absences are the words the shipped join answers with (0.6785ms)
+✔ the pane declares no sentence: every line it writes is a label and a value the answer carries (1.468ms)
+✔ the pane renders no locale value, no remedy and no identity the answer did not carry (1.739ms)
+✔ the copy record does not grow by this surface, and the digest holds no row for it (1.7855ms)
+✔ the record’s second surface is the outlet pane, and its row is measured rather than counted (3.3698ms)
+✔ the record’s third surface is the guard-phase pane, and its row is measured rather than counted (3.4834ms)
+✔ the counts the record states are the counts the tree carries (0.7261ms)
+✔ mutants redden by name: a sentence, a page read, a citation off its line, an invented state, an unlabelled field (4.0595ms)
+✔ the story-index pane declares no sentence: its whole copy is a label table (2.0708ms)
+✔ the story-gap pane declares no sentence: its whole copy is a label table (1.7734ms)
+✔ E1: the panel routes are one list mapped over one literal, and every surface keeps its path and its own name (8.064ms)
+✔ E2: the surface functions are still exported for their suites (4.5699ms)
+✔ E3: the demo module renders the surface text it is handed (1.9575ms)
+✔ E4: every declared route surface has a panel-demo LOADERS key (50.2648ms)
+ℹ tests 88
+ℹ suites 0
+ℹ pass 88
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 288.994
+
+[2m> [22m[2mnx run[22m angular-ai-devtools:test
+
+[33m❯[39m Building...
+[32m✔[39m Building...
+[37mApplication bundle generation complete. [2.747 seconds] - 2026-12-15T19:17:53.778Z
+[39m
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/projects/sandbox/angular-ai-devtools[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n1-update-cause.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 71[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2mresolves TestbedHarnessEnvironment.loader(fixture) inside this app’s own run and answers a HarnessLoader
+[22m[39mhinge: {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"function"}
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mreads the markup a mounted surface rendered, through fixture.nativeElement.innerHTML
+[22m[39mproved: fixture.nativeElement.innerHTML rendered 1349 characters on n3-di-doctor and carried "The answer the record was taken with."
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe recording harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs
+[22m[39mproved: wrote research/raw/.m070-harness-probe.json (19 characters), read it back byte for byte and removed it
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe hinge[2m > [22m[2manswers the same loader for a second fixture mounting AnswerBlockComponent, whose harness the loader finds
+[22m[39mhinge: 1 harness(es) for a fixture mounting the answer block, answered by TestbedHarnessEnvironment
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/worker-read.service.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe harness[2m > [22m[2mwrites one file under research/raw/ from a spec this project runs, and removes it
+[22m[39mproved: wrote research/raw/.m073-harness-probe.json (19 characters), read it back byte for byte and removed it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-message.service.spec.ts [2m([22m[2m34 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/hostile-tools.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 165[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 118[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe measurement[2m > [22m[2mis exactly what this head reads: the loader, the shell, the block and the commands
+[22m[39mresearch/raw/m073-harness-measurement.json: 2 loader reading(s), 3 shell control(s), 6 template(s) mounting the block, 0 paragraph(s) for an empty answer
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma loader that answered no getAllHarnesses reddens the hinge, naming the method
+[22m[39mno-getAllHarnesses mutant: `TestbedHarnessEnvironment.loader(fixture)` inside this app’s own nx/vitest run answered {"call":"resolved","answered":"object","getHarness":"function","getAllHarnesses":"undefined"}: expected { call: 'resolved', …(3) } to deeply equal { call: 'resolved', …(3) }
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/role-name.spec.ts [2m([22m[2m19 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/read-tools.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record naming one template reddens the pin, naming the templates it lost
+[22m[39mone-template mutant: defect: the record names 1 template(s) mounting <app-answer>, and six explainer surfaces carry it — ["apps/angular-ai-devtools/src/app/error-explainer.component.ts"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record whose loader reading names no environment kind reddens the pin
+[22m[39mno-environment mutant: defect: PanelShellComponent.environmentKind is empty, so the record names no environment
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma record stating the sibling is inside the shell element reddens the pin
+[22m[39msibling-inside mutant: defect: the record states the sibling beside the shell is inside the .panel-shell element, and what was measured is that it is outside it
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/summarize-job.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/chunked-fact-list-job.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 231[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/tool-registry.spec.ts [2m([22m[2m23 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/error-digest.tool.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded reading reddens the live pin, naming the group
+[22m[39mmoved-markup mutant: research/raw/m073-harness-measurement.json is not what this head reads: answerBlock.rendered.markup: "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"moved ai-answer\">The answer the harness measurement was taken with.</p>" -> "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\">The answer the harness measurement was taken with.</p>" — re-capture with set "M073_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven loader read reddens the writer, naming the fact the run is missing
+[22m[39munproven-loader mutant: the armed writer refused to write: this run has not proved that TestbedHarnessEnvironment.loader(fixture) resolves here, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 202[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/job-handles.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/app-facts.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/page-picker.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 208[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/app.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/message-ring-buffer.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/answer-block.component.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-registry/panel-environment.tool.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/n3-di-doctor.component.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/tool-groups.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/companion.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/context-budget.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/feature-fingerprint.spec.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/anti-pattern-detector.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-context.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-outlet.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/di-path-display.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/signal-provenance.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/update-cause-chain.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 249[2mms[22m[39m
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe answer-block record[2m > [22m[2mis exactly what this head renders: all nine sites re-driven and compared
+[22m[39mresearch/raw/m070-answer-blocks.json: 9 site(s) across 6 surface(s) re-derived; 5 classed, 4 unclassed; 0 answer paragraph(s) in pristine mounts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mfive rows instead of nine reddens the record pin, naming a site it lost
+[22m[39mfive-of-nine mutant: defect: the record carries 5 site(s), and this head renders nine — n1 three, n2 two and the other four one each; missing: ["n3-di-doctor#explain#answer","error-explainer#explain#answer","interop#explain#answer","stale-view#explain#answer"]
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma skipped explain() drive reddens the site read, naming the site and the search
+[22m[39mskipped-drive mutant: site n3-di-doctor#explain#answer: the drive rendered 0 answer paragraph(s) where this site's own stands (the whole surface), and exactly one is what the record names — the paragraph sits behind an @if this drive did not reach
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2ma markup that omits the class it claims reddens the record pin, naming the site
+[22m[39mmissing-class mutant: defect: sites[n1-update-cause#explain#cached-answer] claims the class "ai-answer" and its markup carries null: a markup that omits the class it claims is the defect this pin exists for
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mtakes the compiled content attribute as the whole difference, and absorbs nothing else
+[22m[39munaccounted-byte mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answers" in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c1=\"\" data-testid=\"ai-answer\" class=\"ai-answers\"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2mone moved byte in a recorded markup reddens the live pin, naming the site and the attribute
+[22m[39mmoved-markup mutant: research/raw/m070-answer-blocks.json is not what this head renders: site n1-update-cause#explain#cached-answer answer.markup carries class="ai-answer " in research/raw/m070-answer-blocks.json and class="ai-answer" in this render — the compiled content attribute does not account for it. Recorded "<p _ngcontent-a-c3070852431=\"\" data-testid=\"ai-answer\" class=\"ai-answer \"> The answer the record was taken with. </p>", rendered "<p _ngcontent-a-c1501495330=\"\" data-testid=\"ai-answer\" class=\"ai-answer\"> The answer the record was taken with. </p>" — re-capture with set "M070_CAPTURE=1"&& npx nx run angular-ai-devtools:test --include=**/explainer-answer-record.spec.ts
+[90mstdout[2m | apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts[2m > [22m[2mthe mutants[2m > [22m[2man unproven markup read reddens the writer, naming the fact the run is missing
+[22m[39munproven-harness mutant: the armed writer refused to write: this run has not proved that a spec here can read fixture.nativeElement.innerHTML, so no record is taken
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 390[2mms[22m[39m
+ [32m✓[39m [30m[46m angular-ai-devtools [49m[39m apps/angular-ai-devtools/src/app/panel-demo.spec.ts [2m([22m[2m61 tests[22m[2m)[22m[33m 2244[2mms[22m[39m
+[2m Test Files [22m [1m[32m43 passed[39m[22m[90m (43)[39m
+[2m      Tests [22m [1m[32m478 passed[39m[22m[90m (478)[39m
+[2m   Start at [22m 20:17:53
+[2m   Duration [22m 3.95s[2m (transform 2.75s, setup 2.70s, import 3.82s, tests 4.47s, environment 20.64s)[22m
+
+[2m[32m[39m[22m
+
+[7m[1m[32m NX [39m[22m[27m  [32mSuccessfully ran target [1mtest[22m for project angular-ai-devtools[39m
+
+
+  Run duration:      7.6s
+  Cache:             0/1 hit (0%)
+  Critical path:     7.6s (1 task)
+  Recoverable time:  <1ms
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M076; stages archive-paths
+gate-integrity: archive-paths clean - examined 24 live path reference(s) of 238 reference(s) in 234 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M076; stages fix-record
+gate-integrity: fix-record clean - examined 23 claim(s) in 8 task log(s) of .project/tasks (logs of M076) against 20 changed path(s) of ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d (rule ship: M075's ship commit, ac4852d4 (ship: M075 — storybook-story-index); the head is this tree's HEAD, 6903ca43 (state: T003 declared files amended — drop the phantom ps path); claims: declared)
+gate-integrity: fix-record pins - 113 declared path(s) byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as changes
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-reader.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:176 (T001) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T002-publish-the-pure-story-gap-join.md:208 (T002) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/app.routes.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/app.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/page-picker.component.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-outlet.spec.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-story-gap.ts at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin extension/panel/index.html at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin research/raw/m061-surface.json at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-copy.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/component-search.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/field-binder-record.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/image-budget.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/locale-correctness-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/nx-config-policy.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/panel-bundle-budget.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/panel-confirm-gate.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/panel-copy.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/panel-routes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/panel-styles.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: pin tests/held-out/fixture-explainers-unchanged.test.mjs at .project/tasks/T003-render-the-story-gap-on-one-panel-surface.md:259 (T003) - declared and byte-identical across ac4852d4e93ebff3149332ec920f28d01941ddff..6903ca43446b47ff437025600fd2c181fa83235d, recorded and not judged as a change
+gate-integrity: mention extension/component-search.js at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:175 (T001) - recorded and not judged
+gate-integrity: mention apps/angular-ai-devtools/src/app/panel-story-index.ts at .project/tasks/T001-measure-the-recorded-inputs-and-publish-the-fixture-pair.md:175 (T001) - recorded and not judged
+gate-integrity: mention iframe.html at .project/tasks/T002-publish-the-pure-story-gap-join.md:207 (T002) - recorded and not judged
+gate-integrity: pass - 0 finding(s), 3 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run npx
+npm notice run nx run angular-ai-devtools:build-extension
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mbundle initial exceeded maximum budget. Budget 520.00 kB was not met by 83.74 kB with a total of 603.74 kB.[0m
+[39m[22m
+npm notice run npx
+npm notice run nx run angular-ai-devtools:test
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check apps/angular-ai-devtools/src/app/panel-story-gap.ts apps/angular-ai-devtools/src/app/app.routes.ts apps/angular-ai-devtools/src/app/panel-demo.ts apps/angular-ai-devtools/src/app/panel-demo.spec.ts apps/angular-ai-devtools/src/app/app.spec.ts apps/angular-ai-devtools/src/app/page-picker.component.spec.ts apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts scripts/panel-routes.test.mjs scripts/copy-check.test.mjs scripts/panel-copy.test.mjs scripts/panel-bundle-budget.test.mjs scripts/image-budget.test.mjs scripts/component-search.test.mjs research/raw/m061-surface.json

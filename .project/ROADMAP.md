@@ -2589,8 +2589,8 @@ Open questions
 Depends on: [M075]
 Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/076-storybook-story-gap
 Integrated: null
 
 Goal: The panel names the components a Storybook application covers with no story, and the stories that exist for a component it cannot find.
