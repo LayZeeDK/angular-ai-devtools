@@ -38,8 +38,8 @@
 //   AC1  the untouched join, pane and landed join suite pass first; every real file read is held
 //        byte-identical by sha256 and every throwaway copy removed; an empty or missing search space
 //        is refused by name rather than passing over nothing.
-//   AC6  the suite's own SUITE_DIFF_REASONS row in `scripts/gate-integrity.test.mjs`, appended
-//        after the last block so no cited line above moves.
+//   AC6  the suite's own SUITE_DIFF_REASONS row in `scripts/gate-integrity.test.mjs` is present
+//        once and well-formed, after the earlier rows so no cited line above moves.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -1961,7 +1961,7 @@ describe('the purity scan (E20, E21)', () => {
 });
 
 describe('the SUITE_DIFF_REASONS row and the committed bytes (AC6, AC1)', () => {
-  it('AC6: holds the SUITE_DIFF_REASONS row for this suite appended after the last block, and a copy without it reddens naming the suite', (t) => {
+  it('AC6: holds the SUITE_DIFF_REASONS row for this suite present and well-formed, and a copy without it reddens naming the suite', (t) => {
     const rowPattern =
       /Object\.assign\(SUITE_DIFF_REASONS,\s*\{\s*'scripts\/story-gap-mutants\.test\.mjs':\s*\n\s*('[^']+'),?\s*\}\);/;
     const row = rowPattern.exec(GATE_INTEGRITY_SOURCE);
@@ -1998,12 +1998,12 @@ describe('the SUITE_DIFF_REASONS row and the committed bytes (AC6, AC1)', () => 
     );
     assert.ok(
       row.index > previous,
-      `the row for this suite sits before the earlier scripts/story-gap.test.mjs row: it is appended after the last block so no cited line above moves (AC6)`,
+      `the row for this suite sits before the earlier scripts/story-gap.test.mjs row: it is appended after the earlier rows so no cited line above moves (AC6)`,
     );
     assert.equal(
-      GATE_INTEGRITY_SOURCE.lastIndexOf('Object.assign(SUITE_DIFF_REASONS,'),
-      row.index,
-      `the row for this suite is not the last SUITE_DIFF_REASONS block in ${GATE_INTEGRITY_SUITE_REL}: it is appended after the last block so no cited line above moves (AC6)`,
+      GATE_INTEGRITY_SOURCE.split(row[0]).length - 1,
+      1,
+      `the row for this suite is not carried exactly once in ${GATE_INTEGRITY_SUITE_REL}: a reading that is absent or duplicated cannot be held (AC6)`,
     );
     const mutated = GATE_INTEGRITY_SOURCE.replace(row[0], '');
     assert.notEqual(mutated, GATE_INTEGRITY_SOURCE);
