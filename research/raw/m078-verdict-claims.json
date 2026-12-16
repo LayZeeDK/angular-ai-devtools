@@ -1,0 +1,2102 @@
+{
+  "schema": "m078-verdict-claims/v1",
+  "milestone": "M078",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M078\")) and planEdgeMapping(ROOT, \"M078\")",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 5 criteria it declares are [\"SC1\",\"SC2\",\"SC3\",\"SC4\",\"SC5\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read through scripts/verdict-claims-intent.mjs planEdgeMapping from the plan's ## Held-out checks rows of both forms this plan writes (the two-row table of E5 and E10 and the sixteen bullets of E1-E4, E6-E9 and E11-E18: 18 row(s), 18 written) rather than stated by this census: [\"E1 -> scripts/ds-story-variants.test.mjs\",\"E2 -> scripts/ds-story-variants.test.mjs\",\"E3 -> scripts/ds-story-variants.test.mjs\",\"E4 -> scripts/ds-story-variants.test.mjs\",\"E5 -> scripts/ds-story-variants.test.mjs\",\"E6 -> scripts/ds-story-variants.test.mjs\",\"E7 -> scripts/ds-story-variants.test.mjs\",\"E8 -> scripts/ds-story-variants.test.mjs\",\"E9 -> scripts/ds-story-variants.test.mjs\",\"E10 -> scripts/ds-story-variants.test.mjs\",\"E11 -> scripts/ds-storybook-app.test.mjs\",\"E12 -> scripts/ds-storybook-app.test.mjs\",\"E13 -> scripts/ds-storybook-app.test.mjs\",\"E14 -> scripts/ds-storybook-app.test.mjs\",\"E15 -> scripts/ds-storybook-app.test.mjs\",\"E16 -> scripts/ds-storybook-app.test.mjs\",\"E17 -> scripts/ds-panel-unchanged.test.mjs\",\"E18 -> scripts/ds-panel-unchanged.test.mjs\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 0 row(s) [], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 40 test-declaration citation(s) over [\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-mutants.test.mjs\",\"scripts/ds-storybook-app.test.mjs\",\"scripts/ds-panel-unchanged.test.mjs\"], each opened at the line it states and each held to the test title that line declares, and 185 further line citation(s) over the 18 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 5,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 5 criteria this milestone declares is written about is a fact about the design system this milestone stories and the Storybook application that hosts them: the five shipped declarations and the five hand-authored .stories.ts files read as committed text through the pure readers scripts/ds-story-readers.mjs, the one Storybook configuration and the two package manifests read as text, the panel route table and budget constants, and the mutants that prove each criterion's check bites; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the design-system stories.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "coverage": [
+        "SC1 T002 AC2",
+        "SC2 T002 AC3",
+        "SC3 T003 AC2",
+        "SC4 T003 AC3",
+        "SC5 T004 AC2"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ],
+      "missingTasks": [],
+      "disagreements": [],
+      "edgeSuites": [
+        "E1 scripts/ds-story-variants.test.mjs",
+        "E2 scripts/ds-story-variants.test.mjs",
+        "E3 scripts/ds-story-variants.test.mjs",
+        "E4 scripts/ds-story-variants.test.mjs",
+        "E5 scripts/ds-story-variants.test.mjs",
+        "E6 scripts/ds-story-variants.test.mjs",
+        "E7 scripts/ds-story-variants.test.mjs",
+        "E8 scripts/ds-story-variants.test.mjs",
+        "E9 scripts/ds-story-variants.test.mjs",
+        "E10 scripts/ds-story-variants.test.mjs",
+        "E11 scripts/ds-storybook-app.test.mjs",
+        "E12 scripts/ds-storybook-app.test.mjs",
+        "E13 scripts/ds-storybook-app.test.mjs",
+        "E14 scripts/ds-storybook-app.test.mjs",
+        "E15 scripts/ds-storybook-app.test.mjs",
+        "E16 scripts/ds-storybook-app.test.mjs",
+        "E17 scripts/ds-panel-unchanged.test.mjs",
+        "E18 scripts/ds-panel-unchanged.test.mjs"
+      ]
+    },
+    "edges": {
+      "rows": 18,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "scripts/ds-story-variants.test.mjs",
+        "tests": 14,
+        "groups": 0
+      },
+      {
+        "path": "scripts/ds-storybook-app.test.mjs",
+        "tests": 12,
+        "groups": 0
+      },
+      {
+        "path": "scripts/ds-panel-unchanged.test.mjs",
+        "tests": 10,
+        "groups": 3
+      },
+      {
+        "path": "scripts/ds-story-mutants.test.mjs",
+        "tests": 22,
+        "groups": 7
+      }
+    ],
+    "recordings": [
+      "research/raw/m078-ds-story-inputs.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M078_CAPTURE=1 node --test scripts/m078-verdict-claims.test.mjs",
+    "check": "node --test scripts/m078-verdict-claims.test.mjs",
+    "records": "research/raw/m078-verdict-claims.json",
+    "head": "4635a0ad884c13eef332fb8efcfd4308e3ad56d1",
+    "armedBy": "M078_CAPTURE=1",
+    "capturedAt": "2026-12-16T06:23:15.265Z",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3",
+      "SC4",
+      "SC5"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping through planEdgeMapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin. capture.head and capture.capturedAt are inputs: the armed capture takes them from the tree and from the record it replaces, and a default run takes both from the record it is holding to, so the head the record states is the head it was captured at rather than HEAD, and the later task that declares this record for the project verify does not re-capture it."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "Every design-system component carries one story file whose own default export declares its args, enumerated from one declaration the suite reads: the design system at this head is the five shipped declarations C2 measured — `PanelShellComponent` (`app-panel-shell`, `apps/angular-ai-devtools/src/app/panel-shell.component.ts`), `AnswerBlockComponent` (`app-answer`, `answer-block.component.ts`), `PanelToastOutletComponent` (`app-panel-toast`, exported from `panel-toast.service.ts`), `PanelConfirmDialogComponent` (`app-panel-confirm-dialog`, `panel-confirm-dialog.component.ts`) and `PanelTooltipDirective` (`[appPanelTooltip]`, `panel-tooltip.ts`) — and one declaration enumerates them, one row each with the exported class name, the selector and the source path (the pattern of `PANEL_HARNESSES`, `apps/angular-ai-devtools/src/app/panel-harnesses.ts:25-38`), with no sixth row; each row's story file exists under the shipped tree as a `.stories.ts` file naming that component by importing it from that source path verbatim (never a copy, never a re-declaration, never a neighbouring component), and its own default export carries an `args` object with at least one declared name and value, reported verbatim as code points with no trimming, case-folding, Unicode normalisation or coercion. A mutant that removes one component's story file, empties or drops its declared `args`, or points a story at a copy or a neighbouring component reddens naming the component, its selector and the file.",
+      "criterionCharacters": 1494,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"Every design-system component carries one story file whose own default export declares its args, enumerated from one declaration the suite reads: the design system at this head is the five shipped declarations C2 measured — `PanelShellComponent` (`app-panel-shell`, `apps/angular-ai-devtools/src/app/panel-shell.component.ts`), `AnswerBlockComponent` (`app-answer`, `answer-block.component.ts`), `PanelToastOutletComponent` (`app-panel-toast`, exported from `panel-toast.service.ts`), `PanelConfirmDialogComponent` (`app-panel-confirm-dialog`, `panel-confirm-dialog.component.ts`) and `PanelTooltipDirective` (`[appPanelTooltip]`, `panel-tooltip.ts`) — and one declaration enumerates them, one row each with the exported class name, the selector and the source path (the pattern of `PANEL_HARNESSES`, `apps/angular-ai-devtools/src/app/panel-harnesses.ts:25-38`), with no sixth row; each row's story file exists under the shipped tree as a `.stories.ts` file naming that component by importing it from that source path verbatim (never a copy, never a re-declaration, never a neighbouring component), and its own default export carries an `args` object with at least one declared name and value, reported verbatim as code points with no trimming, case-folding, Unicode normalisation or coercion. A mutant that removes one component's story file, empties or drops its declared `args`, or points a story at a copy or a neighbouring component reddens naming the component, its selector and the file.\" - a fact about this repository's own design system and its Storybook application: the five shipped design-system declarations and their source text, the five hand-authored .stories.ts story files read as committed text, the one design-system inventory declaration apps/angular-ai-devtools/src/ds/ds-components.ts, the one Storybook configuration .storybook/main.ts and .storybook/preview.ts, the two package manifests package.json and package-lock.json, the panel route table apps/angular-ai-devtools/src/app/app.routes.ts and the budget constants of scripts/panel-bundle-budget.test.mjs, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether a row's story imports the shipped component from its own source path, whether a story file declares its args and variants with their count, whether the Storybook configuration resolves exactly the five DS story files, which version the two manifests pin together, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent itself assigns the criterion, each held by [\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\"] as the plan's own held-out mapping states, and the 6 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule",
+      "citations": [
+        {
+          "suite": "scripts/ds-story-variants.test.mjs",
+          "test": "SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule",
+          "line": 665,
+          "lineText": "test('SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule', (t) => {",
+          "holds": "the committed DS_COMPONENTS declaration, the five .stories.ts files and their shipped sources satisfy every SC1 and SC2 rule over the real texts (E1-E4, E6-E9)"
+        },
+        {
+          "suite": "scripts/ds-story-variants.test.mjs",
+          "test": "SC1: the suite spells none of the rows itself — every value comes from the declaration",
+          "line": 725,
+          "lineText": "test('SC1: the suite spells none of the rows itself — every value comes from the declaration', () => {",
+          "holds": "the suite spells none of the five inventory rows itself: every component, selector, source path and story path is read from ds-components.ts (E5)"
+        },
+        {
+          "suite": "scripts/ds-story-variants.test.mjs",
+          "test": "SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row",
+          "line": 883,
+          "lineText": "test('SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row', () => {",
+          "holds": "a removed story file, an emptied, dropped or undefined-only args object and a copy, neighbour or wrong-binding import each redden naming the component, its selector and the file (E2, E3)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved",
+          "line": 1777,
+          "lineText": "  it('SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved', (t) => {",
+          "holds": "a removed row, an added sixth row and a zero-row declaration each redden naming the count or row it moved against the one five-row declaration (E1, E5)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC1: an absent story and an emptied, dropped or undefined-only args object each redden naming the row and file",
+          "line": 1835,
+          "lineText": "  it('SC1: an absent story and an emptied, dropped or undefined-only args object each redden naming the row and file', (t) => {",
+          "holds": "an absent story file and an emptied, dropped or undefined-only args object each redden naming the component, the selector and the file (E3)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC1: a neighbour import with a similar selector, a re-exported import and a component copy inside the story each redden naming the component, selector and file",
+          "line": 1924,
+          "lineText": "  it('SC1: a neighbour import with a similar selector, a re-exported import and a component copy inside the story each redden naming the component, selector and file', (t) => {",
+          "holds": "a neighbour import with a similar selector, a re-exported import and a component copy declared inside the story each redden naming the component, selector and file (E2)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "The design-system inventory boundary is the five measured declarations of C2 and nothing else: the panel's own surfaces, `panel-demo.ts`, `page-picker.component.ts`, `chat-entry.component.ts` and any `@angular/material` or `@angular/aria` component are outside it; a declaration with a sixth row, or with a measured row removed, reddens naming the row it added or dropped. SC1 states the five rows, the no-sixth-row rule and the mutant.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E2",
+          "category": "adjacency",
+          "disposition": "criterion SC1",
+          "detail": "A row's story file must import the row's own component from the row's own source path: a story importing a neighbouring component, a component with a similar selector (`app-answer` against `app-answer-block`), a component re-exported through another file, or a copy declared inside the story reddens naming the story file, the path it imported and the path the row declares. SC1 states the import from that source path verbatim and the mutant.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E3",
+          "category": "empty",
+          "disposition": "criterion SC1",
+          "detail": "An inventory row whose story file is absent, whose default export declares no `args` key, whose `args` object is empty, or whose declared arg value is `undefined` reddens naming the component, its selector and the file; an absent story, an empty `args` and an `args` of only undefined values are each a failure and never a pass. SC1 states the non-empty declared args and the mutant.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E4",
+          "category": "encoding",
+          "disposition": "criterion SC1",
+          "detail": "Arg names, arg values, component class names, selectors and story file paths are reported as the exact code points the declaration and the story file carry — no trimming, case-folding, Unicode normalisation, HTML interpretation or numeric coercion — so an `args` value carrying markup, a combining code point or non-ASCII text stays verbatim in the answer. SC1 states the verbatim code-point reporting.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E5",
+          "category": "precision",
+          "disposition": "held-out",
+          "detail": "The declaration is the one place the five rows live: the suite answers the row count from the declaration and spells none of the rows itself, so a second copy of the row list in a suite or in another file under `apps/` or `scripts/` reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness instead of agreeing with it. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/ds-story-variants.test.mjs",
+      "artefact": "scripts/ds-story-variants.test.mjs (test \"SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule\" at line 665; edge [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] of the intent's own coverage: E1 boundary criterion SC1: The design-system inventory boundary is the five measured declarations of C2 and nothing else: the panel's own surfaces, `panel-demo.ts`, `page-picker.component.ts`, `chat-entry.component.ts` and any `@angular/material` or `@angular/aria` component are outside it; a declaration with a sixth row, or with a measured row removed, reddens naming the row it added or dropped. SC1 states the five rows, the no-sixth-row rule and the mutant.; E2 adjacency criterion SC1: A row's story file must import the row's own component from the row's own source path: a story importing a neighbouring component, a component with a similar selector (`app-answer` against `app-answer-block`), a component re-exported through another file, or a copy declared inside the story reddens naming the story file, the path it imported and the path the row declares. SC1 states the import from that source path verbatim and the mutant.; E3 empty criterion SC1: An inventory row whose story file is absent, whose default export declares no `args` key, whose `args` object is empty, or whose declared arg value is `undefined` reddens naming the component, its selector and the file; an absent story, an empty `args` and an `args` of only undefined values are each a failure and never a pass. SC1 states the non-empty declared args and the mutant.; E4 encoding criterion SC1: Arg names, arg values, component class names, selectors and story file paths are reported as the exact code points the declaration and the story file carry — no trimming, case-folding, Unicode normalisation, HTML interpretation or numeric coercion — so an `args` value carrying markup, a combining code point or non-ASCII text stays verbatim in the answer. SC1 states the verbatim code-point reporting.; E5 precision held-out: The declaration is the one place the five rows live: the suite answers the row count from the declaration and spells none of the rows itself, so a second copy of the row list in a suite or in another file under `apps/` or `scripts/` reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness instead of agreeing with it. Pinned by a named test in the plan's Held-out checks.; the suite carries 14 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 2 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "Every story file declares at least one variant, proven from the story's own declaration and never from a rendered story: the suite reads each story file as committed text and answers per component the variant rows its own named story exports give, in the file's own declaration order — one row per named story export beside the default export, each carrying its own export name, the meta `args` it inherits and any arg it declares itself verbatim — and the variant count is that list's length read from the file, never a typed number, a cached value, a story index count or the total number of stories in the corpus. A story file with declared args and one variant answers one row, a file with three answers three, and a variant's own override is reported beside the meta args it overrides rather than replacing them; a variant name, an arg name or an arg value carrying markup, non-ASCII or a reserved word is reported as the file carries it. A mutant that drops the last variant (leaving only the default export), or makes the suite report a variant the file does not export, or hardcodes a count, reddens naming the file and the variant or number it dropped, invented or hardcoded.",
+      "criterionCharacters": 1184,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"Every story file declares at least one variant, proven from the story's own declaration and never from a rendered story: the suite reads each story file as committed text and answers per component the variant rows its own named story exports give, in the file's own declaration order — one row per named story export beside the default export, each carrying its own export name, the meta `args` it inherits and any arg it declares itself verbatim — and the variant count is that list's length read from the file, never a typed number, a cached value, a story index count or the total number of stories in the corpus. A story file with declared args and one variant answers one row, a file with three answers three, and a variant's own override is reported beside the meta args it overrides rather than replacing them; a variant name, an arg name or an arg value carrying markup, non-ASCII or a reserved word is reported as the file carries it. A mutant that drops the last variant (leaving only the default export), or makes the suite report a variant the file does not export, or hardcodes a count, reddens naming the file and the variant or number it dropped, invented or hardcoded.\" - a fact about this repository's own design system and its Storybook application: the five shipped design-system declarations and their source text, the five hand-authored .stories.ts story files read as committed text, the one design-system inventory declaration apps/angular-ai-devtools/src/ds/ds-components.ts, the one Storybook configuration .storybook/main.ts and .storybook/preview.ts, the two package manifests package.json and package-lock.json, the panel route table apps/angular-ai-devtools/src/app/app.routes.ts and the budget constants of scripts/panel-bundle-budget.test.mjs, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether a row's story imports the shipped component from its own source path, whether a story file declares its args and variants with their count, whether the Storybook configuration resolves exactly the five DS story files, which version the two manifests pin together, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] the intent itself assigns the criterion, each held by [\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\",\"scripts/ds-story-variants.test.mjs\"] as the plan's own held-out mapping states, and the 8 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants",
+      "citations": [
+        {
+          "suite": "scripts/ds-story-variants.test.mjs",
+          "test": "SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants",
+          "line": 1308,
+          "lineText": "test('SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants', () => {",
+          "holds": "a one-variant story answers one row, the committed three-variant story answers three and a default-export-only story is refused naming zero variants (E7)"
+        },
+        {
+          "suite": "scripts/ds-story-variants.test.mjs",
+          "test": "SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion",
+          "line": 1392,
+          "lineText": "test('SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion', () => {",
+          "holds": "variant names, arg keys and arg values carrying markup, reserved words, quoted and computed spellings and non-ASCII code points are reported as the file carries them with no coercion (E9)"
+        },
+        {
+          "suite": "scripts/ds-story-variants.test.mjs",
+          "test": "SC2 mutants: a dropped last variant, an invented variant and a hardcoded count (typed or corpus total) each redden naming the variant or number",
+          "line": 1096,
+          "lineText": "test('SC2 mutants: a dropped last variant, an invented variant and a hardcoded count (typed or corpus total) each redden naming the variant or number', () => {",
+          "holds": "a dropped last variant, an invented variant and a hardcoded count (typed or the corpus total) each redden naming the variant or number it moved (E6, E7, E8)"
+        },
+        {
+          "suite": "scripts/ds-story-variants.test.mjs",
+          "test": "E10: readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers",
+          "line": 1500,
+          "lineText": "test('E10: readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers', () => {",
+          "holds": "readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers (E10)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file",
+          "line": 2053,
+          "lineText": "  it('SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file', (t) => {",
+          "holds": "a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file (E6, E7)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC2: a hardcoded count including the corpus total of five reddens naming the number and the list length",
+          "line": 2197,
+          "lineText": "  it('SC2: a hardcoded count including the corpus total of five reddens naming the number and the list length', (t) => {",
+          "holds": "a typed hardcoded count of 1 and the corpus total of five each redden naming the number and the list length they moved (E8)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC2: an override replacing the meta args and a reader returning only the override each redden naming the variant and arg",
+          "line": 2233,
+          "lineText": "  it('SC2: an override replacing the meta args and a reader returning only the override each redden naming the variant and arg', (t) => {",
+          "holds": "an override replacing the meta args and a reader returning only the override each redden naming the variant and the arg it dropped (E8)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value",
+          "line": 2327,
+          "lineText": "  it('SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value', (t) => {",
+          "holds": "trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value it moved (E9)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E6",
+          "category": "ordering",
+          "disposition": "criterion SC2",
+          "detail": "Variant rows are the story file's own named story exports in the file's own declaration order: never sorted, reversed, merged or deduplicated, and two exports under different names stay two rows in their own positions. SC2 states the file's own declaration order and one row per export.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E7",
+          "category": "empty",
+          "disposition": "criterion SC2",
+          "detail": "A story file with only a default export and zero named story exports, or whose named exports are not story objects, reddens naming the file and its zero variants; the floor is one variant (a file with one variant passes) and a file with three answers three. SC2 states the at-least-one floor, the three-variant case and the mutant that drops the last variant.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E8",
+          "category": "precision",
+          "disposition": "criterion SC2",
+          "detail": "Each variant row carries its own export name, the meta `args` it inherits and any arg it declares itself, verbatim: a variant override is reported beside the meta args rather than replacing or dropping them, no arg is invented, defaulted or coerced, and the count is the file's own export list length rather than a typed number, a story index count or the corpus total. SC2 states the inheritance, the count's source and the hardcoded-count mutant.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E9",
+          "category": "encoding",
+          "disposition": "criterion SC2",
+          "detail": "A variant export name or an arg key that is a reserved word, a quoted or computed property name, markup-bearing or non-ASCII is reported as the file carries it, and a variant whose declared args differ only in case or whitespace from another's stays distinct. SC2 states that names, arg names and arg values are reported as the file carries them.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        },
+        {
+          "edge": "E10",
+          "category": "idempotency",
+          "disposition": "held-out",
+          "detail": "Reading the same declaration and the same story file texts twice answers deep-equal values — the same components in the same order, the same variant rows in the same order, the same args — and the reading writes nothing into the declaration objects or the file texts it is handed. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/ds-story-variants.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/ds-story-variants.test.mjs",
+      "artefact": "scripts/ds-story-variants.test.mjs (test \"SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants\" at line 1308; edge [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] of the intent's own coverage: E6 ordering criterion SC2: Variant rows are the story file's own named story exports in the file's own declaration order: never sorted, reversed, merged or deduplicated, and two exports under different names stay two rows in their own positions. SC2 states the file's own declaration order and one row per export.; E7 empty criterion SC2: A story file with only a default export and zero named story exports, or whose named exports are not story objects, reddens naming the file and its zero variants; the floor is one variant (a file with one variant passes) and a file with three answers three. SC2 states the at-least-one floor, the three-variant case and the mutant that drops the last variant.; E8 precision criterion SC2: Each variant row carries its own export name, the meta `args` it inherits and any arg it declares itself, verbatim: a variant override is reported beside the meta args rather than replacing or dropping them, no arg is invented, defaulted or coerced, and the count is the file's own export list length rather than a typed number, a story index count or the corpus total. SC2 states the inheritance, the count's source and the hardcoded-count mutant.; E9 encoding criterion SC2: A variant export name or an arg key that is a reserved word, a quoted or computed property name, markup-bearing or non-ASCII is reported as the file carries it, and a variant whose declared args differ only in case or whitespace from another's stays distinct. SC2 states that names, arg names and arg values are reported as the file carries them.; E10 idempotency held-out: Reading the same declaration and the same story file texts twice answers deep-equal values — the same components in the same order, the same variant rows in the same order, the same args — and the reading writes nothing into the declaration objects or the file texts it is handed. Pinned by a named test in the plan's Held-out checks.; the suite carries 14 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] and the 7 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "8 test declaration citation(s) over 2 suite(s) hold SC2 through the edge row(s) [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "No Storybook test runs in `npm test`, proved by reading the chain: the suite reads `package.json`'s `scripts.test` and each script stage it calls (`node --experimental-strip-types --test` over `scripts/**/*.test.mjs`, `extension/**/*.test.mjs`, `src/**/*.test.ts` and `src/**/*.spec.ts`, then `scripts/run-user-scope-tests.mjs`, `test:skills`, `test:app` and `test:held-out`) plus the panel app's own `test` target (`apps/angular-ai-devtools/project.json:127-138`, including `**/*.spec.ts` and excluding `**/*.node.test.ts`), and proves that no stage runs a Storybook test runner — no `test-storybook`, no `storybook test`, no `@storybook/addon-vitest` or `@storybook/test-runner` stage — and that no story file is matched by any glob the chain reads, the `.stories.` suffix being matched by none of them, stated as a reading over the chain's own glob list. A mutant that wires a Storybook test stage into the `test` script, or that names a story file so a glob of the chain matches it (a `*.spec.ts` name under the panel app or under `src/`), reddens naming the stage or the glob it added.",
+      "criterionCharacters": 1090,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"No Storybook test runs in `npm test`, proved by reading the chain: the suite reads `package.json`'s `scripts.test` and each script stage it calls (`node --experimental-strip-types --test` over `scripts/**/*.test.mjs`, `extension/**/*.test.mjs`, `src/**/*.test.ts` and `src/**/*.spec.ts`, then `scripts/run-user-scope-tests.mjs`, `test:skills`, `test:app` and `test:held-out`) plus the panel app's own `test` target (`apps/angular-ai-devtools/project.json:127-138`, including `**/*.spec.ts` and excluding `**/*.node.test.ts`), and proves that no stage runs a Storybook test runner — no `test-storybook`, no `storybook test`, no `@storybook/addon-vitest` or `@storybook/test-runner` stage — and that no story file is matched by any glob the chain reads, the `.stories.` suffix being matched by none of them, stated as a reading over the chain's own glob list. A mutant that wires a Storybook test stage into the `test` script, or that names a story file so a glob of the chain matches it (a `*.spec.ts` name under the panel app or under `src/`), reddens naming the stage or the glob it added.\" - a fact about this repository's own design system and its Storybook application: the five shipped design-system declarations and their source text, the five hand-authored .stories.ts story files read as committed text, the one design-system inventory declaration apps/angular-ai-devtools/src/ds/ds-components.ts, the one Storybook configuration .storybook/main.ts and .storybook/preview.ts, the two package manifests package.json and package-lock.json, the panel route table apps/angular-ai-devtools/src/app/app.routes.ts and the budget constants of scripts/panel-bundle-budget.test.mjs, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether a row's story imports the shipped component from its own source path, whether a story file declares its args and variants with their count, whether the Storybook configuration resolves exactly the five DS story files, which version the two manifests pin together, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E11\",\"E12\"] the intent itself assigns the criterion, each held by [\"scripts/ds-storybook-app.test.mjs\",\"scripts/ds-storybook-app.test.mjs\"] as the plan's own held-out mapping states, and the 5 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file",
+      "citations": [
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file",
+          "line": 930,
+          "lineText": "test('SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file', (t) => {",
+          "holds": "the npm test chain stages and globs run no Storybook test runner and no chain glob matches a .stories.* file (E11, E12)"
+        },
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC3 mutants: a test-storybook stage, a storybook test stage and an @storybook/addon-vitest stage each redden naming the stage it added",
+          "line": 977,
+          "lineText": "test('SC3 mutants: a test-storybook stage, a storybook test stage and an @storybook/addon-vitest stage each redden naming the stage it added', () => {",
+          "holds": "a test-storybook stage, a storybook test stage, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage it added (E11)"
+        },
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC3 mutants: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched",
+          "line": 1094,
+          "lineText": "test('SC3 mutants: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched', () => {",
+          "holds": "a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched (E12)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC3: a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage",
+          "line": 2694,
+          "lineText": "  it('SC3: a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage', (t) => {",
+          "holds": "a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage (E11)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC3: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file",
+          "line": 2755,
+          "lineText": "  it('SC3: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file', (t) => {",
+          "holds": "a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched (E12)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E11",
+          "category": "boundary",
+          "disposition": "criterion SC3",
+          "detail": "The stage enumeration boundary: the check reads `scripts.test` and every script stage it calls, including the panel app's own `test` target options, so a Storybook test runner added as a new script, as a stage appended to `test`, or as a panel-app test option is found; the absent result is reported with the stages and globs it examined rather than as a vacuous pass. SC3 states the chain enumeration, the no-runner rules and the mutant that wires a stage in.",
+          "suite": "scripts/ds-storybook-app.test.mjs"
+        },
+        {
+          "edge": "E12",
+          "category": "adjacency",
+          "disposition": "criterion SC3",
+          "detail": "A story file is adjacent to the test chain and must not be matched by it: a story named `*.spec.ts` under the panel app (the `test:app` include `**/*.spec.ts`) or under `src/**/*.spec.ts` reddens naming the file and the glob that matched it, while a `.stories.ts` file is matched by none of the chain's globs and that match result is stated as a reading over the glob list. SC3 states the no-story-matched rule and the mutant that names a story file so a glob catches it.",
+          "suite": "scripts/ds-storybook-app.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/ds-storybook-app.test.mjs",
+      "artefact": "scripts/ds-storybook-app.test.mjs (test \"SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file\" at line 930; edge [\"E11\",\"E12\"] of the intent's own coverage: E11 boundary criterion SC3: The stage enumeration boundary: the check reads `scripts.test` and every script stage it calls, including the panel app's own `test` target options, so a Storybook test runner added as a new script, as a stage appended to `test`, or as a panel-app test option is found; the absent result is reported with the stages and globs it examined rather than as a vacuous pass. SC3 states the chain enumeration, the no-runner rules and the mutant that wires a stage in.; E12 adjacency criterion SC3: A story file is adjacent to the test chain and must not be matched by it: a story named `*.spec.ts` under the panel app (the `test:app` include `**/*.spec.ts`) or under `src/**/*.spec.ts` reddens naming the file and the glob that matched it, while a `.stories.ts` file is matched by none of the chain's globs and that match result is stated as a reading over the glob list. SC3 states the no-story-matched rule and the mutant that names a story file so a glob catches it.; the suite carries 12 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E11\",\"E12\"] and the 4 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "5 test declaration citation(s) over 2 suite(s) hold SC3 through the edge row(s) [\"E11\",\"E12\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC4",
+      "criterionText": "The Storybook application that hosts the DS stories is one declared workspace project, authored as configuration and one pinned dependency rather than as a running server: its dependency pin appears identically in `package.json` and `package-lock.json` — both or neither, the M072 precedent of `e52a35e0` that added `@angular/cdk` to both — its configuration carries one story glob list read from the configuration text, and the files that list resolves to under the shipped tree are exactly the DS story files (five at this head) and no others; the same configuration names the design system's own token stylesheet (`apps/angular-ai-devtools/src/styles.css`) as a stylesheet the Storybook loads; and the Storybook project is reachable neither from the extension build nor from `npm test` — `npx nx run angular-ai-devtools:build-extension` keeps the panel initial bundle where the budget suite holds it and no script of the `test` chain imports Storybook. A mutant that points the story glob at a directory holding no stories, adds a second glob covering the panel's surfaces (M080's showcase stories), names a stylesheet the design system does not ship, or edits one pin file without the other reddens naming the glob, the path or the file pair it changed.",
+      "criterionCharacters": 1257,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC4 is \"The Storybook application that hosts the DS stories is one declared workspace project, authored as configuration and one pinned dependency rather than as a running server: its dependency pin appears identically in `package.json` and `package-lock.json` — both or neither, the M072 precedent of `e52a35e0` that added `@angular/cdk` to both — its configuration carries one story glob list read from the configuration text, and the files that list resolves to under the shipped tree are exactly the DS story files (five at this head) and no others; the same configuration names the design system's own token stylesheet (`apps/angular-ai-devtools/src/styles.css`) as a stylesheet the Storybook loads; and the Storybook project is reachable neither from the extension build nor from `npm test` — `npx nx run angular-ai-devtools:build-extension` keeps the panel initial bundle where the budget suite holds it and no script of the `test` chain imports Storybook. A mutant that points the story glob at a directory holding no stories, adds a second glob covering the panel's surfaces (M080's showcase stories), names a stylesheet the design system does not ship, or edits one pin file without the other reddens naming the glob, the path or the file pair it changed.\" - a fact about this repository's own design system and its Storybook application: the five shipped design-system declarations and their source text, the five hand-authored .stories.ts story files read as committed text, the one design-system inventory declaration apps/angular-ai-devtools/src/ds/ds-components.ts, the one Storybook configuration .storybook/main.ts and .storybook/preview.ts, the two package manifests package.json and package-lock.json, the panel route table apps/angular-ai-devtools/src/app/app.routes.ts and the budget constants of scripts/panel-bundle-budget.test.mjs, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether a row's story imports the shipped component from its own source path, whether a story file declares its args and variants with their count, whether the Storybook configuration resolves exactly the five DS story files, which version the two manifests pin together, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E13\",\"E14\",\"E15\",\"E16\"] the intent itself assigns the criterion, each held by [\"scripts/ds-storybook-app.test.mjs\",\"scripts/ds-storybook-app.test.mjs\",\"scripts/ds-storybook-app.test.mjs\",\"scripts/ds-storybook-app.test.mjs\"] as the plan's own held-out mapping states, and the 10 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test",
+      "citations": [
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test",
+          "line": 1143,
+          "lineText": "test('SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
+          "holds": "the one Storybook configuration names one story glob resolving to the five DS story files, names the DS token stylesheet, pins @storybook/angular at 11.0.6 in both manifests and sits outside build-extension and npm test (E13, E14, E15)"
+        },
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC4 mutants: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path",
+          "line": 1182,
+          "lineText": "test('SC4 mutants: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', () => {",
+          "holds": "an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path (E15)"
+        },
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC4 mutants: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in",
+          "line": 1307,
+          "lineText": "test('SC4 mutants: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', () => {",
+          "holds": "a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in (E13)"
+        },
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC4 mutants: a stylesheet the design system does not ship and a second stylesheet each redden naming the stylesheet",
+          "line": 1345,
+          "lineText": "test('SC4 mutants: a stylesheet the design system does not ship and a second stylesheet each redden naming the stylesheet', () => {",
+          "holds": "a stylesheet the design system does not ship and a second stylesheet each redden naming the stylesheet (E14)"
+        },
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "SC4 mutants: one pin manifest edited without the other reddens naming the file pair and both values",
+          "line": 1399,
+          "lineText": "test('SC4 mutants: one pin manifest edited without the other reddens naming the file pair and both values', () => {",
+          "holds": "one pin manifest edited without the other reddens naming the file pair and both values (E14)"
+        },
+        {
+          "suite": "scripts/ds-storybook-app.test.mjs",
+          "test": "E16: dismissed as concurrency — configuration, manifests and stories are static committed text read synchronously, with no listener, port or watcher",
+          "line": 1619,
+          "lineText": "test('E16: dismissed as concurrency — configuration, manifests and stories are static committed text read synchronously, with no listener, port or watcher', () => {",
+          "holds": "the dismissed concurrency edge E16 is held by a source scan proving every committed text is read synchronously with no listener, port or watcher (E16)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC4: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path",
+          "line": 2786,
+          "lineText": "  it('SC4: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', (t) => {",
+          "holds": "an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path (E15)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC4: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in",
+          "line": 2926,
+          "lineText": "  it('SC4: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', (t) => {",
+          "holds": "a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in (E13)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC4: a stylesheet the design system does not ship reddens naming the stylesheet and the token stylesheet",
+          "line": 2953,
+          "lineText": "  it('SC4: a stylesheet the design system does not ship reddens naming the stylesheet and the token stylesheet', (t) => {",
+          "holds": "a stylesheet the design system does not ship reddens naming the stylesheet and the token stylesheet (E14)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC4: one pin manifest edited without the other reddens naming both files and both values",
+          "line": 2972,
+          "lineText": "  it('SC4: one pin manifest edited without the other reddens naming both files and both values', (t) => {",
+          "holds": "one pin manifest edited without the other reddens naming both files and both values (E14)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E13",
+          "category": "boundary",
+          "disposition": "criterion SC4",
+          "detail": "The story glob boundary: the configuration's story list is read from the configuration text and applied to the shipped tree, and the files it resolves to are exactly the DS story files and no others; a glob resolving to zero files, or a glob whose matches include a panel surface file, reddens naming the glob and the file it failed to reach or pulled in. SC4 states the resolve-to-exactly-the-DS-stories rule and the zero-file and second-glob mutants.",
+          "suite": "scripts/ds-storybook-app.test.mjs"
+        },
+        {
+          "edge": "E14",
+          "category": "precision",
+          "disposition": "criterion SC4",
+          "detail": "The dependency pin is one pair: the version appears in `package.json` and `package-lock.json` identically and both are changed together or neither is; the configuration names the DS token stylesheet at the path the design system ships it (`apps/angular-ai-devtools/src/styles.css`), never a second stylesheet or a copy. SC4 states the both-or-neither pin, the stylesheet path and the one-file-edit and unknown-stylesheet mutants.",
+          "suite": "scripts/ds-storybook-app.test.mjs"
+        },
+        {
+          "edge": "E15",
+          "category": "empty",
+          "disposition": "criterion SC4",
+          "detail": "A Storybook configuration with no story globs, with an empty story list, or whose globs point only at a directory the repository does not carry reddens as an empty configuration rather than passing on zero stories; a configuration text the suite cannot find is refused naming the missing path, never treated as a pass. SC4 states that the glob resolves to the DS story files and the mutant that points it where no story lives.",
+          "suite": "scripts/ds-storybook-app.test.mjs"
+        },
+        {
+          "edge": "E16",
+          "category": "concurrency",
+          "disposition": "dismissed",
+          "detail": "The Storybook configuration, the manifests and the story files are static committed text read synchronously at suite time; this milestone starts no Storybook server, opens no port and runs no watcher, so no interleaving, race or teardown order exists to guard. The static reading itself is pinned by E13 and E15.",
+          "suite": "scripts/ds-storybook-app.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/ds-storybook-app.test.mjs",
+      "artefact": "scripts/ds-storybook-app.test.mjs (test \"SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test\" at line 1143; edge [\"E13\",\"E14\",\"E15\",\"E16\"] of the intent's own coverage: E13 boundary criterion SC4: The story glob boundary: the configuration's story list is read from the configuration text and applied to the shipped tree, and the files it resolves to are exactly the DS story files and no others; a glob resolving to zero files, or a glob whose matches include a panel surface file, reddens naming the glob and the file it failed to reach or pulled in. SC4 states the resolve-to-exactly-the-DS-stories rule and the zero-file and second-glob mutants.; E14 precision criterion SC4: The dependency pin is one pair: the version appears in `package.json` and `package-lock.json` identically and both are changed together or neither is; the configuration names the DS token stylesheet at the path the design system ships it (`apps/angular-ai-devtools/src/styles.css`), never a second stylesheet or a copy. SC4 states the both-or-neither pin, the stylesheet path and the one-file-edit and unknown-stylesheet mutants.; E15 empty criterion SC4: A Storybook configuration with no story globs, with an empty story list, or whose globs point only at a directory the repository does not carry reddens as an empty configuration rather than passing on zero stories; a configuration text the suite cannot find is refused naming the missing path, never treated as a pass. SC4 states that the glob resolves to the DS story files and the mutant that points it where no story lives.; E16 concurrency dismissed: The Storybook configuration, the manifests and the story files are static committed text read synchronously at suite time; this milestone starts no Storybook server, opens no port and runs no watcher, so no interleaving, race or teardown order exists to guard. The static reading itself is pinned by E13 and E15.; the suite carries 12 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E13\",\"E14\",\"E15\",\"E16\"] and the 9 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "10 test declaration citation(s) over 2 suite(s) hold SC4 through the edge row(s) [\"E13\",\"E14\",\"E15\",\"E16\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC5",
+      "criterionText": "What a person sees at the panel is unchanged by this milestone: the panel renders the same 40 surfaces and the same 10 written routes (read from `apps/angular-ai-devtools/src/app/app.routes.ts`, `PANEL_SURFACES` at `:18` and the ten written `path: '` literals at `:114-140`, pinned by `scripts/panel-copy.test.mjs:987-988`), the five design-system declarations render the same output as before — the shell, answer-block, confirm, toast, tooltip, harness, token and surface suites pass unmodified — the panel's initial-bundle budget does not move (`EXPECTED_INITIAL_BUDGET` 520kb/1mb, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and no growth of the declared cumulative move, `scripts/panel-bundle-budget.test.mjs:81`, `:103`, `:110-133`), and the panel's own entry imports no story file (`app.html:1` mounts `<app-panel-shell></app-panel-shell>` and `main.ts` boots `app.ts`). A mutant that changes a rendered value of a design-system component, adds a panel route or a surface, grows the panel initial bundle, or imports a story file from the panel's entry reddens naming the value, count, byte or import it moved.",
+      "criterionCharacters": 1108,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC5 is \"What a person sees at the panel is unchanged by this milestone: the panel renders the same 40 surfaces and the same 10 written routes (read from `apps/angular-ai-devtools/src/app/app.routes.ts`, `PANEL_SURFACES` at `:18` and the ten written `path: '` literals at `:114-140`, pinned by `scripts/panel-copy.test.mjs:987-988`), the five design-system declarations render the same output as before — the shell, answer-block, confirm, toast, tooltip, harness, token and surface suites pass unmodified — the panel's initial-bundle budget does not move (`EXPECTED_INITIAL_BUDGET` 520kb/1mb, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and no growth of the declared cumulative move, `scripts/panel-bundle-budget.test.mjs:81`, `:103`, `:110-133`), and the panel's own entry imports no story file (`app.html:1` mounts `<app-panel-shell></app-panel-shell>` and `main.ts` boots `app.ts`). A mutant that changes a rendered value of a design-system component, adds a panel route or a surface, grows the panel initial bundle, or imports a story file from the panel's entry reddens naming the value, count, byte or import it moved.\" - a fact about this repository's own design system and its Storybook application: the five shipped design-system declarations and their source text, the five hand-authored .stories.ts story files read as committed text, the one design-system inventory declaration apps/angular-ai-devtools/src/ds/ds-components.ts, the one Storybook configuration .storybook/main.ts and .storybook/preview.ts, the two package manifests package.json and package-lock.json, the panel route table apps/angular-ai-devtools/src/app/app.routes.ts and the budget constants of scripts/panel-bundle-budget.test.mjs, or the mutants that prove each criterion's check bites, which no route of any page produces: the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext, and none of the four can say whether a row's story imports the shipped component from its own source path, whether a story file declares its args and variants with their count, whether the Storybook configuration resolves exactly the five DS story files, which version the two manifests pin together, or what a mutant reddens, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E17\",\"E18\"] the intent itself assigns the criterion, each held by [\"scripts/ds-panel-unchanged.test.mjs\",\"scripts/ds-panel-unchanged.test.mjs\"] as the plan's own held-out mapping states, and the 11 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/ds-panel-unchanged.test.mjs",
+      "test": "SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell",
+      "citations": [
+        {
+          "suite": "scripts/ds-panel-unchanged.test.mjs",
+          "test": "SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell",
+          "line": 672,
+          "lineText": "  it('SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell', (t) => {",
+          "holds": "the route table reads 40 PANEL_SURFACES names and 10 written path literals, the budget constants move nowhere and the panel entry boots the shell (E17, E18)"
+        },
+        {
+          "suite": "scripts/ds-panel-unchanged.test.mjs",
+          "test": "AC3/E18: the five declarations and eight pin suites hash to the thirteen sha256 values the baseline recorded",
+          "line": 700,
+          "lineText": "  it('AC3/E18: the five declarations and eight pin suites hash to the thirteen sha256 values the baseline recorded', (t) => {",
+          "holds": "the five design-system declarations and eight pin suites hash to the thirteen sha256 values the baseline record recorded (E18)"
+        },
+        {
+          "suite": "scripts/ds-panel-unchanged.test.mjs",
+          "test": "AC2/E17: a mutant adding one surface name to PANEL_SURFACES reddens naming the count it read against 40",
+          "line": 789,
+          "lineText": "  it('AC2/E17: a mutant adding one surface name to PANEL_SURFACES reddens naming the count it read against 40', (t) => {",
+          "holds": "a mutant adding one surface name to PANEL_SURFACES reddens naming the count it read against 40 (E17)"
+        },
+        {
+          "suite": "scripts/ds-panel-unchanged.test.mjs",
+          "test": "AC2/E17: a mutant adding one written path: literal reddens naming the count it read against 10",
+          "line": 829,
+          "lineText": "  it('AC2/E17: a mutant adding one written path: literal reddens naming the count it read against 10', (t) => {",
+          "holds": "a mutant adding one written path: literal reddens naming the count it read against 10 (E17)"
+        },
+        {
+          "suite": "scripts/ds-panel-unchanged.test.mjs",
+          "test": "AC2: a mutant moving costKb, moving the baseline or widening the budget reddens naming the byte, the ceiling or the budget it moved",
+          "line": 869,
+          "lineText": "  it('AC2: a mutant moving costKb, moving the baseline or widening the budget reddens naming the byte, the ceiling or the budget it moved', (t) => {",
+          "holds": "a mutant moving costKb, moving the baseline or widening the budget reddens naming the byte, the ceiling or the budget it moved (E17)"
+        },
+        {
+          "suite": "scripts/ds-panel-unchanged.test.mjs",
+          "test": "AC3/E18: a mutant changing a rendered value in one declaration and a mutant editing one assertion line of one pin suite each redden naming the file, its sha256 and the baseline",
+          "line": 940,
+          "lineText": "  it('AC3/E18: a mutant changing a rendered value in one declaration and a mutant editing one assertion line of one pin suite each redden naming the file, its sha256 and the baseline', (t) => {",
+          "holds": "a mutant changing a rendered value in one declaration and a mutant editing one assertion line of one pin suite each redden naming the file, its sha256 and the baseline (E18)"
+        },
+        {
+          "suite": "scripts/ds-panel-unchanged.test.mjs",
+          "test": "AC4: a mutant adding an import of a story file to the panel entry reddens naming the file and the import it added",
+          "line": 1020,
+          "lineText": "  it('AC4: a mutant adding an import of a story file to the panel entry reddens naming the file and the import it added', (t) => {",
+          "holds": "a mutant adding an import of a story file to the panel entry reddens naming the file and the import it added (E18)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 40 or 10",
+          "line": 3028,
+          "lineText": "  it('SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 40 or 10', (t) => {",
+          "holds": "a surface added to PANEL_SURFACES and a written path: literal added each redden naming the count against 40 or 10 (E17)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC5: a rendered value changed in a declaration and an assertion line changed in a pin suite each redden naming the file, its sha256 and the baseline",
+          "line": 3076,
+          "lineText": "  it('SC5: a rendered value changed in a declaration and an assertion line changed in a pin suite each redden naming the file, its sha256 and the baseline', (t) => {",
+          "holds": "a rendered value changed in a declaration and an assertion line changed in a pin suite each redden naming the file, its sha256 and the baseline (E18)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC5: costKb grown past the declared move reddens naming the byte, value and ceiling it moved",
+          "line": 3122,
+          "lineText": "  it('SC5: costKb grown past the declared move reddens naming the byte, value and ceiling it moved', (t) => {",
+          "holds": "costKb grown past the declared move reddens naming the byte, value and ceiling it moved (E17)"
+        },
+        {
+          "suite": "scripts/ds-story-mutants.test.mjs",
+          "test": "SC5: a .stories import added to the panel entry reddens naming the file and the import it added",
+          "line": 3146,
+          "lineText": "  it('SC5: a .stories import added to the panel entry reddens naming the file and the import it added', (t) => {",
+          "holds": "a .stories import added to the panel entry reddens naming the file and the import it added (E18)"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E17",
+          "category": "boundary",
+          "disposition": "criterion SC5",
+          "detail": "The panel-unchanged boundary is the three counts that pin it: `PANEL_SURFACES` 40 and the 10 written routes read from `app.routes.ts`, and the panel initial bundle against `EXPECTED_INITIAL_BUDGET` 520kb/1mb, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and the declared cumulative move; a mutant that adds a surface or a written route, or grows the measured initial bundle past the declared move, reddens naming the count or the byte. SC5 states the counts, the budget pin and the mutant.",
+          "suite": "scripts/ds-panel-unchanged.test.mjs"
+        },
+        {
+          "edge": "E18",
+          "category": "precision",
+          "disposition": "criterion SC5",
+          "detail": "What the five declarations render is not retuned to make a story render: the shell, answer-block, confirm, toast, tooltip, harness, token and surface suites pass unmodified, and the panel's entry imports no story file (`app.html:1` mounts the shell, `main.ts` boots `app.ts`); a mutant that changes a rendered value, edits one of those suites to pass, or imports a story from the panel's entry reddens naming the value, the suite or the import. SC5 states the unmodified suites and the no-story-import rule.",
+          "suite": "scripts/ds-panel-unchanged.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/ds-panel-unchanged.test.mjs",
+      "artefact": "scripts/ds-panel-unchanged.test.mjs (test \"SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell\" at line 672; edge [\"E17\",\"E18\"] of the intent's own coverage: E17 boundary criterion SC5: The panel-unchanged boundary is the three counts that pin it: `PANEL_SURFACES` 40 and the 10 written routes read from `app.routes.ts`, and the panel initial bundle against `EXPECTED_INITIAL_BUDGET` 520kb/1mb, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and the declared cumulative move; a mutant that adds a surface or a written route, or grows the measured initial bundle past the declared move, reddens naming the count or the byte. SC5 states the counts, the budget pin and the mutant.; E18 precision criterion SC5: What the five declarations render is not retuned to make a story render: the shell, answer-block, confirm, toast, tooltip, harness, token and surface suites pass unmodified, and the panel's entry imports no story file (`app.html:1` mounts the shell, `main.ts` boots `app.ts`); a mutant that changes a rendered value, edits one of those suites to pass, or imports a story from the panel's entry reddens naming the value, the suite or the import. SC5 states the unmodified suites and the no-story-import rule.; the suite carries 10 test declaration(s) in 3 group(s)) -> the plan's ## Held-out checks row for [\"E17\",\"E18\"] and the 10 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "11 test declaration citation(s) over 2 suite(s) hold SC5 through the edge row(s) [\"E17\",\"E18\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-panel-unchanged.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "boundary",
+      "disposition": "criterion SC1",
+      "detail": "The design-system inventory boundary is the five measured declarations of C2 and nothing else: the panel's own surfaces, `panel-demo.ts`, `page-picker.component.ts`, `chat-entry.component.ts` and any `@angular/material` or `@angular/aria` component are outside it; a declaration with a sixth row, or with a measured row removed, reddens naming the row it added or dropped. SC1 states the five rows, the no-sixth-row rule and the mutant.",
+      "claim": "The design-system inventory boundary is exactly the five shipped declarations C2 measured — PanelShellComponent (app-panel-shell), AnswerBlockComponent (app-answer), PanelToastOutletComponent (app-panel-toast), PanelConfirmDialogComponent (app-panel-confirm-dialog) and PanelTooltipDirective ([appPanelTooltip]) — carried as one DS_COMPONENTS declaration with four fields per row and no sixth row; the suite spells none of the rows itself, and a dropped row or an added sixth row reddens naming the count and the row it moved.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 665,
+          "lineText": "test('SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule', (t) => {",
+          "holds": "the test declaration that reads the five-row declaration and its stories on the real tree"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 252,
+          "lineText": "  if (rows.length !== EXPECTED_ROWS) {",
+          "holds": "the inventory check refuses a declaration whose row count is not the expected five rows"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 254,
+          "lineText": "      `DS_COMPONENTS must carry exactly ${String(EXPECTED_ROWS)} rows and carries ${String(rows.length)}: ${rows",
+          "holds": "the refusal names the count it read against the expected five rows"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 847,
+          "lineText": "      assert.match(message, /carries 4/);",
+          "holds": "the dropped-row mutant reddens naming the count it moved to 4"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 875,
+          "lineText": "      assert.match(message, /SyntheticSixthComponent/);",
+          "holds": "the sixth-row mutant reddens naming the added SyntheticSixthComponent row"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 876,
+          "lineText": "      assert.match(message, /exactly 5 rows/);",
+          "holds": "the sixth-row mutant reddens naming the expected five rows"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/ds-components.ts",
+          "line": 27,
+          "lineText": "export const DS_COMPONENTS: readonly DsComponentRow[] = [",
+          "holds": "the one DS_COMPONENTS declaration holds the five rows in its own constant"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/ds-components.ts",
+          "line": 59,
+          "lineText": "] as const;",
+          "holds": "the declaration closes after five object rows and no sixth row"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 1777,
+          "lineText": "  it('SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved', (t) => {",
+          "holds": "the mutants suite repeats a removed row, an added sixth row and a zero-row declaration each reddening"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 1789,
+          "lineText": "      ['carries 4', 'exactly 5 rows'],",
+          "holds": "the removed-row mutant asserts the count moved to 4 and the expected five rows"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 1815,
+          "lineText": "        'SyntheticSixthComponent',",
+          "holds": "the sixth-row mutant asserts the added SyntheticSixthComponent row and the count 6"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "adjacency",
+      "disposition": "criterion SC1",
+      "detail": "A row's story file must import the row's own component from the row's own source path: a story importing a neighbouring component, a component with a similar selector (`app-answer` against `app-answer-block`), a component re-exported through another file, or a copy declared inside the story reddens naming the story file, the path it imported and the path the row declares. SC1 states the import from that source path verbatim and the mutant.",
+      "claim": "Each inventory row's story file imports the row's own shipped component from the row's own source path through one relative import binding the exported class name: a story importing a neighbouring component, a component with a similar selector or a copy declared inside the story reddens naming the story file, the path it imported and the row's declared source.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 883,
+          "lineText": "test('SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row', () => {",
+          "holds": "the test declaration for the removed-story, args, copy, neighbour and wrong-import mutants"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 306,
+          "lineText": "    const resolved = resolveRelative(row.story, story.importSpecifier);",
+          "holds": "the one relative import specifier is resolved from the story directory"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 307,
+          "lineText": "    if (!resolved.includes(row.source)) {",
+          "holds": "the resolved import must reach the row declared source path"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 309,
+          "lineText": "        `${where}: ${row.story} imports ${JSON.stringify(story.importSpecifier)}, which resolves to ${resolved[0]} and not to the row's declared source ${row.source}`,",
+          "holds": "a wrong import reddens naming the specifier, what it resolved to and the row declared source"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 312,
+          "lineText": "    if (story.importName !== row.component) {",
+          "holds": "the import binding must be the row exported class name"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/ds-components.ts",
+          "line": 31,
+          "lineText": "    source: 'apps/angular-ai-devtools/src/app/panel-shell.component.ts',",
+          "holds": "the shell row declares its own shipped source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+          "line": 3,
+          "lineText": "import { PanelShellComponent } from '../app/panel-shell.component';",
+          "holds": "the shell story imports PanelShellComponent from the row's own source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/answer-block.stories.ts",
+          "line": 3,
+          "lineText": "import { AnswerBlockComponent } from '../app/answer-block.component';",
+          "holds": "the answer-block story imports AnswerBlockComponent from the row's own source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/tooltip.stories.ts",
+          "line": 3,
+          "lineText": "import { PanelTooltipDirective } from '../app/panel-tooltip';",
+          "holds": "the tooltip story imports PanelTooltipDirective from the row's own source path"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1011,
+          "lineText": "        assert.match(message, /not to the row's declared source/);",
+          "holds": "the neighbour or copy import mutant reddens naming the declared source it missed"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1040,
+          "lineText": "        assert.match(message, /imports binding/);",
+          "holds": "the wrong-binding mutant reddens saying the import binding differs"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 1924,
+          "lineText": "  it('SC1: a neighbour import with a similar selector, a re-exported import and a component copy inside the story each redden naming the component, selector and file', (t) => {",
+          "holds": "the mutants suite repeats the neighbour, re-export and component-copy imports"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC1",
+      "category": "empty",
+      "disposition": "criterion SC1",
+      "detail": "An inventory row whose story file is absent, whose default export declares no `args` key, whose `args` object is empty, or whose declared arg value is `undefined` reddens naming the component, its selector and the file; an absent story, an empty `args` and an `args` of only undefined values are each a failure and never a pass. SC1 states the non-empty declared args and the mutant.",
+      "claim": "A row whose story file is absent, whose default export declares no args key, whose args object is empty or whose declared arg value is undefined reddens naming the component, its selector and the file; an absent story, an empty args object and an args of only undefined values are each a failure and never a pass, and the floor is at least one declared name and value.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 883,
+          "lineText": "test('SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row', () => {",
+          "holds": "the test declaration for the removed story and emptied, dropped or undefined args mutants"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 295,
+          "lineText": "    if (storyText === undefined || storyText === null) {",
+          "holds": "an absent story text is refused rather than read as a pass"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 297,
+          "lineText": "        `${where}: the row names story ${row.story}, which is missing (a removed story file is refused)`,",
+          "holds": "the missing-story refusal names the story file that is missing"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 322,
+          "lineText": "    if (story.args === null || !isObject(story.args)) {",
+          "holds": "a default export with no args object is refused"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 328,
+          "lineText": "    if (argKeys.length === 0) {",
+          "holds": "an args object with zero declared names is refused"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+          "line": 8,
+          "lineText": "  args: {",
+          "holds": "the shell meta declares an args object with two names and values"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts",
+          "line": 8,
+          "lineText": "  args: {",
+          "holds": "the confirm dialog meta declares an args object with four names and values"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 932,
+          "lineText": "        assert.match(message, /empty args object/);",
+          "holds": "the emptied-args mutant reddens naming the empty args object"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 953,
+          "lineText": "        assert.match(message, /no args object/);",
+          "holds": "the dropped-args mutant reddens naming the absent args object"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 977,
+          "lineText": "        assert.match(message, /undefined/);",
+          "holds": "the undefined-only args mutant reddens naming the undefined arg"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 1835,
+          "lineText": "  it('SC1: an absent story and an emptied, dropped or undefined-only args object each redden naming the row and file', (t) => {",
+          "holds": "the mutants suite repeats the absent story and emptied, dropped or undefined args mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC1",
+      "category": "encoding",
+      "disposition": "criterion SC1",
+      "detail": "Arg names, arg values, component class names, selectors and story file paths are reported as the exact code points the declaration and the story file carry — no trimming, case-folding, Unicode normalisation, HTML interpretation or numeric coercion — so an `args` value carrying markup, a combining code point or non-ASCII text stays verbatim in the answer. SC1 states the verbatim code-point reporting.",
+      "claim": "Arg names, arg values, component class names, selectors and story file paths are reported as the exact code points the declaration and the story files carry — no trimming, case-folding, Unicode normalisation, HTML interpretation or numeric coercion — so an args value carrying markup, a combining code point or non-ASCII text stays verbatim in the answer.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1392,
+          "lineText": "test('SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion', () => {",
+          "holds": "the test declaration that reports markup, reserved words, non-ASCII and numeric-looking values verbatim"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1394,
+          "lineText": "  const decomposed = 're\\u0301sume\\u0301';",
+          "holds": "the decomposed non-ASCII spelling is exercised as distinct code points"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1429,
+          "lineText": "    'a markup-bearing arg value must be carried verbatim with no HTML interpretation',",
+          "holds": "a markup-bearing arg value must be carried verbatim with no HTML interpretation"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1434,
+          "lineText": "    'a non-ASCII arg value must be reported code point for code point with no Unicode normalisation',",
+          "holds": "a non-ASCII arg value must be reported code point for code point with no Unicode normalisation"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1444,
+          "lineText": "    'a numeric literal must be reported as its source text with no numeric coercion',",
+          "holds": "a numeric literal must be reported as its source text with no numeric coercion"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/answer-block.stories.ts",
+          "line": 9,
+          "lineText": "    value: 'The answer arrives as <b>text</b>, not markup — café',",
+          "holds": "the answer-block meta value carries markup and non-ASCII code points verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/tooltip.stories.ts",
+          "line": 16,
+          "lineText": "  args: { appPanelTooltip: 'Copiez le résumé — appuyez sur Entrée' },",
+          "holds": "the tooltip variant override carries non-ASCII code points verbatim"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1280,
+          "lineText": "        story.args[key] = value.toLowerCase();",
+          "holds": "the case-folded mutant lower-cases an arg value and reddens"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2327,
+          "lineText": "  it('SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value', (t) => {",
+          "holds": "the mutants suite repeats trimmed, case-folded, normalised, HTML-interpreted and number-coerced values each reddening"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC1",
+      "category": "precision",
+      "disposition": "held-out",
+      "detail": "The declaration is the one place the five rows live: the suite answers the row count from the declaration and spells none of the rows itself, so a second copy of the row list in a suite or in another file under `apps/` or `scripts/` reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness instead of agreeing with it. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "The declaration is the one place the five rows live: the suite answers the five rows from DS_COMPONENTS and spells none of them itself, so a second copy of the row list under apps/ or scripts/ reddens naming both files, and a declaration carrying zero rows or an empty or comment-only search space is refused naming the emptiness rather than agreeing with it.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "E5: a second copy of the row list under apps/ or scripts/ reddens naming both files, and the search space is refused when empty or comment-only",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 748,
+          "lineText": "test('E5: a second copy of the row list under apps/ or scripts/ reddens naming both files, and the search space is refused when empty or comment-only', (t) => {",
+          "holds": "the test declaration that scans for a second copy of the row list and refuses an empty search space"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 604,
+          "lineText": "  if (offenders.length > 0) {",
+          "holds": "a second copy found anywhere under apps/ or scripts/ reddens"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 606,
+          "lineText": "      `the DS_COMPONENTS row list lives in ${declarationPath} and a second copy sits in ${offenders.join('; ')} - a second copy would let a suite pass on an inventory this milestone does not ship`,",
+          "holds": "the second-copy refusal names the one declaration and the file that carries the copy"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 725,
+          "lineText": "test('SC1: the suite spells none of the rows itself — every value comes from the declaration', () => {",
+          "holds": "the test declaration that proves the suite spells none of the rows itself"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 740,
+          "lineText": "        self.includes(value),",
+          "holds": "the suite holds its own source to spelling no row value itself"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 830,
+          "lineText": "test('E5: the real declaration carries the rows it names, and dropping or adding a row reddens naming the number and the row it moved', () => {",
+          "holds": "the test declaration that drops or adds a row and reddens naming the count and row moved"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 848,
+          "lineText": "      assert.match(message, /exactly 5 rows/);",
+          "holds": "the dropped-row mutant reddens naming the expected five rows"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/ds-components.ts",
+          "line": 27,
+          "lineText": "export const DS_COMPONENTS: readonly DsComponentRow[] = [",
+          "holds": "the one DS_COMPONENTS declaration is the place the five rows live"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 1777,
+          "lineText": "  it('SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved', (t) => {",
+          "holds": "the mutants suite repeats the removed-row, sixth-row and zero-row declaration mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E6",
+      "criterion": "SC2",
+      "category": "ordering",
+      "disposition": "criterion SC2",
+      "detail": "Variant rows are the story file's own named story exports in the file's own declaration order: never sorted, reversed, merged or deduplicated, and two exports under different names stay two rows in their own positions. SC2 states the file's own declaration order and one row per export.",
+      "claim": "Variant rows are the story file own named story exports in the file own declaration order: one row per named story export beside the default export, never sorted, reversed, merged or deduplicated, and two exports under different names stay two rows in their own positions; the variant count is that export list length.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 665,
+          "lineText": "test('SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule', (t) => {",
+          "holds": "the real-tree check that answers each story variants in its own declaration order"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 338,
+          "lineText": "    const exportedNames = namedExportsInStory(storyText);",
+          "holds": "an independent top-level export scan enumerates the named exports in file order"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 339,
+          "lineText": "    const variantNames = story.variants.map((variant) => variant.name);",
+          "holds": "the reader variant names are compared in order against the independent export scan"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 342,
+          "lineText": "      exportedNames.some((name, index) => name !== variantNames[index])",
+          "holds": "a reader that reorders, drops or invents a variant row reddens naming the difference"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+          "line": 14,
+          "lineText": "export const Default = { args: {} };",
+          "holds": "the shell story declares its first named export Default in file order"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+          "line": 16,
+          "lineText": "export const Confirming = {",
+          "holds": "the shell story declares its second named export Confirming in file order"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+          "line": 20,
+          "lineText": "export const ToastRaised = {",
+          "holds": "the shell story declares its third named export ToastRaised in file order"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1473,
+          "lineText": "    ['Café', 'Reserved'],",
+          "holds": "variant export names are reported verbatim in the file own order"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2053,
+          "lineText": "  it('SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file', (t) => {",
+          "holds": "the mutants suite repeats the dropped-last-variant, invented-variant and merged-variants mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E7",
+      "criterion": "SC2",
+      "category": "empty",
+      "disposition": "criterion SC2",
+      "detail": "A story file with only a default export and zero named story exports, or whose named exports are not story objects, reddens naming the file and its zero variants; the floor is one variant (a file with one variant passes) and a file with three answers three. SC2 states the at-least-one floor, the three-variant case and the mutant that drops the last variant.",
+      "claim": "Every story file declares at least one variant beside its default export: a default-export-only file with zero named story exports is refused naming zero variants, a one-variant story answers one row and the committed three-variant story answers three, so the floor is one variant and the count is read from the file own export list.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1308,
+          "lineText": "test('SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants', () => {",
+          "holds": "the test declaration that proves the one-variant and three-variant cases and refuses a default-export-only story"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1316,
+          "lineText": "  const three = real.storyRows.find((entry) => entry.count === 3);",
+          "holds": "the committed three-variant story is found in the real corpus"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1322,
+          "lineText": "    three.story.variants.length,",
+          "holds": "the three-variant story carries three variant rows"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1343,
+          "lineText": "    one.variants.length,",
+          "holds": "a synthetic one-variant story answers exactly one row"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1369,
+          "lineText": "      assert.match(message, /zero variants/);",
+          "holds": "a default-export-only story is refused naming zero variants"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 360,
+          "lineText": "    if (story.variants.length === 0) {",
+          "holds": "a story whose variant list is empty is refused at the check"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+          "line": 14,
+          "lineText": "export const Default = { args: {} };",
+          "holds": "the shell story carries the first of its three named exports"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2053,
+          "lineText": "  it('SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file', (t) => {",
+          "holds": "the mutants suite repeats the default-export-only and dropped-last-variant mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E8",
+      "criterion": "SC2",
+      "category": "precision",
+      "disposition": "criterion SC2",
+      "detail": "Each variant row carries its own export name, the meta `args` it inherits and any arg it declares itself, verbatim: a variant override is reported beside the meta args rather than replacing or dropping them, no arg is invented, defaulted or coerced, and the count is the file's own export list length rather than a typed number, a story index count or the corpus total. SC2 states the inheritance, the count's source and the hardcoded-count mutant.",
+      "claim": "Each variant row carries its own export name, the meta args it inherits and any arg it declares itself, verbatim: a variant override is reported beside the meta args it overrides rather than replacing or dropping them, no arg is invented, defaulted or coerced, and the count is the file own export list length rather than a typed number, a story index count or the corpus total.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC2 mutants: a dropped last variant, an invented variant and a hardcoded count (typed or corpus total) each redden naming the variant or number",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1096,
+          "lineText": "test('SC2 mutants: a dropped last variant, an invented variant and a hardcoded count (typed or corpus total) each redden naming the variant or number', () => {",
+          "holds": "the test declaration for the dropped, invented and hardcoded-count mutants"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 354,
+          "lineText": "    const count = variantCount(story.variants);",
+          "holds": "the variant count is read from the story own variant list length"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 371,
+          "lineText": "      if (JSON.stringify(variant.args) !== JSON.stringify(story.args)) {",
+          "holds": "each variant row carries the meta args verbatim"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1168,
+          "lineText": "        new RegExp(`${String(exported.length + 1)} variant row\\\\(s\\\\)`),",
+          "holds": "an invented variant reddens naming the extra row count"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1190,
+          "lineText": "      assert.match(message, new RegExp(`variant count ${String(typedCount)}`));",
+          "holds": "a typed count hardcoded as 1 reddens naming the number it reported"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1212,
+          "lineText": "      assert.match(message, new RegExp(`variant count ${String(corpusTotal)}`));",
+          "holds": "the corpus total reported as one story count reddens naming the number and the list length"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+          "line": 17,
+          "lineText": "  args: { confirmTitle: 'Delete the saved draft' },",
+          "holds": "the Confirming variant overrides one meta arg by name and value"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts",
+          "line": 19,
+          "lineText": "  args: { title: 'Delete the saved draft', acceptLabel: 'Delete' },",
+          "holds": "the Destructive variant overrides two meta args beside the inherited meta args"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2197,
+          "lineText": "  it('SC2: a hardcoded count including the corpus total of five reddens naming the number and the list length', (t) => {",
+          "holds": "the mutants suite repeats the hardcoded count of 1 and the corpus total of five"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2233,
+          "lineText": "  it('SC2: an override replacing the meta args and a reader returning only the override each redden naming the variant and arg', (t) => {",
+          "holds": "the mutants suite repeats the override-replaces-meta-args and override-only reader mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E9",
+      "criterion": "SC2",
+      "category": "encoding",
+      "disposition": "criterion SC2",
+      "detail": "A variant export name or an arg key that is a reserved word, a quoted or computed property name, markup-bearing or non-ASCII is reported as the file carries it, and a variant whose declared args differ only in case or whitespace from another's stays distinct. SC2 states that names, arg names and arg values are reported as the file carries them.",
+      "claim": "A variant export name or an arg key or value that is a reserved word, a quoted or computed property name, markup-bearing or non-ASCII is reported as the file carries it, and a variant whose declared args differ only in case or whitespace from another stays distinct; no trimming, case-folding, normalisation, HTML interpretation or numeric coercion rewrites any of them.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1392,
+          "lineText": "test('SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion', () => {",
+          "holds": "the test declaration that reports reserved words, quoted and computed keys, markup and non-ASCII verbatim"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1396,
+          "lineText": "  const synthetic = `import { SyntheticWidget } from '../app/synthetic.component';",
+          "holds": "the synthetic story declares quoted, computed, reserved and non-ASCII arg spellings"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1402,
+          "lineText": "    'data-testid': '${markup}',",
+          "holds": "a computed-style markup-bearing arg key and value is declared as the file carries it"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1404,
+          "lineText": "    ['data-x']: '${entities}',",
+          "holds": "a quoted entity-bearing arg key is declared as the file carries it"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1473,
+          "lineText": "    ['Café', 'Reserved'],",
+          "holds": "the non-ASCII variant name Café is reported verbatim beside Reserved"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1483,
+          "lineText": "    '<i>naïve</i>',",
+          "holds": "a variant override carrying markup and non-ASCII is reported verbatim"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1266,
+          "lineText": "      assert.match(message, /not carry verbatim/);",
+          "holds": "a title-derived arg value reddens saying the story text does not carry it verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/ds/tooltip.stories.ts",
+          "line": 16,
+          "lineText": "  args: { appPanelTooltip: 'Copiez le résumé — appuyez sur Entrée' },",
+          "holds": "the tooltip variant export carries a non-ASCII value with an accented letter and em dash"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2327,
+          "lineText": "  it('SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value', (t) => {",
+          "holds": "the mutants suite repeats the trimmed, case-folded, normalised, HTML-interpreted and number-coerced value mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E10",
+      "criterion": "SC2",
+      "category": "idempotency",
+      "disposition": "held-out",
+      "detail": "Reading the same declaration and the same story file texts twice answers deep-equal values — the same components in the same order, the same variant rows in the same order, the same args — and the reading writes nothing into the declaration objects or the file texts it is handed. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Reading the same declaration text and the same story text twice answers deep-equal values with fresh objects — the same rows in the same order, the same args and overrides and the same variant rows in the same order — and the readers write nothing into the declaration text, the story text or their own answered values, so a second run over unchanged inputs is deep-equal to the first.",
+      "suite": "scripts/ds-story-variants.test.mjs",
+      "test": "E10: readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers",
+      "citations": [
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1500,
+          "lineText": "test('E10: readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers', () => {",
+          "holds": "the test declaration for the E10 held-out idempotency property of readDsInventory and readStory"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1506,
+          "lineText": "  const firstInventory = readDsInventory(inputs.declarationText);",
+          "holds": "readDsInventory is called once on the committed declaration text"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1508,
+          "lineText": "  const secondInventory = readDsInventory(inputs.declarationText);",
+          "holds": "readDsInventory is called a second time on the same text"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1514,
+          "lineText": "  assertSameReading(firstInventory, secondInventory, 'readDsInventory');",
+          "holds": "the two inventory readings must be field-by-field equal"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1515,
+          "lineText": "  assertUnchanged(firstInventory, inventorySnapshot, 'readDsInventory');",
+          "holds": "the first inventory reading must be unchanged after the second call"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1533,
+          "lineText": "  assertSameReading(firstStory, secondStory, 'readStory');",
+          "holds": "the two story readings must be field-by-field equal"
+        },
+        {
+          "file": "scripts/ds-story-variants.test.mjs",
+          "line": 1534,
+          "lineText": "  assertUnchanged(firstStory, storySnapshot, 'readStory');",
+          "holds": "the first story reading must be unchanged after the second call"
+        },
+        {
+          "file": "scripts/ds-story-readers.mjs",
+          "line": 439,
+          "lineText": "export function readDsInventory(declarationText) {",
+          "holds": "readDsInventory is the pure reader the idempotency pin calls"
+        },
+        {
+          "file": "scripts/ds-story-readers.mjs",
+          "line": 664,
+          "lineText": "export function readStory(storyText) {",
+          "holds": "readStory is the pure reader the idempotency pin calls"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 1689,
+          "lineText": "  it(\"AC1/E10: the readers answer deep-equal on a second call and the suite's own mutants write nothing into the inputs they are handed\", (t) => {",
+          "holds": "the mutants suite repeats the deep-equal second call and the unchanged inputs check"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-story-variants.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E11",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "criterion SC3",
+      "detail": "The stage enumeration boundary: the check reads `scripts.test` and every script stage it calls, including the panel app's own `test` target options, so a Storybook test runner added as a new script, as a stage appended to `test`, or as a panel-app test option is found; the absent result is reported with the stages and globs it examined rather than as a vacuous pass. SC3 states the chain enumeration, the no-runner rules and the mutant that wires a stage in.",
+      "claim": "The stage enumeration boundary reads package.json scripts.test and every npm run stage it calls plus the panel app own test target options, so a Storybook test runner added as a new script, as a stage appended to test or as a panel-app test option is found; the absent result is reported with the stages and globs it examined rather than as a vacuous pass.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file",
+      "citations": [
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 930,
+          "lineText": "test('SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file', (t) => {",
+          "holds": "the SC3 test declaration that enumerates the npm test chain stages and globs"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 408,
+          "lineText": "  const chain = readTestChain(packageJsonText, projectText);",
+          "holds": "the chain reader reads package.json and the panel project test target text"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 409,
+          "lineText": "  if (chain.stages.length === 0) {",
+          "holds": "a chain with zero stages is refused rather than examined vacuously"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 414,
+          "lineText": "  if (chain.globs.length === 0) {",
+          "holds": "a chain with zero globs is refused rather than examined vacuously"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 436,
+          "lineText": "      `the npm test chain stage ${JSON.stringify(reportedHit.stage)} runs ${reportedHit.reasons.join(' / ')}, so Storybook is reachable from npm test (no test-storybook, storybook test, @storybook/addon-vitest or @storybook/test-runner stage is allowed)`,",
+          "holds": "a stage naming a Storybook test runner reddens naming the stage and the runner token"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 971,
+          "lineText": "    chain.stages.some((stage) => /\\bstorybook\\b/i.test(stage)),",
+          "holds": "no npm test chain stage names Storybook on the committed tree"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 977,
+          "lineText": "test('SC3 mutants: a test-storybook stage, a storybook test stage and an @storybook/addon-vitest stage each redden naming the stage it added', () => {",
+          "holds": "the test declaration whose mutants append test-storybook, storybook test and @storybook/addon-vitest stages"
+        },
+        {
+          "file": "scripts/ds-story-readers.mjs",
+          "line": 899,
+          "lineText": "export function readTestChain(packageJsonText, panelProjectText) {",
+          "holds": "readTestChain is the pure reader over package.json and the panel project test target"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2694,
+          "lineText": "  it('SC3: a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage', (t) => {",
+          "holds": "the mutants suite repeats the four Storybook test-runner stage mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E12",
+      "criterion": "SC3",
+      "category": "adjacency",
+      "disposition": "criterion SC3",
+      "detail": "A story file is adjacent to the test chain and must not be matched by it: a story named `*.spec.ts` under the panel app (the `test:app` include `**/*.spec.ts`) or under `src/**/*.spec.ts` reddens naming the file and the glob that matched it, while a `.stories.ts` file is matched by none of the chain's globs and that match result is stated as a reading over the glob list. SC3 states the no-story-matched rule and the mutant that names a story file so a glob catches it.",
+      "claim": "A story file is adjacent to the test chain and must not be matched by it: a story named *.spec.ts under the panel app or under src reddens naming the file and the glob that matched it, while a .stories.ts file is matched by none of the chain globs and that match result is stated as a reading over the glob list and the shipped tree.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "SC3 mutants: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched",
+      "citations": [
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1094,
+          "lineText": "test('SC3 mutants: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched', () => {",
+          "holds": "the test declaration for the two *.spec.ts story-file mutants"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1106,
+          "lineText": "          message.includes('**/*.spec.ts'),",
+          "holds": "the panel-app story mutant refusal names the test:app glob **/*.spec.ts"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1110,
+          "lineText": "          message.includes(panelStorySpec),",
+          "holds": "the panel-app story mutant refusal names the story file the glob matched"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1127,
+          "lineText": "          message.includes('src/**/*.spec.ts'),",
+          "holds": "the src story mutant refusal names the chain glob src/**/*.spec.ts"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1131,
+          "lineText": "          message.includes(sourceStorySpec),",
+          "holds": "the src story mutant refusal names the story file the glob matched"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 483,
+          "lineText": "  const storyMatches = matched.filter((entry) =>",
+          "holds": "the story-file match filter tests every matched tree file against the .stories. suffix"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 490,
+          "lineText": "      `the test chain glob ${JSON.stringify(first?.glob)} (${String(first?.source)}) matches story file(s) ${files.map((file) => JSON.stringify(file)).join(', ')}; a chain glob must match no .stories.* file, so npm test runs no story file`,",
+          "holds": "a chain glob matching a story file reddens naming the glob, its source and the files matched"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 965,
+          "lineText": "  assert.deepEqual(",
+          "holds": "the committed tree asserts no chain glob matches a story file"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2755,
+          "lineText": "  it('SC3: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file', (t) => {",
+          "holds": "the mutants suite repeats the two *.spec.ts story-file mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E13",
+      "criterion": "SC4",
+      "category": "boundary",
+      "disposition": "criterion SC4",
+      "detail": "The story glob boundary: the configuration's story list is read from the configuration text and applied to the shipped tree, and the files it resolves to are exactly the DS story files and no others; a glob resolving to zero files, or a glob whose matches include a panel surface file, reddens naming the glob and the file it failed to reach or pulled in. SC4 states the resolve-to-exactly-the-DS-stories rule and the zero-file and second-glob mutants.",
+      "claim": "The story glob boundary reads the configuration story list from .storybook/main.ts and applies it to the shipped tree: the files it resolves to are exactly the five DS story files the one declaration names and no others, and a glob resolving to zero files or whose matches include a panel surface file reddens naming the glob and the file it failed to reach or pulled in.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test",
+      "citations": [
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1143,
+          "lineText": "test('SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
+          "holds": "the SC4 test declaration that resolves the one story glob against the shipped tree"
+        },
+        {
+          "file": ".storybook/main.ts",
+          "line": 5,
+          "lineText": "  stories: ['../apps/angular-ai-devtools/src/ds/*.stories.ts'],",
+          "holds": "the one configuration declares the one story glob list over the DS story directory"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 561,
+          "lineText": "  const config = readStorybookConfig(mainText, previewText);",
+          "holds": "the configuration text is read through the pure storybook-config reader"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 564,
+          "lineText": "  if (stories.length === 0) {",
+          "holds": "an empty story glob list is refused rather than accepted"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 573,
+          "lineText": "  if (stories.length > 1) {",
+          "holds": "a second story glob is refused naming the extra glob"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 600,
+          "lineText": "  if (storyGlob !== EXPECTED_STORY_GLOB) {",
+          "holds": "the story glob must be the one expected DS story glob"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 618,
+          "lineText": "  const extras = matches.filter((file) => !declaredStories.includes(file));",
+          "holds": "files matched outside the five declared DS stories are extras"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 619,
+          "lineText": "  const missing = declaredStories.filter((file) => !matches.includes(file));",
+          "holds": "declared DS story files not matched are missing"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1307,
+          "lineText": "test('SC4 mutants: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', () => {",
+          "holds": "the second-glob showcase mutant reddens naming the extra glob and the pulled-in file"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2926,
+          "lineText": "  it('SC4: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', (t) => {",
+          "holds": "the mutants suite repeats the second showcase glob mutant"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E14",
+      "criterion": "SC4",
+      "category": "precision",
+      "disposition": "criterion SC4",
+      "detail": "The dependency pin is one pair: the version appears in `package.json` and `package-lock.json` identically and both are changed together or neither is; the configuration names the DS token stylesheet at the path the design system ships it (`apps/angular-ai-devtools/src/styles.css`), never a second stylesheet or a copy. SC4 states the both-or-neither pin, the stylesheet path and the one-file-edit and unknown-stylesheet mutants.",
+      "claim": "The dependency pin is one pair: @storybook/angular at 11.0.6 appears identically in package.json and package-lock.json (both or neither), in devDependencies with the locked node_modules entry at the same version and no fabricated resolved or integrity hash; and the configuration names the design system own token stylesheet apps/angular-ai-devtools/src/styles.css, never a second or unknown stylesheet.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test",
+      "citations": [
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1143,
+          "lineText": "test('SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
+          "holds": "the SC4 test declaration that reads the one pin pair and the one stylesheet"
+        },
+        {
+          "file": "package.json",
+          "line": 42,
+          "lineText": "    \"@storybook/angular\": \"11.0.6\",",
+          "holds": "package.json devDependencies pins @storybook/angular at 11.0.6"
+        },
+        {
+          "file": "package-lock.json",
+          "line": 34,
+          "lineText": "        \"@storybook/angular\": \"11.0.6\",",
+          "holds": "package-lock.json root manifest pins @storybook/angular at 11.0.6 identically"
+        },
+        {
+          "file": "package-lock.json",
+          "line": 8904,
+          "lineText": "    \"node_modules/@storybook/angular\": {",
+          "holds": "package-lock.json carries the locked node_modules/@storybook/angular entry"
+        },
+        {
+          "file": "package-lock.json",
+          "line": 8905,
+          "lineText": "      \"version\": \"11.0.6\",",
+          "holds": "the locked entry carries version 11.0.6 and no resolved or integrity hash"
+        },
+        {
+          "file": ".storybook/preview.ts",
+          "line": 3,
+          "lineText": "import '../apps/angular-ai-devtools/src/styles.css';",
+          "holds": "the preview configuration imports the design-system token stylesheet"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 645,
+          "lineText": "  if (resolvedStylesheet !== TOKEN_STYLESHEET) {",
+          "holds": "a stylesheet resolving anywhere else than the token stylesheet reddens naming the stylesheet"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 663,
+          "lineText": "    pin.packageJsonRange !== STORYBOOK_VERSION ||",
+          "holds": "the three pin readings must all equal the pinned version"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 768,
+          "lineText": "    Object.hasOwn(lockedEntry, 'resolved') ||",
+          "holds": "a locked entry carrying resolved or integrity is refused"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1399,
+          "lineText": "test('SC4 mutants: one pin manifest edited without the other reddens naming the file pair and both values', () => {",
+          "holds": "the one-manifest-edited mutant reddens naming the file pair and both values"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1345,
+          "lineText": "test('SC4 mutants: a stylesheet the design system does not ship and a second stylesheet each redden naming the stylesheet', () => {",
+          "holds": "the stylesheet mutants redden naming an unshipped or a second stylesheet"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2972,
+          "lineText": "  it('SC4: one pin manifest edited without the other reddens naming both files and both values', (t) => {",
+          "holds": "the mutants suite repeats the one-manifest-edited mutant"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2953,
+          "lineText": "  it('SC4: a stylesheet the design system does not ship reddens naming the stylesheet and the token stylesheet', (t) => {",
+          "holds": "the mutants suite repeats the unshipped stylesheet mutant"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E15",
+      "criterion": "SC4",
+      "category": "empty",
+      "disposition": "criterion SC4",
+      "detail": "A Storybook configuration with no story globs, with an empty story list, or whose globs point only at a directory the repository does not carry reddens as an empty configuration rather than passing on zero stories; a configuration text the suite cannot find is refused naming the missing path, never treated as a pass. SC4 states that the glob resolves to the DS story files and the mutant that points it where no story lives.",
+      "claim": "A Storybook configuration with no story globs, with an empty story list or whose globs point only at a directory the repository does not carry reddens as an empty configuration rather than passing on zero stories, and a configuration text the suite cannot find is refused naming the missing path rather than treated as a pass.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "SC4 mutants: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path",
+      "citations": [
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1182,
+          "lineText": "test('SC4 mutants: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', () => {",
+          "holds": "the test declaration for the empty story list, the zero-file glob and the missing configuration mutants"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 566,
+          "lineText": "      `the story glob list in ${MAIN_REL} is empty: 0 globs declared, where the one Storybook configuration carries one story glob list with one glob`,",
+          "holds": "an empty story glob list is refused naming 0 globs"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 595,
+          "lineText": "  if (matches.length === 0) {",
+          "holds": "a story glob resolving to zero files is refused naming the glob"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 517,
+          "lineText": "  if (!treeFiles.includes(MAIN_REL)) {",
+          "holds": "a missing main configuration in the shipped tree is refused naming the missing path"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 527,
+          "lineText": "  assertOneStorybookDirectory(treeFiles);",
+          "holds": "the one .storybook directory rule is asserted over the tree file list"
+        },
+        {
+          "file": ".storybook/main.ts",
+          "line": 5,
+          "lineText": "  stories: ['../apps/angular-ai-devtools/src/ds/*.stories.ts'],",
+          "holds": "the committed main configuration declares one story glob list"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 2786,
+          "lineText": "  it('SC4: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', (t) => {",
+          "holds": "the mutants suite repeats the empty story list, zero-file glob and missing configuration mutants"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E16",
+      "criterion": "SC4",
+      "category": "concurrency",
+      "disposition": "dismissed",
+      "detail": "The Storybook configuration, the manifests and the story files are static committed text read synchronously at suite time; this milestone starts no Storybook server, opens no port and runs no watcher, so no interleaving, race or teardown order exists to guard. The static reading itself is pinned by E13 and E15.",
+      "claim": "The Storybook configuration, the manifests and the story files are static committed text read synchronously at suite time; this milestone starts no Storybook server, opens no port and runs no watcher, so no interleaving, race or teardown order exists to guard, and the static reading itself is pinned by E13 and E15.",
+      "suite": "scripts/ds-storybook-app.test.mjs",
+      "test": "E16: dismissed as concurrency — configuration, manifests and stories are static committed text read synchronously, with no listener, port or watcher",
+      "citations": [
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1619,
+          "lineText": "test('E16: dismissed as concurrency — configuration, manifests and stories are static committed text read synchronously, with no listener, port or watcher', () => {",
+          "holds": "the test declaration that proves E16 dismissed as concurrency by scanning the suite own source"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1623,
+          "lineText": "    code.includes('readFileSync('),",
+          "holds": "the suite reads its committed texts through readFileSync synchronously"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1627,
+          "lineText": "    /\\bawait\\b/.test(code),",
+          "holds": "the suite carries no await, so no asynchronous step can race another writer"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1632,
+          "lineText": "    /\\basync\\b/.test(code),",
+          "holds": "the suite carries no async function over the committed text"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1647,
+          "lineText": "  for (const token of forbidden) {",
+          "holds": "the forbidden listener, timer, watcher, network and page tokens are scanned for"
+        },
+        {
+          "file": "scripts/ds-storybook-app.test.mjs",
+          "line": 1658,
+          "lineText": "test('every real file this suite read is byte-identical by sha256 at the end', (t) => {",
+          "holds": "the last test proves every real file the suite read byte-identical by sha256"
+        },
+        {
+          "file": "scripts/ds-story-readers.mjs",
+          "line": 791,
+          "lineText": "export function readStorybookConfig(mainText, previewText) {",
+          "holds": "readStorybookConfig is a pure synchronous reader over the configuration text"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-storybook-app.test.mjs"
+      ]
+    },
+    {
+      "edge": "E17",
+      "criterion": "SC5",
+      "category": "boundary",
+      "disposition": "criterion SC5",
+      "detail": "The panel-unchanged boundary is the three counts that pin it: `PANEL_SURFACES` 40 and the 10 written routes read from `app.routes.ts`, and the panel initial bundle against `EXPECTED_INITIAL_BUDGET` 520kb/1mb, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and the declared cumulative move; a mutant that adds a surface or a written route, or grows the measured initial bundle past the declared move, reddens naming the count or the byte. SC5 states the counts, the budget pin and the mutant.",
+      "claim": "The panel-unchanged boundary is the three counts that pin it: the route table declares 40 PANEL_SURFACES names and 10 written path literals, and the panel initial-bundle budget holds EXPECTED_INITIAL_BUDGET 520kb warning and 1mb error, PRE_MILESTONE_INITIAL_KB 535.44 kB and the declared M077 cumulative move of 68.41 kB to the 603.85 kB ceiling; a mutant adding a surface or a written route or growing the move reddens naming the count or the byte.",
+      "suite": "scripts/ds-panel-unchanged.test.mjs",
+      "test": "SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell",
+      "citations": [
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 672,
+          "lineText": "  it('SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell', (t) => {",
+          "holds": "the test declaration that reads 40 surfaces, 10 written routes and the budget pins on the untouched tree"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 300,
+          "lineText": "    `${source}: the route table declares ${String(surfaces.length)} PANEL_SURFACES name(s), where the panel surfaces number ${String(EXPECTED_PANEL_SURFACES)} — the count read against 40`,",
+          "holds": "a surface count other than 40 reddens naming the count it read against 40"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 316,
+          "lineText": "    `${source}: the route table writes ${String(routes.length)} path: ' literal(s), where the panel writes ${String(EXPECTED_WRITTEN_ROUTES)} routes — the count read against 10`,",
+          "holds": "a written route count other than 10 reddens naming the count it read against 10"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 334,
+          "lineText": "    EXPECTED_INITIAL_BUDGET.maximumWarning,",
+          "holds": "EXPECTED_INITIAL_BUDGET maximumWarning must read 520kb"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 340,
+          "lineText": "    `${source}: EXPECTED_INITIAL_BUDGET maximumError budget reads ${JSON.stringify(budget.maximumError)} from ${BUDGET_REL}, where the panel budget is ${JSON.stringify(EXPECTED_INITIAL_BUDGET.maximumError)} — the budget error ceiling moved or was widened`,",
+          "holds": "EXPECTED_INITIAL_BUDGET maximumError must read 1mb"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 348,
+          "lineText": "    `${source}: PRE_MILESTONE_INITIAL_KB reads ${String(baseline)} kB (${String(Math.round(Number(baseline) * 1000))} B) with ceiling ${String(ceilingKb)} kB, where the recorded baseline is ${String(EXPECTED_PRE_MILESTONE_INITIAL_KB)} kB (${String(Math.round(EXPECTED_PRE_MILESTONE_INITIAL_KB * 1000))} B) — the baseline byte moved`,",
+          "holds": "PRE_MILESTONE_INITIAL_KB must read 535.44 kB"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 358,
+          "lineText": "    `${source}: MILESTONE_BUDGET_MOVE costKb reads ${String(costKb)} kB (${String(Math.round(Number(costKb) * 1000))} B) with ceiling ${String(ceilingKb)} kB, where the ${EXPECTED_BUDGET_MOVE_MILESTONE} declared move is ${String(EXPECTED_BUDGET_MOVE_COST_KB)} kB (${String(Math.round(EXPECTED_BUDGET_MOVE_COST_KB * 1000))} B) to the ${String(EXPECTED_BUDGET_CEILING_KB)} kB ceiling — the budget move byte changed`,",
+          "holds": "MILESTONE_BUDGET_MOVE costKb must read the declared 68.41 kB move"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 363,
+          "lineText": "    `${source}: the declared budget ceiling reads ${String(ceilingKb)} kB (${String(Math.round(Number(ceilingKb) * 1000))} B), where ${String(EXPECTED_PRE_MILESTONE_INITIAL_KB)} kB + ${String(EXPECTED_BUDGET_MOVE_COST_KB)} kB is ${String(EXPECTED_BUDGET_CEILING_KB)} kB (${String(Math.round(EXPECTED_BUDGET_CEILING_KB * 1000))} B) — the ceiling byte moved`,",
+          "holds": "the budget ceiling must read 603.85 kB"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
+          "line": 18,
+          "lineText": "const PANEL_SURFACES = [",
+          "holds": "the route table declares PANEL_SURFACES"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
+          "line": 114,
+          "lineText": "  { path: '', component: N1UpdateCauseComponent },",
+          "holds": "the route table writes its written path literals"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 81,
+          "lineText": "export const EXPECTED_INITIAL_BUDGET = {",
+          "holds": "the budget suite declares EXPECTED_INITIAL_BUDGET"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 82,
+          "lineText": "  maximumWarning: '520kb',",
+          "holds": "the budget warning is pinned at 520kb"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 83,
+          "lineText": "  maximumError: '1mb',",
+          "holds": "the budget error is pinned at 1mb"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 103,
+          "lineText": "export const PRE_MILESTONE_INITIAL_KB = 535.44;",
+          "holds": "PRE_MILESTONE_INITIAL_KB is pinned at 535.44"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 112,
+          "lineText": "  costKb: 68.41,",
+          "holds": "MILESTONE_BUDGET_MOVE declares costKb 68.41"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 789,
+          "lineText": "  it('AC2/E17: a mutant adding one surface name to PANEL_SURFACES reddens naming the count it read against 40', (t) => {",
+          "holds": "the one-extra-surface mutant reddens naming the count it read against 40"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 829,
+          "lineText": "  it('AC2/E17: a mutant adding one written path: literal reddens naming the count it read against 10', (t) => {",
+          "holds": "the one-extra-route mutant reddens naming the count it read against 10"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 869,
+          "lineText": "  it('AC2: a mutant moving costKb, moving the baseline or widening the budget reddens naming the byte, the ceiling or the budget it moved', (t) => {",
+          "holds": "the budget mutants redden naming the byte, ceiling or budget they moved"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 3028,
+          "lineText": "  it('SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 40 or 10', (t) => {",
+          "holds": "the mutants suite repeats the one-extra-surface and one-extra-route mutants"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 3122,
+          "lineText": "  it('SC5: costKb grown past the declared move reddens naming the byte, value and ceiling it moved', (t) => {",
+          "holds": "the mutants suite repeats the grown-costKb mutant"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-panel-unchanged.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    },
+    {
+      "edge": "E18",
+      "criterion": "SC5",
+      "category": "precision",
+      "disposition": "criterion SC5",
+      "detail": "What the five declarations render is not retuned to make a story render: the shell, answer-block, confirm, toast, tooltip, harness, token and surface suites pass unmodified, and the panel's entry imports no story file (`app.html:1` mounts the shell, `main.ts` boots `app.ts`); a mutant that changes a rendered value, edits one of those suites to pass, or imports a story from the panel's entry reddens naming the value, the suite or the import. SC5 states the unmodified suites and the no-story-import rule.",
+      "claim": "What the five declarations render is not retuned to make a story render: the five design-system declarations and the eight pin suites hash to the thirteen sha256 values the baseline record recorded, the panel entry mounts the shipped shell and imports no story file, and a mutant changing a rendered value, editing one assertion line of a pin suite or importing a story from the panel entry reddens naming the file, the value, its sha256 or the import.",
+      "suite": "scripts/ds-panel-unchanged.test.mjs",
+      "test": "AC3/E18: the five declarations and eight pin suites hash to the thirteen sha256 values the baseline recorded",
+      "citations": [
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 700,
+          "lineText": "  it('AC3/E18: the five declarations and eight pin suites hash to the thirteen sha256 values the baseline recorded', (t) => {",
+          "holds": "the test declaration that hashes the five declarations and eight pin suites against the baseline record"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 617,
+          "lineText": "    if (current !== entry.sha256) {",
+          "holds": "a baseline hash that moved is collected for the failure"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 619,
+          "lineText": "        `${entry.rel} (${entry.kind}) now hashes to sha256 ${current}, and the baseline ${RECORD_REL} recorded ${entry.sha256} — the file no longer matches the baseline it was recorded at`,",
+          "holds": "the hash refusal names the file, its current sha256 and the recorded baseline"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 940,
+          "lineText": "  it('AC3/E18: a mutant changing a rendered value in one declaration and a mutant editing one assertion line of one pin suite each redden naming the file, its sha256 and the baseline', (t) => {",
+          "holds": "the rendered-value and assertion-line mutants each redden naming the file, its sha256 and the baseline"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 1020,
+          "lineText": "  it('AC4: a mutant adding an import of a story file to the panel entry reddens naming the file and the import it added', (t) => {",
+          "holds": "the story-import entry mutant reddens naming the file and the import it added"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 389,
+          "lineText": "    false,",
+          "holds": "the panel entry must answer entryImportsStory false"
+        },
+        {
+          "file": "scripts/ds-panel-unchanged.test.mjs",
+          "line": 401,
+          "lineText": "  const shellMounts = htmlCode.split(SHELL_MARKUP).length - 1;",
+          "holds": "app.html must mount the shipped panel shell exactly once"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.html",
+          "line": 1,
+          "lineText": "<app-panel-shell></app-panel-shell>",
+          "holds": "the panel template mounts the shipped panel shell"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/main.ts",
+          "line": 5,
+          "lineText": "bootstrapApplication(App, appConfig).catch((err) => console.error(err));",
+          "holds": "the panel entry boots App through bootstrapApplication"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.ts",
+          "line": 3,
+          "lineText": "import { PanelShellComponent } from './panel-shell.component';",
+          "holds": "the panel app imports the shipped PanelShellComponent"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 3076,
+          "lineText": "  it('SC5: a rendered value changed in a declaration and an assertion line changed in a pin suite each redden naming the file, its sha256 and the baseline', (t) => {",
+          "holds": "the mutants suite repeats the rendered-value and assertion-line hash mutants"
+        },
+        {
+          "file": "scripts/ds-story-mutants.test.mjs",
+          "line": 3146,
+          "lineText": "  it('SC5: a .stories import added to the panel entry reddens naming the file and the import it added', (t) => {",
+          "holds": "the mutants suite repeats the story-import panel entry mutant"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m078-verdict-claims.test.mjs",
+        "node --test scripts/ds-panel-unchanged.test.mjs",
+        "node --test scripts/ds-story-mutants.test.mjs"
+      ]
+    }
+  ]
+}
