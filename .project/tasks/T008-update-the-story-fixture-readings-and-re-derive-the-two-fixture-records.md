@@ -47,6 +47,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T008 — Update the story fixture readings and re-derive the two fixture records
@@ -143,3 +144,4 @@ M077_CAPTURE=1 node --test scripts/story-explain-inputs.test.mjs && M076_CAPTURE
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records each fixture record's bytes and sha256 before and after, the head it was captured at, the moved story-file and Storybook-pin readings, the grep match count, the second armed run's idempotence and that no other assertion was weakened.
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m078-ds-story-inputs.json declared by T008
