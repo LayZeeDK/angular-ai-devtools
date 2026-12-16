@@ -51,6 +51,7 @@ files:
   - scripts/token-baseline.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T007 — Write this milestone's verdict-claims census and its record
@@ -251,3 +252,4 @@ M079_CAPTURE=1 node --test scripts/m079-verdict-claims.test.mjs && node --test s
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-story-explain-inputs.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-verdict-claims.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m078-verdict-claims.json and declare its readers
+- 2026-12-16: task reset to pending — pinned-file closure: declare research/raw/m078-ds-story-inputs.json
