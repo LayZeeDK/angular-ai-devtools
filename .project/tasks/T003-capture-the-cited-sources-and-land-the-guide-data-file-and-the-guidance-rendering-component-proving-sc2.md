@@ -62,6 +62,7 @@ files:
   - apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts
   - scripts/answer-block.test.mjs
   - scripts/answer-record-shape.test.mjs
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T003 — Capture the cited sources and land the guide data file and the guidance rendering component, proving SC2
@@ -269,3 +270,4 @@ node --test scripts/prompt-capability-guide.test.mjs && npx nx run angular-ai-de
 - 2026-12-16: task reset to pending — interface contract closure: declare apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts
 - 2026-12-16: task reset to pending — interface contract closure: declare scripts/answer-block.test.mjs
 - 2026-12-16: task reset to pending — interface contract closure: declare scripts/answer-record-shape.test.mjs
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m078-ds-story-inputs.json
