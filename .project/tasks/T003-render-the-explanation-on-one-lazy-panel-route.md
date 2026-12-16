@@ -64,6 +64,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - src/panel/story-explain-view.ts
   - tests/held-out/fixture-explainers-unchanged.test.mjs
+  - research/raw/m076-story-gap-inputs.json
 ---
 
 # T003 — Render the explanation on one lazy panel route, move every pin and declare the budget move
@@ -283,3 +284,4 @@ node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-ext
 ## Log
 
 - pending — sliced by the planner at M077's plan gate. This Log records the moved surface, loader key, written-route and ordered path counts, the copy census readings before and after, the armed commands that re-derived the surface census and the measurement record, the declared budget move with its measured byte total, and the restore of the tracked panel entry.
+- 2026-12-16: task reset to pending — the declared story-gap-inputs suite owns research/raw/m076-story-gap-inputs.json and T003 moved its measured orderedPaths 49 to 50, so the record is re-derived by its own armed writer and declared here
