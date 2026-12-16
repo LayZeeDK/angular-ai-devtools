@@ -2620,7 +2620,7 @@ Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/077-storybook-story-explain
-Integrated: null
+Integrated: c02e06a2c02bac7cc7a2bfdda05f856585ce7085
 
 Goal: The panel explains one story: its args, its variants and what it does not exercise.
 
