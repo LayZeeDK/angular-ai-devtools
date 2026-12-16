@@ -67,6 +67,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-data.test.mjs
 ---
 
 # T008 — Land this milestone's verdict-claims recordings-manifest row and prove the manifest
@@ -147,3 +148,4 @@ node --test scripts/recordings-manifest.test.mjs scripts/m080-verdict-claims.tes
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the manifest row added, the four manifest readings, the suites re-run, the census suite's unarmed reading and that no record was re-derived here.
+- 2026-12-16: task reset to pending — plan-files named research/raw/m070-answer-blocks.json undeclared by T008 (written by apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts with M070_CAPTURE=1 and read by scripts/showcase-data.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the reader suite scripts/showcase-data.test.mjs instead and exempts the record in this Log, touching no record
