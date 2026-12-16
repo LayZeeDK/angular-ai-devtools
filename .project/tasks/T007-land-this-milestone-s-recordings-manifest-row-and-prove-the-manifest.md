@@ -58,6 +58,8 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m077-story-explain-inputs.json
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T007 — Land this milestone's recordings-manifest row and prove the manifest
@@ -140,3 +142,4 @@ node --test scripts/recordings-manifest.test.mjs scripts/answer-record-shape.tes
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records the row added, the manifest's four readings, the suites re-run, the census suite's unarmed reading and that no record was re-derived here.
+- 2026-12-16: task reset to pending — plan-files names two undeclared T007 record paths; declare them as T006 did
