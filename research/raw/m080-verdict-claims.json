@@ -1,0 +1,1911 @@
+{
+  "schema": "m080-verdict-claims/v1",
+  "milestone": "M080",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M080\")) and planEdgeMapping(ROOT, \"M080\")",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 5 criteria it declares are [\"SC1\",\"SC2\",\"SC3\",\"SC4\",\"SC5\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read through scripts/verdict-claims-intent.mjs planEdgeMapping from the plan's ## Held-out checks rows of both forms this plan writes (the two-row table of E5 and E10 and the eighteen bullets of E1-E4, E6-E9, E11-E20: 20 row(s), 20 written) rather than stated by this census: [\"E1 -> scripts/showcase-inventory.test.mjs\",\"E2 -> scripts/showcase-inventory.test.mjs\",\"E3 -> scripts/showcase-inventory.test.mjs\",\"E4 -> scripts/showcase-inventory.test.mjs\",\"E5 -> scripts/showcase-inventory.test.mjs\",\"E6 -> scripts/showcase-data.test.mjs\",\"E7 -> scripts/showcase-data.test.mjs\",\"E8 -> scripts/showcase-data.test.mjs\",\"E9 -> scripts/showcase-data.test.mjs\",\"E10 -> scripts/showcase-data.test.mjs\",\"E11 -> scripts/showcase-test-chain.test.mjs\",\"E12 -> scripts/showcase-test-chain.test.mjs\",\"E13 -> scripts/showcase-test-chain.test.mjs\",\"E14 -> scripts/showcase-test-chain.test.mjs\",\"E15 -> scripts/showcase-storybook.test.mjs\",\"E16 -> scripts/showcase-storybook.test.mjs\",\"E17 -> scripts/showcase-storybook.test.mjs\",\"E18 -> scripts/showcase-panel-unchanged.test.mjs\",\"E19 -> scripts/showcase-panel-unchanged.test.mjs\",\"E20 -> scripts/showcase-panel-unchanged.test.mjs\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 0 row(s) [], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 30 test-declaration citation(s) over [\"scripts/showcase-inventory.test.mjs\",\"scripts/showcase-data.test.mjs\",\"scripts/showcase-test-chain.test.mjs\",\"scripts/showcase-storybook.test.mjs\",\"scripts/showcase-panel-unchanged.test.mjs\"], each opened at the line it states and each held to the test title that line declares, and 159 further line citation(s) over the 20 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 5,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 5 criteria this milestone declares is written about is a fact about the showcase stories: one committed showcase declaration, six committed story files, the one Storybook configuration pair and its one pin, and the panel's own counts, budget, type-check scope and extension reading read node-side as text; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the showcase stories.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E2",
+        "E20",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "coverage": [
+        "SC1 T002 AC2",
+        "SC2 T003 AC2",
+        "SC3 T004 AC2",
+        "SC4 T005 AC2",
+        "SC5 T006 AC2"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ],
+      "missingTasks": [],
+      "disagreements": [],
+      "edgeSuites": [
+        "E1 scripts/showcase-inventory.test.mjs",
+        "E2 scripts/showcase-inventory.test.mjs",
+        "E3 scripts/showcase-inventory.test.mjs",
+        "E4 scripts/showcase-inventory.test.mjs",
+        "E5 scripts/showcase-inventory.test.mjs",
+        "E6 scripts/showcase-data.test.mjs",
+        "E7 scripts/showcase-data.test.mjs",
+        "E8 scripts/showcase-data.test.mjs",
+        "E9 scripts/showcase-data.test.mjs",
+        "E10 scripts/showcase-data.test.mjs",
+        "E11 scripts/showcase-test-chain.test.mjs",
+        "E12 scripts/showcase-test-chain.test.mjs",
+        "E13 scripts/showcase-test-chain.test.mjs",
+        "E14 scripts/showcase-test-chain.test.mjs",
+        "E15 scripts/showcase-storybook.test.mjs",
+        "E16 scripts/showcase-storybook.test.mjs",
+        "E17 scripts/showcase-storybook.test.mjs",
+        "E18 scripts/showcase-panel-unchanged.test.mjs",
+        "E19 scripts/showcase-panel-unchanged.test.mjs",
+        "E20 scripts/showcase-panel-unchanged.test.mjs"
+      ]
+    },
+    "edges": {
+      "rows": 20,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "scripts/showcase-inventory.test.mjs",
+        "tests": 16,
+        "groups": 0
+      },
+      {
+        "path": "scripts/showcase-data.test.mjs",
+        "tests": 11,
+        "groups": 0
+      },
+      {
+        "path": "scripts/showcase-test-chain.test.mjs",
+        "tests": 14,
+        "groups": 0
+      },
+      {
+        "path": "scripts/showcase-storybook.test.mjs",
+        "tests": 6,
+        "groups": 0
+      },
+      {
+        "path": "scripts/showcase-panel-unchanged.test.mjs",
+        "tests": 14,
+        "groups": 0
+      }
+    ],
+    "recordings": [
+      "research/raw/m080-showcase-stories-inputs.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M080_CAPTURE=1 node --test scripts/m080-verdict-claims.test.mjs",
+    "check": "node --test scripts/m080-verdict-claims.test.mjs",
+    "records": "research/raw/m080-verdict-claims.json",
+    "head": "5dd77b7395e81a128daa545579d954a320f295a6",
+    "armedBy": "M080_CAPTURE=1",
+    "capturedAt": "2026-12-16T21:39:07.796Z",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3",
+      "SC4",
+      "SC5"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping through planEdgeMapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin. capture.head and capture.capturedAt are inputs: the armed capture takes them from the tree and from the record it replaces, and a default run takes both from the record it is holding to, so the head the record states is the head it was captured at rather than HEAD, and the later task that declares this record for the project verify does not re-capture it."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "Each of the six measured panel surfaces — `n1-update-cause` (`apps/angular-ai-devtools/src/app/n1-update-cause.component.ts`, selector `app-n1-update-cause`, route `''`), `n2-signal-provenance` (`n2-signal-provenance.component.ts`, `app-n2-signal-provenance`, route `signal-provenance`), `n3-di-doctor` (`n3-di-doctor.component.ts`, `app-n3-di-doctor`, route `di-doctor`), `error-explainer` (`error-explainer.component.ts`, `app-error-explainer`, route `error-explainer`), `interop` (`interop.component.ts`, `app-interop`, route `interop`) and `stale-view` (`stale-view.component.ts`, `app-stale-view`, route `stale-view`), the six explainer surfaces C2 measured — has one showcase story file enumerated from one declaration the suite reads (one row each with the surface name, the component class, the selector, the source path and the story path, the pattern of `DS_COMPONENTS` at `apps/angular-ai-devtools/src/ds/ds-components.ts:27-59`), with no seventh row and no second copy of the row list; the story file exists under the shipped tree as a `.stories.ts` file, imports the shipped component from that row's source path verbatim (never a copy, never a re-declaration, never a neighbouring component), names that component as its default export's `component`, and declares its recorded data (SC2); a mutant that removes one surface's story file, empties or removes the declaration's row, adds a seventh row (a `story-explain` or panel-demo surface row), points a story at a copy or a neighbouring component, or declares a second row list reddens naming the surface, its selector and the file.",
+      "criterionCharacters": 1597,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"Each of the six measured panel surfaces — `n1-update-cause` (`apps/angular-ai-devtools/src/app/n1-update-cause.component.ts`, selector `app-n1-update-cause`, route `''`), `n2-signal-provenance` (`n2-signal-provenance.component.ts`, `app-n2-signal-provenance`, route `signal-provenance`), `n3-di-doctor` (`n3-di-doctor.component.ts`, `app-n3-di-doctor`, route `di-doctor`), `error-explainer` (`error-explainer.component.ts`, `app-error-explainer`, route `error-explainer`), `interop` (`interop.component.ts`, `app-interop`, route `interop`) and `stale-view` (`stale-view.component.ts`, `app-stale-view`, route `stale-view`), the six explainer surfaces C2 measured — has one showcase story file enumerated from one declaration the suite reads (one row each with the surface name, the component class, the selector, the source path and the story path, the pattern of `DS_COMPONENTS` at `apps/angular-ai-devtools/src/ds/ds-components.ts:27-59`), with no seventh row and no second copy of the row list; the story file exists under the shipped tree as a `.stories.ts` file, imports the shipped component from that row's source path verbatim (never a copy, never a re-declaration, never a neighbouring component), names that component as its default export's `component`, and declares its recorded data (SC2); a mutant that removes one surface's story file, empties or removes the declaration's row, adds a seventh row (a `story-explain` or panel-demo surface row), points a story at a copy or a neighbouring component, or declares a second row list reddens naming the surface, its selector and the file.\" - a fact this milestone proves node-side over one committed showcase declaration, six committed story files, the one Storybook configuration pair and its one pin, and the panel's own counts, budget, type-check scope and extension reading read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which six surfaces the one declaration carries, what recorded fact each story declares, whether a chain glob matches a story, how many files the one Storybook glob resolves to, or what the panel's counts, budget and extension reading measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent itself assigns the criterion, each held by [\"scripts/showcase-inventory.test.mjs\",\"scripts/showcase-inventory.test.mjs\",\"scripts/showcase-inventory.test.mjs\",\"scripts/showcase-inventory.test.mjs\",\"scripts/showcase-inventory.test.mjs\"] as the plan's own held-out mapping states, and the 6 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/showcase-inventory.test.mjs",
+      "test": "the one declaration carries exactly six rows: the six measured explainer surfaces, in their measured order, and no seventh",
+      "citations": [
+        {
+          "suite": "scripts/showcase-inventory.test.mjs",
+          "test": "the one declaration carries exactly six rows: the six measured explainer surfaces, in their measured order, and no seventh",
+          "line": 908,
+          "lineText": "test('the one declaration carries exactly six rows: the six measured explainer surfaces, in their measured order, and no seventh', (t) => {",
+          "holds": "the one declaration carries exactly the six measured explainer surfaces in measured order and no seventh row"
+        },
+        {
+          "suite": "scripts/showcase-inventory.test.mjs",
+          "test": "each story exists, imports the shipped component from its row source path verbatim and names it as its default export component",
+          "line": 954,
+          "lineText": "test('each story exists, imports the shipped component from its row source path verbatim and names it as its default export component', (t) => {",
+          "holds": "each story exists, imports the shipped component from its row source path verbatim and names it as its default export component"
+        },
+        {
+          "suite": "scripts/showcase-inventory.test.mjs",
+          "test": "E3: an absent story file or a story naming no component reddens naming the surface and the file, never passing vacuously",
+          "line": 1119,
+          "lineText": "test('E3: an absent story file or a story naming no component reddens naming the surface and the file, never passing vacuously', (t) => {",
+          "holds": "an absent story file or a story naming no component reddens naming the surface and the file, never passing vacuously"
+        },
+        {
+          "suite": "scripts/showcase-inventory.test.mjs",
+          "test": "E4: surface names, component classes, selectors, source paths and story paths are compared as exact code points, and a trimmed, folded or normalised value reddens naming the field and both values",
+          "line": 1177,
+          "lineText": "test('E4: surface names, component classes, selectors, source paths and story paths are compared as exact code points, and a trimmed, folded or normalised value reddens naming the field and both values', (t) => {",
+          "holds": "surface names, component classes, selectors, source paths and story paths are compared as exact code points with no trimming, folding or normalisation"
+        },
+        {
+          "suite": "scripts/showcase-inventory.test.mjs",
+          "test": "E5 (held out): every row is answered from the declaration, a second copy of the row list reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness",
+          "line": 1229,
+          "lineText": "test('E5 (held out): every row is answered from the declaration, a second copy of the row list reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness', (t) => {",
+          "holds": "the held-out E5 proof: every row is answered from the declaration, a second copy of the row list reddens naming both files and zero rows reddens naming the emptiness"
+        },
+        {
+          "suite": "scripts/showcase-inventory.test.mjs",
+          "test": "a seventh row added (story-explain, a panel-demo surface or a material aria component) reddens naming the row added",
+          "line": 1304,
+          "lineText": "test('a seventh row added (story-explain, a panel-demo surface or a material aria component) reddens naming the row added', (t) => {",
+          "holds": "a seventh row added as story-explain, a panel-demo surface or a material aria component reddens naming the row added"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "The six-surface inventory boundary is the six measured explainer surfaces of C2 — `n1-update-cause`, `n2-signal-provenance`, `n3-di-doctor`, `error-explainer`, `interop` and `stale-view` — and nothing else: the 34 panel-demo surfaces, the nine other written routes (`chat`, `picker`, `image-budget`, `story-explain` among them) and every `@angular/material` or `@angular/aria` component are outside it; a declaration with a seventh row, or with a measured row removed, reddens naming the row it added or dropped. SC1 states the six rows and the no-seventh-row rule.",
+          "suite": "scripts/showcase-inventory.test.mjs"
+        },
+        {
+          "edge": "E2",
+          "category": "adjacency",
+          "disposition": "criterion SC1",
+          "detail": "A showcase story must import the shipped component from the row's own source path: a story importing another surface's component (`app-stale-view` against `app-n1-update-cause`), a component re-exported through another file, or a copy declared inside the story reddens naming the story file, the path it imported and the path the row declares. SC1 states the import from that source path verbatim and the mutant.",
+          "suite": "scripts/showcase-inventory.test.mjs"
+        },
+        {
+          "edge": "E3",
+          "category": "empty",
+          "disposition": "criterion SC1",
+          "detail": "An inventory row whose story file is absent, a story file whose default export names no `component`, or a story pointing at a missing file reddens naming the surface and the file; an absent story is a failure and never a vacuous pass. SC1 states the story file exists and the mutant.",
+          "suite": "scripts/showcase-inventory.test.mjs"
+        },
+        {
+          "edge": "E4",
+          "category": "encoding",
+          "disposition": "criterion SC1",
+          "detail": "Surface names, component class names, selectors, source paths and story paths are reported as the exact code points the declaration and the files carry — no trimming, case folding, Unicode normalisation, HTML interpretation or coercion — so a selector such as `app-n1-update-cause` and a path carrying non-ASCII stay verbatim. SC1 states the verbatim reporting.",
+          "suite": "scripts/showcase-inventory.test.mjs"
+        },
+        {
+          "edge": "E5",
+          "category": "precision",
+          "disposition": "held-out",
+          "detail": "The six-row declaration is the one place the rows live: the suite answers every row from the declaration and spells none of them itself, so a second copy of the row list under apps or scripts reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness instead of agreeing with it. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/showcase-inventory.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/showcase-inventory.test.mjs",
+      "artefact": "scripts/showcase-inventory.test.mjs (test \"the one declaration carries exactly six rows: the six measured explainer surfaces, in their measured order, and no seventh\" at line 908; edge [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] of the intent's own coverage: E1 boundary criterion SC1: The six-surface inventory boundary is the six measured explainer surfaces of C2 — `n1-update-cause`, `n2-signal-provenance`, `n3-di-doctor`, `error-explainer`, `interop` and `stale-view` — and nothing else: the 34 panel-demo surfaces, the nine other written routes (`chat`, `picker`, `image-budget`, `story-explain` among them) and every `@angular/material` or `@angular/aria` component are outside it; a declaration with a seventh row, or with a measured row removed, reddens naming the row it added or dropped. SC1 states the six rows and the no-seventh-row rule.; E2 adjacency criterion SC1: A showcase story must import the shipped component from the row's own source path: a story importing another surface's component (`app-stale-view` against `app-n1-update-cause`), a component re-exported through another file, or a copy declared inside the story reddens naming the story file, the path it imported and the path the row declares. SC1 states the import from that source path verbatim and the mutant.; E3 empty criterion SC1: An inventory row whose story file is absent, a story file whose default export names no `component`, or a story pointing at a missing file reddens naming the surface and the file; an absent story is a failure and never a vacuous pass. SC1 states the story file exists and the mutant.; E4 encoding criterion SC1: Surface names, component class names, selectors, source paths and story paths are reported as the exact code points the declaration and the files carry — no trimming, case folding, Unicode normalisation, HTML interpretation or coercion — so a selector such as `app-n1-update-cause` and a path carrying non-ASCII stay verbatim. SC1 states the verbatim reporting.; E5 precision held-out: The six-row declaration is the one place the rows live: the suite answers every row from the declaration and spells none of them itself, so a second copy of the row list under apps or scripts reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness instead of agreeing with it. Pinned by a named test in the plan's Held-out checks.; the suite carries 16 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 1 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-inventory.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "Each showcase story's declared data is the recorded fact the surface's own suite uses, reported verbatim from the story file's own declaration — measured as the fixture the one six-surface suite drives that surface with (C5): `n1-update-cause` and `n2-signal-provenance` the recorded cycle `cycle()` (`AppCounter`, template node `1`, signal `count`, edge consumer `1` producer `2`, changed node `2`, picker `AppCounter`; `explainer-answer-record.spec.ts:360-382`), `n3-di-doctor` the DI path `diPath()` (`CartComponent`, two injectors, `CartService` provider, `available: true`; `:393-410`), `error-explainer` the captured error `{code: 'NG0100', message: 'expression changed after it was checked', component: 'CartComponent', timestamp: 1}` (`:472-485`), `interop` the graph `{nodes: [{id: 'node-1', label: 'toSignal.source'}], edges: []}` (`:488-496`), `stale-view` the finding `{nodeLabel: 'cart', field: 'total', component: 'CartComponent', pattern: 'direct write in subscribe callback'}` (`:500-510`) and every surface the answer `'The answer the record was taken with.'` (`:166`); the suite reads each story file and the surface's own suite as committed text, reports the story's declared data value for value as exact code points (no trimming, case folding, Unicode normalisation, HTML interpretation or coercion), and requires it to equal the surface's own recorded fact; no fact from another surface, from `panel-demo.ts`'s `FACTS` (which carries no key for any of the six, C5) or invented by the story is accepted; a story with no declared data, an empty data object or a fact no surface suite records reddens naming the story and the missing fact; a mutant that inlines different data in a story's declaration reddens naming both the story and the recorded fact it changed.",
+      "criterionCharacters": 1784,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"Each showcase story's declared data is the recorded fact the surface's own suite uses, reported verbatim from the story file's own declaration — measured as the fixture the one six-surface suite drives that surface with (C5): `n1-update-cause` and `n2-signal-provenance` the recorded cycle `cycle()` (`AppCounter`, template node `1`, signal `count`, edge consumer `1` producer `2`, changed node `2`, picker `AppCounter`; `explainer-answer-record.spec.ts:360-382`), `n3-di-doctor` the DI path `diPath()` (`CartComponent`, two injectors, `CartService` provider, `available: true`; `:393-410`), `error-explainer` the captured error `{code: 'NG0100', message: 'expression changed after it was checked', component: 'CartComponent', timestamp: 1}` (`:472-485`), `interop` the graph `{nodes: [{id: 'node-1', label: 'toSignal.source'}], edges: []}` (`:488-496`), `stale-view` the finding `{nodeLabel: 'cart', field: 'total', component: 'CartComponent', pattern: 'direct write in subscribe callback'}` (`:500-510`) and every surface the answer `'The answer the record was taken with.'` (`:166`); the suite reads each story file and the surface's own suite as committed text, reports the story's declared data value for value as exact code points (no trimming, case folding, Unicode normalisation, HTML interpretation or coercion), and requires it to equal the surface's own recorded fact; no fact from another surface, from `panel-demo.ts`'s `FACTS` (which carries no key for any of the six, C5) or invented by the story is accepted; a story with no declared data, an empty data object or a fact no surface suite records reddens naming the story and the missing fact; a mutant that inlines different data in a story's declaration reddens naming both the story and the recorded fact it changed.\" - a fact this milestone proves node-side over one committed showcase declaration, six committed story files, the one Storybook configuration pair and its one pin, and the panel's own counts, budget, type-check scope and extension reading read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which six surfaces the one declaration carries, what recorded fact each story declares, whether a chain glob matches a story, how many files the one Storybook glob resolves to, or what the panel's counts, budget and extension reading measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] the intent itself assigns the criterion, each held by [\"scripts/showcase-data.test.mjs\",\"scripts/showcase-data.test.mjs\",\"scripts/showcase-data.test.mjs\",\"scripts/showcase-data.test.mjs\",\"scripts/showcase-data.test.mjs\"] as the plan's own held-out mapping states, and the 7 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/showcase-data.test.mjs",
+      "test": "the surface suite records the named answer and per-surface facts each showcase story must carry",
+      "citations": [
+        {
+          "suite": "scripts/showcase-data.test.mjs",
+          "test": "the surface suite records the named answer and per-surface facts each showcase story must carry",
+          "line": 1058,
+          "lineText": "test('the surface suite records the named answer and per-surface facts each showcase story must carry', (t) => {",
+          "holds": "the surface suite records the named answer and the per-surface facts each showcase story must carry"
+        },
+        {
+          "suite": "scripts/showcase-data.test.mjs",
+          "test": "each showcase story declares the recorded answer and its own surface recorded fact, value for value, in the suite own surface order",
+          "line": 1171,
+          "lineText": "test('each showcase story declares the recorded answer and its own surface recorded fact, value for value, in the suite own surface order', (t) => {",
+          "holds": "each showcase story declares the recorded answer and its own surface recorded fact, value for value, in the suite own surface order"
+        },
+        {
+          "suite": "scripts/showcase-data.test.mjs",
+          "test": "E6: a story that inlines different data reddens naming both the story and the recorded fact it changed",
+          "line": 1206,
+          "lineText": "test('E6: a story that inlines different data reddens naming both the story and the recorded fact it changed', (t) => {",
+          "holds": "a story that inlines different data reddens naming both the story and the recorded fact it changed"
+        },
+        {
+          "suite": "scripts/showcase-data.test.mjs",
+          "test": "E7: a fact borrowed from another surface, from FACTS or from a markups record reddens naming the story and the surface whose fact it borrowed",
+          "line": 1333,
+          "lineText": "test('E7: a fact borrowed from another surface, from FACTS or from a markups record reddens naming the story and the surface whose fact it borrowed', (t) => {",
+          "holds": "a fact borrowed from another surface, from FACTS or from a markups record reddens naming the story and the surface whose fact it borrowed"
+        },
+        {
+          "suite": "scripts/showcase-data.test.mjs",
+          "test": "E8: a story with no declared data, an empty data object or a missing fact reddens naming the story and the missing fact",
+          "line": 1450,
+          "lineText": "test('E8: a story with no declared data, an empty data object or a missing fact reddens naming the story and the missing fact', (t) => {",
+          "holds": "a story with no declared data, an empty data object or a missing fact reddens naming the story and the missing fact"
+        },
+        {
+          "suite": "scripts/showcase-data.test.mjs",
+          "test": "E9: a trimmed, folded, normalised, HTML-interpreted or coerced value reddens naming the field and both values",
+          "line": 1647,
+          "lineText": "test('E9: a trimmed, folded, normalised, HTML-interpreted or coerced value reddens naming the field and both values', (t) => {",
+          "holds": "a trimmed, folded, normalised, HTML-interpreted or coerced value reddens naming the field and both values"
+        },
+        {
+          "suite": "scripts/showcase-data.test.mjs",
+          "test": "E10 (held-out): two readings of the declaration, the six story texts and the suite text answer deep-equal rows and facts in the same order and write nothing into what they are handed",
+          "line": 1932,
+          "lineText": "test('E10 (held-out): two readings of the declaration, the six story texts and the suite text answer deep-equal rows and facts in the same order and write nothing into what they are handed', (t) => {",
+          "holds": "the held-out E10 proof: two readings answer deep-equal rows and facts in the same order and write nothing into the texts they are handed"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E6",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "The recorded-fact boundary is per surface: each story's declared data must equal the fact its own suite drives — the `AppCounter` cycle for `n1-update-cause` and `n2-signal-provenance`, the `CartComponent` DI path for `n3-di-doctor`, the `NG0100` captured error for `error-explainer`, the `node-1`/`toSignal.source` graph for `interop`, the `cart`/`total` finding for `stale-view`, and the answer `'The answer the record was taken with.'` — and a mutant that inlines different data reddens naming both the story and the fact it changed. SC2 states every surface's fact and the mutant.",
+          "suite": "scripts/showcase-data.test.mjs"
+        },
+        {
+          "edge": "E7",
+          "category": "adjacency",
+          "disposition": "criterion SC2",
+          "detail": "A story's data must come from its own surface's suite and not from a neighbour: a fact borrowed from another surface's suite, from `panel-demo.ts` `FACTS` (which carries no key for any of the six, C5) or from a record that holds markups rather than facts reddens naming both the story and the surface whose fact it borrowed. SC2 states the per-surface fact boundary.",
+          "suite": "scripts/showcase-data.test.mjs"
+        },
+        {
+          "edge": "E8",
+          "category": "empty",
+          "disposition": "criterion SC2",
+          "detail": "A story with no declared data, an empty data object, or a fact no surface suite records reddens naming the story and the missing fact; a surface suite whose recorded fact cannot be found is refused by name rather than compared against an empty string. SC2 states the missing-data refusal and the mutant.",
+          "suite": "scripts/showcase-data.test.mjs"
+        },
+        {
+          "edge": "E9",
+          "category": "encoding",
+          "disposition": "criterion SC2",
+          "detail": "Story data and the recorded fact are compared as exact code points and reported verbatim: quotes, whitespace, markup, non-ASCII and punctuation stay as written, so `NG0100`, `toSignal.source`, `AppCounter` and `'The answer the record was taken with.'` match only on exact equality and no trimming, case folding, normalisation or coercion is applied. SC2 states the exact-code-point comparison.",
+          "suite": "scripts/showcase-data.test.mjs"
+        },
+        {
+          "edge": "E10",
+          "category": "idempotency",
+          "disposition": "held-out",
+          "detail": "Reading the declaration, the six showcase story texts and the surface's own suite text twice answers deep-equal rows and facts in the same order, and the reading writes nothing into the declaration or story objects it is handed. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/showcase-data.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/showcase-data.test.mjs",
+      "artefact": "scripts/showcase-data.test.mjs (test \"the surface suite records the named answer and per-surface facts each showcase story must carry\" at line 1058; edge [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] of the intent's own coverage: E6 boundary criterion SC2: The recorded-fact boundary is per surface: each story's declared data must equal the fact its own suite drives — the `AppCounter` cycle for `n1-update-cause` and `n2-signal-provenance`, the `CartComponent` DI path for `n3-di-doctor`, the `NG0100` captured error for `error-explainer`, the `node-1`/`toSignal.source` graph for `interop`, the `cart`/`total` finding for `stale-view`, and the answer `'The answer the record was taken with.'` — and a mutant that inlines different data reddens naming both the story and the fact it changed. SC2 states every surface's fact and the mutant.; E7 adjacency criterion SC2: A story's data must come from its own surface's suite and not from a neighbour: a fact borrowed from another surface's suite, from `panel-demo.ts` `FACTS` (which carries no key for any of the six, C5) or from a record that holds markups rather than facts reddens naming both the story and the surface whose fact it borrowed. SC2 states the per-surface fact boundary.; E8 empty criterion SC2: A story with no declared data, an empty data object, or a fact no surface suite records reddens naming the story and the missing fact; a surface suite whose recorded fact cannot be found is refused by name rather than compared against an empty string. SC2 states the missing-data refusal and the mutant.; E9 encoding criterion SC2: Story data and the recorded fact are compared as exact code points and reported verbatim: quotes, whitespace, markup, non-ASCII and punctuation stay as written, so `NG0100`, `toSignal.source`, `AppCounter` and `'The answer the record was taken with.'` match only on exact equality and no trimming, case folding, normalisation or coercion is applied. SC2 states the exact-code-point comparison.; E10 idempotency held-out: Reading the declaration, the six showcase story texts and the surface's own suite text twice answers deep-equal rows and facts in the same order, and the reading writes nothing into the declaration or story objects it is handed. Pinned by a named test in the plan's Held-out checks.; the suite carries 11 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] and the 6 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "7 test declaration citation(s) over 1 suite(s) hold SC2 through the edge row(s) [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-data.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "No showcase story runs in `npm test`, proved by reading the chain as text: `package.json`'s `scripts.test` and every stage it calls (`node --experimental-strip-types --test \"scripts/**/*.test.mjs\" \"extension/**/*.test.mjs\" \"src/**/*.test.ts\" \"src/**/*.spec.ts\"`, `node scripts/run-user-scope-tests.mjs`, `npm run test:skills`, `npm run test:app`, `npm run test:held-out`) plus the panel app's own test target (`apps/angular-ai-devtools/project.json`, `@angular/build:unit-test`, `include: [\"**/*.spec.ts\"]`, `exclude: [\"**/*.node.test.ts\"]`); no stage runs a Storybook test runner (no `test-storybook`, `storybook test`, `@storybook/addon-vitest` or `@storybook/test-runner` stage, and no `test:stories` script) and every one of the chain's globs is applied to the showcase story files proving zero matches (the `.stories.` suffix is matched by none of them; the reading states the stages and globs examined rather than passing on nothing); no showcase story carries a `play` function or an interaction test, and no npm script or configuration names a Storybook addon; a mutant that wires a Storybook test stage into `scripts.test` or into the panel test target, adds a `test:stories` script, or names a showcase story so a chain glob matches it (a `*.spec.ts` file under the panel app or under `src/`) reddens naming the stage or the glob it added.",
+      "criterionCharacters": 1349,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"No showcase story runs in `npm test`, proved by reading the chain as text: `package.json`'s `scripts.test` and every stage it calls (`node --experimental-strip-types --test \\\"scripts/**/*.test.mjs\\\" \\\"extension/**/*.test.mjs\\\" \\\"src/**/*.test.ts\\\" \\\"src/**/*.spec.ts\\\"`, `node scripts/run-user-scope-tests.mjs`, `npm run test:skills`, `npm run test:app`, `npm run test:held-out`) plus the panel app's own test target (`apps/angular-ai-devtools/project.json`, `@angular/build:unit-test`, `include: [\\\"**/*.spec.ts\\\"]`, `exclude: [\\\"**/*.node.test.ts\\\"]`); no stage runs a Storybook test runner (no `test-storybook`, `storybook test`, `@storybook/addon-vitest` or `@storybook/test-runner` stage, and no `test:stories` script) and every one of the chain's globs is applied to the showcase story files proving zero matches (the `.stories.` suffix is matched by none of them; the reading states the stages and globs examined rather than passing on nothing); no showcase story carries a `play` function or an interaction test, and no npm script or configuration names a Storybook addon; a mutant that wires a Storybook test stage into `scripts.test` or into the panel test target, adds a `test:stories` script, or names a showcase story so a chain glob matches it (a `*.spec.ts` file under the panel app or under `src/`) reddens naming the stage or the glob it added.\" - a fact this milestone proves node-side over one committed showcase declaration, six committed story files, the one Storybook configuration pair and its one pin, and the panel's own counts, budget, type-check scope and extension reading read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which six surfaces the one declaration carries, what recorded fact each story declares, whether a chain glob matches a story, how many files the one Storybook glob resolves to, or what the panel's counts, budget and extension reading measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E11\",\"E12\",\"E13\",\"E14\"] the intent itself assigns the criterion, each held by [\"scripts/showcase-test-chain.test.mjs\",\"scripts/showcase-test-chain.test.mjs\",\"scripts/showcase-test-chain.test.mjs\",\"scripts/showcase-test-chain.test.mjs\"] as the plan's own held-out mapping states, and the 6 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/showcase-test-chain.test.mjs",
+      "test": "the test chain enumerates its five stages and six globs, reads the panel test target include and exclude, and states the six showcase story files every glob was applied to",
+      "citations": [
+        {
+          "suite": "scripts/showcase-test-chain.test.mjs",
+          "test": "the test chain enumerates its five stages and six globs, reads the panel test target include and exclude, and states the six showcase story files every glob was applied to",
+          "line": 1183,
+          "lineText": "test('the test chain enumerates its five stages and six globs, reads the panel test target include and exclude, and states the six showcase story files every glob was applied to', (t) => {",
+          "holds": "the test chain enumerates its five stages and six globs, reads the panel test target include and exclude, and states the six showcase story files every glob was applied to"
+        },
+        {
+          "suite": "scripts/showcase-test-chain.test.mjs",
+          "test": "no chain glob matches a showcase story: every glob applied to every story path yields zero matches and the .stories.ts suffix is matched by none of them (E12)",
+          "line": 1230,
+          "lineText": "test('no chain glob matches a showcase story: every glob applied to every story path yields zero matches and the .stories.ts suffix is matched by none of them (E12)', (t) => {",
+          "holds": "no chain glob matches a showcase story: every glob applied to every story path yields zero matches"
+        },
+        {
+          "suite": "scripts/showcase-test-chain.test.mjs",
+          "test": "no npm script or configuration names a Storybook runner or addon, and no test:stories script exists (E11, E13)",
+          "line": 1266,
+          "lineText": "test('no npm script or configuration names a Storybook runner or addon, and no test:stories script exists (E11, E13)', (t) => {",
+          "holds": "no npm script or configuration names a Storybook runner or addon, and no test:stories script exists"
+        },
+        {
+          "suite": "scripts/showcase-test-chain.test.mjs",
+          "test": "E12: a showcase story named *.spec.ts under the panel app and one under src each redden naming the file and the glob that matched it",
+          "line": 1437,
+          "lineText": "test('E12: a showcase story named *.spec.ts under the panel app and one under src each redden naming the file and the glob that matched it', (t) => {",
+          "holds": "a showcase story named *.spec.ts under the panel app and one under src each redden naming the file and the glob that matched it"
+        },
+        {
+          "suite": "scripts/showcase-test-chain.test.mjs",
+          "test": "E13: a chain whose stage list or glob list cannot be read, or that carries no readable test stage, is refused naming the missing text",
+          "line": 1478,
+          "lineText": "test('E13: a chain whose stage list or glob list cannot be read, or that carries no readable test stage, is refused naming the missing text', (t) => {",
+          "holds": "a chain whose stage list or glob list cannot be read, or that carries no readable test stage, is refused naming the missing text"
+        },
+        {
+          "suite": "scripts/showcase-test-chain.test.mjs",
+          "test": "E14: the configuration, manifests and stories are static committed text read synchronously with no addon-vitest stage, watcher or port, and no test title or assertion claims a live surface",
+          "line": 1671,
+          "lineText": "test('E14: the configuration, manifests and stories are static committed text read synchronously with no addon-vitest stage, watcher or port, and no test title or assertion claims a live surface', (t) => {",
+          "holds": "E14 is static committed text read synchronously with no addon-vitest stage, watcher or port, and no test title claims a live surface"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E11",
+          "category": "boundary",
+          "disposition": "criterion SC3",
+          "detail": "The stage boundary is `scripts.test` and every stage it calls plus the panel test target's include and exclude: a Storybook runner added as a new script, as a stage appended to `test`, or as a panel test option is found; the absent result is reported with the stages and globs it examined rather than as a vacuous pass. SC3 states the chain enumeration and the no-runner rules.",
+          "suite": "scripts/showcase-test-chain.test.mjs"
+        },
+        {
+          "edge": "E12",
+          "category": "adjacency",
+          "disposition": "criterion SC3",
+          "detail": "A showcase story is adjacent to the test chain and must not be matched by it: a story named `*.spec.ts` under the panel app (the `test:app` include `**/*.spec.ts`) or under `src/**/*.spec.ts` reddens naming the file and the glob that matched it, while a `.stories.ts` file is matched by none of the six chain globs and that match result is stated as a reading over the glob list. SC3 states the no-story-matched rule and the mutant.",
+          "suite": "scripts/showcase-test-chain.test.mjs"
+        },
+        {
+          "edge": "E13",
+          "category": "empty",
+          "disposition": "criterion SC3",
+          "detail": "A chain whose stage list or glob list cannot be read, or a chain carrying no readable test stage, is refused naming the missing text rather than passing on nothing; a `test:stories` script or a Storybook runner key added to `package.json` reddens naming the script. SC3 states the refusal and the mutant.",
+          "suite": "scripts/showcase-test-chain.test.mjs"
+        },
+        {
+          "edge": "E14",
+          "category": "concurrency",
+          "disposition": "dismissed",
+          "detail": "The showcase stories, the manifests and the configuration are static committed text read synchronously at suite time; no Storybook server, addon-vitest stage, watcher or port exists or is started by this milestone (C1, C8), so no interleaving, race or teardown order exists to guard. The static reading is pinned by E11-E13.",
+          "suite": "scripts/showcase-test-chain.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/showcase-test-chain.test.mjs",
+      "artefact": "scripts/showcase-test-chain.test.mjs (test \"the test chain enumerates its five stages and six globs, reads the panel test target include and exclude, and states the six showcase story files every glob was applied to\" at line 1183; edge [\"E11\",\"E12\",\"E13\",\"E14\"] of the intent's own coverage: E11 boundary criterion SC3: The stage boundary is `scripts.test` and every stage it calls plus the panel test target's include and exclude: a Storybook runner added as a new script, as a stage appended to `test`, or as a panel test option is found; the absent result is reported with the stages and globs it examined rather than as a vacuous pass. SC3 states the chain enumeration and the no-runner rules.; E12 adjacency criterion SC3: A showcase story is adjacent to the test chain and must not be matched by it: a story named `*.spec.ts` under the panel app (the `test:app` include `**/*.spec.ts`) or under `src/**/*.spec.ts` reddens naming the file and the glob that matched it, while a `.stories.ts` file is matched by none of the six chain globs and that match result is stated as a reading over the glob list. SC3 states the no-story-matched rule and the mutant.; E13 empty criterion SC3: A chain whose stage list or glob list cannot be read, or a chain carrying no readable test stage, is refused naming the missing text rather than passing on nothing; a `test:stories` script or a Storybook runner key added to `package.json` reddens naming the script. SC3 states the refusal and the mutant.; E14 concurrency dismissed: The showcase stories, the manifests and the configuration are static committed text read synchronously at suite time; no Storybook server, addon-vitest stage, watcher or port exists or is started by this milestone (C1, C8), so no interleaving, race or teardown order exists to guard. The static reading is pinned by E11-E13.; the suite carries 14 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E11\",\"E12\",\"E13\",\"E14\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 1 suite(s) hold SC3 through the edge row(s) [\"E11\",\"E12\",\"E13\",\"E14\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-test-chain.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC4",
+      "criterionText": "The one Storybook configuration hosts the showcase stories beside the design system's: `.storybook/main.ts` keeps one story glob list over one `.storybook` directory (never a second glob and never a second configuration), and the one glob resolves from `.storybook` to the five design-system story files `DS_COMPONENTS` names plus the six showcase story files — eleven files — and no other file; `.storybook/preview.ts` still imports only `../apps/angular-ai-devtools/src/styles.css`; `@storybook/angular` stays pinned at 11.0.6 identically in `package.json` and `package-lock.json` (both or neither, the locked `node_modules/@storybook/angular` entry at 11.0.6) and no Storybook package is installed; the M078 pins this moves are re-baselined in the same landing — `scripts/ds-storybook-app.test.mjs` (`EXPECTED_STORY_GLOB` and `EXPECTED_STORIES`, with its mutants), `scripts/ds-story-mutants.test.mjs`, `scripts/m078-verdict-claims.test.mjs`, and `research/raw/m078-ds-story-inputs.json` re-derived by its own armed writer — while `DS_COMPONENTS` keeps exactly its five rows and no showcase story is a design-system component row; a mutant that adds a second glob or a second `.storybook` directory, points the glob at a directory holding no stories, removes a showcase story from the glob's match, adds a file to the glob's match, names a stylesheet the design system does not ship, or edits one pin manifest without the other reddens naming the glob, path or file pair it changed.",
+      "criterionCharacters": 1484,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC4 is \"The one Storybook configuration hosts the showcase stories beside the design system's: `.storybook/main.ts` keeps one story glob list over one `.storybook` directory (never a second glob and never a second configuration), and the one glob resolves from `.storybook` to the five design-system story files `DS_COMPONENTS` names plus the six showcase story files — eleven files — and no other file; `.storybook/preview.ts` still imports only `../apps/angular-ai-devtools/src/styles.css`; `@storybook/angular` stays pinned at 11.0.6 identically in `package.json` and `package-lock.json` (both or neither, the locked `node_modules/@storybook/angular` entry at 11.0.6) and no Storybook package is installed; the M078 pins this moves are re-baselined in the same landing — `scripts/ds-storybook-app.test.mjs` (`EXPECTED_STORY_GLOB` and `EXPECTED_STORIES`, with its mutants), `scripts/ds-story-mutants.test.mjs`, `scripts/m078-verdict-claims.test.mjs`, and `research/raw/m078-ds-story-inputs.json` re-derived by its own armed writer — while `DS_COMPONENTS` keeps exactly its five rows and no showcase story is a design-system component row; a mutant that adds a second glob or a second `.storybook` directory, points the glob at a directory holding no stories, removes a showcase story from the glob's match, adds a file to the glob's match, names a stylesheet the design system does not ship, or edits one pin manifest without the other reddens naming the glob, path or file pair it changed.\" - a fact this milestone proves node-side over one committed showcase declaration, six committed story files, the one Storybook configuration pair and its one pin, and the panel's own counts, budget, type-check scope and extension reading read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which six surfaces the one declaration carries, what recorded fact each story declares, whether a chain glob matches a story, how many files the one Storybook glob resolves to, or what the panel's counts, budget and extension reading measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E15\",\"E16\",\"E17\"] the intent itself assigns the criterion, each held by [\"scripts/showcase-storybook.test.mjs\",\"scripts/showcase-storybook.test.mjs\",\"scripts/showcase-storybook.test.mjs\"] as the plan's own held-out mapping states, and the 5 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/showcase-storybook.test.mjs",
+      "test": "SC4: the one Storybook configuration hosts exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and nothing else (E13, E14, E15)",
+      "citations": [
+        {
+          "suite": "scripts/showcase-storybook.test.mjs",
+          "test": "SC4: the one Storybook configuration hosts exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and nothing else (E13, E14, E15)",
+          "line": 656,
+          "lineText": "test('SC4: the one Storybook configuration hosts exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and nothing else (E13, E14, E15)', (t) => {",
+          "holds": "the one Storybook configuration hosts exactly eleven story files: the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories and nothing else"
+        },
+        {
+          "suite": "scripts/showcase-storybook.test.mjs",
+          "test": "SC4 mutants: a second glob and a second .storybook directory each redden naming the glob, file or path (E15)",
+          "line": 709,
+          "lineText": "test('SC4 mutants: a second glob and a second .storybook directory each redden naming the glob, file or path (E15)', () => {",
+          "holds": "a second glob and a second .storybook directory each redden naming the glob, file or path"
+        },
+        {
+          "suite": "scripts/showcase-storybook.test.mjs",
+          "test": "SC4 mutants: a glob at a directory holding no stories, a match omitting a showcase or DS story and a match including a file outside the eleven each redden naming the glob and the file (E15)",
+          "line": 765,
+          "lineText": "test('SC4 mutants: a glob at a directory holding no stories, a match omitting a showcase or DS story and a match including a file outside the eleven each redden naming the glob and the file (E15)', () => {",
+          "holds": "a glob at a directory holding no stories, a match omitting a story and a match including a file outside the eleven each redden naming the glob and the file"
+        },
+        {
+          "suite": "scripts/showcase-storybook.test.mjs",
+          "test": "SC4 mutants: a framework or addon key, an unshipped stylesheet, a second stylesheet and one pin manifest edited without the other each redden naming what they changed (E14, E17)",
+          "line": 863,
+          "lineText": "test('SC4 mutants: a framework or addon key, an unshipped stylesheet, a second stylesheet and one pin manifest edited without the other each redden naming what they changed (E14, E17)', () => {",
+          "holds": "a framework or addon key, an unshipped stylesheet, a second stylesheet and one pin manifest edited without the other each redden naming what they changed"
+        },
+        {
+          "suite": "scripts/showcase-storybook.test.mjs",
+          "test": "SC4 mutants: a sixth DS row naming a showcase story, an installed Storybook package, an absent or empty configuration and every comment-only search space each redden naming the path, row or file (E15, E17)",
+          "line": 975,
+          "lineText": "test('SC4 mutants: a sixth DS row naming a showcase story, an installed Storybook package, an absent or empty configuration and every comment-only search space each redden naming the path, row or file (E15, E17)', () => {",
+          "holds": "a sixth DS row naming a showcase story, an installed Storybook package, an absent or empty configuration and every comment-only search space each redden naming the path, row or file"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E15",
+          "category": "boundary",
+          "disposition": "criterion SC4",
+          "detail": "The one-glob boundary: `.storybook/main.ts` keeps one story glob list over one `.storybook` directory and the one glob resolves from `.storybook` to the five DS story files plus the six showcase story files, eleven files, and no other file; a second glob, a second `.storybook` directory, a glob resolving to zero files, a glob whose matches omit a showcase story or a DS story, or a glob whose matches include a file outside those eleven reddens naming the glob and the file it missed or pulled in. SC4 states the one glob, the eleven files and the mutants.",
+          "suite": "scripts/showcase-storybook.test.mjs"
+        },
+        {
+          "edge": "E16",
+          "category": "precision",
+          "disposition": "criterion SC4",
+          "detail": "The one configuration pair and the pin stay as they are: `.storybook/preview.ts` names only `../apps/angular-ai-devtools/src/styles.css`; `@storybook/angular` stays 11.0.6 identically in `package.json` and `package-lock.json` (the locked `node_modules/@storybook/angular` entry at 11.0.6), both changed together or neither; the M078 pins moved by the glob's new resolution are re-baselined in the same landing (`scripts/ds-storybook-app.test.mjs`, `scripts/ds-story-mutants.test.mjs`, `scripts/m078-verdict-claims.test.mjs`, `research/raw/m078-ds-story-inputs.json` re-derived armed) while `DS_COMPONENTS` keeps five rows; a mutant that edits one pin manifest without the other, points the preview at an unshipped stylesheet, changes `DS_COMPONENTS`, or leaves a moved M078 pin un-re-baselined reddens naming the pair, path, row or pin. SC4 states the pin pair, the stylesheet and the re-baseline.",
+          "suite": "scripts/showcase-storybook.test.mjs"
+        },
+        {
+          "edge": "E17",
+          "category": "empty",
+          "disposition": "criterion SC4",
+          "detail": "A Storybook configuration with no story globs, an empty story list, a missing `main.ts` or `preview.ts`, or story files absent from the tree reddens naming the missing path or the empty configuration rather than passing on zero stories. SC4 states the non-empty configuration and the mutants.",
+          "suite": "scripts/showcase-storybook.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/showcase-storybook.test.mjs",
+      "artefact": "scripts/showcase-storybook.test.mjs (test \"SC4: the one Storybook configuration hosts exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and nothing else (E13, E14, E15)\" at line 656; edge [\"E15\",\"E16\",\"E17\"] of the intent's own coverage: E15 boundary criterion SC4: The one-glob boundary: `.storybook/main.ts` keeps one story glob list over one `.storybook` directory and the one glob resolves from `.storybook` to the five DS story files plus the six showcase story files, eleven files, and no other file; a second glob, a second `.storybook` directory, a glob resolving to zero files, a glob whose matches omit a showcase story or a DS story, or a glob whose matches include a file outside those eleven reddens naming the glob and the file it missed or pulled in. SC4 states the one glob, the eleven files and the mutants.; E16 precision criterion SC4: The one configuration pair and the pin stay as they are: `.storybook/preview.ts` names only `../apps/angular-ai-devtools/src/styles.css`; `@storybook/angular` stays 11.0.6 identically in `package.json` and `package-lock.json` (the locked `node_modules/@storybook/angular` entry at 11.0.6), both changed together or neither; the M078 pins moved by the glob's new resolution are re-baselined in the same landing (`scripts/ds-storybook-app.test.mjs`, `scripts/ds-story-mutants.test.mjs`, `scripts/m078-verdict-claims.test.mjs`, `research/raw/m078-ds-story-inputs.json` re-derived armed) while `DS_COMPONENTS` keeps five rows; a mutant that edits one pin manifest without the other, points the preview at an unshipped stylesheet, changes `DS_COMPONENTS`, or leaves a moved M078 pin un-re-baselined reddens naming the pair, path, row or pin. SC4 states the pin pair, the stylesheet and the re-baseline.; E17 empty criterion SC4: A Storybook configuration with no story globs, an empty story list, a missing `main.ts` or `preview.ts`, or story files absent from the tree reddens naming the missing path or the empty configuration rather than passing on zero stories. SC4 states the non-empty configuration and the mutants.; the suite carries 6 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E15\",\"E16\",\"E17\"] and the 4 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "5 test declaration citation(s) over 1 suite(s) hold SC4 through the edge row(s) [\"E15\",\"E16\",\"E17\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-storybook.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC5",
+      "criterionText": "What the panel ships is unchanged in every count that pins it, and the showcase stories sit outside every gate that would charge the panel: `PANEL_SURFACES` stays 40 and `LOADERS` 40 (`apps/angular-ai-devtools/src/app/app.routes.ts:18`, `panel-demo.ts`), the written routes stay 10 (`scripts/panel-copy.test.mjs:987-988`), `orderedPaths` stays 50, the digest rows stay 204 and the copy record's 31 surfaces and 213 sentences stay (`research/raw/m061-surface.json` `counts`, C7); the showcase story files are named `.stories.ts` and never `panel-*.ts` (outside the `panel-*.ts` copy-surface glob, `scripts/panel-copy.test.mjs:1305-1366`), are imported by no panel entry (`apps/angular-ai-devtools/src/main.ts` boots `app.ts`), and import only the shipped component and workspace modules — never `@storybook/angular` — so `npm run check:panel` type-checks them green and the initial bundle keeps `EXPECTED_INITIAL_BUDGET` `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and the declared cumulative move `{milestone: 'M079', costKb: 75.95}` at its 611.39 kB ceiling (`scripts/panel-bundle-budget.test.mjs:81-83,103,110-112`) with no new share; no `chrome.*` mock, page global, content script, manifest entry or message type appears in any story, and the six surface sources, the M079 prompt-capability files, M075-M079's extension reading and `spikes/ng222-app` are untouched; every suite this milestone adds is declared in `SUITE_DIFF_REASONS` (`scripts/gate-integrity.test.mjs:3594`) and every record it writes or re-derives — including the two records carrying `storyFiles: 5` (`research/raw/m076-story-gap-inputs.json`, `research/raw/m077-story-explain-inputs.json`) — is written by its own armed writer and declared in `scripts/recordings.json` (40 rows at this head), never hand-edited; a mutant that adds a route, surface, loader key or digest row, grows the bundle past the declared ceiling, imports a story from the panel entry, names a story `panel-*.ts`, adds a `@storybook/angular` import to a story, adds a `chrome.` member to a story, changes a surface source or hand-edits a record reddens naming the count, byte, import, file or record it moved.",
+      "criterionCharacters": 2162,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC5 is \"What the panel ships is unchanged in every count that pins it, and the showcase stories sit outside every gate that would charge the panel: `PANEL_SURFACES` stays 40 and `LOADERS` 40 (`apps/angular-ai-devtools/src/app/app.routes.ts:18`, `panel-demo.ts`), the written routes stay 10 (`scripts/panel-copy.test.mjs:987-988`), `orderedPaths` stays 50, the digest rows stay 204 and the copy record's 31 surfaces and 213 sentences stay (`research/raw/m061-surface.json` `counts`, C7); the showcase story files are named `.stories.ts` and never `panel-*.ts` (outside the `panel-*.ts` copy-surface glob, `scripts/panel-copy.test.mjs:1305-1366`), are imported by no panel entry (`apps/angular-ai-devtools/src/main.ts` boots `app.ts`), and import only the shipped component and workspace modules — never `@storybook/angular` — so `npm run check:panel` type-checks them green and the initial bundle keeps `EXPECTED_INITIAL_BUDGET` `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and the declared cumulative move `{milestone: 'M079', costKb: 75.95}` at its 611.39 kB ceiling (`scripts/panel-bundle-budget.test.mjs:81-83,103,110-112`) with no new share; no `chrome.*` mock, page global, content script, manifest entry or message type appears in any story, and the six surface sources, the M079 prompt-capability files, M075-M079's extension reading and `spikes/ng222-app` are untouched; every suite this milestone adds is declared in `SUITE_DIFF_REASONS` (`scripts/gate-integrity.test.mjs:3594`) and every record it writes or re-derives — including the two records carrying `storyFiles: 5` (`research/raw/m076-story-gap-inputs.json`, `research/raw/m077-story-explain-inputs.json`) — is written by its own armed writer and declared in `scripts/recordings.json` (40 rows at this head), never hand-edited; a mutant that adds a route, surface, loader key or digest row, grows the bundle past the declared ceiling, imports a story from the panel entry, names a story `panel-*.ts`, adds a `@storybook/angular` import to a story, adds a `chrome.` member to a story, changes a surface source or hand-edits a record reddens naming the count, byte, import, file or record it moved.\" - a fact this milestone proves node-side over one committed showcase declaration, six committed story files, the one Storybook configuration pair and its one pin, and the panel's own counts, budget, type-check scope and extension reading read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which six surfaces the one declaration carries, what recorded fact each story declares, whether a chain glob matches a story, how many files the one Storybook glob resolves to, or what the panel's counts, budget and extension reading measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E18\",\"E19\",\"E20\"] the intent itself assigns the criterion, each held by [\"scripts/showcase-panel-unchanged.test.mjs\",\"scripts/showcase-panel-unchanged.test.mjs\",\"scripts/showcase-panel-unchanged.test.mjs\"] as the plan's own held-out mapping states, and the 6 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/showcase-panel-unchanged.test.mjs",
+      "test": "SC5/E18: the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged",
+      "citations": [
+        {
+          "suite": "scripts/showcase-panel-unchanged.test.mjs",
+          "test": "SC5/E18: the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged",
+          "line": 1945,
+          "lineText": "test('SC5/E18: the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged', (t) => {",
+          "holds": "the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged"
+        },
+        {
+          "suite": "scripts/showcase-panel-unchanged.test.mjs",
+          "test": "SC5/E19: every showcase story is a .stories.ts file outside the panel-*.ts glob and imported by no panel entry, and both tsconfig scopes type-check it",
+          "line": 1971,
+          "lineText": "test('SC5/E19: every showcase story is a .stories.ts file outside the panel-*.ts glob and imported by no panel entry, and both tsconfig scopes type-check it', (t) => {",
+          "holds": "every showcase story is a .stories.ts file outside the panel-*.ts glob and imported by no panel entry, and both tsconfig scopes type-check it"
+        },
+        {
+          "suite": "scripts/showcase-panel-unchanged.test.mjs",
+          "test": "SC5/E19: the budget constants stay 520kb/1mb, 535.44 kB and the declared M079 move at its ceiling, with the measured total inside it",
+          "line": 1997,
+          "lineText": "test('SC5/E19: the budget constants stay 520kb/1mb, 535.44 kB and the declared M079 move at its ceiling, with the measured total inside it', (t) => {",
+          "holds": "the budget constants stay 520kb/1mb, 535.44 kB and the declared M079 move at its ceiling, with the measured total inside it"
+        },
+        {
+          "suite": "scripts/showcase-panel-unchanged.test.mjs",
+          "test": "SC5/E20: the surface sources, the prompt-capability files, the extension reading and the fixture tree hash to the baseline, and the record discipline holds",
+          "line": 2021,
+          "lineText": "test('SC5/E20: the surface sources, the prompt-capability files, the extension reading and the fixture tree hash to the baseline, and the record discipline holds', (t) => {",
+          "holds": "the surface sources, the prompt-capability files, the extension reading and the fixture tree hash to the baseline, and the record discipline holds"
+        },
+        {
+          "suite": "scripts/showcase-panel-unchanged.test.mjs",
+          "test": "SC5/E20: the DevTools panel limit is read and no suite title claims a panel drive, a Storybook server start, a browser render or a capture",
+          "line": 2050,
+          "lineText": "test('SC5/E20: the DevTools panel limit is read and no suite title claims a panel drive, a Storybook server start, a browser render or a capture', (t) => {",
+          "holds": "the DevTools panel limit is read and no suite title claims a panel drive, a Storybook server start, a browser render or a capture"
+        },
+        {
+          "suite": "scripts/showcase-panel-unchanged.test.mjs",
+          "test": "SC5 determinism: two readings answer deep-equal and write nothing into the inputs they are handed",
+          "line": 2068,
+          "lineText": "test('SC5 determinism: two readings answer deep-equal and write nothing into the inputs they are handed', () => {",
+          "holds": "two readings answer deep-equal and write nothing into the inputs they are handed"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E18",
+          "category": "boundary",
+          "disposition": "criterion SC5",
+          "detail": "The panel-unchanged boundary is the counts that pin it: `PANEL_SURFACES` 40, `LOADERS` 40, written route literals 10, `orderedPaths` 50, digest rows 204, copy-record surfaces 31 and compared sentences 213; a mutant that adds a route, a surface, a loader key or a digest row reddens naming the count it moved. SC5 states every count and the mutant.",
+          "suite": "scripts/showcase-panel-unchanged.test.mjs"
+        },
+        {
+          "edge": "E19",
+          "category": "precision",
+          "disposition": "criterion SC5",
+          "detail": "The story placement and type-check boundary: every showcase story is a `.stories.ts` file, never `panel-*.ts` (so it adds no copy-record row and no surface), imported by no panel entry so the initial bundle keeps `EXPECTED_INITIAL_BUDGET` `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and `MILESTONE_BUDGET_MOVE` `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling, and imports only the shipped component and workspace modules so `npm run check:panel` type-checks it (never `@storybook/angular`, which `node_modules` does not carry); a mutant naming a story `panel-*.ts`, importing a story from `main.ts` or `app.ts`, adding a `@storybook/angular` import, or growing the initial total past the declared ceiling reddens naming the file, import or byte. SC5 states the placement, the type-check rule and the mutants.",
+          "suite": "scripts/showcase-panel-unchanged.test.mjs"
+        },
+        {
+          "edge": "E20",
+          "category": "adjacency",
+          "disposition": "criterion SC5",
+          "detail": "The story stays out of the extension and the fixtures: no `chrome.*` mock, page global, page read, content script, manifest entry or message type appears in any showcase story, the six surface sources, the M079 prompt-capability files and `spikes/ng222-app` stay untouched, every new suite carries its `SUITE_DIFF_REASONS` row, and every new or re-derived record is written by its own armed writer and declared in `scripts/recordings.json` (40 rows at this head), including the two `storyFiles: 5` records re-derived in dependency order; a mutant adding a `chrome.` member, changing a surface source, modifying `spikes/ng222-app`, hand-editing a record or adding a suite without its `SUITE_DIFF_REASONS` row reddens naming the token, file or record. SC5 states the no-mock rule, the untouched files and the record discipline.",
+          "suite": "scripts/showcase-panel-unchanged.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/showcase-panel-unchanged.test.mjs",
+      "artefact": "scripts/showcase-panel-unchanged.test.mjs (test \"SC5/E18: the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged\" at line 1945; edge [\"E18\",\"E19\",\"E20\"] of the intent's own coverage: E18 boundary criterion SC5: The panel-unchanged boundary is the counts that pin it: `PANEL_SURFACES` 40, `LOADERS` 40, written route literals 10, `orderedPaths` 50, digest rows 204, copy-record surfaces 31 and compared sentences 213; a mutant that adds a route, a surface, a loader key or a digest row reddens naming the count it moved. SC5 states every count and the mutant.; E19 precision criterion SC5: The story placement and type-check boundary: every showcase story is a `.stories.ts` file, never `panel-*.ts` (so it adds no copy-record row and no surface), imported by no panel entry so the initial bundle keeps `EXPECTED_INITIAL_BUDGET` `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and `MILESTONE_BUDGET_MOVE` `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling, and imports only the shipped component and workspace modules so `npm run check:panel` type-checks it (never `@storybook/angular`, which `node_modules` does not carry); a mutant naming a story `panel-*.ts`, importing a story from `main.ts` or `app.ts`, adding a `@storybook/angular` import, or growing the initial total past the declared ceiling reddens naming the file, import or byte. SC5 states the placement, the type-check rule and the mutants.; E20 adjacency criterion SC5: The story stays out of the extension and the fixtures: no `chrome.*` mock, page global, page read, content script, manifest entry or message type appears in any showcase story, the six surface sources, the M079 prompt-capability files and `spikes/ng222-app` stay untouched, every new suite carries its `SUITE_DIFF_REASONS` row, and every new or re-derived record is written by its own armed writer and declared in `scripts/recordings.json` (40 rows at this head), including the two `storyFiles: 5` records re-derived in dependency order; a mutant adding a `chrome.` member, changing a surface source, modifying `spikes/ng222-app`, hand-editing a record or adding a suite without its `SUITE_DIFF_REASONS` row reddens naming the token, file or record. SC5 states the no-mock rule, the untouched files and the record discipline.; the suite carries 14 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E18\",\"E19\",\"E20\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 1 suite(s) hold SC5 through the edge row(s) [\"E18\",\"E19\",\"E20\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-panel-unchanged.test.mjs",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "boundary",
+      "disposition": "criterion SC1",
+      "detail": "The six-surface inventory boundary is the six measured explainer surfaces of C2 — `n1-update-cause`, `n2-signal-provenance`, `n3-di-doctor`, `error-explainer`, `interop` and `stale-view` — and nothing else: the 34 panel-demo surfaces, the nine other written routes (`chat`, `picker`, `image-budget`, `story-explain` among them) and every `@angular/material` or `@angular/aria` component are outside it; a declaration with a seventh row, or with a measured row removed, reddens naming the row it added or dropped. SC1 states the six rows and the no-seventh-row rule.",
+      "claim": "The six-surface inventory boundary is the six measured explainer surfaces — n1-update-cause, n2-signal-provenance, n3-di-doctor, error-explainer, interop and stale-view — and nothing else: the declaration carries exactly six rows in measured order and no seventh, and a seventh row added as story-explain or a panel-demo surface, or a row removed, reddens naming the row added, the surface and its selector.",
+      "suite": "scripts/showcase-inventory.test.mjs",
+      "test": "the one declaration carries exactly six rows: the six measured explainer surfaces, in their measured order, and no seventh",
+      "citations": [
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 908,
+          "lineText": "test('the one declaration carries exactly six rows: the six measured explainer surfaces, in their measured order, and no seventh', (t) => {",
+          "holds": "the test holding SHOWCASE_SURFACES to exactly the six measured explainer surfaces in measured order and no seventh row"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1304,
+          "lineText": "test('a seventh row added (story-explain, a panel-demo surface or a material aria component) reddens naming the row added', (t) => {",
+          "holds": "the named mutant adding a seventh row as story-explain, a panel-demo surface or a material aria component reddens naming the row added"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1369,
+          "lineText": "test('a row removed or one of its fields emptied reddens naming the surface, its selector and the row it moved', (t) => {",
+          "holds": "the named mutant removing a row or emptying one of its fields reddens naming the surface, its selector and the row it moved"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 33,
+          "lineText": "export const SHOWCASE_SURFACES: readonly ShowcaseSurfaceRow[] = [",
+          "holds": "SHOWCASE_SURFACES is declared as the one row list the suites read"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 35,
+          "lineText": "    surface: 'n1-update-cause',",
+          "holds": "the first row names the n1-update-cause surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 42,
+          "lineText": "    surface: 'n2-signal-provenance',",
+          "holds": "the second row names the n2-signal-provenance surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 51,
+          "lineText": "    surface: 'n3-di-doctor',",
+          "holds": "the third row names the n3-di-doctor surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 58,
+          "lineText": "    surface: 'error-explainer',",
+          "holds": "the fourth row names the error-explainer surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 65,
+          "lineText": "    surface: 'interop',",
+          "holds": "the fifth row names the interop surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 72,
+          "lineText": "    surface: 'stale-view',",
+          "holds": "the sixth row names the stale-view surface"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-inventory.test.mjs"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "adjacency",
+      "disposition": "criterion SC1",
+      "detail": "A showcase story must import the shipped component from the row's own source path: a story importing another surface's component (`app-stale-view` against `app-n1-update-cause`), a component re-exported through another file, or a copy declared inside the story reddens naming the story file, the path it imported and the path the row declares. SC1 states the import from that source path verbatim and the mutant.",
+      "claim": "A showcase story imports the shipped component from its row's own source path verbatim and names it as its default export component: a story pointed at a neighbouring component, a re-export or a copy, or declaring a component copy inside the story, reddens naming the story file, the path it imported and the path the row declares.",
+      "suite": "scripts/showcase-inventory.test.mjs",
+      "test": "each story exists, imports the shipped component from its row source path verbatim and names it as its default export component",
+      "citations": [
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 954,
+          "lineText": "test('each story exists, imports the shipped component from its row source path verbatim and names it as its default export component', (t) => {",
+          "holds": "the test holding each story to the row source path import and the default export component"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1021,
+          "lineText": "test('E1: a story pointed at a copy, a re-export or a neighbouring component reddens naming the story file, the path it imported and the path the row declares', (t) => {",
+          "holds": "the named mutant pointing a story at a copy, a re-export or a neighbouring component reddens naming the story and both paths"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1086,
+          "lineText": "test('E2: a component copy declared inside a story reddens naming the surface, its selector and the file', (t) => {",
+          "holds": "the named mutant declaring a component copy inside a story reddens naming the surface, its selector and the file"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 38,
+          "lineText": "    source: 'apps/angular-ai-devtools/src/app/n1-update-cause.component.ts',",
+          "holds": "the n1 row names the shipped component source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 39,
+          "lineText": "    story: 'apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts',",
+          "holds": "the n1 row names the showcase story file path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 7,
+          "lineText": "import { N1UpdateCauseComponent } from '../app/n1-update-cause.component';",
+          "holds": "the n1 story imports the shipped component from the row source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n2-signal-provenance.stories.ts",
+          "line": 7,
+          "lineText": "import { N2SignalProvenanceComponent } from '../app/n2-signal-provenance.component';",
+          "holds": "the n2 story imports the shipped component from the row source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n3-di-doctor.stories.ts",
+          "line": 7,
+          "lineText": "import { N3DiDoctorComponent } from '../app/n3-di-doctor.component';",
+          "holds": "the n3 story imports the shipped component from the row source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/error-explainer.stories.ts",
+          "line": 7,
+          "lineText": "import { ErrorExplainerComponent } from '../app/error-explainer.component';",
+          "holds": "the error-explainer story imports the shipped component from the row source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/interop.stories.ts",
+          "line": 7,
+          "lineText": "import { InteropComponent } from '../app/interop.component';",
+          "holds": "the interop story imports the shipped component from the row source path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/stale-view.stories.ts",
+          "line": 7,
+          "lineText": "import { StaleViewComponent } from '../app/stale-view.component';",
+          "holds": "the stale-view story imports the shipped component from the row source path"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-inventory.test.mjs"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC1",
+      "category": "empty",
+      "disposition": "criterion SC1",
+      "detail": "An inventory row whose story file is absent, a story file whose default export names no `component`, or a story pointing at a missing file reddens naming the surface and the file; an absent story is a failure and never a vacuous pass. SC1 states the story file exists and the mutant.",
+      "claim": "An inventory row whose story file is absent, or a story file whose default export names no component, reddens naming the surface and the file rather than passing vacuously; an absent story is a failure and never a vacuous pass.",
+      "suite": "scripts/showcase-inventory.test.mjs",
+      "test": "E3: an absent story file or a story naming no component reddens naming the surface and the file, never passing vacuously",
+      "citations": [
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1119,
+          "lineText": "test('E3: an absent story file or a story naming no component reddens naming the surface and the file, never passing vacuously', (t) => {",
+          "holds": "the test holding an absent story file or a story naming no component to a redden naming the surface and the file"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 954,
+          "lineText": "test('each story exists, imports the shipped component from its row source path verbatim and names it as its default export component', (t) => {",
+          "holds": "the control test holding every present story to its shipped component and default export component"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 39,
+          "lineText": "    story: 'apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts',",
+          "holds": "the n1 row names the story path whose absence the suite refuses"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 9,
+          "lineText": "export default {",
+          "holds": "the n1 story declares its default export"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 11,
+          "lineText": "  component: N1UpdateCauseComponent,",
+          "holds": "the n1 default export names its shipped component"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/error-explainer.stories.ts",
+          "line": 9,
+          "lineText": "export default {",
+          "holds": "the error-explainer story declares its default export"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/error-explainer.stories.ts",
+          "line": 11,
+          "lineText": "  component: ErrorExplainerComponent,",
+          "holds": "the error-explainer default export names its shipped component"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-inventory.test.mjs"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC1",
+      "category": "encoding",
+      "disposition": "criterion SC1",
+      "detail": "Surface names, component class names, selectors, source paths and story paths are reported as the exact code points the declaration and the files carry — no trimming, case folding, Unicode normalisation, HTML interpretation or coercion — so a selector such as `app-n1-update-cause` and a path carrying non-ASCII stay verbatim. SC1 states the verbatim reporting.",
+      "claim": "Surface names, component class names, selectors, source paths and story paths are reported as the exact code points the declaration and the files carry — no trimming, case folding, Unicode normalisation, HTML interpretation or coercion — so a selector such as app-n1-update-cause and a path stay verbatim, and a trimmed, folded or normalised value reddens naming the field and both values.",
+      "suite": "scripts/showcase-inventory.test.mjs",
+      "test": "E4: surface names, component classes, selectors, source paths and story paths are compared as exact code points, and a trimmed, folded or normalised value reddens naming the field and both values",
+      "citations": [
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1177,
+          "lineText": "test('E4: surface names, component classes, selectors, source paths and story paths are compared as exact code points, and a trimmed, folded or normalised value reddens naming the field and both values', (t) => {",
+          "holds": "the test comparing surface names, component classes, selectors, source paths and story paths as exact code points and refusing trimmed, folded or normalised values"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1498,
+          "lineText": "test('an empty or comment-only search space is refused by name, by the readers this suite imports', (t) => {",
+          "holds": "the test refusing an empty or comment-only search space by name through the pure readers"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 37,
+          "lineText": "    selector: 'app-n1-update-cause',",
+          "holds": "the n1 row carries its selector app-n1-update-cause verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 44,
+          "lineText": "    selector: 'app-n2-signal-provenance',",
+          "holds": "the n2 row carries its selector app-n2-signal-provenance verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 53,
+          "lineText": "    selector: 'app-n3-di-doctor',",
+          "holds": "the n3 row carries its selector app-n3-di-doctor verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 60,
+          "lineText": "    selector: 'app-error-explainer',",
+          "holds": "the error-explainer row carries its selector app-error-explainer verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 67,
+          "lineText": "    selector: 'app-interop',",
+          "holds": "the interop row carries its selector app-interop verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 74,
+          "lineText": "    selector: 'app-stale-view',",
+          "holds": "the stale-view row carries its selector app-stale-view verbatim"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-inventory.test.mjs"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC1",
+      "category": "precision",
+      "disposition": "held-out",
+      "detail": "The six-row declaration is the one place the rows live: the suite answers every row from the declaration and spells none of them itself, so a second copy of the row list under apps or scripts reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness instead of agreeing with it. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "The six-row declaration is the one place the rows live: the suite answers every row from the declaration and spells none of them itself, so a second copy of the row list under apps or scripts reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness instead of agreeing with it.",
+      "suite": "scripts/showcase-inventory.test.mjs",
+      "test": "E5 (held out): every row is answered from the declaration, a second copy of the row list reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness",
+      "citations": [
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1229,
+          "lineText": "test('E5 (held out): every row is answered from the declaration, a second copy of the row list reddens naming both files, and a declaration carrying zero rows reddens naming the emptiness', (t) => {",
+          "holds": "the held-out E5 test proving every row is answered from the declaration, a second row list reddens naming both files and zero rows reddens naming the emptiness"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 908,
+          "lineText": "test('the one declaration carries exactly six rows: the six measured explainer surfaces, in their measured order, and no seventh', (t) => {",
+          "holds": "the test answering the six rows from the one declaration and spelling none of them itself"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1498,
+          "lineText": "test('an empty or comment-only search space is refused by name, by the readers this suite imports', (t) => {",
+          "holds": "the test refusing an empty or comment-only search space by name rather than agreeing with it"
+        },
+        {
+          "file": "scripts/showcase-inventory.test.mjs",
+          "line": 1541,
+          "lineText": "test('every real file this suite read is byte-identical by sha256 at the end', (t) => {",
+          "holds": "the test proving every real file the suite read byte-identical by sha256 at the end"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 33,
+          "lineText": "export const SHOWCASE_SURFACES: readonly ShowcaseSurfaceRow[] = [",
+          "holds": "SHOWCASE_SURFACES is the one declaration the rows are answered from"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-inventory.test.mjs"
+      ]
+    },
+    {
+      "edge": "E6",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "The recorded-fact boundary is per surface: each story's declared data must equal the fact its own suite drives — the `AppCounter` cycle for `n1-update-cause` and `n2-signal-provenance`, the `CartComponent` DI path for `n3-di-doctor`, the `NG0100` captured error for `error-explainer`, the `node-1`/`toSignal.source` graph for `interop`, the `cart`/`total` finding for `stale-view`, and the answer `'The answer the record was taken with.'` — and a mutant that inlines different data reddens naming both the story and the fact it changed. SC2 states every surface's fact and the mutant.",
+      "claim": "Each showcase story's declared data equals the recorded fact its own surface's suite drives — the AppCounter cycle for n1-update-cause and n2-signal-provenance, the CartComponent DI path for n3-di-doctor, the captured NG0100 error for error-explainer, the node-1/toSignal.source graph for interop, the cart/total finding for stale-view and the answer 'The answer the record was taken with.' on every surface — and a story inlining different data reddens naming both the story and the recorded fact it changed.",
+      "suite": "scripts/showcase-data.test.mjs",
+      "test": "each showcase story declares the recorded answer and its own surface recorded fact, value for value, in the suite own surface order",
+      "citations": [
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1171,
+          "lineText": "test('each showcase story declares the recorded answer and its own surface recorded fact, value for value, in the suite own surface order', (t) => {",
+          "holds": "the test holding each showcase story to the recorded answer and its own surface recorded fact value for value"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1058,
+          "lineText": "test('the surface suite records the named answer and per-surface facts each showcase story must carry', (t) => {",
+          "holds": "the test reading the recorded answer and the per-surface facts from the surface suite own text"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1206,
+          "lineText": "test('E6: a story that inlines different data reddens naming both the story and the recorded fact it changed', (t) => {",
+          "holds": "the named mutant inlining different data reddens naming both the story and the recorded fact it changed"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 166,
+          "lineText": "const ANSWER = 'The answer the record was taken with.';",
+          "holds": "the surface suite records the answer every surface is driven with"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 13,
+          "lineText": "    answer: 'The answer the record was taken with.',",
+          "holds": "the n1 story declares the recorded answer"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 14,
+          "lineText": "    cycle: {",
+          "holds": "the n1 story declares the recorded AppCounter cycle"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 20,
+          "lineText": "          componentName: 'AppCounter',",
+          "holds": "the recorded cycle names the AppCounter component check"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 30,
+          "lineText": "          changedNodeIds: ['2'],",
+          "holds": "the recorded cycle carries changedNodeIds [2]"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n2-signal-provenance.stories.ts",
+          "line": 13,
+          "lineText": "    answer: 'The answer the record was taken with.',",
+          "holds": "the n2 story declares the recorded answer"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n2-signal-provenance.stories.ts",
+          "line": 14,
+          "lineText": "    cycle: {",
+          "holds": "the n2 story declares the recorded AppCounter cycle"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n3-di-doctor.stories.ts",
+          "line": 15,
+          "lineText": "      component: 'CartComponent',",
+          "holds": "the n3 story declares the CartComponent DI path"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n3-di-doctor.stories.ts",
+          "line": 21,
+          "lineText": "            { token: 'CartService', isViewProvider: false, provider: null },",
+          "holds": "the recorded DI path names the CartService provider"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n3-di-doctor.stories.ts",
+          "line": 30,
+          "lineText": "      available: true,",
+          "holds": "the recorded DI path is available"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/error-explainer.stories.ts",
+          "line": 15,
+          "lineText": "      code: 'NG0100',",
+          "holds": "the error-explainer story declares the recorded NG0100 error"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/error-explainer.stories.ts",
+          "line": 16,
+          "lineText": "      message: 'expression changed after it was checked',",
+          "holds": "the recorded error carries its message"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/interop.stories.ts",
+          "line": 15,
+          "lineText": "      nodes: [{ id: 'node-1', label: 'toSignal.source' }],",
+          "holds": "the interop story declares the recorded node-1 toSignal.source graph"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/interop.stories.ts",
+          "line": 16,
+          "lineText": "      edges: [],",
+          "holds": "the recorded graph carries no edge"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/stale-view.stories.ts",
+          "line": 15,
+          "lineText": "      nodeLabel: 'cart',",
+          "holds": "the stale-view story declares the recorded cart nodeLabel finding"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/stale-view.stories.ts",
+          "line": 16,
+          "lineText": "      field: 'total',",
+          "holds": "the recorded finding names the total field"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/stale-view.stories.ts",
+          "line": 18,
+          "lineText": "      pattern: 'direct write in subscribe callback',",
+          "holds": "the recorded finding carries the direct write in subscribe callback pattern"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-data.test.mjs"
+      ]
+    },
+    {
+      "edge": "E7",
+      "criterion": "SC2",
+      "category": "adjacency",
+      "disposition": "criterion SC2",
+      "detail": "A story's data must come from its own surface's suite and not from a neighbour: a fact borrowed from another surface's suite, from `panel-demo.ts` `FACTS` (which carries no key for any of the six, C5) or from a record that holds markups rather than facts reddens naming both the story and the surface whose fact it borrowed. SC2 states the per-surface fact boundary.",
+      "claim": "A story's data comes from its own surface's suite and not from a neighbour: a fact borrowed from another surface's suite, from panel-demo.ts FACTS (which carries no key for any of the six) or from a record holding markups reddens naming both the story and the surface whose fact it borrowed.",
+      "suite": "scripts/showcase-data.test.mjs",
+      "test": "E7: a fact borrowed from another surface, from FACTS or from a markups record reddens naming the story and the surface whose fact it borrowed",
+      "citations": [
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1333,
+          "lineText": "test('E7: a fact borrowed from another surface, from FACTS or from a markups record reddens naming the story and the surface whose fact it borrowed', (t) => {",
+          "holds": "the named mutant borrowing a fact from another surface suite, from FACTS or from a markups record reddens naming the story and the surface whose fact it borrowed"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1058,
+          "lineText": "test('the surface suite records the named answer and per-surface facts each showcase story must carry', (t) => {",
+          "holds": "the test resolving each recorded fact from the surface suite that drives that surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.ts",
+          "line": 81,
+          "lineText": "export const FACTS: Record<string, unknown> = {",
+          "holds": "panel-demo.ts exports FACTS as the map that carries no key for any of the six surfaces"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 185,
+          "lineText": "const SURFACES: readonly SurfaceSpec[] = [",
+          "holds": "the one six-surface suite declares its SURFACES table"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 187,
+          "lineText": "    surface: 'n1-update-cause',",
+          "holds": "the SURFACES table names the n1-update-cause surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 193,
+          "lineText": "    surface: 'n2-signal-provenance',",
+          "holds": "the SURFACES table names the n2-signal-provenance surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 199,
+          "lineText": "    surface: 'n3-di-doctor',",
+          "holds": "the SURFACES table names the n3-di-doctor surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 205,
+          "lineText": "    surface: 'error-explainer',",
+          "holds": "the SURFACES table names the error-explainer surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 211,
+          "lineText": "    surface: 'interop',",
+          "holds": "the SURFACES table names the interop surface"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 217,
+          "lineText": "    surface: 'stale-view',",
+          "holds": "the SURFACES table names the stale-view surface"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-data.test.mjs"
+      ]
+    },
+    {
+      "edge": "E8",
+      "criterion": "SC2",
+      "category": "empty",
+      "disposition": "criterion SC2",
+      "detail": "A story with no declared data, an empty data object, or a fact no surface suite records reddens naming the story and the missing fact; a surface suite whose recorded fact cannot be found is refused by name rather than compared against an empty string. SC2 states the missing-data refusal and the mutant.",
+      "claim": "A story with no declared data, an empty data object or a fact no surface suite records reddens naming the story and the missing fact; a surface suite whose recorded fact cannot be found is refused by name rather than compared against an empty string.",
+      "suite": "scripts/showcase-data.test.mjs",
+      "test": "E8: a story with no declared data, an empty data object or a missing fact reddens naming the story and the missing fact",
+      "citations": [
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1450,
+          "lineText": "test('E8: a story with no declared data, an empty data object or a missing fact reddens naming the story and the missing fact', (t) => {",
+          "holds": "the named mutant with no declared data, an empty data object or a missing fact reddens naming the story and the missing fact"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1557,
+          "lineText": "test('E8: a surface suite whose recorded fact cannot be found is refused by name rather than compared against an empty string', (t) => {",
+          "holds": "the test refusing a surface suite whose recorded fact cannot be found by name rather than comparing against an empty string"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 2075,
+          "lineText": "test('every empty or comment-only search space is refused by name, and the suite imports the pure readers', (t) => {",
+          "holds": "the test refusing every empty or comment-only search space by name through the pure readers"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 12,
+          "lineText": "  args: {",
+          "holds": "the n1 story declares its args data object"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 13,
+          "lineText": "    answer: 'The answer the record was taken with.',",
+          "holds": "the n1 story declares the recorded answer so the data object is not empty"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 166,
+          "lineText": "const ANSWER = 'The answer the record was taken with.';",
+          "holds": "the surface suite records the answer the stories must declare"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-data.test.mjs"
+      ]
+    },
+    {
+      "edge": "E9",
+      "criterion": "SC2",
+      "category": "encoding",
+      "disposition": "criterion SC2",
+      "detail": "Story data and the recorded fact are compared as exact code points and reported verbatim: quotes, whitespace, markup, non-ASCII and punctuation stay as written, so `NG0100`, `toSignal.source`, `AppCounter` and `'The answer the record was taken with.'` match only on exact equality and no trimming, case folding, normalisation or coercion is applied. SC2 states the exact-code-point comparison.",
+      "claim": "Story data and the recorded fact are compared as exact code points and reported verbatim — quotes, whitespace, markup, non-ASCII and punctuation stay as written — so NG0100, toSignal.source, AppCounter and 'The answer the record was taken with.' match only on exact equality and no trimming, case folding, normalisation or HTML interpretation is applied; a near-miss that only a loosened comparison would accept reddens naming the field and both values.",
+      "suite": "scripts/showcase-data.test.mjs",
+      "test": "E9: a trimmed, folded, normalised, HTML-interpreted or coerced value reddens naming the field and both values",
+      "citations": [
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1647,
+          "lineText": "test('E9: a trimmed, folded, normalised, HTML-interpreted or coerced value reddens naming the field and both values', (t) => {",
+          "holds": "the named mutant trimming, folding, normalising, HTML-interpreting or coercing a value reddens naming the field and both values"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1831,
+          "lineText": "test('E9: the exact comparison is what refuses each near-miss: a comparison that trims, folds, normalises, interprets HTML or coerces accepts it', (t) => {",
+          "holds": "the test proving the exact comparison refuses each near-miss that a loosened comparator would accept"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "line": 166,
+          "lineText": "const ANSWER = 'The answer the record was taken with.';",
+          "holds": "the recorded answer carries its exact code points including the trailing period"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts",
+          "line": 13,
+          "lineText": "    answer: 'The answer the record was taken with.',",
+          "holds": "the n1 story declares the recorded answer verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/error-explainer.stories.ts",
+          "line": 15,
+          "lineText": "      code: 'NG0100',",
+          "holds": "the error-explainer story declares the NG0100 code verbatim"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/interop.stories.ts",
+          "line": 15,
+          "lineText": "      nodes: [{ id: 'node-1', label: 'toSignal.source' }],",
+          "holds": "the interop story declares the toSignal.source label verbatim"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-data.test.mjs"
+      ]
+    },
+    {
+      "edge": "E10",
+      "criterion": "SC2",
+      "category": "idempotency",
+      "disposition": "held-out",
+      "detail": "Reading the declaration, the six showcase story texts and the surface's own suite text twice answers deep-equal rows and facts in the same order, and the reading writes nothing into the declaration or story objects it is handed. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Reading the declaration, the six showcase story texts and the surface own suite text twice answers deep-equal rows and facts in the same order, and the reading writes nothing into the declaration, the story texts, the suite text or the row objects it is handed; a mutant reader that reorders its answer on the second reading or mutates its inputs reddens naming the field and the second reading.",
+      "suite": "scripts/showcase-data.test.mjs",
+      "test": "E10 (held-out): two readings of the declaration, the six story texts and the suite text answer deep-equal rows and facts in the same order and write nothing into what they are handed",
+      "citations": [
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1932,
+          "lineText": "test('E10 (held-out): two readings of the declaration, the six story texts and the suite text answer deep-equal rows and facts in the same order and write nothing into what they are handed', (t) => {",
+          "holds": "the held-out E10 test proving two readings answer deep-equal rows and facts in the same order and write nothing into what they are handed"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 2143,
+          "lineText": "test('every real file this suite read is byte-identical by sha256 at the end', (t) => {",
+          "holds": "the test proving every real file the suite read byte-identical by sha256 at the end"
+        },
+        {
+          "file": "scripts/showcase-data.test.mjs",
+          "line": 1058,
+          "lineText": "test('the surface suite records the named answer and per-surface facts each showcase story must carry', (t) => {",
+          "holds": "the test reading the surface suite recorded facts through the pure readers"
+        },
+        {
+          "file": "scripts/showcase-stories-readers.mjs",
+          "line": 1,
+          "lineText": "// M080 T001 — the one pure text-reading module every later showcase-stories suite imports.",
+          "holds": "the pure readers module every showcase-stories suite reads is declared here"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 33,
+          "lineText": "export const SHOWCASE_SURFACES: readonly ShowcaseSurfaceRow[] = [",
+          "holds": "the one showcase declaration the reading answers rows from"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-data.test.mjs"
+      ]
+    },
+    {
+      "edge": "E11",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "criterion SC3",
+      "detail": "The stage boundary is `scripts.test` and every stage it calls plus the panel test target's include and exclude: a Storybook runner added as a new script, as a stage appended to `test`, or as a panel test option is found; the absent result is reported with the stages and globs it examined rather than as a vacuous pass. SC3 states the chain enumeration and the no-runner rules.",
+      "claim": "The stage boundary is package.json's scripts.test and every stage it calls plus the panel test target's include and exclude: the chain enumerates its five stages and six globs and states the six showcase story files every glob was applied to, and a Storybook test runner, a test:stories script or a panel test option wiring a runner reddens naming the stage, script or target option it added.",
+      "suite": "scripts/showcase-test-chain.test.mjs",
+      "test": "the test chain enumerates its five stages and six globs, reads the panel test target include and exclude, and states the six showcase story files every glob was applied to",
+      "citations": [
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1183,
+          "lineText": "test('the test chain enumerates its five stages and six globs, reads the panel test target include and exclude, and states the six showcase story files every glob was applied to', (t) => {",
+          "holds": "the test enumerating the five stages, six globs, panel test target include and exclude, and the six story files every glob was applied to"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1266,
+          "lineText": "test('no npm script or configuration names a Storybook runner or addon, and no test:stories script exists (E11, E13)', (t) => {",
+          "holds": "the test holding that no npm script or configuration names a Storybook runner or addon and no test:stories script exists"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1306,
+          "lineText": "test('a Storybook test stage wired into scripts.test reddens naming the stage it added (E11, E13)', (t) => {",
+          "holds": "the named mutant wiring a Storybook test stage into scripts.test reddens naming the stage it added"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1355,
+          "lineText": "test('a test:stories script added to package.json reddens naming the script (E11, E13)', (t) => {",
+          "holds": "the named mutant adding a test:stories script reddens naming the script"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1385,
+          "lineText": "test('a runner wired into the panel test target reddens naming the target option, and a stories glob added to the panel include reddens naming the file and the glob (E11, E12)', (t) => {",
+          "holds": "the named mutant wiring a runner into the panel test target reddens naming the target option"
+        },
+        {
+          "file": "package.json",
+          "line": 15,
+          "lineText": "    \"test\": \"node --experimental-strip-types --test \\\"scripts/**/*.test.mjs\\\" \\\"extension/**/*.test.mjs\\\" \\\"src/**/*.test.ts\\\" \\\"src/**/*.spec.ts\\\" && node scripts/run-user-scope-tests.mjs && npm run test:skills && npm run test:app && npm run test:held-out\",",
+          "holds": "package.json scripts.test declares the five-stage test chain the suite reads"
+        },
+        {
+          "file": "apps/angular-ai-devtools/project.json",
+          "line": 128,
+          "lineText": "      \"executor\": \"@angular/build:unit-test\",",
+          "holds": "the panel test target executor is @angular/build:unit-test"
+        },
+        {
+          "file": "apps/angular-ai-devtools/project.json",
+          "line": 132,
+          "lineText": "        \"include\": [",
+          "holds": "the panel test target include list is declared here"
+        },
+        {
+          "file": "apps/angular-ai-devtools/project.json",
+          "line": 133,
+          "lineText": "          \"**/*.spec.ts\"",
+          "holds": "the panel test target include is **/*.spec.ts"
+        },
+        {
+          "file": "apps/angular-ai-devtools/project.json",
+          "line": 135,
+          "lineText": "        \"exclude\": [",
+          "holds": "the panel test target exclude list is declared here"
+        },
+        {
+          "file": "apps/angular-ai-devtools/project.json",
+          "line": 136,
+          "lineText": "          \"**/*.node.test.ts\"",
+          "holds": "the panel test target exclude is **/*.node.test.ts"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-test-chain.test.mjs"
+      ]
+    },
+    {
+      "edge": "E12",
+      "criterion": "SC3",
+      "category": "adjacency",
+      "disposition": "criterion SC3",
+      "detail": "A showcase story is adjacent to the test chain and must not be matched by it: a story named `*.spec.ts` under the panel app (the `test:app` include `**/*.spec.ts`) or under `src/**/*.spec.ts` reddens naming the file and the glob that matched it, while a `.stories.ts` file is matched by none of the six chain globs and that match result is stated as a reading over the glob list. SC3 states the no-story-matched rule and the mutant.",
+      "claim": "A showcase story is adjacent to the test chain and must not be matched by it: every chain glob applied to every story path yields zero matches and the .stories.ts suffix is matched by none of them, while a story named *.spec.ts under the panel app or under src reddens naming the file and the glob that matched it.",
+      "suite": "scripts/showcase-test-chain.test.mjs",
+      "test": "no chain glob matches a showcase story: every glob applied to every story path yields zero matches and the .stories.ts suffix is matched by none of them (E12)",
+      "citations": [
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1230,
+          "lineText": "test('no chain glob matches a showcase story: every glob applied to every story path yields zero matches and the .stories.ts suffix is matched by none of them (E12)', (t) => {",
+          "holds": "the test applying every chain glob to every showcase story path and proving zero matches and no match on the .stories.ts suffix"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1437,
+          "lineText": "test('E12: a showcase story named *.spec.ts under the panel app and one under src each redden naming the file and the glob that matched it', (t) => {",
+          "holds": "the named mutant naming a showcase story *.spec.ts under the panel app and under src reddens naming the file and the glob that matched it"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1385,
+          "lineText": "test('a runner wired into the panel test target reddens naming the target option, and a stories glob added to the panel include reddens naming the file and the glob (E11, E12)', (t) => {",
+          "holds": "the named mutant adding a stories glob to the panel include reddens naming the file and the glob"
+        },
+        {
+          "file": "package.json",
+          "line": 15,
+          "lineText": "    \"test\": \"node --experimental-strip-types --test \\\"scripts/**/*.test.mjs\\\" \\\"extension/**/*.test.mjs\\\" \\\"src/**/*.test.ts\\\" \\\"src/**/*.spec.ts\\\" && node scripts/run-user-scope-tests.mjs && npm run test:skills && npm run test:app && npm run test:held-out\",",
+          "holds": "package.json scripts.test declares the globs that match no .stories.ts file"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 39,
+          "lineText": "    story: 'apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts',",
+          "holds": "the n1 showcase story path is a .stories.ts file"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-test-chain.test.mjs"
+      ]
+    },
+    {
+      "edge": "E13",
+      "criterion": "SC3",
+      "category": "empty",
+      "disposition": "criterion SC3",
+      "detail": "A chain whose stage list or glob list cannot be read, or a chain carrying no readable test stage, is refused naming the missing text rather than passing on nothing; a `test:stories` script or a Storybook runner key added to `package.json` reddens naming the script. SC3 states the refusal and the mutant.",
+      "claim": "A chain whose stage list or glob list cannot be read, or that carries no readable test stage, is refused naming the missing text rather than passing on nothing, and a test:stories script or a Storybook runner key added to package.json reddens naming the script it added.",
+      "suite": "scripts/showcase-test-chain.test.mjs",
+      "test": "E13: a chain whose stage list or glob list cannot be read, or that carries no readable test stage, is refused naming the missing text",
+      "citations": [
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1478,
+          "lineText": "test('E13: a chain whose stage list or glob list cannot be read, or that carries no readable test stage, is refused naming the missing text', (t) => {",
+          "holds": "the test refusing a chain whose stage list or glob list cannot be read or that carries no readable test stage, naming the missing text"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1725,
+          "lineText": "test('an empty or comment-only search space is refused by name, and every reader the suite imports refuses one too', (t) => {",
+          "holds": "the test refusing every empty or comment-only search space by name through the pure readers"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1266,
+          "lineText": "test('no npm script or configuration names a Storybook runner or addon, and no test:stories script exists (E11, E13)', (t) => {",
+          "holds": "the test holding that no npm script or configuration names a Storybook runner or addon"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1355,
+          "lineText": "test('a test:stories script added to package.json reddens naming the script (E11, E13)', (t) => {",
+          "holds": "the named mutant adding a test:stories script reddens naming the script"
+        },
+        {
+          "file": "package.json",
+          "line": 15,
+          "lineText": "    \"test\": \"node --experimental-strip-types --test \\\"scripts/**/*.test.mjs\\\" \\\"extension/**/*.test.mjs\\\" \\\"src/**/*.test.ts\\\" \\\"src/**/*.spec.ts\\\" && node scripts/run-user-scope-tests.mjs && npm run test:skills && npm run test:app && npm run test:held-out\",",
+          "holds": "package.json scripts.test is the chain whose stages and globs are read"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-test-chain.test.mjs"
+      ]
+    },
+    {
+      "edge": "E14",
+      "criterion": "SC3",
+      "category": "concurrency",
+      "disposition": "dismissed",
+      "detail": "The showcase stories, the manifests and the configuration are static committed text read synchronously at suite time; no Storybook server, addon-vitest stage, watcher or port exists or is started by this milestone (C1, C8), so no interleaving, race or teardown order exists to guard. The static reading is pinned by E11-E13.",
+      "claim": "The showcase stories, the manifests and the configuration are static committed text read synchronously at suite time; no Storybook server, addon-vitest stage, watcher or port exists or is started by this milestone, so no interleaving, race or teardown order exists to guard, and no test title or assertion claims a live surface.",
+      "suite": "scripts/showcase-test-chain.test.mjs",
+      "test": "E14: the configuration, manifests and stories are static committed text read synchronously with no addon-vitest stage, watcher or port, and no test title or assertion claims a live surface",
+      "citations": [
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1671,
+          "lineText": "test('E14: the configuration, manifests and stories are static committed text read synchronously with no addon-vitest stage, watcher or port, and no test title or assertion claims a live surface', (t) => {",
+          "holds": "the E14 test holding the configuration, manifests and stories to static committed text read synchronously with no addon-vitest stage, watcher or port"
+        },
+        {
+          "file": "scripts/showcase-test-chain.test.mjs",
+          "line": 1288,
+          "lineText": "test('the six showcase story files and the declaration carry no play function, interaction test or Storybook import (SC3; AC4)', (t) => {",
+          "holds": "the test holding the six showcase story files and declaration to no play function, interaction test or Storybook import"
+        },
+        {
+          "file": ".storybook/main.ts",
+          "line": 7,
+          "lineText": "  stories: ['../apps/angular-ai-devtools/src/**/*.stories.ts'],",
+          "holds": "the one Storybook configuration declares the one story glob list as static text"
+        },
+        {
+          "file": ".storybook/preview.ts",
+          "line": 3,
+          "lineText": "import '../apps/angular-ai-devtools/src/styles.css';",
+          "holds": "the preview configuration names only the design-system token stylesheet"
+        },
+        {
+          "file": "package.json",
+          "line": 42,
+          "lineText": "    \"@storybook/angular\": \"11.0.6\",",
+          "holds": "the only Storybook package reference is the pinned @storybook/angular declaration"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-test-chain.test.mjs"
+      ]
+    },
+    {
+      "edge": "E15",
+      "criterion": "SC4",
+      "category": "boundary",
+      "disposition": "criterion SC4",
+      "detail": "The one-glob boundary: `.storybook/main.ts` keeps one story glob list over one `.storybook` directory and the one glob resolves from `.storybook` to the five DS story files plus the six showcase story files, eleven files, and no other file; a second glob, a second `.storybook` directory, a glob resolving to zero files, a glob whose matches omit a showcase story or a DS story, or a glob whose matches include a file outside those eleven reddens naming the glob and the file it missed or pulled in. SC4 states the one glob, the eleven files and the mutants.",
+      "claim": "The one-glob boundary: .storybook/main.ts keeps one story glob list over one .storybook directory and the one glob resolves from .storybook to the five DS story files plus the six showcase story files, eleven files and no other file; a second glob, a second .storybook directory, a glob resolving to zero files, a glob whose matches omit a story or include a file outside those eleven reddens naming the glob and the file it missed or pulled in.",
+      "suite": "scripts/showcase-storybook.test.mjs",
+      "test": "SC4: the one Storybook configuration hosts exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and nothing else (E13, E14, E15)",
+      "citations": [
+        {
+          "file": "scripts/showcase-storybook.test.mjs",
+          "line": 656,
+          "lineText": "test('SC4: the one Storybook configuration hosts exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and nothing else (E13, E14, E15)', (t) => {",
+          "holds": "the test holding the one Storybook configuration to exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and no other file"
+        },
+        {
+          "file": "scripts/showcase-storybook.test.mjs",
+          "line": 709,
+          "lineText": "test('SC4 mutants: a second glob and a second .storybook directory each redden naming the glob, file or path (E15)', () => {",
+          "holds": "the named mutant adding a second glob or a second .storybook directory reddens naming the glob, file or path"
+        },
+        {
+          "file": "scripts/showcase-storybook.test.mjs",
+          "line": 765,
+          "lineText": "test('SC4 mutants: a glob at a directory holding no stories, a match omitting a showcase or DS story and a match including a file outside the eleven each redden naming the glob and the file (E15)', () => {",
+          "holds": "the named mutant at a glob holding no stories, omitting a story or including a file outside the eleven reddens naming the glob and the file"
+        },
+        {
+          "file": ".storybook/main.ts",
+          "line": 7,
+          "lineText": "  stories: ['../apps/angular-ai-devtools/src/**/*.stories.ts'],",
+          "holds": "the one story glob list declares the single glob '../apps/angular-ai-devtools/src/**/*.stories.ts'"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 39,
+          "lineText": "    story: 'apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts',",
+          "holds": "one of the six showcase story files the one glob resolves to"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts",
+          "line": 76,
+          "lineText": "    story: 'apps/angular-ai-devtools/src/showcase/stale-view.stories.ts',",
+          "holds": "the sixth showcase story file the one glob resolves to"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-storybook.test.mjs"
+      ]
+    },
+    {
+      "edge": "E16",
+      "criterion": "SC4",
+      "category": "precision",
+      "disposition": "criterion SC4",
+      "detail": "The one configuration pair and the pin stay as they are: `.storybook/preview.ts` names only `../apps/angular-ai-devtools/src/styles.css`; `@storybook/angular` stays 11.0.6 identically in `package.json` and `package-lock.json` (the locked `node_modules/@storybook/angular` entry at 11.0.6), both changed together or neither; the M078 pins moved by the glob's new resolution are re-baselined in the same landing (`scripts/ds-storybook-app.test.mjs`, `scripts/ds-story-mutants.test.mjs`, `scripts/m078-verdict-claims.test.mjs`, `research/raw/m078-ds-story-inputs.json` re-derived armed) while `DS_COMPONENTS` keeps five rows; a mutant that edits one pin manifest without the other, points the preview at an unshipped stylesheet, changes `DS_COMPONENTS`, or leaves a moved M078 pin un-re-baselined reddens naming the pair, path, row or pin. SC4 states the pin pair, the stylesheet and the re-baseline.",
+      "claim": "The one configuration pair and the pin stay as they are: .storybook/preview.ts names only the token stylesheet, @storybook/angular stays 11.0.6 identically in package.json and package-lock.json with the locked entry at 11.0.6, both changed together or neither, and the M078 pins moved by the glob's new resolution are re-baselined while DS_COMPONENTS keeps five rows; a mutant editing one manifest without the other, naming an unshipped stylesheet or changing DS_COMPONENTS reddens naming what it changed.",
+      "suite": "scripts/showcase-storybook.test.mjs",
+      "test": "SC4 mutants: a framework or addon key, an unshipped stylesheet, a second stylesheet and one pin manifest edited without the other each redden naming what they changed (E14, E17)",
+      "citations": [
+        {
+          "file": "scripts/showcase-storybook.test.mjs",
+          "line": 863,
+          "lineText": "test('SC4 mutants: a framework or addon key, an unshipped stylesheet, a second stylesheet and one pin manifest edited without the other each redden naming what they changed (E14, E17)', () => {",
+          "holds": "the named mutant on a framework or addon key, an unshipped stylesheet, a second stylesheet or one pin manifest edited without the other reddens naming what it changed"
+        },
+        {
+          "file": "scripts/showcase-storybook.test.mjs",
+          "line": 656,
+          "lineText": "test('SC4: the one Storybook configuration hosts exactly eleven story files — the five DS_COMPONENTS stories and the six SHOWCASE_SURFACES stories — and nothing else (E13, E14, E15)', (t) => {",
+          "holds": "the test holding the one Storybook configuration pair and its eleven story files"
+        },
+        {
+          "file": ".storybook/preview.ts",
+          "line": 3,
+          "lineText": "import '../apps/angular-ai-devtools/src/styles.css';",
+          "holds": "the preview names only '../apps/angular-ai-devtools/src/styles.css'"
+        },
+        {
+          "file": "package.json",
+          "line": 42,
+          "lineText": "    \"@storybook/angular\": \"11.0.6\",",
+          "holds": "package.json pins @storybook/angular at 11.0.6"
+        },
+        {
+          "file": "package-lock.json",
+          "line": 34,
+          "lineText": "        \"@storybook/angular\": \"11.0.6\",",
+          "holds": "package-lock.json pins @storybook/angular at 11.0.6 identically"
+        },
+        {
+          "file": "package-lock.json",
+          "line": 8904,
+          "lineText": "    \"node_modules/@storybook/angular\": {",
+          "holds": "the locked node_modules/@storybook/angular entry is declared here"
+        },
+        {
+          "file": "package-lock.json",
+          "line": 8905,
+          "lineText": "      \"version\": \"11.0.6\",",
+          "holds": "the locked entry carries version 11.0.6"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-storybook.test.mjs"
+      ]
+    },
+    {
+      "edge": "E17",
+      "criterion": "SC4",
+      "category": "empty",
+      "disposition": "criterion SC4",
+      "detail": "A Storybook configuration with no story globs, an empty story list, a missing `main.ts` or `preview.ts`, or story files absent from the tree reddens naming the missing path or the empty configuration rather than passing on zero stories. SC4 states the non-empty configuration and the mutants.",
+      "claim": "A Storybook configuration with no story globs, an empty story list, a missing main.ts or preview.ts, or story files absent from the tree reddens naming the missing path or the empty configuration rather than passing on zero stories, and a sixth DS row naming a showcase story or an installed Storybook package reddens naming the path, row or file.",
+      "suite": "scripts/showcase-storybook.test.mjs",
+      "test": "SC4 mutants: a sixth DS row naming a showcase story, an installed Storybook package, an absent or empty configuration and every comment-only search space each redden naming the path, row or file (E15, E17)",
+      "citations": [
+        {
+          "file": "scripts/showcase-storybook.test.mjs",
+          "line": 975,
+          "lineText": "test('SC4 mutants: a sixth DS row naming a showcase story, an installed Storybook package, an absent or empty configuration and every comment-only search space each redden naming the path, row or file (E15, E17)', () => {",
+          "holds": "the named mutant on a sixth DS row naming a showcase story, an installed Storybook package, an absent or empty configuration and every comment-only search space reddens naming the path, row or file"
+        },
+        {
+          "file": "scripts/showcase-storybook.test.mjs",
+          "line": 1146,
+          "lineText": "test('every real file this suite read is byte-identical by sha256 at the end', (t) => {",
+          "holds": "the test proving every real file the suite read byte-identical by sha256 at the end"
+        },
+        {
+          "file": ".storybook/main.ts",
+          "line": 6,
+          "lineText": "export default {",
+          "holds": "the Storybook application configuration declares its default export"
+        },
+        {
+          "file": ".storybook/main.ts",
+          "line": 7,
+          "lineText": "  stories: ['../apps/angular-ai-devtools/src/**/*.stories.ts'],",
+          "holds": "the one story glob list is non-empty"
+        },
+        {
+          "file": ".storybook/preview.ts",
+          "line": 5,
+          "lineText": "export default {};",
+          "holds": "the Storybook preview configuration exports its empty default object"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-storybook.test.mjs"
+      ]
+    },
+    {
+      "edge": "E18",
+      "criterion": "SC5",
+      "category": "boundary",
+      "disposition": "criterion SC5",
+      "detail": "The panel-unchanged boundary is the counts that pin it: `PANEL_SURFACES` 40, `LOADERS` 40, written route literals 10, `orderedPaths` 50, digest rows 204, copy-record surfaces 31 and compared sentences 213; a mutant that adds a route, a surface, a loader key or a digest row reddens naming the count it moved. SC5 states every count and the mutant.",
+      "claim": "The panel-unchanged boundary is the counts that pin it: PANEL_SURFACES 40, LOADERS 40, written route literals 10, orderedPaths 50, digest rows 204, copy-record surfaces 31 and compared sentences 213; the suite reads each count from its own declaration and the baseline record, and a mutant adding a surface, a written route, a loader key or a digest row reddens naming the count it moved.",
+      "suite": "scripts/showcase-panel-unchanged.test.mjs",
+      "test": "SC5/E18: the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged",
+      "citations": [
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 1945,
+          "lineText": "test('SC5/E18: the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged', (t) => {",
+          "holds": "the test holding the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — unchanged"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2116,
+          "lineText": "test('SC5 mutants/E18: adding a surface, a written route literal, a loader key or a digest row each reddens naming the count it moved', () => {",
+          "holds": "the named mutant adding a surface, a written route literal, a loader key or a digest row reddens naming the count it moved"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2068,
+          "lineText": "test('SC5 determinism: two readings answer deep-equal and write nothing into the inputs they are handed', () => {",
+          "holds": "the determinism test proving two readings answer deep-equal and write nothing into the inputs they are handed"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
+          "line": 18,
+          "lineText": "const PANEL_SURFACES = [",
+          "holds": "PANEL_SURFACES is declared in the route table the suite reads"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
+          "line": 114,
+          "lineText": "  { path: '', component: N1UpdateCauseComponent },",
+          "holds": "the first written route literal is declared in appRoutes"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.ts",
+          "line": 35,
+          "lineText": "const LOADERS: Record<",
+          "holds": "LOADERS is declared as the loader map the suite counts"
+        },
+        {
+          "file": "scripts/panel-copy.test.mjs",
+          "line": 987,
+          "lineText": "  const written = [...routes.matchAll(/path: '/g)].length;",
+          "holds": "the copy suite counts the written path: literals from the route table"
+        },
+        {
+          "file": "scripts/panel-copy.test.mjs",
+          "line": 988,
+          "lineText": "  assert.equal(written, 10, 'the table writes out the ten non-surface routes');",
+          "holds": "the copy suite asserts the written route count is 10"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-panel-unchanged.test.mjs"
+      ]
+    },
+    {
+      "edge": "E19",
+      "criterion": "SC5",
+      "category": "precision",
+      "disposition": "criterion SC5",
+      "detail": "The story placement and type-check boundary: every showcase story is a `.stories.ts` file, never `panel-*.ts` (so it adds no copy-record row and no surface), imported by no panel entry so the initial bundle keeps `EXPECTED_INITIAL_BUDGET` `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and `MILESTONE_BUDGET_MOVE` `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling, and imports only the shipped component and workspace modules so `npm run check:panel` type-checks it (never `@storybook/angular`, which `node_modules` does not carry); a mutant naming a story `panel-*.ts`, importing a story from `main.ts` or `app.ts`, adding a `@storybook/angular` import, or growing the initial total past the declared ceiling reddens naming the file, import or byte. SC5 states the placement, the type-check rule and the mutants.",
+      "claim": "Every showcase story is a .stories.ts file, never panel-*.ts, imported by no panel entry, importing only the shipped component and workspace modules and never @storybook/angular, so the initial bundle keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE {milestone: 'M079', costKb: 75.95} at the 611.39 kB ceiling, and both tsconfig scopes type-check every story; a mutant naming a story panel-*.ts, importing a story from main.ts or app.ts, adding a @storybook/angular import or growing the total past the ceiling reddens naming the file, import or byte.",
+      "suite": "scripts/showcase-panel-unchanged.test.mjs",
+      "test": "SC5/E19: every showcase story is a .stories.ts file outside the panel-*.ts glob and imported by no panel entry, and both tsconfig scopes type-check it",
+      "citations": [
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 1971,
+          "lineText": "test('SC5/E19: every showcase story is a .stories.ts file outside the panel-*.ts glob and imported by no panel entry, and both tsconfig scopes type-check it', (t) => {",
+          "holds": "the test holding every showcase story to a .stories.ts file outside the panel-*.ts glob, imported by no panel entry and type-checked by both tsconfig scopes"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 1997,
+          "lineText": "test('SC5/E19: the budget constants stay 520kb/1mb, 535.44 kB and the declared M079 move at its ceiling, with the measured total inside it', (t) => {",
+          "holds": "the test holding the budget constants 520kb/1mb, 535.44 kB and the declared M079 move at its ceiling with the measured total inside it"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2194,
+          "lineText": "test('SC5 mutants/E19: a panel-*.ts story name, a story imported by main.ts or app.ts, a Storybook import and a chrome member each redden naming the file, entry, import or token', () => {",
+          "holds": "the named mutant naming a story panel-*.ts, importing a story from main.ts or app.ts, a Storybook import and a chrome member each redden naming the file, entry, import or token"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2283,
+          "lineText": "test('SC5 mutants/E19: widening the budget or growing the measured total one byte past the ceiling each reddens naming the byte, ceiling or budget it moved', () => {",
+          "holds": "the named mutant widening the budget or growing the measured total one byte past the ceiling reddens naming the byte, ceiling or budget it moved"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 81,
+          "lineText": "export const EXPECTED_INITIAL_BUDGET = {",
+          "holds": "EXPECTED_INITIAL_BUDGET is exported as the budget table"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 82,
+          "lineText": "  maximumWarning: '520kb',",
+          "holds": "the budget warning is pinned at 520kb"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 83,
+          "lineText": "  maximumError: '1mb',",
+          "holds": "the budget error is pinned at 1mb"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 103,
+          "lineText": "export const PRE_MILESTONE_INITIAL_KB = 535.44;",
+          "holds": "PRE_MILESTONE_INITIAL_KB is pinned at 535.44"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 110,
+          "lineText": "export const MILESTONE_BUDGET_MOVE = {",
+          "holds": "MILESTONE_BUDGET_MOVE is exported as the declared move"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 111,
+          "lineText": "  milestone: 'M079',",
+          "holds": "the declared move names milestone M079 in its milestone field"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 112,
+          "lineText": "  costKb: 75.95,",
+          "holds": "the declared move carries costKb 75.95 in its costKb field"
+        },
+        {
+          "file": "apps/angular-ai-devtools/tsconfig.check.json",
+          "line": 40,
+          "lineText": "  \"include\": [\"src/**/*.ts\", \"src/**/*.d.ts\"],",
+          "holds": "tsconfig.check.json includes src/**/*.ts so every story under the panel app is type-checked"
+        },
+        {
+          "file": "apps/angular-ai-devtools/tsconfig.check.json",
+          "line": 41,
+          "lineText": "  \"exclude\": [\"src/**/*.node.test.ts\", \"src/**/*.node.spec.ts\"]",
+          "holds": "tsconfig.check.json excludes only the node test and node spec files"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-panel-unchanged.test.mjs"
+      ]
+    },
+    {
+      "edge": "E20",
+      "criterion": "SC5",
+      "category": "adjacency",
+      "disposition": "criterion SC5",
+      "detail": "The story stays out of the extension and the fixtures: no `chrome.*` mock, page global, page read, content script, manifest entry or message type appears in any showcase story, the six surface sources, the M079 prompt-capability files and `spikes/ng222-app` stay untouched, every new suite carries its `SUITE_DIFF_REASONS` row, and every new or re-derived record is written by its own armed writer and declared in `scripts/recordings.json` (40 rows at this head), including the two `storyFiles: 5` records re-derived in dependency order; a mutant adding a `chrome.` member, changing a surface source, modifying `spikes/ng222-app`, hand-editing a record or adding a suite without its `SUITE_DIFF_REASONS` row reddens naming the token, file or record. SC5 states the no-mock rule, the untouched files and the record discipline.",
+      "claim": "The story stays out of the extension and the fixtures: no chrome.* mock, page global, page read, content script, manifest entry or message type appears in any showcase story, the six surface sources, the M079 prompt-capability files and spikes/ng222-app stay untouched, every new suite carries its SUITE_DIFF_REASONS row, and every new or re-derived record is written by its own armed writer and declared in scripts/recordings.json; a mutant adding a chrome member, changing a surface source, modifying spikes/ng222-app, hand-editing a record or adding a suite without its SUITE_DIFF_REASONS row reddens naming the token, file or record.",
+      "suite": "scripts/showcase-panel-unchanged.test.mjs",
+      "test": "SC5/E20: the surface sources, the prompt-capability files, the extension reading and the fixture tree hash to the baseline, and the record discipline holds",
+      "citations": [
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2021,
+          "lineText": "test('SC5/E20: the surface sources, the prompt-capability files, the extension reading and the fixture tree hash to the baseline, and the record discipline holds', (t) => {",
+          "holds": "the test hashing the surface sources, the prompt-capability files, the extension reading and the fixture tree to the baseline and holding the record discipline"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2050,
+          "lineText": "test('SC5/E20: the DevTools panel limit is read and no suite title claims a panel drive, a Storybook server start, a browser render or a capture', (t) => {",
+          "holds": "the test reading the DevTools panel limit and holding that no suite title claims a panel drive, Storybook server start, browser render or capture"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2365,
+          "lineText": "test('SC5 mutants/E20: a manifest entry, a content script, a RELAYED_TYPE, a message type, a surface source, a prompt-capability file, an extension runtime file or a fixture file each reddens naming the token or file', () => {",
+          "holds": "the named mutant on a manifest entry, a content script, a RELAYED_TYPE, a message type, a surface source, a prompt-capability file, an extension runtime file or a fixture file reddens naming the token or file"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2504,
+          "lineText": "test('SC5 mutants/E20: a suite without its SUITE_DIFF_REASONS row, a record with no manifest row and a hand-edited record each redden naming the suite or record', () => {",
+          "holds": "the named mutant on a suite without its SUITE_DIFF_REASONS row, a record with no manifest row and a hand-edited record reddens naming the suite or record"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2565,
+          "lineText": "test('SC5 mutants/E20: a title claiming a panel drive or a capture reddens naming the title', () => {",
+          "holds": "the named mutant on a title claiming a panel drive or a capture reddens naming the title"
+        },
+        {
+          "file": "scripts/showcase-panel-unchanged.test.mjs",
+          "line": 2691,
+          "lineText": "test('every real file this suite read is byte-identical by sha256 at the end', (t) => {",
+          "holds": "the test proving every real file the suite read byte-identical by sha256 at the end"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m080-verdict-claims.test.mjs",
+        "node --test scripts/showcase-panel-unchanged.test.mjs"
+      ]
+    }
+  ]
+}

@@ -499,7 +499,10 @@ const ROW_KEYS = Object.freeze([
  * capture this task does not write. M079's joins last and by the same rule once more: its census
  * writes the intent's own five-column rows, so the union grows by exactly the twenty-one rows
  * M079's `## Edge coverage` table declares (`E1`–`E21`), and the pin states that delta as that
- * table rather than folding it into a capture this task does not write.
+ * table rather than folding it into a capture this task does not write. M080's joins last and by
+ * the same rule once more: its census writes the intent's own five-column rows, so the union grows
+ * by exactly the twenty rows M080's `## Edge coverage` table declares (`E1`–`E20`), and the pin
+ * states that delta as that table rather than folding it into a capture this task does not write.
  */
 const LANDED_SINCE = Object.freeze([
   { milestone: 'M069', record: 'm069-verdict-claims.json' },
@@ -513,6 +516,19 @@ const LANDED_SINCE = Object.freeze([
   { milestone: 'M077', record: 'm077-verdict-claims.json' },
   { milestone: 'M078', record: 'm078-verdict-claims.json' },
   { milestone: 'M079', record: 'm079-verdict-claims.json' },
+  { milestone: 'M080', record: 'm080-verdict-claims.json' },
+]);
+
+/**
+ * The records this milestone lands beside the claim censuses whose graph-bearing objects and edge keys
+ * the M057 measurement did not count: `research/raw/m080-showcase-stories-inputs.json` records the
+ * AppCounter cycle graph and the interop graph the six-surface suite drives, adding two
+ * graph-bearing objects and one consumer/producer edge pair to the union. Stated here the way
+ * LANDED_SINCE is, so each record's contribution is read from the record itself rather than folded
+ * into the M057 capture or into the union it is checked against.
+ */
+const GRAPH_RECORDS_SINCE = Object.freeze([
+  { milestone: 'M080', record: 'm080-showcase-stories-inputs.json' },
 ]);
 
 /**
@@ -548,6 +564,11 @@ function expectedEdgeKeys(stated) {
     );
     for (const key of ROW_KEYS) {
       counts.set(key, (counts.get(key) ?? 0) + rows.length);
+    }
+  }
+  for (const census of GRAPH_RECORDS_SINCE) {
+    for (const [key, count] of edgeKeysIn(census.record)) {
+      counts.set(key, (counts.get(key) ?? 0) + count);
     }
   }
   return sorted(Object.fromEntries(counts));
@@ -588,6 +609,35 @@ function rowsCarriedBy(file) {
   return out.sort();
 }
 
+/**
+ * The edge keys one record contributes to the union, counted the way `edgeVocabulary` counts them:
+ * every key of every edge entry in an object that carries an `edges` array.
+ * @param {string} file a file name under `research/raw/`
+ * @returns {Map<string, number>}
+ */
+function edgeKeysIn(file) {
+  /** @type {Map<string, number>} */
+  const counts = new Map();
+  /** @type {any[]} */
+  const stack = [JSON.parse(readFileSync(join(ROOT, RAW, file), 'utf8'))];
+  while (stack.length > 0) {
+    const o = stack.pop();
+    if (!o || typeof o !== 'object') continue;
+    if (Array.isArray(o)) {
+      stack.push(...o);
+      continue;
+    }
+    if (Array.isArray(o.edges)) {
+      for (const e of o.edges) {
+        if (!e || typeof e !== 'object') continue;
+        for (const k of Object.keys(e)) counts.set(k, (counts.get(k) ?? 0) + 1);
+      }
+    }
+    stack.push(...Object.values(o));
+  }
+  return counts;
+}
+
 test('no edge carries a field to order a write in', () => {
   const edgeKeys = edgeVocabulary();
 
@@ -600,7 +650,7 @@ test('no edge carries a field to order a write in', () => {
   assert.deepEqual(
     sorted(Object.fromEntries(edgeKeys)),
     expectedEdgeKeys(stated),
-    `the edge vocabulary under research/raw moved against what the recording states plus the rows the censuses that landed since declare (${JSON.stringify(LANDED_SINCE.map((census) => census.record))}): the union states ${JSON.stringify(sorted(Object.fromEntries(edgeKeys)))} and this head expects ${JSON.stringify(expectedEdgeKeys(stated))}`,
+    `the edge vocabulary under research/raw moved against what the recording states plus the rows the censuses that landed since declare (${JSON.stringify(LANDED_SINCE.map((census) => census.record))}) and the graph records this milestone lands (${JSON.stringify(GRAPH_RECORDS_SINCE.map((census) => census.record))}): the union states ${JSON.stringify(sorted(Object.fromEntries(edgeKeys)))} and this head expects ${JSON.stringify(expectedEdgeKeys(stated))}`,
   );
 });
 
@@ -771,7 +821,24 @@ test('the second measurement is re-run over the tree, not read back', () => {
     files.length >= stated.jsonFilesScanned,
     `the scan reads every JSON record under research/raw, so its file count grows with each milestone that lands one: M057 captured ${stated.jsonFilesScanned} and this head carries ${files.length}. A count that describes a scope is not a measurement of the tree, so this pin is a floor rather than an equality — a shrink would mean records went missing, which is the state worth reddening`,
   );
-  assert.equal(graphs.length, stated.graphBearingObjects);
+  const graphRecords = new Set(
+    GRAPH_RECORDS_SINCE.map((census) => census.record),
+  );
+  const laterGraphs = graphs.filter((g) => graphRecords.has(g.file));
+  const earlierGraphs = graphs.filter((g) => !graphRecords.has(g.file));
+  assert.equal(
+    earlierGraphs.length,
+    stated.graphBearingObjects,
+    `the records M057 measured carry ${String(earlierGraphs.length)} graph-bearing object(s) and the recording states ${String(stated.graphBearingObjects)}; the records this milestone lands are counted beside them, not folded into the recording`,
+  );
+  assert.deepEqual(
+    laterGraphs.map((g) => `${g.file}${g.pointer}`).sort(),
+    [
+      'm080-showcase-stories-inputs.json/recordedFacts/cycle/checks[0]/graph',
+      'm080-showcase-stories-inputs.json/recordedFacts/graph',
+    ].sort(),
+    'the records this milestone lands carry exactly the graph-bearing objects their own recorded facts name',
+  );
   assert.equal(effectObjects.length, stated.objectsCarryingKindEffect);
   assert.equal(
     stated.effectNodes.length,
