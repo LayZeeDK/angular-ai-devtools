@@ -57,6 +57,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
   - scripts/showcase-stories-inputs.test.mjs
+  - scripts/showcase-panel-unchanged.test.mjs
 ---
 
 # T012 — Re-derive the two story fixture records after the shape records
@@ -134,3 +135,4 @@ M077_CAPTURE=1 node --test scripts/story-explain-inputs.test.mjs && M076_CAPTURE
 
 - pending — sliced by the planner at M080's plan gate. This Log records each record's bytes and sha256 before and after, the head it was captured at, the moved grep and fixture readings, the second armed run's idempotence and that no other assertion was weakened.
 - 2026-12-16: task reset to pending — plan-files named undeclared head-pinned records (research/raw/m078-ds-story-inputs.json, research/raw/m078-verdict-claims.json, research/raw/m059-record-shapes.json, research/raw/m055-record-shapes.json) reached through their reader scripts/showcase-stories-inputs.test.mjs, and land refuses a declared recording whose capture.head is not the landing head, so this task declares that reader suite and exempts those records in this Log
+- 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m080-showcase-stories-inputs.json undeclared by T012 (written by scripts/showcase-stories-inputs.test.mjs with M080_CAPTURE=1 and read by scripts/showcase-panel-unchanged.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares that reader suite scripts/showcase-panel-unchanged.test.mjs and exempts the record in this Log
