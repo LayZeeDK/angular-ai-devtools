@@ -19,8 +19,8 @@
 //   - the token stylesheet's line count, byte length and sha256;
 //   - every panel pin re-measured from the tree on every run rather than typed: the 40
 //     `PANEL_SURFACES` names and the 10 written route literals parsed from `app.routes.ts`, the
-//     `EXPECTED_INITIAL_BUDGET` 520kb/1mb and `PRE_MILESTONE_INITIAL_KB` 535.44 with the M077
-//     `MILESTONE_BUDGET_MOVE` 68.41 kB and its 603.85 kB ceiling parsed from the budget suite's own
+//     `EXPECTED_INITIAL_BUDGET` 520kb/1mb and `PRE_MILESTONE_INITIAL_KB` 535.44 with the M079
+//     `MILESTONE_BUDGET_MOVE` 75.95 kB and its 611.39 kB ceiling parsed from the budget suite's own
 //     constants, the `tsconfig.check.json` include and `tsconfig.app.json` include and exclude, the
 //     panel test target's include and exclude, the `test` chain's stages and globs parsed from
 //     `package.json`, and the recordings rows counted beside this record's own row;
@@ -1136,18 +1136,18 @@ describe('the design-system declaration baseline and the measured pins', () => {
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.milestone,
-      'M077',
-      `MILESTONE_BUDGET_MOVE names ${JSON.stringify(measured.bundle.milestoneBudgetMove.milestone)}, where the recorded move is M077`,
+      'M079',
+      `MILESTONE_BUDGET_MOVE names ${JSON.stringify(measured.bundle.milestoneBudgetMove.milestone)}, where the recorded move is M079`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.costKb,
-      68.41,
-      `MILESTONE_BUDGET_MOVE costKb reads ${String(measured.bundle.milestoneBudgetMove.costKb)}, where the recorded move is 68.41`,
+      75.95,
+      `MILESTONE_BUDGET_MOVE costKb reads ${String(measured.bundle.milestoneBudgetMove.costKb)}, where the recorded move is 75.95`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.ceilingKb,
-      603.85,
-      `the declared ceiling reads ${String(measured.bundle.milestoneBudgetMove.ceilingKb)}, where 535.44 + 68.41 is 603.85`,
+      611.39,
+      `the declared ceiling reads ${String(measured.bundle.milestoneBudgetMove.ceilingKb)}, where 535.44 + 75.95 is 611.39`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.ceilingKb,
@@ -1214,8 +1214,8 @@ describe('the design-system declaration baseline and the measured pins', () => {
     );
     assert.equal(
       measured.recordingsRows,
-      37,
-      `measured.recordingsRows is ${String(measured.recordingsRows)}, where scripts/recordings.json carries 37 rows beside this record own row`,
+      38,
+      `measured.recordingsRows is ${String(measured.recordingsRows)}, where scripts/recordings.json carries 38 rows beside this record own row`,
     );
     t.diagnostic(
       `measured: ${String(measured.panelSurfaces)} panel surfaces, ${String(measured.writtenRouteLiterals)} written route literals, budget ${measured.bundle.expectedInitialBudget.maximumWarning}/${measured.bundle.expectedInitialBudget.maximumError}, baseline ${String(measured.bundle.preMilestoneInitialKb)} kB, move ${measured.bundle.milestoneBudgetMove.milestone} ${String(measured.bundle.milestoneBudgetMove.costKb)} kB to ceiling ${String(measured.bundle.milestoneBudgetMove.ceilingKb)} kB, test chain ${String(measured.testChain.stages.length)} stages and ${String(measured.testChain.globs.length)} globs with ${String(measured.testChain.storyGlobMatches)} story matches, ${String(measured.recordingsRows)} recordings rows beside this record own row`,
@@ -1575,9 +1575,9 @@ describe('the mutants', () => {
         'measured.bundle.milestoneBudgetMove.milestone',
         (reported) => {
           reported.measured.bundle.milestoneBudgetMove.milestone =
-            derived.measured.bundle.milestoneBudgetMove.milestone === 'M077'
-              ? 'M076'
-              : 'M077';
+            derived.measured.bundle.milestoneBudgetMove.milestone === 'M079'
+              ? 'M078'
+              : 'M079';
         },
       ],
       [

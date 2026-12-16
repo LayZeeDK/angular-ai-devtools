@@ -102,9 +102,9 @@ const EXPECTED_INITIAL_BUDGET = {
   maximumError: '1mb',
 };
 const EXPECTED_PRE_MILESTONE_INITIAL_KB = 535.44;
-const EXPECTED_BUDGET_MOVE_MILESTONE = 'M077';
-const EXPECTED_BUDGET_MOVE_COST_KB = 68.41;
-const EXPECTED_BUDGET_CEILING_KB = 603.85;
+const EXPECTED_BUDGET_MOVE_MILESTONE = 'M079';
+const EXPECTED_BUDGET_MOVE_COST_KB = 75.95;
+const EXPECTED_BUDGET_CEILING_KB = 611.39;
 const EXPECTED_DECLARATIONS = 5;
 const EXPECTED_PIN_SUITES = 8;
 const EXPECTED_HASH_READINGS = EXPECTED_DECLARATIONS + EXPECTED_PIN_SUITES;
@@ -1258,7 +1258,7 @@ function describeReferences(refs) {
 
 /**
  * The panel pins, asserted against the values SC5 holds: 40 surfaces, 10 written routes, the 520kb
- * warning and 1mb error, the 535.44 kB baseline and the M077 68.41 kB move to the 603.85 kB ceiling.
+ * warning and 1mb error, the 535.44 kB baseline and the M079 75.95 kB move to the 611.39 kB ceiling.
  * @param {ReturnType<typeof readPanelPins>} pins
  * @param {string} source
  * @returns {void}
@@ -3123,8 +3123,8 @@ describe('the SC5 mutants redden (AC4; E17, E18, N8)', () => {
     const inputs = realInputs();
     const mutatedBudget = mutateText(
       inputs.budgetText,
-      'costKb: 68.41,',
-      'costKb: 68.51,',
+      'costKb: 75.95,',
+      'costKb: 76.05,',
       'growing costKb past the declared move',
     );
     const failure = reddens(
@@ -3136,7 +3136,7 @@ describe('the SC5 mutants redden (AC4; E17, E18, N8)', () => {
       'costKb grown past the declared move',
     );
     assertNames(
-      ['68.51', '68.41', '603.95', '603.85', 'B', 'costKb'],
+      ['76.05', '75.95', '611.49', '611.39', 'B', 'costKb'],
       failure,
       'costKb grown past the declared move',
     );
