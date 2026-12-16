@@ -2,10 +2,10 @@
 id: T002
 title: Land the pure prompt-capability state module and prove SC1
 wave: 2
-status: pending
+status: done
 deps: [T001]
-agent: null
-base: null
+agent: build_T002
+base: 0c95631fa1fa84dc4255957935fa859f71652962
 worktree: null
 task_branch: null
 files:
