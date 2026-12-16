@@ -20,10 +20,10 @@
 // derived component names, the recorded component record with the record and sources it is measured
 // from, the derived gaps the pair yields and the measured counts and absences a later task pays:
 // panel surfaces, loader keys, ordered paths, digest rows, the M075 pane's sentences, the declared
-// bundle ceiling over its baseline, the content-script declarations, the five `.stories.*` files
-// this milestone landed and the story-gap grep reading this head carries (exit 1 with 0 matches
-// before the join existed, exit 0 with 270 matches at this head). Every count is re-measured from
-// the tree on every run.
+// bundle ceiling over its baseline, the content-script declarations, the eleven `.stories.*` files
+// this tree carries (five design-system stories and six showcase stories) and the story-gap grep
+// reading this head carries (exit 1 with 0 matches before the join existed, exit 0 with 271 matches
+// at this head). Every count is re-measured from the tree on every run.
 //
 // A default run is a read: it derives every field from the recorded inputs and the tree, asserts the
 // committed record is exactly that derivation, and hashes the record before and after so its own
@@ -935,8 +935,8 @@ describe('the recorded fixture pair', () => {
     );
     assert.equal(
       measured.storyFiles,
-      5,
-      `the tree carries ${String(measured.storyFiles)} .stories.* file(s), where this head carries the five DS story files`,
+      11,
+      `the tree carries ${String(measured.storyFiles)} .stories.* file(s), where this head carries the eleven .stories.* files: five design-system stories and six showcase stories`,
     );
     assert.equal(
       measured.storyGap.exitCode,
@@ -945,7 +945,7 @@ describe('the recorded fixture pair', () => {
     );
     assert.equal(
       measured.storyGap.matches,
-      270,
+      271,
       'the story-gap git grep matches the code, route, pane and suites this head carries',
     );
     t.diagnostic(
