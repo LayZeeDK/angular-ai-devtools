@@ -1,0 +1,229 @@
+head: 2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06 at 2026-12-16T11:51:00.013Z
+(node:35468) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ the interface and the closed seven
+  ✔ exports PROMPT_CAPABILITY_STATES as the closed seven in the order C3 lists them and one readPromptCapability(observation) (2.5485ms)
+  ✔ E4: the module can answer only the closed seven words, reads only the four availability words, and names no generation, cause or remedy (0.7732ms)
+  ✔ E4: every observation answers one word of the closed seven and no eighth, and ready is earned by exactly the one available-without-failure observation (1.2404ms)
+✔ the interface and the closed seven (5.4647ms)
+▶ E1: one test per state at its boundary
+  ✔ E1: no-prompt-api — the panel-local Prompt API is absent or carries no callable availability and create (0.1626ms)
+  ✔ E1: prompt-api-unavailable — availability() answered unavailable (0.0701ms)
+  ✔ E1: model-downloadable — availability() answered downloadable (0.0686ms)
+  ✔ E1: model-downloading — availability() answered downloading (0.0643ms)
+  ✔ E1: advertised-but-failing — availability() answered available and create() rejected (0.3153ms)
+  ✔ E1: ready — availability() answered available and no failure was observed (0.1164ms)
+  ✔ E1: capability-unreported — availability() answered a word outside the closed four or threw (0.1301ms)
+✔ E1: one test per state at its boundary (1.2591ms)
+▶ E2: the empty and failing observations
+  ✔ E2: an empty string, unknown and any other text answer capability-unreported and never ready (0.128ms)
+  ✔ E2: a thrown availability answer, a rejecting create() with an Error and with a string, and a missing or null observation are named states and never ready (0.1479ms)
+✔ E2: the empty and failing observations (0.3492ms)
+▶ E3: the availability word is compared as exact code points
+  ✔ E3: Available, " available", "available " and AVAILABLE are capability-unreported, not available (0.1132ms)
+  ✔ E3: the four exact lower-case words are the only availability answers that map to a state (0.0511ms)
+✔ E3: the availability word is compared as exact code points (0.2175ms)
+▶ the purity scan over the committed text (AC3)
+  ✔ AC3: the committed module text passes the purity scan with comments and string literals handled so a quotation is not a read (1.177ms)
+  ✔ AC3: a module with an added global, page-global, URL, clock, network or second-record token reddens naming the token it added (2.2433ms)
+  ✔ AC3: a quotation inside a comment or a string literal is a citation and not a read (0.2238ms)
+  ✔ AC3: an empty, missing or comment-only search space is refused by name rather than passing over nothing (0.3681ms)
+✔ the purity scan over the committed text (AC3) (4.115ms)
+▶ E5: the held-out idempotency edge
+  ✔ E5: readPromptCapability called twice over the same observation answers deep-equal state words, the observation object is untouched (a frozen object is accepted), and its committed text scanned for DOM, page-global, navigator, URL, clock, network and second-record reads is clean with a throw-on-touch host context proving none of those reads is made (10.8914ms)
+  ✔ E5: the throw-on-touch host context refuses every host token and answers identically to the bare realm (6.5798ms)
+✔ E5: the held-out idempotency edge (17.5628ms)
+▶ AC4: the mutants the intent names redden naming what they moved
+  ✔ a state mapped to another reddens naming the observation and both state words (1.8709ms)
+  ✔ an unreported or empty answer treated as ready reddens naming the observation and the ready word (0.7365ms)
+  ✔ a trimmed or case-folded availability word reddens naming the answer it accepted (0.6295ms)
+  ✔ a module that reads a global, a page element, a browser object, an address, a clock, a network or a second record reddens naming the token it added (2.0031ms)
+  ✔ a module that reads a page global or a second record is refused by the throw-on-touch host context, naming what it reached for (1.9021ms)
+  ✔ a mutant that keeps a first answer reddens naming the state it repeated (1.8913ms)
+✔ AC4: the mutants the intent names redden naming what they moved (9.1983ms)
+▶ the committed files are read and never written
+  ✔ every real file this suite read is byte-identical by sha256 at the end of the run (0.4571ms)
+✔ the committed files are read and never written (0.5039ms)
+ℹ tests 27
+ℹ suites 8
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 217.1622
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M079; stages archive-paths
+gate-integrity: archive-paths clean - examined 26 live path reference(s) of 247 reference(s) in 249 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M079; stages fix-record
+gate-integrity: fix-record clean - examined 13 claim(s) in 13 task log(s) of .project/tasks (logs of M079) against 24 changed path(s) of b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06 (rule ship: M078's ship commit, b5c0859c (ship: M078 — ds-story-variants); the head is this tree's HEAD, 2ef36e08 (reset: T002 drop the phantom interface-contract paths from files); claims: declared)
+gate-integrity: fix-record pins - 98 declared path(s) byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as changes
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-inputs.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-inputs.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-inputs.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-reader.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/story-explain.component.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m077-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-mutants.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-panel-unchanged.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-mutants.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m076-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-mutants.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m078-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:281 (T001) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin src/panel/prompt-capability.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-panel-unchanged.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-inputs.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-mutants.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m078-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-inputs.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/story-explain.component.spec.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m077-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-mutants.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/m076-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-inputs.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-mutants.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/extension-prompt.service.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: pin research/raw/m078-ds-story-inputs.json at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - declared and byte-identical across b5c0859c2d71511409c5cb7890b37296f5c0952c..2ef36e089bb7bae5ba6396e2a917f8cf7e7c4b06, recorded and not judged as a change
+gate-integrity: mention apps/angular-ai-devtools/src/app/extension-prompt.service.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:280 (T001) - recorded and not judged
+gate-integrity: mention apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:280 (T001) - recorded and not judged
+gate-integrity: mention tests/held-out/fixture-explainers-unchanged.test.mjs at .project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md:280 (T001) - recorded and not judged
+gate-integrity: mention src/panel/prompt-capability-guide.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - recorded and not judged
+gate-integrity: mention apps/angular-ai-devtools/src/app/prompt-capability-guidance.component.ts at .project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md:239 (T002) - recorded and not judged
+gate-integrity: pass - 0 finding(s), 5 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check src/panel/prompt-capability.ts scripts/prompt-capability.test.mjs scripts/gate-integrity.test.mjs

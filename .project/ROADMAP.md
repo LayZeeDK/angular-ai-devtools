@@ -2677,8 +2677,8 @@ Open questions
 Depends on: [M075]
 Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/079-cap-1-capability-guidance
 Integrated: null
 
 Goal: The panel turns a missing Prompt API into a stated capability gap with the guidance to enable it, never a silent failure.
