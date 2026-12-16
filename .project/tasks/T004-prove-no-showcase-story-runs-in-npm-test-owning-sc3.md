@@ -56,6 +56,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T004 — Prove no showcase story runs in `npm test`, owning SC3
@@ -172,3 +173,4 @@ node --test scripts/showcase-test-chain.test.mjs && npm run check && npx prettie
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the chain stages and globs examined, the six story files each glob was applied to, the zero match reading, the named runner, script, glob and play mutants, the suite's green result and that no manifest, configuration, story or record was changed.
+- 2026-12-16: task reset to pending — plan-files named six head-pinned records undeclared by T004 (research/raw/m078-ds-story-inputs.json, m078-verdict-claims.json, m077-story-explain-inputs.json, m076-story-gap-inputs.json, m059-record-shapes.json and m055-record-shapes.json, written by armed writer suites T004 declares and read by scripts/showcase-stories-inputs.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the one reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts the six records in this Log, touching no record
