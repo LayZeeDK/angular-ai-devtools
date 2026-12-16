@@ -60,6 +60,9 @@ files:
   - research/raw/m078-ds-story-inputs.json
   - scripts/ds-panel-unchanged.test.mjs
   - scripts/ds-story-mutants.test.mjs
+  - scripts/ds-storybook-app.test.mjs
+  - scripts/panel-services-guard.test.mjs
+  - scripts/recording-consistency.test.mjs
 ---
 
 # T011 — Re-derive the stability record and run the project verify
@@ -171,3 +174,8 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 - 2026-12-16: task reset to pending — plan-files requires research/raw/m078-ds-story-inputs.json declared by T011
 - 2026-12-16: task reset to pending — plan-files requires scripts/ds-panel-unchanged.test.mjs declared by T011
 - 2026-12-16: task reset to pending — plan-files requires scripts/ds-story-mutants.test.mjs declared by T011
+- T011 claim, written before the armed capture at base head bcabe9a5ec8c723a1be79d13e6a83220a69f7dd4 on branch gsd-path/M078: research/raw/m056-gate-stability.json is re-derived only by its own armed writer `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs`, write-only-on-move, never hand-edited, byte-stable on a second armed run and green unarmed; the suite pins the head it measures at (MEASURED_AT 5290d939497448823ca0f5d1ce5c1d777805ddb8, a commit this tree carries) as the record's capture.head rather than HEAD, so the commit carrying the record cannot move the range the two stage runs pin, and the live run over this branch is recorded beside it as plainRun. The M078 verdict-claims census suite is green unarmed at this head (node --test scripts/m078-verdict-claims.test.mjs: 16 tests, 16 pass, 0 fail) and research/raw/m078-verdict-claims.json is exactly what the census derives; it is declared here because npm test reads it and its bytes do not move in this task. The project verify line (node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test) is run at this head with the held-out corpus among the suites it runs, and nothing is weakened to reach it: no suite, tolerance, timeout, budget or pin widened, no dependency installed, no product source under the panel app or the extension changed. extension/panel/index.html is tracked build output the extension rebuild rewrites: it is restored with `git checkout -- extension/panel/index.html` after the verify and the readings appended here say whether the rebuild reproduced the committed bytes or genuinely changed them.
+- 2026-12-16: task reset to pending — T011 must own the five pre-existing cross-suite failures the project verify found
+- 2026-12-16: task reset to pending — T011 repairs the SC4 second-glob scan in scripts/ds-storybook-app.test.mjs
+- 2026-12-16: task reset to pending — T011 repairs the SC3 definition scan in scripts/panel-services-guard.test.mjs
+- 2026-12-16: task reset to pending — T011 repairs the M035 byte-prose check's fixture record through its armed writer
