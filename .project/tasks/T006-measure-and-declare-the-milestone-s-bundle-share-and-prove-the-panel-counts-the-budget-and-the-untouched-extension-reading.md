@@ -60,6 +60,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T006 — Measure and declare the milestone's bundle share and prove the panel counts, the budget and the untouched extension reading
@@ -244,3 +245,4 @@ npx nx run angular-ai-devtools:build-extension && M078_CAPTURE=1 node --test scr
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m074-extension-probe.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m076-story-gap-inputs.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-story-explain-inputs.json and declare its readers
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m078-ds-story-inputs.json
