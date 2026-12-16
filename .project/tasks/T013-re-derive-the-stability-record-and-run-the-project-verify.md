@@ -67,6 +67,7 @@ files:
   - scripts/showcase-panel-unchanged.test.mjs
   - scripts/m080-verdict-claims.test.mjs
   - research/raw/m078-ds-story-inputs.json
+  - research/raw/m080-showcase-stories-inputs.json
 ---
 
 # T013 — Re-derive the stability record and run the project verify
@@ -166,3 +167,4 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 - 2026-12-16: task reset to pending — plan-files closure: declare the showcase panel-unchanged reader suite of the m080 showcase record
 - 2026-12-16: task reset to pending — plan-files closure: declare the m080 verdict-claims census suite
 - 2026-12-16: task reset to pending — stale record repair: declare research/raw/m078-ds-story-inputs.json to re-derive it at this head through its own armed writer M078_CAPTURE=1
+- 2026-12-16: task reset to pending — stale record repair: declare research/raw/m080-showcase-stories-inputs.json to re-derive it at this head through its own armed writer M080_CAPTURE=1
