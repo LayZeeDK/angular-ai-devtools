@@ -2620,7 +2620,7 @@ Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/077-storybook-story-explain
-Integrated: null
+Integrated: c02e06a2c02bac7cc7a2bfdda05f856585ce7085
 
 Goal: The panel explains one story: its args, its variants and what it does not exercise.
 
@@ -2647,8 +2647,8 @@ Open questions
 Depends on: [M069]
 Programme: Generation 4 · Batch: design system · Group: design system
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/078-ds-story-variants
 Integrated: null
 
 Goal: Every design-system component ships a story that exposes its args and at least one variant, so the design system can be reviewed in its own Storybook.

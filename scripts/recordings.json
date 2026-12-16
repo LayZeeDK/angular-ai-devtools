@@ -178,5 +178,15 @@
     "recording": "research/raw/m077-verdict-claims.json",
     "suite": "scripts/m077-verdict-claims.test.mjs",
     "arm": "M077_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m078-ds-story-inputs.json",
+    "suite": "scripts/ds-story-inputs.test.mjs",
+    "arm": "M078_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m078-verdict-claims.json",
+    "suite": "scripts/m078-verdict-claims.test.mjs",
+    "arm": "M078_CAPTURE=1"
   }
 ]

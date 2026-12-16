@@ -8,9 +8,9 @@
   "archiveReferences": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps",
     "suiteSelection": "a tracked file under scripts/, extension/ or apps/ whose basename carries `.test.` or `.spec.` before its extension",
-    "filesExamined": 448,
-    "suitesExamined": 241,
-    "examined": 242,
+    "filesExamined": 461,
+    "suitesExamined": 247,
+    "examined": 245,
     "movedSubtrees": [
       "build",
       "intent",
@@ -21,20 +21,21 @@
     ],
     "movedSubtreesDerivedFrom": {
       "command": "readdir .project\\archive/<NNN>-<slug>",
-      "archivesExamined": 76,
+      "archivesExamined": 77,
       "rule": "every directory name any archived milestone directory carries is a subtree the archive move relocates; a file the archive writes there (MANIFEST.md) is not"
     },
     "counts": {
       "archived-by-the-move": 24,
       "deliberate-archive-read": 29,
-      "undecided": 189
+      "undecided": 192
     },
     "sites": {
       "path": 16,
       "comment": 95,
-      "segment": 69,
+      "segment": 70,
       "pattern": 12,
       "message": 42,
+      "bare": 2,
       "citation": 8
     },
     "references": [
@@ -283,6 +284,32 @@
         "reason": "resolves to .project, and .project/ is neither a subtree the archive move relocates (build, intent, plan, research, review, tasks) nor a path inside .project/archive, so neither class applies",
         "root": "root",
         "construct": "call"
+      },
+      {
+        "file": "scripts/ds-story-inputs.test.mjs",
+        "line": 1181,
+        "path": null,
+        "site": "bare",
+        "class": "undecided",
+        "reason": ".project stands in code outside any literal, so no path resolves, so neither class applies"
+      },
+      {
+        "file": "scripts/ds-storybook-app.test.mjs",
+        "line": 887,
+        "path": ".project",
+        "site": "segment",
+        "class": "undecided",
+        "reason": "resolves to .project, and .project/ is neither a subtree the archive move relocates (build, intent, plan, research, review, tasks) nor a path inside .project/archive, so neither class applies",
+        "root": null,
+        "construct": "call"
+      },
+      {
+        "file": "scripts/ds-storybook-app.test.mjs",
+        "line": 1594,
+        "path": null,
+        "site": "bare",
+        "class": "undecided",
+        "reason": ".project stands in code outside any literal, so no path resolves, so neither class applies"
       },
       {
         "file": "scripts/error-boundary-capture.test.mjs",
@@ -1980,7 +2007,7 @@
       },
       {
         "file": "scripts/story-explain-inputs.test.mjs",
-        "line": 1117,
+        "line": 1123,
         "path": ".project/the story-explain grep excludes the project directory",
         "site": "segment",
         "class": "undecided",
@@ -1990,7 +2017,7 @@
       },
       {
         "file": "scripts/story-explain-inputs.test.mjs",
-        "line": 1128,
+        "line": 1134,
         "path": ".project",
         "site": "message",
         "class": "undecided",
@@ -2313,6 +2340,7 @@
           ".project/archive/074-ds-playwright/research/SYNTHESIS.md",
           ".project/archive/075-storybook-story-index/research/SYNTHESIS.md",
           ".project/archive/076-storybook-story-gap/research/SYNTHESIS.md",
+          ".project/archive/077-storybook-story-explain/research/SYNTHESIS.md",
           "research/SYNTHESIS.md"
         ],
         "presentInTheTree": true
@@ -2553,8 +2581,8 @@
       "named": "d94502d1",
       "commit": "d94502d174aff31b0b1ebbab200d5e47939dec39"
     },
-    "examined": 271,
-    "filesListed": 624,
+    "examined": 277,
+    "filesListed": 637,
     "differing": [
       {
         "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
@@ -3273,6 +3301,71 @@
         "reason": "same reason: the cross-tree loop became a single read, the three assertions that existed only to prove the two trees agreed were replaced by equivalents on the maintained file alone, and the re-attribution pin now asserts checks/state.mjs:321, the line that carries the 600 s timeout, instead of :253 - the Chromium build-and-revision shape, the maintain rationale standing as its own paragraph, and the reference citing the `.commandcode` path"
       },
       {
+        "file": "scripts/ds-panel-unchanged.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1158,
+        "removedLines": 0,
+        "addedAssertionLines": 82,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M078 T004 proves the panel a person opens is unchanged (SC5; E17, E18) — it reads the committed texts of apps/angular-ai-devtools/src/app/app.routes.ts, scripts/panel-bundle-budget.test.mjs, apps/angular-ai-devtools/src/main.ts, apps/angular-ai-devtools/src/app/app.ts, apps/angular-ai-devtools/src/app/app.html and research/raw/m078-ds-story-inputs.json synchronously as static text and hands the panel texts to the pure reader readPanelPins of scripts/ds-story-readers.mjs, building nothing, starting no browser, Storybook server or DevTools-panel drive and writing no file; surfaces and routes: the PANEL_SURFACES names in order and the written path: literals in order parsed from the route table are asserted 40 surfaces and 10 written routes with both counts reported in the diagnostic, the record measured counts held to the same tree reading, and mutants adding one surface name or one written path: literal redden naming the count they read against 40 or 10 (E17); budget: EXPECTED_INITIAL_BUDGET 520kb warning and 1mb error, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M077 with costKb 68.41 kB to the 603.85 kB ceiling read from the budget suite own constants and reported in the diagnostic, with mutants moving costKb by 0.01 kB, moving the baseline by 0.01 kB and widening maximumWarning to 600kb or maximumError to 2mb each reddening naming the byte, ceiling or budget they moved; components: the five design-system declarations (shell, answer block, confirm dialog, toast outlet, tooltip directive) and the eight pin suites (harness, token and copy/surface suites beside the five component specs) hash to the thirteen sha256 values the record recorded, each reading reported, and mutants changing a rendered value in the shell declaration and editing one assertion line of the shell pin suite each redden naming the file, its current sha256 and the recorded baseline (E18); entry: main.ts, app.ts and app.html name no .stories import or reference, app.html mounts <app-panel-shell></app-panel-shell> once and main.ts boots app.ts through bootstrapApplication, with mutants adding a story import to main.ts and to app.ts each reddening naming the file and the import line it added; an empty or comment-only search space is refused by name, the reader answers deep-equal on a second call without moving its inputs, the census row is checked present once in a SUITE_DIFF_REASONS block, and the last test proves every real file the suite read byte-identical by sha256 with the suite writing no file and no panel source, route, budget constant, pin suite or record changed"
+      },
+      {
+        "file": "scripts/ds-story-inputs.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1796,
+        "removedLines": 0,
+        "addedAssertionLines": 126,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M078 T001 measures the five design-system declarations and the pins a Storybook application touches, publishing research/raw/m078-ds-story-inputs.json behind its own armed flag M078_CAPTURE=1 and reading it back unarmed — the five declarations with the class name, selector and source path parsed from each declaration own source text (PanelShellComponent/app-panel-shell, AnswerBlockComponent/app-answer, PanelToastOutletComponent/app-panel-toast, PanelConfirmDialogComponent/app-panel-confirm-dialog and PanelTooltipDirective/[appPanelTooltip]) beside the sha256 of each declaration file, the eight pin suites with their paths and sha256 (panel-shell.component.spec.ts, answer-block.component.spec.ts, panel-confirm.service.spec.ts, panel-toast.service.spec.ts, panel-tooltip.spec.ts, panel-harness-declaration.test.mjs, ds-tokens.test.mjs and panel-copy.test.mjs), and the token stylesheet apps/angular-ai-devtools/src/styles.css with its line count, byte length and sha256; every panel pin is re-measured from the tree on every run rather than typed — 40 PANEL_SURFACES names and 10 written path literals parsed from app.routes.ts, EXPECTED_INITIAL_BUDGET 520kb and 1mb, PRE_MILESTONE_INITIAL_KB 535.44 and MILESTONE_BUDGET_MOVE M077 at 68.41 kB to the 603.85 kB ceiling parsed from scripts/panel-bundle-budget.test.mjs own constants beside the project build-extension initial budget, the tsconfig.check.json include and exclude and tsconfig.app.json include and exclude, the panel test target include **/*.spec.ts and exclude **/*.node.test.ts, the five test chain stages and six globs with zero glob matching a .stories.ts file parsed from package.json and held-out-corpus.mjs own corpus segments, and the recordings rows counted beside this record own row; the pre-milestone Storybook absence is frozen provenance re-derived from the tree at capture.head and never from a later tree (zero .stories.* files, zero Storybook entries in package.json and package-lock.json, no .storybook directory under the root, apps or spikes, and 36 recordings rows); a default run asserts the committed record is exactly the derivation and that its own bytes did not move, the armed writer writes only when a value moved and refuses a candidate that is not the fixed point of its own default derivation so a second armed run moves no byte, and the mutants — a changed selector, a moved declaration sha256, a moved or dropped pin-suite row, a sixth declaration invented, a moved stylesheet line count, byte length or sha256, every measured count, constant, tsconfig include or exclude, panel test target glob and test-chain stage or glob, and every absence value — each redden naming the field, row and both values, with the manifest row landed in scripts/recordings.json beside the existing rows and the census row appended here; no product source, dependency, other record or panel file is touched and no earlier assertion is weakened"
+      },
+      {
+        "file": "scripts/ds-story-mutants.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 3441,
+        "removedLines": 0,
+        "addedAssertionLines": 145,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: scripts/ds-story-mutants.test.mjs is M078 T005, the suite of mutants that prove each criterion check bites (SC1-SC5; E1-E18, N1-N10) — it imports the six pure readers of scripts/ds-story-readers.mjs and reads the committed declaration apps/angular-ai-devtools/src/ds/ds-components.ts, the five design-system .stories.ts files and their sources, .storybook/main.ts, .storybook/preview.ts, package.json, package-lock.json, apps/angular-ai-devtools/project.json, apps/angular-ai-devtools/src/app/app.routes.ts, scripts/panel-bundle-budget.test.mjs, apps/angular-ai-devtools/src/main.ts, apps/angular-ai-devtools/src/app/app.ts, apps/angular-ai-devtools/src/app/app.html and research/raw/m078-ds-story-inputs.json synchronously as static text through readDsInventory, readStory, readStorybookConfig, readTestChain, readDependencyPin and readPanelPins, building nothing, starting no Storybook server or panel drive and changing no product source, story, configuration, manifest or record; the untouched files pass first before any mutant runs; SC1 mutants act on in-memory copies of the declaration and stories and redden naming the component, selector and file they came from — a removed row, an added sixth row, a zero-row declaration, an absent story file in the tree list, an emptied, dropped or undefined-only args object, a story pointed at a neighbouring component with the similar selector app-answer against app-answer-block, an import re-exported through another file and a component copy declared inside the story; SC2 mutants redden naming the file and the variant, number or value they dropped, invented, hardcoded or coerced — a dropped last variant, a default-export-only story refused naming zero variants, an invented variant, two merged variants, a hardcoded count including the typed 1 and the corpus total of five, an override replacing rather than sitting beside the meta args and trimmed, case-folded, Unicode-normalised, HTML-interpreted or number-coerced names, keys or values; SC3 mutants act on in-memory copies of package.json and project.json through readTestChain and the chain globs and redden naming the stage or glob they added — a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage, an @storybook/test-runner stage and a *.spec.ts story file planted under the panel app and under src; SC4 mutants act on in-memory copies of the configuration texts and the two manifests through readStorybookConfig and readDependencyPin and redden naming the glob, path or file pair they changed — an empty story list, a story glob at a directory holding no stories, a missing configuration refused naming the missing path including from a throwaway copy, a second glob covering panel surface showcase stories, a stylesheet the design system does not ship and one pin manifest edited without the other; SC5 mutants act on in-memory copies of the route table, budget constants, the shell declaration, the shell pin suite and the panel entry through readPanelPins and the baseline hashes and redden naming the value, count, byte, ceiling or import they moved — a surface added to PANEL_SURFACES against 40, a written path: literal added against 10, a rendered value changed in the shell declaration and an assertion line changed in the shell pin suite each naming the file, its current sha256 and the recorded baseline, costKb grown from 68.41 to 68.51 against the 603.85 ceiling and a .stories import added to the panel entry; every empty, comment-only or missing search space is refused by name rather than passed over nothing, the readers answer deep-equal on a second call and the suite own mutants write nothing into the inputs they are handed (E10, N10), no mutant writes a .stories. file into the tree, every throwaway copy lives under the OS temp directory and is removed in finally, the suite holds its own SUITE_DIFF_REASONS row present once appended after the previous block so no cited line above moves, and its last test proves every real file it read byte-identical by sha256; no earlier assertion is weakened"
+      },
+      {
+        "file": "scripts/ds-story-variants.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1980,
+        "removedLines": 0,
+        "addedAssertionLines": 197,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M078 T002 pins the five-declaration design-system inventory and one story per component with its variants (SC1, SC2) — it reads the one DS_COMPONENTS declaration apps/angular-ai-devtools/src/ds/ds-components.ts and the five .stories.ts files as text through the six pure readers of scripts/ds-story-readers.mjs, spells none of the five rows itself (checked against its own source), and refuses a second copy of the row list under apps/ or scripts/ naming both files (E5), an empty or comment-only search space by name, and a declaration carrying zero rows naming the emptiness; each row is held to the selector and exported class re-read from its own shipped source text, its story file to one relative import resolving from the story directory to the row source with the row exported name as the binding, and its meta args to a non-empty object whose values are carried verbatim beside their own keys (no undefined, no title-derived or case-folded value); each story named exports are read in file order as { name, args, override } rows beside an independent top-level export-name scan, the variant count is that list own length and never a typed number or the corpus total, a one-variant story answers one row and the three-variant story answers three, a default-export-only story is refused naming zero variants, and names, arg keys and values carrying markup, reserved words, quoted or computed spellings, non-ASCII code points or numeric-looking text are reported as the file carries them with no trim, case-fold, Unicode normalisation, HTML interpretation or numeric coercion (E10 proved as a named test: two calls answer deep-equal values, nothing moves in the input text or the answered objects, and a comparator naming the first differing field proves a reader that answered differently or mutated a result reddens naming the field); sixteen in-memory mutants over copies of the declaration and story texts — a removed story, an emptied, dropped or undefined-only args, a copy, neighbour or wrong-binding import, an invented selector or missing source, a dropped or added row, a reader that drops the last variant or invents one, a typed or corpus-total variant count, a title-derived and a case-folded arg value — each redden naming the component, its selector, the file and the variant or number it moved; the six readers are proved import-free and file-free and the last test proves every real file the suite read byte-identical by sha256; a reading the measured commit carries no file to edit"
+      },
+      {
+        "file": "scripts/ds-storybook-app.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1851,
+        "removedLines": 0,
+        "addedAssertionLines": 97,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M078 T003 authors the one Storybook application configuration pair and its single dependency pin (SC3, SC4; E11-E16) — it reads the committed texts of .storybook/main.ts, .storybook/preview.ts, package.json, package-lock.json, apps/angular-ai-devtools/project.json, apps/angular-ai-devtools/src/ds/ds-components.ts and the shipped tree file list synchronously as static text through readStorybookConfig, readTestChain, readDependencyPin and readDsInventory, installing nothing and starting no listener, port or watcher (E16 dismissed as concurrency, proved by its own source scan); SC3 enumerates the test script and every npm run stage it calls plus the panel test target include **/*.spec.ts and exclude **/*.node.test.ts, prints the eight stages and six globs examined, refuses any test-storybook, storybook test, @storybook/addon-vitest or @storybook/test-runner stage and applies every chain glob to the tree proving 268 non-story files matched and zero .stories.* files, with mutants appending a test-storybook stage, a storybook test stage, an @storybook/addon-vitest stage and an @storybook/test-runner stage and planting a *.spec.ts story file under the panel app and under src, each reddening naming the stage, glob and file it added; SC4 reads the one story glob ../apps/angular-ai-devtools/src/ds/*.stories.ts from .storybook/main.ts and requires it to resolve from .storybook to exactly the five DS story files the declaration names and no others, reads the one stylesheet ../apps/angular-ai-devtools/src/styles.css resolving to apps/angular-ai-devtools/src/styles.css, requires @storybook/angular at 11.0.6 identically in package.json and package-lock.json devDependencies with the locked node_modules entry at 11.0.6 and no fabricated resolved or integrity hash, refuses a second .storybook path or second story glob list anywhere in the tree and proves build-extension and npm test name neither .storybook nor .stories, with mutants emptying the story list, aiming the glob at a directory holding no stories, removing the configuration, adding a second glob over panel showcase stories, naming an unshipped or second stylesheet, editing one pin manifest without the other, removing the locked entry and naming .storybook in build-extension, each reddening naming the glob, file, stylesheet, manifest pair, stage or value it moved; the last test proves every real file read byte-identical by sha256; no product source, dependency, panel surface, route, story file or extension file is changed and no earlier assertion is weakened"
+      },
+      {
         "file": "scripts/ds-tokens.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
@@ -3406,7 +3499,7 @@
         "file": "scripts/gate-integrity.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 6303,
+        "addedLines": 6363,
         "removedLines": 0,
         "addedAssertionLines": 348,
         "removedAssertionLines": 0,
@@ -3702,6 +3795,19 @@
         "reason": "wholly added at this head: M077 T005 is the milestone verdict-claims census — one claim per criterion the intent declares (SC1, SC2, SC3, SC4, SC5), each quoting the criterion character for character with the number of characters quoted and ruling not-required with a reason answering the charter portal clause by name, and one edge claim per edge E1-E20 of the intent own five-column table carrying the edge, criterion, category, disposition and detail verbatim (the dismissed concurrency edge E16 included, its disposition cell as written), its suite read through planEdgeMapping from scripts/verdict-claims-intent.mjs over the plan ## Held-out checks table of three rows (E2, E15, E17) and seventeen bullets (E1, E3-E14, E16, E18-E20) and its test title declared in this checkout; every criterion citation is opened on every run and held to the line that declares the test it names, every edge citation is re-opened and held to the text it quotes, and the three cited suites are pinned to their declaration counts at this head (32 story-explain tests, 27 mutants tests, 12 story-explain component spec tests) so an emptied suite reddens instead of passing vacuously; the plan two tables agree on every edge at this head and the record states evidence.plan.disagreements as the empty list, pinned by the census and held by scripts/navigation-blocking.test.mjs; the milestone is derived from the branch the state file binds, standing down as one skipped suite on a branch that binds another while the armed run refuses there; the mutants are a reworded quote, a citation one line off, a claim naming a test its suite does not declare, a claim dropping the suite its edge maps to, and a held-out row deleted from a scratch plan, each reddening naming the claim, field or edge that moved; M077_CAPTURE=1 re-derives research/raw/m077-verdict-claims.json only when a value moved, a second armed run moves no byte and the default run asserts the record is exactly what this head derives and that its own bytes did not move, with capture.head and capture.capturedAt held to the record so a later task does not re-capture it; no product source, dependency or panel file is touched and no earlier assertion is weakened"
       },
       {
+        "file": "scripts/m078-verdict-claims.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 4025,
+        "removedLines": 0,
+        "addedAssertionLines": 177,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M078 T006 is the milestone verdict-claims census — one claim per criterion the intent declares (SC1-SC5), each quoting the criterion character for character with the number of characters quoted and ruling not-required with a reason answering the charter portal clause by name, and one edge claim per edge E1-E18 of the intent own five-column table carrying edge, criterion, category, disposition and detail verbatim (the dismissed concurrency edge E16 included, its disposition cell as written), its suite read through planEdgeMapping from scripts/verdict-claims-intent.mjs over the plan ## Held-out checks two-row table (E5, E10) and sixteen bullets (E1-E4, E6-E9, E11-E18) and its test title declared in this checkout; every criterion citation is opened on every run and held to the line that declares the test it names, every edge citation is re-opened and held to the text it quotes, and the four cited suites are pinned to their declaration counts at this head (14 ds-story-variants tests, 12 ds-storybook-app tests, 10 ds-panel-unchanged tests, 22 ds-story-mutants tests) so an emptied suite reddens instead of passing vacuously; the plan two tables agree on every edge at this head and the record states evidence.plan.disagreements as the empty list, pinned by the census and held by scripts/navigation-blocking.test.mjs; the milestone is derived from the branch the state file binds, standing down as one skipped suite on a branch that binds another while the armed run refuses there; the mutants are a reworded quote, a citation one line off, a claim naming a test its suite does not declare, a claim dropping the suite its edge maps to, and a held-out row deleted from a scratch plan, each reddening naming the claim, field or edge that moved; M078_CAPTURE=1 re-derives research/raw/m078-verdict-claims.json only when a value moved, a second armed run moves no byte and the default run asserts the record is exactly what this head derives and that its own bytes did not move, with capture.head and capture.capturedAt held to the record so a later task does not re-capture it; the claim-list enumerators scripts/tutor-answer.test.mjs and scripts/tutor-signals-shapes.test.mjs gain M078 rows; no product source, dependency or panel file is touched and no earlier assertion is weakened"
+      },
+      {
         "file": "scripts/navigation-blocking.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
@@ -3881,9 +3987,9 @@
         "file": "scripts/panel-services-guard.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 824,
+        "addedLines": 860,
         "removedLines": 0,
-        "addedAssertionLines": 41,
+        "addedAssertionLines": 44,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3946,9 +4052,9 @@
         "file": "scripts/recordings-manifest.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 318,
+        "addedLines": 359,
         "removedLines": 0,
-        "addedAssertionLines": 21,
+        "addedAssertionLines": 27,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3985,9 +4091,9 @@
         "file": "scripts/story-explain-inputs.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1562,
+        "addedLines": 1568,
         "removedLines": 0,
-        "addedAssertionLines": 136,
+        "addedAssertionLines": 137,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -4024,7 +4130,7 @@
         "file": "scripts/story-gap-inputs.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1255,
+        "addedLines": 1260,
         "removedLines": 0,
         "addedAssertionLines": 100,
         "removedAssertionLines": 0,
@@ -4167,7 +4273,7 @@
         "file": "scripts/tutor-answer.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 2134,
+        "addedLines": 2137,
         "removedLines": 0,
         "addedAssertionLines": 136,
         "removedAssertionLines": 0,
@@ -4232,7 +4338,7 @@
         "file": "scripts/tutor-signals-shapes.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 917,
+        "addedLines": 921,
         "removedLines": 0,
         "addedAssertionLines": 94,
         "removedAssertionLines": 0,
@@ -4360,32 +4466,32 @@
       }
     ],
     "counts": {
-      "differing": 123,
+      "differing": 129,
       "edited": 21,
-      "added": 102,
+      "added": 108,
       "removedAssertionLines": 198,
       "recutAssertionLines": 198,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 13202
+      "addedAssertionLines": 14036
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
   "wholeTree": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps src .claude/skills .commandcode/skills",
-    "examined": 271,
-    "filesListed": 624,
+    "examined": 277,
+    "filesListed": 637,
     "suites": {
-      "scripts": 180,
+      "scripts": 186,
       "extension": 11,
       "apps": 50,
       "src": 2,
       "skills": 28,
-      "total": 271
+      "total": 277
     },
     "declarations": {
-      "tests": 3629,
-      "describes": 506,
-      "total": 4135
+      "tests": 3720,
+      "describes": 521,
+      "total": 4241
     },
     "rule": "a suite is a file under one of the named roots whose basename carries `.test.` or `.spec.` before its extension; a declaration is a line whose first token is `test(`, `it(` or `describe(`",
     "run": {
@@ -4459,6 +4565,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-12-16T01:26:09.107Z"
+    "at": "2026-12-16T08:02:05.411Z"
   }
 }
