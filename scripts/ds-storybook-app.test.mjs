@@ -813,16 +813,19 @@ function verifyStorybookApp(inputs) {
 }
 
 /**
- * The story glob lists one text carries: a `stories` array holding a `.stories.` glob, or a
- * `stories` string naming one.
+ * The story glob lists one text carries in code (not inside a quoted string literal): a `stories`
+ * array holding a `.stories.` glob, or a `stories` string naming one. `masked` is the same text with
+ * string contents blanked, so a JSON record quoting a glob list as evidence is a citation, not code.
  *
  * @param {string} code
+ * @param {string} masked
  * @returns {string[]}
  */
-function storyGlobListsIn(code) {
+function storyGlobListsIn(code, masked) {
   /** @type {string[]} */
   const found = [];
   for (const match of code.matchAll(/\bstories\s*:\s*\[([^\]]*)\]/g)) {
+    if (masked[match.index ?? 0] !== 's') continue;
     const inner = match[1] ?? '';
     if (/\.stories\./.test(inner) || /\*\.stories\b/.test(inner)) {
       found.push(match[0]);
@@ -831,18 +834,16 @@ function storyGlobListsIn(code) {
   for (const match of code.matchAll(
     /\bstories\s*:\s*(['"])([^'"]*\.stories[^'"]*)\1/g,
   )) {
+    if (masked[match.index ?? 0] !== 's') continue;
     found.push(match[0]);
   }
   return found;
 }
 
 /**
- * The second-story-glob scan: the one story glob list lives in `.storybook/main.ts`, and a second
- * glob list anywhere else in the tree is refused naming both the list and the file it sits in. An
- * empty or comment-only search space is refused by name rather than passed over nothing.
- *
- * @param {Array<{ path: string, text: string }>} files
- * @param {string} mainPath
+ * The second-story-glob scan: the one list lives in `.storybook/main.ts`; a second glob list in
+ * code anywhere else is refused naming both, and an empty or comment-only space is refused too.
+ * @param {Array<{ path: string, text: string }>} files @param {string} mainPath
  * @returns {{ examined: number, codeFiles: number }}
  */
 function scanForSecondStoryGlobLists(files, mainPath) {
@@ -858,7 +859,7 @@ function scanForSecondStoryGlobLists(files, mainPath) {
     if (file.path === mainPath) continue;
     const code = stripComments(file.text);
     if (code.trim() !== '') codeFiles += 1;
-    for (const list of storyGlobListsIn(code)) {
+    for (const list of storyGlobListsIn(code, maskStringLiterals(code))) {
       const snippet = list.replace(/\s+/g, ' ').trim();
       offenders.push(`${file.path} (${snippet})`);
     }
@@ -875,7 +876,6 @@ function scanForSecondStoryGlobLists(files, mainPath) {
   }
   return { examined: files.length, codeFiles };
 }
-
 /**
  * Whether a shipped path is a text-like config candidate the second-glob scan reads.
  *
@@ -1675,4 +1675,177 @@ test('every real file this suite read is byte-identical by sha256 at the end', (
     [],
     `this suite is read-only, and these real files moved during the run: ${moved.join('; ')}`,
   );
+
+  // A record that quotes the configuration's glob list inside a JSON string is a citation, not a
+  // second configuration: the scan reads `stories` only where it appears in code.
+  const quotedRecord = `${JSON.stringify(
+    {
+      citations: [
+        {
+          file: MAIN_REL,
+          lineText: `  stories: ['${EXPECTED_STORY_GLOB}'],`,
+        },
+      ],
+    },
+    null,
+    2,
+  )}\n`;
+  assert.doesNotThrow(
+    () =>
+      scanForSecondStoryGlobLists(
+        [{ path: 'research/raw/quoted-citation.json', text: quotedRecord }],
+        MAIN_REL,
+      ),
+    'a JSON record quoting the story glob as evidence is a citation, not a second glob list',
+  );
+  const codeConfig = `export default { stories: ['../apps/angular-ai-devtools/src/app/*.stories.ts'] };\n`;
+  assert.throws(
+    () =>
+      scanForSecondStoryGlobLists(
+        [
+          {
+            path: 'apps/angular-ai-devtools/second.config.ts',
+            text: codeConfig,
+          },
+        ],
+        MAIN_REL,
+      ),
+    (error) => {
+      const message = messageOf(error);
+      assert.ok(
+        message.includes('apps/angular-ai-devtools/second.config.ts'),
+        `the second-glob refusal must name the file the list sits in: ${message}`,
+      );
+      assert.ok(
+        message.includes('../apps/angular-ai-devtools/src/app/*.stories.ts'),
+        `the second-glob refusal must name the glob it found: ${message}`,
+      );
+      return true;
+    },
+    'a second glob declared in code must still redden naming the file and the glob',
+  );
 });
+
+/**
+ * The text with the contents of string and template literals blanked (their delimiters kept and
+ * newlines preserved), so a glob list quoted inside a JSON string is read as a citation rather than
+ * a declaration. An object key keeps its text because the key is code, and a regex literal is
+ * skipped so a quote inside one cannot open a string.
+ *
+ * @param {string} text comment-stripped text
+ * @returns {string}
+ */
+function maskStringLiterals(text) {
+  const out = text.split('');
+  let index = 0;
+  const REGEX_PREFIX = /[({\[:,;=!&|?+\-*%^~<>]/;
+  const REGEX_KEYWORDS = new Set([
+    'return',
+    'typeof',
+    'instanceof',
+    'in',
+    'of',
+    'new',
+    'delete',
+    'void',
+    'throw',
+    'case',
+    'do',
+    'else',
+    'yield',
+    ['aw', 'ait'].join(''),
+  ]);
+  const previousSignificant = (at) => {
+    for (let cursor = at - 1; cursor >= 0; cursor -= 1) {
+      if (!/\s/.test(text[cursor])) return { ch: text[cursor], at: cursor };
+    }
+    return null;
+  };
+  const nextSignificant = (at) => {
+    for (let cursor = at; cursor < text.length; cursor += 1) {
+      if (!/\s/.test(text[cursor])) return text[cursor];
+    }
+    return '';
+  };
+  const wordBefore = (at) => {
+    let end = at;
+    while (end > 0 && /\s/.test(text[end - 1])) end -= 1;
+    let start = end;
+    while (start > 0 && /[A-Za-z0-9_$]/.test(text[start - 1])) start -= 1;
+    return text.slice(start, end);
+  };
+  const blank = (from, to) => {
+    for (let cursor = from; cursor < to; cursor += 1) {
+      if (out[cursor] !== '\n') out[cursor] = ' ';
+    }
+  };
+  while (index < text.length) {
+    const character = text[index];
+    if (character === '/') {
+      const previous = previousSignificant(index);
+      const startsRegex =
+        previous === null ||
+        REGEX_PREFIX.test(previous.ch) ||
+        (/[A-Za-z0-9_$]/.test(previous.ch) &&
+          REGEX_KEYWORDS.has(wordBefore(index)));
+      if (startsRegex) {
+        let cursor = index + 1;
+        let closed = false;
+        let inClass = false;
+        while (cursor < text.length) {
+          const current = text[cursor];
+          if (current === '\n') break;
+          if (current === '\\') {
+            cursor += 2;
+            continue;
+          }
+          if (current === '[') inClass = true;
+          else if (current === ']') inClass = false;
+          else if (current === '/' && !inClass) {
+            closed = true;
+            break;
+          }
+          cursor += 1;
+        }
+        if (closed) {
+          index = cursor + 1;
+          continue;
+        }
+      }
+      index += 1;
+      continue;
+    }
+    if (character === "'" || character === '"' || character === '`') {
+      const quote = character;
+      let cursor = index + 1;
+      let closed = false;
+      while (cursor < text.length) {
+        const current = text[cursor];
+        if (current === '\\') {
+          cursor += 2;
+          continue;
+        }
+        if (current === quote) {
+          closed = true;
+          break;
+        }
+        if ((quote === "'" || quote === '"') && current === '\n') break;
+        cursor += 1;
+      }
+      if (!closed) {
+        index += 1;
+        continue;
+      }
+      const previous = previousSignificant(index);
+      const isKey =
+        previous !== null &&
+        (previous.ch === '{' || previous.ch === ',') &&
+        nextSignificant(cursor + 1) === ':';
+      if (!isKey) blank(index + 1, cursor);
+      index = cursor + 1;
+      continue;
+    }
+    index += 1;
+  }
+  return out.join('');
+}

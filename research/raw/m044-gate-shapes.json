@@ -287,7 +287,7 @@
       },
       {
         "file": "scripts/ds-story-inputs.test.mjs",
-        "line": 1180,
+        "line": 1181,
         "path": null,
         "site": "bare",
         "class": "undecided",
@@ -3317,7 +3317,7 @@
         "file": "scripts/ds-story-inputs.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1795,
+        "addedLines": 1796,
         "removedLines": 0,
         "addedAssertionLines": 126,
         "removedAssertionLines": 0,
@@ -3343,9 +3343,9 @@
         "file": "scripts/ds-story-variants.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1804,
+        "addedLines": 1980,
         "removedLines": 0,
-        "addedAssertionLines": 192,
+        "addedAssertionLines": 197,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3356,9 +3356,9 @@
         "file": "scripts/ds-storybook-app.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1678,
+        "addedLines": 1851,
         "removedLines": 0,
-        "addedAssertionLines": 93,
+        "addedAssertionLines": 97,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -3987,9 +3987,9 @@
         "file": "scripts/panel-services-guard.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 824,
+        "addedLines": 860,
         "removedLines": 0,
-        "addedAssertionLines": 41,
+        "addedAssertionLines": 44,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -4472,7 +4472,7 @@
       "removedAssertionLines": 198,
       "recutAssertionLines": 198,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 14024
+      "addedAssertionLines": 14036
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
@@ -4565,6 +4565,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-12-16T07:01:29.377Z"
+    "at": "2026-12-16T08:02:05.411Z"
   }
 }

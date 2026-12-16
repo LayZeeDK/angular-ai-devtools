@@ -312,7 +312,8 @@ export const DEFINITIONS = [
     service: 'PanelTooltipDirective',
     file: 'apps/angular-ai-devtools/src/app/panel-tooltip.ts',
     what: 'the tooltip attribute, a directive selector for an attribute that names a tooltip',
-    shape: /selector\s*:\s*'\[[^'\]]*[Tt]ooltip[^'\]]*\]'/g,
+    shape:
+      /@Directive\s*\(\s*\{[^}]*\bselector\s*:\s*'\[[^'\]]*[Tt]ooltip[^'\]]*\]'/g,
   },
   {
     behaviour: 'clipboard',
@@ -329,7 +330,6 @@ export const DEFINITIONS = [
     shape: /\.dialog\.open\s*</g,
   },
 ];
-
 /** Every definition site in a set of files, by behaviour: one entry per shape match. */
 export function definitionSites(files) {
   const sites = [];
@@ -820,5 +820,41 @@ test('a native title attribute used as a tooltip reddens, so the directive is th
 
   console.log(
     `panel-services-guard: a title attribute in ${SHELL} reddens naming the file and its line, and [title]/[attr.title] bindings are read too`,
+  );
+
+  // SC3 counts a directive declaration, not a data row that spells the selector as a string value:
+  // the design-system inventory row names the selector and is not a second definition.
+  const rowSites = definitionSites(files).filter(
+    (site) =>
+      site.behaviour === 'tooltip' &&
+      site.file === 'apps/angular-ai-devtools/src/ds/ds-components.ts',
+  );
+  assert.equal(
+    rowSites.length,
+    0,
+    `a selector spelled in a data row is not a directive definition, and it was counted ${rowSites.length} time(s): ${JSON.stringify(rowSites)}`,
+  );
+  const invented = [
+    {
+      file: 'apps/angular-ai-devtools/src/app/panel-tooltip-row.ts',
+      text: "export const ROW = { selector: '[appPanelTooltip]' };\n",
+    },
+  ];
+  assert.equal(
+    definitionSites(invented).filter((site) => site.behaviour === 'tooltip')
+      .length,
+    0,
+    'a selector property outside a @Directive decorator is not a directive definition',
+  );
+  const decorated = definitionSites([
+    {
+      file: 'apps/angular-ai-devtools/src/app/panel-tooltip-copy.ts',
+      text: "@Directive({ selector: '[appPanelTooltip]' })\nexport class CopyDirective {}\n",
+    },
+  ]).filter((site) => site.behaviour === 'tooltip');
+  assert.equal(
+    decorated.length,
+    1,
+    `a @Directive decorator carrying the tooltip selector is one definition, and gives ${decorated.length}`,
   );
 });

@@ -134,7 +134,7 @@
     "command": "M078_CAPTURE=1 node --test scripts/m078-verdict-claims.test.mjs",
     "check": "node --test scripts/m078-verdict-claims.test.mjs",
     "records": "research/raw/m078-verdict-claims.json",
-    "head": "78f51e4111b0cc59aea896aabf141c67648c5ab6",
+    "head": "f6a0ff66d1f49ab976a8642b5ce47e4e44713d25",
     "armedBy": "M078_CAPTURE=1",
     "capturedAt": "2026-12-16T06:23:15.265Z",
     "criteria": [

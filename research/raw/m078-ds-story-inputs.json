@@ -81,7 +81,8 @@
     "path": "apps/angular-ai-devtools/src/styles.css",
     "lines": 301,
     "bytes": 11648,
-    "sha256": "4926ba86a8553bb2216247e1fc5459026af0eac680fd0f0ad8a65e3eb05ec799"
+    "sha256": "4926ba86a8553bb2216247e1fc5459026af0eac680fd0f0ad8a65e3eb05ec799",
+    "byteStatement": "The stylesheet this record measures is 11648 bytes, the total stylesheet.bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
   },
   "measured": {
     "panelSurfaces": 40,

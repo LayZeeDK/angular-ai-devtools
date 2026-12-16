@@ -583,7 +583,7 @@ function scanForSecondCopies(files, declarationPath) {
   const rowShape =
     /\{\s*component:\s*['"][^'"]+['"]\s*,\s*selector:\s*['"][^'"]+['"]\s*,\s*source:\s*['"][^'"]+['"]\s*,\s*story:\s*['"][^'"]+['"]/g;
   for (const file of files) {
-    const code = stripComments(file.text);
+    const code = maskStringLiterals(stripComments(file.text));
     if (code.trim() !== '') codeFiles += 1;
     if (file.path === declarationPath) continue;
     const declaresConstant = /\bconst\s+DS_COMPONENTS\b/.test(code);
@@ -1801,4 +1801,180 @@ test('every real file this suite read is byte-identical by sha256 at the end', (
     [],
     `this suite is read-only, and these real files moved during the run: ${moved.join('; ')}`,
   );
+
+  // E5's second-copy scan distinguishes a code declaration from a quoted citation: a census suite
+  // that quotes the declaration's own line inside a string literal is not a second copy, while a
+  // genuine second declaration or an unnamed row-list copy is still refused.
+  const declarationText = readReal(DECL_REL);
+  const scanned = scanFilesOnDisk().map((rel) => ({
+    path: rel,
+    text: readReal(rel),
+  }));
+  const quotedSingle = `export const CITATION = ${JSON.stringify(declarationText)};\n`;
+  const quotedTemplate = `export const CITATION = \`\n${declarationText}\n\`;\n`;
+  for (const [quotedPath, quotedText] of [
+    ['scripts/quoted-citation.ts', quotedSingle],
+    ['scripts/quoted-template-citation.ts', quotedTemplate],
+  ]) {
+    assert.doesNotThrow(
+      () =>
+        scanForSecondCopies(
+          [...scanned, { path: quotedPath, text: quotedText }],
+          DECL_REL,
+        ),
+      `a declaration quoted inside a string literal in ${quotedPath} is a citation, not a second copy`,
+    );
+  }
+  const renamedPath = 'scripts/planted-row-list.ts';
+  const renamed = declarationText.replace('DS_COMPONENTS', 'SECOND_ROW_LIST');
+  assert.notEqual(
+    renamed,
+    declarationText,
+    'the unnamed row-list mutant must rename the declaration its copy check skips',
+  );
+  assert.throws(
+    () =>
+      scanForSecondCopies(
+        [...scanned, { path: renamedPath, text: renamed }],
+        DECL_REL,
+      ),
+    (error) => {
+      const message = messageOf(error);
+      assert.ok(
+        message.includes(renamedPath),
+        `the row-list second copy must name the file it sits in: ${message}`,
+      );
+      assert.match(
+        message,
+        /inventory-shaped row literal/,
+        `the row-list second copy must name the row literals it found: ${message}`,
+      );
+      return true;
+    },
+    'a genuine second row list without the DS_COMPONENTS name must still redden',
+  );
 });
+
+/**
+ * The text with the contents of string and template literals blanked (their delimiters kept and
+ * newlines preserved), so a declaration quoted inside a string literal is read as a citation rather
+ * than a second copy. An object key (`"name": ...`) keeps its text because the key is code, and a
+ * regex literal is skipped so a quote inside one cannot open a string.
+ *
+ * @param {string} text comment-stripped text
+ * @returns {string}
+ */
+function maskStringLiterals(text) {
+  const out = text.split('');
+  let index = 0;
+  const REGEX_PREFIX = /[({\[:,;=!&|?+\-*%^~<>]/;
+  const REGEX_KEYWORDS = new Set([
+    'return',
+    'typeof',
+    'instanceof',
+    'in',
+    'of',
+    'new',
+    'delete',
+    'void',
+    'throw',
+    'case',
+    'do',
+    'else',
+    'yield',
+    'await',
+  ]);
+  const previousSignificant = (at) => {
+    for (let cursor = at - 1; cursor >= 0; cursor -= 1) {
+      if (!/\s/.test(text[cursor])) return { ch: text[cursor], at: cursor };
+    }
+    return null;
+  };
+  const nextSignificant = (at) => {
+    for (let cursor = at; cursor < text.length; cursor += 1) {
+      if (!/\s/.test(text[cursor])) return text[cursor];
+    }
+    return '';
+  };
+  const wordBefore = (at) => {
+    let end = at;
+    while (end > 0 && /\s/.test(text[end - 1])) end -= 1;
+    let start = end;
+    while (start > 0 && /[A-Za-z0-9_$]/.test(text[start - 1])) start -= 1;
+    return text.slice(start, end);
+  };
+  const blank = (from, to) => {
+    for (let cursor = from; cursor < to; cursor += 1) {
+      if (out[cursor] !== '\n') out[cursor] = ' ';
+    }
+  };
+  while (index < text.length) {
+    const character = text[index];
+    if (character === '/') {
+      const previous = previousSignificant(index);
+      const startsRegex =
+        previous === null ||
+        REGEX_PREFIX.test(previous.ch) ||
+        (/[A-Za-z0-9_$]/.test(previous.ch) &&
+          REGEX_KEYWORDS.has(wordBefore(index)));
+      if (startsRegex) {
+        let cursor = index + 1;
+        let closed = false;
+        let inClass = false;
+        while (cursor < text.length) {
+          const current = text[cursor];
+          if (current === '\n') break;
+          if (current === '\\') {
+            cursor += 2;
+            continue;
+          }
+          if (current === '[') inClass = true;
+          else if (current === ']') inClass = false;
+          else if (current === '/' && !inClass) {
+            closed = true;
+            break;
+          }
+          cursor += 1;
+        }
+        if (closed) {
+          index = cursor + 1;
+          continue;
+        }
+      }
+      index += 1;
+      continue;
+    }
+    if (character === "'" || character === '"' || character === '`') {
+      const quote = character;
+      let cursor = index + 1;
+      let closed = false;
+      while (cursor < text.length) {
+        const current = text[cursor];
+        if (current === '\\') {
+          cursor += 2;
+          continue;
+        }
+        if (current === quote) {
+          closed = true;
+          break;
+        }
+        if ((quote === "'" || quote === '"') && current === '\n') break;
+        cursor += 1;
+      }
+      if (!closed) {
+        index += 1;
+        continue;
+      }
+      const previous = previousSignificant(index);
+      const isKey =
+        previous !== null &&
+        (previous.ch === '{' || previous.ch === ',') &&
+        nextSignificant(cursor + 1) === ':';
+      if (!isKey) blank(index + 1, cursor);
+      index = cursor + 1;
+      continue;
+    }
+    index += 1;
+  }
+  return out.join('');
+}
