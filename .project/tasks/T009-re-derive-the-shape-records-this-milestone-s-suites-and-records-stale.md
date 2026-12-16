@@ -49,6 +49,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m077-story-explain-inputs.json
 ---
 
 # T009 — Re-derive the shape records this milestone's suites and records stale
@@ -142,3 +143,4 @@ M044_CAPTURE=1 node --test scripts/gate-integrity.test.mjs && M059_CAPTURE=1 nod
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records each re-derived record's bytes and sha256 before and after, the head recorded, the suite enumeration and counts the records now carry, and that no record was hand-edited.
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m077-story-explain-inputs.json declared by T009
