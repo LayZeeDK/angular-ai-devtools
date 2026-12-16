@@ -6,7 +6,7 @@
   "question": "which commands refuse at this head, what does each one print, and does the stage name the predecessor whose ship commit git does not record?",
   "verdict": "all 3 measurements pass at this head: the fix-record stage held to M044 exits 0 with no refusal, the gate-integrity suite exits 0 with no refusal and the fix-record stage on this branch exits 0 with no refusal",
   "archive": {
-    "command": "npm run gate:fix-record -- --milestone M044 --head 5290d939497448823ca0f5d1ce5c1d777805ddb8",
+    "command": "npm run gate:fix-record -- --milestone M044 --head 757420bbf962afe96cd344353552a78f48c812f2",
     "exitCode": 0,
     "refusal": null,
     "summary": "gate-integrity: pass - 0 finding(s), 7 mention(s)",
@@ -16,21 +16,21 @@
       "mentions": 7,
       "claimsExamined": 4,
       "taskLogsExamined": 5,
-      "changedPaths": 52
+      "changedPaths": 1823
     },
     "detail": {
       "milestone": "M044",
       "stage": "fix-record",
-      "range": "d94502d174aff31b0b1ebbab200d5e47939dec39..5290d939497448823ca0f5d1ce5c1d777805ddb8",
-      "why": "the stage held to M044 at 5290d939 exits 0 with no refusal, deriving its range by rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, 5290d939 (plan(M056): T006 approved; build resumed); the live run over this tree's own milestone and its own head exits 0 with no refusal, which is recorded below as plainRun and is the same stage the predecessor section holds to the commit this record names rather than to HEAD.",
+      "range": "d94502d174aff31b0b1ebbab200d5e47939dec39..757420bbf962afe96cd344353552a78f48c812f2",
+      "why": "the stage held to M044 at 757420bb exits 0 with no refusal, deriving its range by rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, 757420bb (reset: T013 declare scripts/prompt-capability.test.mjs in files); the live run over this tree's own milestone and its own head exits 0 with no refusal, which is recorded below as plainRun and is the same stage the predecessor section holds to the commit this record names rather than to HEAD.",
       "refusalLines": [],
-      "readingLine": "gate-integrity: fix-record clean - examined 4 claim(s) in 5 task log(s) of .project/archive/044-gate-integrity/tasks (logs of M044) against 52 changed path(s) of d94502d174aff31b0b1ebbab200d5e47939dec39..5290d939497448823ca0f5d1ce5c1d777805ddb8 (rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, 5290d939 (plan(M056): T006 approved; build resumed); claims: declared)",
+      "readingLine": "gate-integrity: fix-record clean - examined 4 claim(s) in 5 task log(s) of .project/archive/044-gate-integrity/tasks (logs of M044) against 1823 changed path(s) of d94502d174aff31b0b1ebbab200d5e47939dec39..757420bbf962afe96cd344353552a78f48c812f2 (rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, 757420bb (reset: T013 declare scripts/prompt-capability.test.mjs in files); claims: declared)",
       "plainRun": {
         "command": "npm run gate:fix-record",
-        "milestone": "M078",
+        "milestone": "M079",
         "exitCode": 0,
         "refusal": null,
-        "summary": "gate-integrity: pass - 0 finding(s), 53 mention(s)",
+        "summary": "gate-integrity: pass - 0 finding(s), 37 mention(s)",
         "refusalLines": []
       }
     }
@@ -56,7 +56,7 @@
     }
   },
   "predecessor": {
-    "command": "node scripts/gate-integrity.mjs --check fix-record --milestone M056 --head 5290d939497448823ca0f5d1ce5c1d777805ddb8",
+    "command": "node scripts/gate-integrity.mjs --check fix-record --milestone M056 --head 757420bbf962afe96cd344353552a78f48c812f2",
     "exitCode": 0,
     "refusal": null,
     "summary": "gate-integrity: pass - 0 finding(s), 4 mention(s)",
@@ -70,7 +70,9 @@
       "prints": "pass - 0 finding(s), 4 mention(s)",
       "lines": [
         "gate-integrity: <root> milestone M056; stages fix-record",
-        "gate-integrity: fix-record clean - examined 4 claim(s) in 7 task log(s) of .project/archive/056-gate-phase-stability/tasks (logs of M056) against 686 changed path(s) of 1aff7555a201e78ad10c1e450b3cf4b61c8663cc..5290d939497448823ca0f5d1ce5c1d777805ddb8 (rule ship: M055's ship commit, 1aff7555 (ship: M055 — tutor-foundations); the head is the commit the caller named, 5290d939 (plan(M056): T006 approved; build resumed); claims: declared)",
+        "gate-integrity: fix-record clean - examined 3 claim(s) in 7 task log(s) of .project/archive/056-gate-phase-stability/tasks (logs of M056) against 1141 changed path(s) of 1aff7555a201e78ad10c1e450b3cf4b61c8663cc..757420bbf962afe96cd344353552a78f48c812f2 (rule ship: M055's ship commit, 1aff7555 (ship: M055 — tutor-foundations); the head is the commit the caller named, 757420bb (reset: T013 declare scripts/prompt-capability.test.mjs in files); claims: declared)",
+        "gate-integrity: fix-record pins - 1 declared path(s) byte-identical across 1aff7555a201e78ad10c1e450b3cf4b61c8663cc..757420bbf962afe96cd344353552a78f48c812f2, recorded and not judged as changes",
+        "gate-integrity: pin scripts/gate-stability-record.test.mjs at .project/archive/056-gate-phase-stability/tasks/T001-reproduce-the-three-red-assertions-and-publish-one-record.md:67 (T001) - declared and byte-identical across 1aff7555a201e78ad10c1e450b3cf4b61c8663cc..757420bbf962afe96cd344353552a78f48c812f2, recorded and not judged as a change",
         "gate-integrity: mention build-guard.ts at .project/archive/056-gate-phase-stability/tasks/T001-reproduce-the-three-red-assertions-and-publish-one-record.md:81 (T001) - recorded and not judged",
         "gate-integrity: mention SYNTHESIS.md at .project/archive/056-gate-phase-stability/tasks/T003-hold-the-recording-to-a-range-that-does-not-move-when-the-ship-commit-appears.md:82 (T003) - recorded and not judged",
         "gate-integrity: mention research/raw/m056-gate-stability.json at .project/archive/056-gate-phase-stability/tasks/T003-hold-the-recording-to-a-range-that-does-not-move-when-the-ship-commit-appears.md:89 (T003) - recorded and not judged",
@@ -84,7 +86,7 @@
     "command": "set \"M056_CAPTURE=1\"&& node --test scripts/gate-stability-record.test.mjs",
     "check": "node --test scripts/gate-stability-record.test.mjs",
     "records": "research/raw/m056-gate-stability.json",
-    "head": "5290d939497448823ca0f5d1ce5c1d777805ddb8",
+    "head": "757420bbf962afe96cd344353552a78f48c812f2",
     "criteria": [
       "SC1",
       "SC4"
