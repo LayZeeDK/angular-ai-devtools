@@ -65,6 +65,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/showcase-stories-inputs.test.mjs
   - scripts/showcase-panel-unchanged.test.mjs
+  - scripts/m080-verdict-claims.test.mjs
 ---
 
 # T013 — Re-derive the stability record and run the project verify
@@ -162,3 +163,4 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 - pending — sliced by the planner at M080's plan gate. This Log records the stability record's bytes and sha256 before and after with the head recorded, the claims record's unarmed reading, the project verify's exit status and tail, and whether the tracked panel entry was restored or committed and why.
 - 2026-12-16: task reset to pending — plan-files closure: declare the showcase-stories writer and reader suite
 - 2026-12-16: task reset to pending — plan-files closure: declare the showcase panel-unchanged reader suite of the m080 showcase record
+- 2026-12-16: task reset to pending — plan-files closure: declare the m080 verdict-claims census suite
