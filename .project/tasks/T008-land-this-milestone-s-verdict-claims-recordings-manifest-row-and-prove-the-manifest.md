@@ -70,6 +70,7 @@ files:
   - scripts/showcase-data.test.mjs
   - scripts/showcase-stories-inputs.test.mjs
   - scripts/showcase-panel-unchanged.test.mjs
+  - scripts/m080-verdict-claims.test.mjs
 ---
 
 # T008 — Land this milestone's verdict-claims recordings-manifest row and prove the manifest
@@ -153,3 +154,4 @@ node --test scripts/recordings-manifest.test.mjs scripts/m080-verdict-claims.tes
 - 2026-12-16: task reset to pending — plan-files named research/raw/m070-answer-blocks.json undeclared by T008 (written by apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts with M070_CAPTURE=1 and read by scripts/showcase-data.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the reader suite scripts/showcase-data.test.mjs instead and exempts the record in this Log, touching no record
 - 2026-12-16: task reset to pending — plan-files named six head-pinned records undeclared by T008 (research/raw/m078-ds-story-inputs.json, m078-verdict-claims.json, m077-story-explain-inputs.json, m076-story-gap-inputs.json, m059-record-shapes.json and m055-record-shapes.json, written by armed writer suites T008 declares and read by scripts/showcase-stories-inputs.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the one reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts the six records in this Log, touching no record
 - 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m080-showcase-stories-inputs.json undeclared by T008 (written by scripts/showcase-stories-inputs.test.mjs with M080_CAPTURE=1 and read by scripts/showcase-panel-unchanged.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares that reader suite scripts/showcase-panel-unchanged.test.mjs instead and exempts the record in this Log, touching no record
+- 2026-12-16: task reset to pending — plan-files named scripts/m080-verdict-claims.test.mjs undeclared by T008: it reads scripts/recordings.json, the manifest this task adds a row to, so the milestone census suite is declared here beside the manifest it reads
