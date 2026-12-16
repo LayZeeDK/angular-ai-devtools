@@ -108,8 +108,8 @@ export const PRE_MILESTONE_INITIAL_KB = 535.44;
  * carries what every milestone since the measurement declared, and each milestone's share is stated, so
  * the next reader can still see an unexplained jump against the bytes this one bought. */
 export const MILESTONE_BUDGET_MOVE = {
-  milestone: 'M076',
-  costKb: 68.3,
+  milestone: 'M077',
+  costKb: 68.41,
   reason:
     'Cumulative declared move, each milestone’s share stated. ' +
     'M072 (2026-12-14) adds @angular/cdk as the only dependency and carries the CDK overlay-prebuilt.css ' +
@@ -130,7 +130,7 @@ export const MILESTONE_BUDGET_MOVE = {
     'so the cumulative move was declared 68.29 kB. ' +
     'M076 (2026-12-15) adds its share of 0.01 kB: T003 put the lazy panel surface’s `story-gap` route name beside `story-index` in the ' +
     'eager route table, so `extension/panel/main.js` grew 12 B (160,708 B → 160,720 B) and a plain ' +
-    '`npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at 603,739 B (603.74 kB) — 9 B over the 603.73 kB ceiling that holds 603,730 B. The cumulative move is declared 68.30 kB: 535.44 kB + 68.30 kB = 603.74 kB, which holds the measured 603,739 B with 1 B of slack rather than a widened tolerance. PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.',
+    '`npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at 603,739 B (603.74 kB) — 9 B over the 603.73 kB ceiling that holds 603,730 B. The cumulative move is declared 68.30 kB: 535.44 kB + 68.30 kB = 603.74 kB, which holds the measured 603,739 B with 1 B of slack rather than a widened tolerance. M077 (2026-12-16) adds its share of 0.11 kB: T003 put the tenth written lazy route `story-explain`, its own component `story-explain.component.ts` and its pure view `src/panel/story-explain-view.ts` in the panel, so `extension/panel/main.js` grew 104 B (160,720 B → 160,824 B) and a plain `npx nx run angular-ai-devtools:build-extension` measures the extension/panel initial total at 603,843 B (603.84 kB) — 103 B over the 603.74 kB ceiling that holds 603,740 B. The cumulative move is declared 68.41 kB: 535.44 kB + 68.41 kB = 603.85 kB, which holds the measured 603,843 B with 7 B of slack rather than a widened tolerance. PRE_MILESTONE_INITIAL_KB stays 535.44 kB and EXPECTED_INITIAL_BUDGET stays 520kb/1mb.',
 };
 
 /** The initial total this milestone holds itself to: the measurement plus the declared cost. A later

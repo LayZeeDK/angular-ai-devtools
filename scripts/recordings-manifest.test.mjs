@@ -274,4 +274,45 @@ describe('recordings-manifest reverse', () => {
     // restore: the committed manifest still passes
     validateManifest(manifest);
   });
+
+  it('mutant: the m077 verdict-claims row deleted in memory reddens naming the record it orphaned', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    const without = manifest.filter(
+      (r) => r.recording !== 'research/raw/m077-verdict-claims.json',
+    );
+    let failure = null;
+    try {
+      validateReverse(without);
+    } catch (e) {
+      failure = e;
+    }
+    assert.ok(failure instanceof Error, 'mutant must redden');
+    assert.match(
+      failure.message,
+      /missing row for research\/raw\/m077-verdict-claims\.json/,
+    );
+    // restore: the committed manifest still passes with no row dropped
+    validateReverse(manifest);
+  });
+
+  it('mutant: the m077 verdict-claims row arm changed away from its record capture reddens naming the arm', () => {
+    const manifest = readJson(MANIFEST_PATH);
+    const mutated = manifest.map((r) =>
+      r.recording === 'research/raw/m077-verdict-claims.json'
+        ? { ...r, arm: 'M076_CAPTURE=1' }
+        : r,
+    );
+    let failure = null;
+    try {
+      validateManifest(mutated);
+    } catch (e) {
+      failure = e;
+    }
+    assert.ok(failure instanceof Error, 'mutant must redden');
+    assert.match(failure.message, /research\/raw\/m077-verdict-claims\.json/);
+    assert.match(failure.message, /M076_CAPTURE=1/);
+    assert.match(failure.message, /M077_CAPTURE=1/);
+    // restore: the committed manifest still passes
+    validateManifest(manifest);
+  });
 });

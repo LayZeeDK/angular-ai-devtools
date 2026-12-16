@@ -84,15 +84,15 @@
   "measured": {
     "panelSurfaces": 40,
     "loaderKeys": 40,
-    "orderedPaths": 49,
+    "orderedPaths": 50,
     "digestRows": 204,
     "pane": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
     "paneSentences": 0,
     "bundle": {
-      "milestone": "M076",
+      "milestone": "M077",
       "baselineKb": 535.44,
-      "declaredMoveKb": 68.3,
-      "ceilingKb": 603.74
+      "declaredMoveKb": 68.41,
+      "ceilingKb": 603.85
     },
     "contentScripts": {
       "declarations": 3,
@@ -107,7 +107,7 @@
         "scripts/gate-integrity.test.mjs"
       ],
       "exitCode": 0,
-      "matches": 268
+      "matches": 270
     }
   }
 }

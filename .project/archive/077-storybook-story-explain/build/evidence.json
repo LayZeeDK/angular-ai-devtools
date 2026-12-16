@@ -1,0 +1,200 @@
+{
+  "canonical_project_dir": ".project",
+  "command": "verify-landed",
+  "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+  "project_dir": ".project",
+  "tasks": [
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "f950f778310136c5d7d791bdaabd442ce911bf05",
+            "commit": "98e32d87514a54f3f0a385d9e08e5f64dbf36247",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T001: Measure the recorded story index and the pins a new lazy route touches"
+      },
+      "landed_commit": "98e32d87514a54f3f0a385d9e08e5f64dbf36247",
+      "reasons": [],
+      "task": {
+        "base": "f950f778310136c5d7d791bdaabd442ce911bf05",
+        "id": "T001",
+        "status": "done",
+        "task_file": ".project/tasks/T001-measure-the-recorded-story-index-and-the-pins-a-lazy-route-touches.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "dc5df56e837567dea32c0eb7827ddcba75c45ff8",
+            "commit": "3ba3d4dbd0f725c71004c0d9dfe81a5b1c38a983",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T002: Publish the pure story-explain join that answers one story's fields or a named absence"
+      },
+      "landed_commit": "3ba3d4dbd0f725c71004c0d9dfe81a5b1c38a983",
+      "reasons": [],
+      "task": {
+        "base": "dc5df56e837567dea32c0eb7827ddcba75c45ff8",
+        "id": "T002",
+        "status": "done",
+        "task_file": ".project/tasks/T002-publish-the-pure-story-explain-join.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "d1d557eaee2d043380c80364c446ef0b4e128c46",
+            "commit": "64ffe3d9d4f5f42bc6dd2c8c3c9fd0057d96663c",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T003: Render the explanation on one lazy panel route, move every pin and declare the budget move"
+      },
+      "landed_commit": "64ffe3d9d4f5f42bc6dd2c8c3c9fd0057d96663c",
+      "reasons": [],
+      "task": {
+        "base": "d1d557eaee2d043380c80364c446ef0b4e128c46",
+        "id": "T003",
+        "status": "done",
+        "task_file": ".project/tasks/T003-render-the-explanation-on-one-lazy-panel-route.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "881db5f38544186bf1704733c03540f4a270d08c",
+            "commit": "db6146191dc2e98c0e26622f89011c59af188196",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T004: Add the mutants that prove each criterion's check bites"
+      },
+      "landed_commit": "db6146191dc2e98c0e26622f89011c59af188196",
+      "reasons": [],
+      "task": {
+        "base": "881db5f38544186bf1704733c03540f4a270d08c",
+        "id": "T004",
+        "status": "done",
+        "task_file": ".project/tasks/T004-add-the-mutants-that-prove-each-criterion-s-check-bites.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "baa9a18c4f7e5ebd55c3a4ca321c6a731b31d5a9",
+            "commit": "08f6d1c7a60960bd49f88acee2414cb82f1610c4",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T005: Write this milestone's verdict-claims census and its record"
+      },
+      "landed_commit": "08f6d1c7a60960bd49f88acee2414cb82f1610c4",
+      "reasons": [],
+      "task": {
+        "base": "baa9a18c4f7e5ebd55c3a4ca321c6a731b31d5a9",
+        "id": "T005",
+        "status": "done",
+        "task_file": ".project/tasks/T005-write-this-milestone-s-verdict-claims-census-and-its-record.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "c8c0e3f2506693f0860b57886ccfd26e1203e141",
+            "commit": "4a78c60fa7fc6000200a03efe4ece93d5df482e9",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T006: Land this milestone's recordings-manifest row and prove the manifest"
+      },
+      "landed_commit": "4a78c60fa7fc6000200a03efe4ece93d5df482e9",
+      "reasons": [],
+      "task": {
+        "base": "c8c0e3f2506693f0860b57886ccfd26e1203e141",
+        "id": "T006",
+        "status": "done",
+        "task_file": ".project/tasks/T006-land-the-recordings-manifest-row-and-prove-the-manifest.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "a6b8d7fa5cfbca5a16114036941250aaf8e20caf",
+            "commit": "a952e36e7b57131242b18335ca24b3565807d51e",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T007: Re-derive the shape records this milestone's suites and records stale"
+      },
+      "landed_commit": "a952e36e7b57131242b18335ca24b3565807d51e",
+      "reasons": [],
+      "task": {
+        "base": "a6b8d7fa5cfbca5a16114036941250aaf8e20caf",
+        "id": "T007",
+        "status": "done",
+        "task_file": ".project/tasks/T007-re-derive-the-shape-records-this-milestone-stales.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M077",
+        "candidates": [
+          {
+            "base": "1c741dfd9fac4c82838feb0ff4f4658fff822285",
+            "commit": "41d907a77a5502c37e6ec817b18e9b96063bc16b",
+            "valid": true
+          }
+        ],
+        "head": "fc3d70bc732649f17da4952af95ea548589a44fa",
+        "subject": "T008: Re-derive the stability record and run the project verify"
+      },
+      "landed_commit": "41d907a77a5502c37e6ec817b18e9b96063bc16b",
+      "reasons": [],
+      "task": {
+        "base": "1c741dfd9fac4c82838feb0ff4f4658fff822285",
+        "id": "T008",
+        "status": "done",
+        "task_file": ".project/tasks/T008-re-derive-the-stability-record-and-run-the-project-verify.md"
+      }
+    }
+  ]
+}
