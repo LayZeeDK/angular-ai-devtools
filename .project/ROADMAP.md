@@ -2679,7 +2679,7 @@ Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/079-cap-1-capability-guidance
-Integrated: null
+Integrated: 090e440240b841a734f5926e9a023b4c0951f40a
 
 Goal: The panel turns a missing Prompt API into a stated capability gap with the guidance to enable it, never a silent failure.
 
