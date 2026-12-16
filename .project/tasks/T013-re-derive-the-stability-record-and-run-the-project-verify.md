@@ -61,6 +61,7 @@ files:
   - scripts/m079-verdict-claims.test.mjs
   - research/raw/m078-ds-story-inputs.json
   - scripts/capability-guidance-inputs.test.mjs
+  - research/raw/m079-capability-guidance-inputs.json
 ---
 
 # T013 — Re-derive the stability record and run the project verify
@@ -224,3 +225,4 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 - 2026-12-16: task reset to pending — plan-files requires scripts/m079-verdict-claims.test.mjs declared: it reads research/raw/m079-verdict-claims.json
 - 2026-12-16: task reset to pending — plan-files requires research/raw/m078-ds-story-inputs.json declared: scripts/ds-story-inputs.test.mjs writes it with M078_CAPTURE=1, and scripts/capability-guidance-inputs.test.mjs reads it
 - 2026-12-16: task reset to pending — plan-files requires scripts/capability-guidance-inputs.test.mjs declared: it reads research/raw/m078-ds-story-inputs.json
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m079-capability-guidance-inputs.json declared: scripts/capability-guidance-inputs.test.mjs writes it with M079_CAPTURE=1, and scripts/prompt-capability-guide.test.mjs reads it
