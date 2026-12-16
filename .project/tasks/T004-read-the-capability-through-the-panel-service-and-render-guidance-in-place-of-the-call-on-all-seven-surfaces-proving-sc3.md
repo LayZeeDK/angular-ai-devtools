@@ -79,6 +79,7 @@ files:
   - src/panel/prompt-capability.ts
   - src/panel/prompt-capability-guide.ts
   - apps/angular-ai-devtools/src/app/prompt-capability-guidance.component.ts
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T004 — Read the capability through the panel service and render guidance in place of the call on all seven surfaces, proving SC3
@@ -310,3 +311,4 @@ node --test scripts/prompt-capability-absent.test.mjs tests/held-out/fixture-exp
 - 2026-12-16: task reset to pending — interface contract closure: declare src/panel/prompt-capability.ts
 - 2026-12-16: task reset to pending — interface contract closure: declare src/panel/prompt-capability-guide.ts
 - 2026-12-16: task reset to pending — interface contract closure: declare apps/angular-ai-devtools/src/app/prompt-capability-guidance.component.ts
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m078-ds-story-inputs.json
