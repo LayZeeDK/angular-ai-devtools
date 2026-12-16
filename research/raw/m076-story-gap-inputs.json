@@ -98,7 +98,7 @@
       "declarations": 3,
       "allFramesDeclarations": 0
     },
-    "storyFiles": 0,
+    "storyFiles": 5,
     "storyGap": {
       "command": "git grep --untracked -n -i -e story-gap -e \"story gap\" -- extension apps scripts :(exclude)scripts/story-gap-inputs.test.mjs :(exclude)scripts/recordings.json :(exclude)scripts/gate-integrity.test.mjs",
       "excludedOwnFiles": [

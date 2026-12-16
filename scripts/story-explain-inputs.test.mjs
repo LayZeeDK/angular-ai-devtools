@@ -5,10 +5,10 @@
 // three entries carrying only `id` and `title` — `storybook-fixture--default` and
 // `storybook-fixture--labeled` sharing the markup-bearing title `Storybook Fixture — café
 // <b>bold</b>`, and `example--default` carrying the odd title `storybook-fixture--labeled`. No entry
-// carries `args`, `argTypes` or `variants` anywhere, no Storybook application, package or `.stories.*`
-// file exists at this head, and the story-explain grep reading is re-measured on every run: T001
-// recorded the pre-join absence (exit 1, 0 matches), and T003 moved it to exit 0 with the join,
-// view, component, route and suites this head carries.
+// carries `args`, `argTypes` or `variants` anywhere; this milestone has since landed the five DS
+// `.stories.ts` files and the `@storybook/angular` pin, and the story-explain grep reading is
+// re-measured on every run: T001 recorded the pre-join absence (exit 1, 0 matches), and T003 moved
+// it to exit 0 with the join, view, component, route and suites this head carries.
 //
 // This suite publishes `research/raw/m077-story-explain-inputs.json` behind its own armed flag
 // `M077_CAPTURE=1` and reads it back unarmed. The record states:
@@ -1087,23 +1087,29 @@ describe('the recorded fixture index and its derivations', () => {
     );
     assert.equal(
       measured.storyFiles,
-      0,
-      'no .stories.* file exists at this head',
+      5,
+      `the tree carries ${String(measured.storyFiles)} .stories.* file(s), where this head carries the five DS story files`,
     );
     assert.equal(
       measured.storybookPackage.total,
-      0,
-      `package.json and package-lock.json carry ${String(measured.storybookPackage.total)} Storybook mention(s), where no Storybook package exists at this head`,
+      3,
+      `package.json and package-lock.json carry ${String(measured.storybookPackage.total)} Storybook mention(s), where this head carries the @storybook/angular pin`,
     );
     assert.equal(
       measured.storybookPackage.packageJson,
-      0,
-      'package.json carries no Storybook package entry',
+      1,
+      'package.json carries the one @storybook/angular package line',
     );
     assert.equal(
       measured.storybookPackage.packageLockJson,
-      0,
-      'package-lock.json carries no Storybook package entry',
+      2,
+      'package-lock.json carries the two @storybook/angular package lines',
+    );
+    assert.equal(
+      measured.storybookPackage.total,
+      measured.storybookPackage.packageJson +
+        measured.storybookPackage.packageLockJson,
+      'the Storybook mention total is the sum of the two manifest readings',
     );
     assert.ok(
       measured.contentScripts.declarations > 0,

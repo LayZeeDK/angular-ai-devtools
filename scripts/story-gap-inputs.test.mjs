@@ -20,9 +20,10 @@
 // derived component names, the recorded component record with the record and sources it is measured
 // from, the derived gaps the pair yields and the measured counts and absences a later task pays:
 // panel surfaces, loader keys, ordered paths, digest rows, the M075 pane's sentences, the declared
-// bundle ceiling over its baseline, the content-script declarations, no `.stories.*` file and the
-// story-gap grep reading this head carries (exit 1 with 0 matches before the join existed, exit 0
-// with 270 matches at this head). Every count is re-measured from the tree on every run.
+// bundle ceiling over its baseline, the content-script declarations, the five `.stories.*` files
+// this milestone landed and the story-gap grep reading this head carries (exit 1 with 0 matches
+// before the join existed, exit 0 with 270 matches at this head). Every count is re-measured from
+// the tree on every run.
 //
 // A default run is a read: it derives every field from the recorded inputs and the tree, asserts the
 // committed record is exactly that derivation, and hashes the record before and after so its own
@@ -932,7 +933,11 @@ describe('the recorded fixture pair', () => {
       0,
       'no content-script declaration carries all_frames',
     );
-    assert.equal(measured.storyFiles, 0, 'no .stories.* file exists');
+    assert.equal(
+      measured.storyFiles,
+      5,
+      `the tree carries ${String(measured.storyFiles)} .stories.* file(s), where this head carries the five DS story files`,
+    );
     assert.equal(
       measured.storyGap.exitCode,
       0,

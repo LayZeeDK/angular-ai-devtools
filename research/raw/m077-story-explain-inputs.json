@@ -125,16 +125,16 @@
       "declaredMoveKb": 68.41,
       "ceilingKb": 603.85
     },
-    "recordingsRows": 35,
-    "storyFiles": 0,
+    "recordingsRows": 37,
+    "storyFiles": 5,
     "storybookPackage": {
       "files": [
         "package.json",
         "package-lock.json"
       ],
-      "packageJson": 0,
-      "packageLockJson": 0,
-      "total": 0
+      "packageJson": 1,
+      "packageLockJson": 2,
+      "total": 3
     },
     "contentScripts": {
       "declarations": 3,
@@ -150,7 +150,7 @@
       ],
       "excludedProjectDir": ".project",
       "exitCode": 0,
-      "matches": 852
+      "matches": 854
     }
   }
 }
