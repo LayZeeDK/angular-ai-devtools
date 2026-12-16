@@ -56,6 +56,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/token-baseline.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T007 — Write this milestone's verdict-claims census and its record
@@ -202,3 +203,4 @@ M080_CAPTURE=1 node --test scripts/m080-verdict-claims.test.mjs && node --test s
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the armed capture's bytes and sha256 before and after, the head it recorded, the five criterion claims and twenty edge claims it derived, the suites the plan mapping resolved and the declaration count each was pinned to, and that every reader and enumerator suite passed.
+- 2026-12-16: task reset to pending — plan-files named six head-pinned records undeclared by T007 (research/raw/m078-ds-story-inputs.json, m078-verdict-claims.json, m077-story-explain-inputs.json, m076-story-gap-inputs.json, m059-record-shapes.json and m055-record-shapes.json, written by armed writer suites T007 declares and read by scripts/showcase-stories-inputs.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the one reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts the six records in this Log, touching no record
