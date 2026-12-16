@@ -56,6 +56,7 @@ files:
   - scripts/prompt-capability-guide.test.mjs
   - scripts/prompt-capability.test.mjs
   - research/raw/m073-harness-measurement.json
+  - apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts
 ---
 
 # T012 — Re-derive the two story fixture records after the shape records
@@ -182,3 +183,4 @@ M077_CAPTURE=1 node --test scripts/story-explain-inputs.test.mjs && M078_CAPTURE
 - 2026-12-16: task reset to pending — plan-files requires scripts/prompt-capability-guide.test.mjs declared: it reads research/raw/m079-capability-guidance-inputs.json
 - 2026-12-16: task reset to pending — plan-files requires scripts/prompt-capability.test.mjs declared: it reads research/raw/m079-capability-guidance-inputs.json
 - 2026-12-16: task reset to pending — T012 also owns re-deriving research/raw/m073-harness-measurement.json through its own armed writer M073_CAPTURE=1 (gap recorded at T004: its line readings are stale after T004's line shift)
+- 2026-12-16: task reset to pending — plan-files requires apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts declared: it is the armed writer and reader of research/raw/m073-harness-measurement.json
