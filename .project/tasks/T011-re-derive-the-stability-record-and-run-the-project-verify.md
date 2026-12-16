@@ -54,6 +54,12 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - scripts/ds-story-variants.test.mjs
+  - research/raw/m077-story-explain-inputs.json
+  - scripts/ds-story-inputs.test.mjs
+  - research/raw/m078-ds-story-inputs.json
+  - scripts/ds-panel-unchanged.test.mjs
+  - scripts/ds-story-mutants.test.mjs
 ---
 
 # T011 — Re-derive the stability record and run the project verify
@@ -158,3 +164,10 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records the stability record's bytes and sha256 before and after with the head recorded, the claims record's unarmed reading, the project verify's exit status and tail, and whether the tracked panel entry was restored or committed and why.
+- 2026-12-16: task reset to pending — plan-files names six undeclared T011 paths; declare them one per --amend-files call
+- 2026-12-16: task reset to pending — plan-files requires scripts/ds-story-variants.test.mjs declared by T011
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m077-story-explain-inputs.json declared by T011
+- 2026-12-16: task reset to pending — plan-files requires scripts/ds-story-inputs.test.mjs declared by T011
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m078-ds-story-inputs.json declared by T011
+- 2026-12-16: task reset to pending — plan-files requires scripts/ds-panel-unchanged.test.mjs declared by T011
+- 2026-12-16: task reset to pending — plan-files requires scripts/ds-story-mutants.test.mjs declared by T011
