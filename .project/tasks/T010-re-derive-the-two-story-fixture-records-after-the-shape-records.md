@@ -49,6 +49,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/ds-story-inputs.test.mjs
   - research/raw/m078-ds-story-inputs.json
+  - scripts/ds-panel-unchanged.test.mjs
 ---
 
 # T010 — Re-derive the two story fixture records after the shape records
@@ -128,3 +129,4 @@ M077_CAPTURE=1 node --test scripts/story-explain-inputs.test.mjs && M076_CAPTURE
 - pending — sliced by the planner at M078's plan gate. This Log records each fixture record's bytes and sha256 before and after, the head it was captured at, the moved grep counts, the second armed run's idempotence and that no other assertion was weakened.
 - 2026-12-16: task reset to pending — plan-files requires scripts/ds-story-inputs.test.mjs declared by T010
 - 2026-12-16: task reset to pending — plan-files requires research/raw/m078-ds-story-inputs.json declared by T010
+- 2026-12-16: task reset to pending — plan-files requires scripts/ds-panel-unchanged.test.mjs declared by T010
