@@ -52,6 +52,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/capability-guidance-inputs.test.mjs
+  - research/raw/m079-capability-guidance-inputs.json
 ---
 
 # T012 — Re-derive the two story fixture records after the shape records
@@ -174,3 +175,4 @@ M077_CAPTURE=1 node --test scripts/story-explain-inputs.test.mjs && M078_CAPTURE
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m076-story-gap-inputs.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-verdict-claims.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files requires scripts/capability-guidance-inputs.test.mjs declared: it reads research/raw/m078-ds-story-inputs.json
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m079-capability-guidance-inputs.json declared: scripts/capability-guidance-inputs.test.mjs writes it with M079_CAPTURE=1, and scripts/prompt-capability-guide.test.mjs reads it
