@@ -48,6 +48,10 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m077-story-explain-inputs.json
+  - scripts/story-explain-inputs.test.mjs
+  - research/raw/m076-story-gap-inputs.json
+  - scripts/m077-verdict-claims.test.mjs
 ---
 
 # T008 — Re-derive the stability record and run the project verify
@@ -148,3 +152,9 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 ## Log
 
 - pending — sliced by the planner at M077's plan gate. This Log records the stability record's bytes and sha256 before and after with the head recorded, the claims record's unarmed reading, the project verify's exit status and tail, and whether the tracked panel entry was restored or committed and why.
+- 2026-12-16: task reset to pending — T008 declared files amended — stale fixture counts in story-explain and story-gap input records plus plan-files finding
+- 2026-12-16: task reset to pending — amend declared files: add stale fixture record
+- 2026-12-16: task reset to pending — amend declared files: add stale fixture suite
+- 2026-12-16: task reset to pending — amend declared files: add stale fixture record
+- 2026-12-16: task reset to pending — amend declared files: add stale fixture suite
+- 2026-12-16: task reset to pending — amend declared files: plan-files finding m077 verdict-claims suite
