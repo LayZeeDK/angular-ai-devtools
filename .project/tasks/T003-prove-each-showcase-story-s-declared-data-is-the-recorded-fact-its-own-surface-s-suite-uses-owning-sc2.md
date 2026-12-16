@@ -56,6 +56,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T003 — Prove each showcase story's declared data is the recorded fact its own surface's suite uses, owning SC2
@@ -189,3 +190,4 @@ node --test scripts/showcase-data.test.mjs && npm run check && npx prettier --ch
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the six surfaces' recorded facts as read from the surface suite, the stories' declared data readings, the named mutants, the held-out idempotency reading, the suite's green result and that no story, declaration, manifest or record was changed.
+- 2026-12-16: task reset to pending — plan-files named six head-pinned records undeclared by T003 - research/raw/m078-ds-story-inputs.json, research/raw/m078-verdict-claims.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json, research/raw/m059-record-shapes.json and research/raw/m055-record-shapes.json (written by armed writer suites T003 declares, read by scripts/showcase-stories-inputs.test.mjs) - and land refuses a declared recording whose capture.head is not the landing head, so this task declares the one reader suite scripts/showcase-stories-inputs.test.mjs instead and touches no record
