@@ -1205,9 +1205,9 @@ describe('measurement', () => {
       );
     }
 
-    // Every citation this census makes names a test its suite declares, and every suite the plan
-    // assigns a criterion's edge to is cited for that criterion.
+    // Every citation names a test its suite declares; PROOFS is M062's table, so a criterion it never wrote is the owning census's proof to assert and is skipped only when the bound list is owned elsewhere (M077's SC5).
     for (const criterion of Object.keys(criteria)) {
+      if (CLAIMS_OWNED_ELSEWHERE && PROOFS[criterion] === undefined) continue;
       for (const proof of proofOf(criterion)) {
         assert.ok(
           existsSync(join(ROOT, proof.suite)),

@@ -125,7 +125,7 @@
       "declaredMoveKb": 68.41,
       "ceilingKb": 603.85
     },
-    "recordingsRows": 34,
+    "recordingsRows": 35,
     "storyFiles": 0,
     "storybookPackage": {
       "files": [
@@ -150,7 +150,7 @@
       ],
       "excludedProjectDir": ".project",
       "exitCode": 0,
-      "matches": 166
+      "matches": 852
     }
   }
 }
