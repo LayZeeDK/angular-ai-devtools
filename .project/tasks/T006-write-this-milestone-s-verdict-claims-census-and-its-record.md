@@ -47,6 +47,8 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m077-story-explain-inputs.json
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T006 — Write this milestone's verdict-claims census and its record
@@ -187,3 +189,4 @@ M078_CAPTURE=1 node --test scripts/m078-verdict-claims.test.mjs && node --test s
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records the armed capture's bytes and sha256 before and after, the head it recorded, the five criterion claims and eighteen edge claims it derived, the suites the plan mapping resolved and the declaration counts each was pinned to, and that every reader and enumerator suite passed.
+- 2026-12-16: task reset to pending — plan-files requires T006 to declare research/raw/m077-story-explain-inputs.json and research/raw/m078-ds-story-inputs.json: the pinned suites story-explain-inputs.test.mjs and ds-story-inputs.test.mjs write them and ds-story-inputs/ds-panel-unchanged read them
