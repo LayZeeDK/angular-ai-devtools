@@ -45,6 +45,9 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - src/panel/story-explain-view.ts
+  - apps/angular-ai-devtools/src/app/story-explain.component.spec.ts
+  - scripts/story-explain-inputs.test.mjs
+  - scripts/story-explain.test.mjs
 ---
 
 # T004 — Add the mutants that prove each criterion's check bites
@@ -200,3 +203,7 @@ node --test scripts/story-explain-mutants.test.mjs scripts/story-explain.test.mj
 ## Log
 
 - pending — sliced by the planner at M077's plan gate. This Log records every mutant that reddened and the file it reddened against, the byte-identity readings, the scanner's token readings and that every throwaway copy was removed.
+- 2026-12-16: task reset to pending — plan-files closure names undeclared spec and suites; T004 must declare them
+- 2026-12-16: task reset to pending — plan-files closure: the component spec reads research/raw/m077-story-explain-inputs.json
+- 2026-12-16: task reset to pending — plan-files closure: the inputs suite reads research/raw/m077-story-explain-inputs.json
+- 2026-12-16: task reset to pending — plan-files closure: the join suite reads research/raw/m077-story-explain-inputs.json
