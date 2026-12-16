@@ -85,6 +85,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - tests/held-out/fixture-rebuild-idempotent.test.mjs
+  - scripts/ds-story-variants.test.mjs
 ---
 
 # T003 — Author the Storybook application configuration and its single dependency pin
@@ -279,3 +280,4 @@ M067_CAPTURE=1 node --test scripts/field-binder-record.test.mjs && node --test s
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records the dependency pin pair in both manifests, the one story glob and the five story files it resolves to, the token stylesheet, the chain stages and globs examined, the fixture record's before and after bytes and sha256, the re-arm idempotence, and every mutant that reddened naming what it moved.
+- 2026-12-16: task reset to pending — plan-files closure names scripts/ds-story-variants.test.mjs via package-lock.json; declare it in files
