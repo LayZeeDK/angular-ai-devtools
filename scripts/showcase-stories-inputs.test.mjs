@@ -1884,10 +1884,20 @@ describe('the showcase-stories baseline record', () => {
         `${RECORDINGS_REL} row for ${earlier.recording} changed its arm from ${earlier.arm} to ${kept.arm}`,
       );
     }
+    const addedAfterHead = manifest.filter(
+      (entry) =>
+        isObject(entry) &&
+        !headManifest.some((earlier) => earlier.recording === entry.recording),
+    );
+    assert.deepEqual(
+      addedAfterHead.map((entry) => entry.recording).sort(),
+      [RECORD_REL, 'research/raw/m080-verdict-claims.json'].sort(),
+      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row and the m080-verdict-claims row T008 landed belong there`,
+    );
     assert.equal(
       manifest.length - rows.length,
-      headManifest.length,
-      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)}`,
+      headManifest.length + 1,
+      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)} and T008 landed one further row (research/raw/m080-verdict-claims.json)`,
     );
     const gate = readWorking(GATE_REL);
     assert.ok(
