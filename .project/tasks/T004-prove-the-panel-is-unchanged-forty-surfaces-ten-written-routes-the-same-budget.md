@@ -48,6 +48,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m077-story-explain-inputs.json
 ---
 
 # T004 — Prove the panel is unchanged: forty surfaces, ten written routes, the same budget
@@ -197,3 +198,4 @@ node --test scripts/ds-panel-unchanged.test.mjs && npm run check && npx prettier
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records the surface and written-route counts read from the route table, the four budget constants, the thirteen sha256 readings against the baseline, the entry readings, and every mutant that reddened naming the value, count, byte or import it moved.
+- 2026-12-16: task reset to pending — plan-files: declare research/raw/m077-story-explain-inputs.json written by scripts/story-explain-inputs.test.mjs
