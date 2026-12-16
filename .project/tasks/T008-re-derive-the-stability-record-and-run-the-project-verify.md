@@ -52,6 +52,9 @@ files:
   - scripts/story-explain-inputs.test.mjs
   - research/raw/m076-story-gap-inputs.json
   - scripts/m077-verdict-claims.test.mjs
+  - apps/angular-ai-devtools/src/app/story-explain.component.spec.ts
+  - scripts/story-explain-mutants.test.mjs
+  - scripts/story-explain.test.mjs
 ---
 
 # T008 — Re-derive the stability record and run the project verify
@@ -158,3 +161,6 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 - 2026-12-16: task reset to pending — amend declared files: add stale fixture record
 - 2026-12-16: task reset to pending — amend declared files: add stale fixture suite
 - 2026-12-16: task reset to pending — amend declared files: plan-files finding m077 verdict-claims suite
+- 2026-12-16: task reset to pending — amend declared files: plan-files closure readers of the stale story-explain record
+- 2026-12-16: task reset to pending — amend declared files: plan-files closure readers of the stale story-explain record
+- 2026-12-16: task reset to pending — amend declared files: plan-files closure readers of the stale story-explain record
