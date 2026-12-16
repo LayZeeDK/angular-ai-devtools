@@ -56,6 +56,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m077-story-explain-inputs.json
 ---
 
 # T005 — Add the mutants that prove each criterion's check bites
@@ -219,3 +220,4 @@ node --test scripts/ds-story-mutants.test.mjs && npm run check && npx prettier -
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records every mutant that reddened and the file it reddened against, the byte-identity readings, the empty-search-space refusals and that every throwaway copy was removed.
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m077-story-explain-inputs.json declared by T005
