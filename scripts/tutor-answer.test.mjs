@@ -1402,7 +1402,9 @@ test('T002 — a record present and not named outside the map still reddens the 
   // `M075_CAPTURE`, and the bound branch is gsd-path/M075. M076's is excused the same way by
   // `scripts/m076-verdict-claims.test.mjs`, which T005 lands: it spells
   // `research/raw/m076-verdict-claims.json` as a literal and reads `M076_CAPTURE`, and the bound
-  // branch is gsd-path/M076. The list is stated rather
+  // branch is gsd-path/M076. M077's is excused the same way by `scripts/m077-verdict-claims.test.mjs`,
+  // which T005 lands: it spells `research/raw/m077-verdict-claims.json` as a literal and reads
+  // `M077_CAPTURE`, and the bound branch is gsd-path/M077. The list is stated rather
   // than derived because it is the reading that must not grow unnoticed: a record excused by anything
   // else reddens here.
   assert.deepEqual(
@@ -1419,8 +1421,9 @@ test('T002 — a record present and not named outside the map still reddens the 
       `${RECORD_DIR}/m074-verdict-claims.json`,
       `${RECORD_DIR}/m075-verdict-claims.json`,
       `${RECORD_DIR}/m076-verdict-claims.json`,
+      `${RECORD_DIR}/m077-verdict-claims.json`,
     ],
-    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006, M069 T005, M072 T004, M073 T004, M074 T006, M075 T007 and M076 T005 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
+    `exactly the claim lists M062 T004, M063 T004, M064 T004, M067 T008, M068 T006, M069 T005, M072 T004, M073 T004, M074 T006, M075 T007, M076 T005 and M077 T005 write are held by their own censuses at this head, and no other record is excused this way: ${JSON.stringify(selfHeld.map((entry) => entry.path))}`,
   );
   assert.ok(
     selfHeld.every(

@@ -1222,21 +1222,29 @@ describe('measurement', () => {
     }
 
     // Every citation this census makes names a test its suite declares, and every suite the plan
-    // assigns a criterion's edge to is cited for that criterion.
-    for (const criterion of Object.keys(criteria)) {
-      for (const proof of proofOf(criterion)) {
-        assert.ok(
-          existsSync(join(ROOT, proof.suite)),
-          `${criterion} cites ${proof.suite}, which this checkout does not carry`,
-        );
-        const { titles } = declarationsIn(
-          readFileSync(join(ROOT, proof.suite), 'utf8'),
-        );
-        assert.ok(
-          titles.includes(proof.test),
-          `${criterion} cites ${proof.suite} for ${JSON.stringify(proof.test)}, and that suite declares no such test: ${JSON.stringify(titles)}`,
-        );
+    // assigns a criterion's edge to is cited for that criterion. When the bound record is another
+    // census's, `PROOFS` above is M063's table and is applied only to M063's record: M077 declares
+    // SC5, which that table does not carry, and the bound record's own citations are resolved at the
+    // line they state by the census that owns it, while the direction checked for every criterion
+    // here is the suite the plan assigns.
+    if (!CLAIMS_OWNED_ELSEWHERE) {
+      for (const criterion of Object.keys(criteria)) {
+        for (const proof of proofOf(criterion)) {
+          assert.ok(
+            existsSync(join(ROOT, proof.suite)),
+            `${criterion} cites ${proof.suite}, which this checkout does not carry`,
+          );
+          const { titles } = declarationsIn(
+            readFileSync(join(ROOT, proof.suite), 'utf8'),
+          );
+          assert.ok(
+            titles.includes(proof.test),
+            `${criterion} cites ${proof.suite} for ${JSON.stringify(proof.test)}, and that suite declares no such test: ${JSON.stringify(titles)}`,
+          );
+        }
       }
+    }
+    for (const criterion of Object.keys(criteria)) {
       const assigned = [
         ...new Set(
           mapping.rows
