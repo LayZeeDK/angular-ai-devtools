@@ -79,6 +79,7 @@ files:
   - src/panel/prompt-capability.ts
   - src/panel/prompt-capability-guide.ts
   - apps/angular-ai-devtools/src/app/prompt-capability-guidance.component.ts
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T005 — Prove the ready state, the explicit-click-only path, the unchanged questions and the live capability read on all seven surfaces
@@ -268,3 +269,4 @@ node --test scripts/prompt-capability-ready.test.mjs && npx nx run angular-ai-de
 - 2026-12-16: task reset to pending — interface contract closure: declare src/panel/prompt-capability.ts
 - 2026-12-16: task reset to pending — interface contract closure: declare src/panel/prompt-capability-guide.ts
 - 2026-12-16: task reset to pending — interface contract closure: declare apps/angular-ai-devtools/src/app/prompt-capability-guidance.component.ts
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m078-ds-story-inputs.json
