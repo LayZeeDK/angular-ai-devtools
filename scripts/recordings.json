@@ -173,5 +173,10 @@
     "recording": "research/raw/m077-story-explain-inputs.json",
     "suite": "scripts/story-explain-inputs.test.mjs",
     "arm": "M077_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m077-verdict-claims.json",
+    "suite": "scripts/m077-verdict-claims.test.mjs",
+    "arm": "M077_CAPTURE=1"
   }
 ]
