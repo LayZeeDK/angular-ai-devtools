@@ -56,6 +56,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T006 — Prove the panel counts, budget, type-check scope and extension reading are unchanged, owning SC5 and the panel surface contract
@@ -200,3 +201,4 @@ node --test scripts/showcase-panel-unchanged.test.mjs && npm run check && npx pr
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the panel counts as read from their own declarations, the placement and type-check readings, the budget constants, the untouched hashes, the manifest and gate readings, the named mutants and that no product source, story, manifest, configuration or record was changed.
+- 2026-12-16: task reset to pending — plan-files named six head-pinned records undeclared by T006 (research/raw/m078-ds-story-inputs.json, m078-verdict-claims.json, m077-story-explain-inputs.json, m076-story-gap-inputs.json, m059-record-shapes.json and m055-record-shapes.json, written by armed writer suites T006 declares and read by scripts/showcase-stories-inputs.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the one reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts the six records in this Log, touching no record
