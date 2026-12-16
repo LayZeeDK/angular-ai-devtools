@@ -56,6 +56,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T009 — Update the story fixture readings and re-derive the two story input records
@@ -148,3 +149,4 @@ M076_CAPTURE=1 node --test scripts/story-gap-inputs.test.mjs && M077_CAPTURE=1 n
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records each fixture record's bytes and sha256 before and after, the head it was captured at, the moved story-file, recordings-row and grep readings, the second armed run's idempotence and that no other assertion was weakened.
+- 2026-12-16: task reset to pending — plan-files named five head-pinned records undeclared by T009 (research/raw/m078-ds-story-inputs.json, research/raw/m078-verdict-claims.json, research/raw/m059-record-shapes.json, research/raw/m055-record-shapes.json and research/raw/m080-showcase-stories-inputs.json, written by armed writer suites T009 declares and read by scripts/showcase-stories-inputs.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts the records in this Log, touching no record
