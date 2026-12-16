@@ -1,0 +1,182 @@
+{
+  "schema": "m078-ds-story-inputs/v1",
+  "milestone": "M078",
+  "task": "T001",
+  "question": "Which five design-system declarations and which panel, budget, tsconfig, test-chain, stylesheet and recordings pins does a Storybook application touch at this head, and what pre-milestone Storybook absence does the captured head carry?",
+  "capture": {
+    "command": "M078_CAPTURE=1 node --test scripts/ds-story-inputs.test.mjs",
+    "check": "node --test scripts/ds-story-inputs.test.mjs",
+    "records": "research/raw/m078-ds-story-inputs.json",
+    "head": "839fc320d1f792216e347daf35b16df77a3deaf6",
+    "armedBy": "M078_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives every invariant field from the tree and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against this record rather than against its own head; the pre-milestone Storybook absence is frozen provenance re-derived from the tree at capture.head and never from a later tree"
+  },
+  "declarations": [
+    {
+      "class": "PanelShellComponent",
+      "selector": "app-panel-shell",
+      "source": "apps/angular-ai-devtools/src/app/panel-shell.component.ts",
+      "sha256": "0235f0b3e4e6dc71a13cd398fda95b7d43b1fe022dd9163367e9e3586e0128c3"
+    },
+    {
+      "class": "AnswerBlockComponent",
+      "selector": "app-answer",
+      "source": "apps/angular-ai-devtools/src/app/answer-block.component.ts",
+      "sha256": "a99eb221725322c4da022ea2e9f08d2eb54788d350e0d25fa3598847c95ade0f"
+    },
+    {
+      "class": "PanelToastOutletComponent",
+      "selector": "app-panel-toast",
+      "source": "apps/angular-ai-devtools/src/app/panel-toast.service.ts",
+      "sha256": "e5c0f235c5171ec415b68661e9a962b438559008b4c9ad9d3bbe024770db0f07"
+    },
+    {
+      "class": "PanelConfirmDialogComponent",
+      "selector": "app-panel-confirm-dialog",
+      "source": "apps/angular-ai-devtools/src/app/panel-confirm-dialog.component.ts",
+      "sha256": "468ce356febeaf798428c9e88b6ab6dc549a8e26adc12d1855c6f07bf4dd5f67"
+    },
+    {
+      "class": "PanelTooltipDirective",
+      "selector": "[appPanelTooltip]",
+      "source": "apps/angular-ai-devtools/src/app/panel-tooltip.ts",
+      "sha256": "429619d4970f61e124afa05d22487f4e6ca43ed6523bea7940ce5c56049bdbd8"
+    }
+  ],
+  "pinSuites": [
+    {
+      "path": "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+      "sha256": "35c443745e8d3fdc6f8ab26d8b2ec21da62c2841034e99e836a2f4203ce60138"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/answer-block.component.spec.ts",
+      "sha256": "cda56b070419c73164d509ccf8aad54dffaa2103d33198dbe4c4d41cbc8e8118"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+      "sha256": "c806611e7a61582b236c9d54338902137f22c43a11229a51a2c7bae231bcddeb"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+      "sha256": "da2885e8f133c889ce96c78db781327fedde17a220b0da6b8b4ce7dd242997fa"
+    },
+    {
+      "path": "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+      "sha256": "28c63b11993faec962293ecfd43fbc169d911316f1ab5376b720e67197e3c68b"
+    },
+    {
+      "path": "scripts/panel-harness-declaration.test.mjs",
+      "sha256": "6970910594095412894d350e5bf3969a79099ca676b3e706cd4bec6220806db7"
+    },
+    {
+      "path": "scripts/ds-tokens.test.mjs",
+      "sha256": "11fa97d8d62111c9026d54c3b9392e0a3737777d6522fe3bdd2203b295e80f9d"
+    },
+    {
+      "path": "scripts/panel-copy.test.mjs",
+      "sha256": "f87052421788029b6b6550bb7f3bcdb0f7aaccbbbea5cea69cecb09c36d488cd"
+    }
+  ],
+  "stylesheet": {
+    "path": "apps/angular-ai-devtools/src/styles.css",
+    "lines": 301,
+    "bytes": 11648,
+    "sha256": "4926ba86a8553bb2216247e1fc5459026af0eac680fd0f0ad8a65e3eb05ec799"
+  },
+  "measured": {
+    "panelSurfaces": 40,
+    "writtenRouteLiterals": 10,
+    "bundle": {
+      "suite": "scripts/panel-bundle-budget.test.mjs",
+      "expectedInitialBudget": {
+        "maximumWarning": "520kb",
+        "maximumError": "1mb"
+      },
+      "preMilestoneInitialKb": 535.44,
+      "milestoneBudgetMove": {
+        "milestone": "M077",
+        "costKb": 68.41,
+        "ceilingKb": 603.85
+      },
+      "projectInitialBudget": {
+        "maximumWarning": "520kb",
+        "maximumError": "1mb"
+      }
+    },
+    "tsconfigCheck": {
+      "path": "apps/angular-ai-devtools/tsconfig.check.json",
+      "include": [
+        "src/**/*.ts",
+        "src/**/*.d.ts"
+      ],
+      "exclude": [
+        "src/**/*.node.test.ts",
+        "src/**/*.node.spec.ts"
+      ]
+    },
+    "tsconfigApp": {
+      "path": "apps/angular-ai-devtools/tsconfig.app.json",
+      "include": [
+        "src/**/*.ts"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts",
+        "src/**/*.test.ts"
+      ]
+    },
+    "panelTestTarget": {
+      "project": "apps/angular-ai-devtools/project.json",
+      "target": "test",
+      "include": [
+        "**/*.spec.ts"
+      ],
+      "exclude": [
+        "**/*.node.test.ts"
+      ]
+    },
+    "testChain": {
+      "script": "test",
+      "stages": [
+        "node --experimental-strip-types --test \"scripts/**/*.test.mjs\" \"extension/**/*.test.mjs\" \"src/**/*.test.ts\" \"src/**/*.spec.ts\"",
+        "node scripts/run-user-scope-tests.mjs",
+        "npm run test:skills",
+        "npm run test:app",
+        "npm run test:held-out"
+      ],
+      "globs": [
+        "scripts/**/*.test.mjs",
+        "extension/**/*.test.mjs",
+        "src/**/*.test.ts",
+        "src/**/*.spec.ts",
+        ".commandcode/skills/**/*.test.mjs",
+        "tests/held-out/**/*.test.mjs"
+      ],
+      "storyGlobMatches": 0
+    },
+    "recordingsRows": 36
+  },
+  "preMilestone": {
+    "head": "839fc320d1f792216e347daf35b16df77a3deaf6",
+    "storyFiles": 0,
+    "storybookPackage": {
+      "files": [
+        "package.json",
+        "package-lock.json"
+      ],
+      "packageJson": 0,
+      "packageLockJson": 0,
+      "total": 0
+    },
+    "storybookDirectory": {
+      "name": ".storybook",
+      "roots": [
+        ".",
+        "apps",
+        "spikes"
+      ],
+      "found": 0,
+      "present": false
+    },
+    "recordingsRows": 36
+  }
+}
