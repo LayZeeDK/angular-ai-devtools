@@ -60,6 +60,7 @@ files:
   - apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts
   - scripts/answer-block.test.mjs
   - scripts/answer-record-shape.test.mjs
+  - research/raw/m078-ds-story-inputs.json
 ---
 
 # T002 — Land the pure prompt-capability state module and prove SC1
@@ -235,3 +236,4 @@ node --test scripts/prompt-capability.test.mjs && npm run check && npx prettier 
 - 2026-12-16: task reset to pending — interface contract closure: declare apps/angular-ai-devtools/src/app/jobs/clone-measurement.spec.ts
 - 2026-12-16: task reset to pending — interface contract closure: declare scripts/answer-block.test.mjs
 - 2026-12-16: task reset to pending — interface contract closure: declare scripts/answer-record-shape.test.mjs
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m078-ds-story-inputs.json
