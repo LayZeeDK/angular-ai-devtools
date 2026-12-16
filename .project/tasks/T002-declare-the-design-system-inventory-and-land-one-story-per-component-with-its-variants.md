@@ -53,6 +53,7 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m077-story-explain-inputs.json
 ---
 
 # T002 — Declare the design-system inventory and land one story per component with its variants
@@ -248,3 +249,4 @@ node --test scripts/ds-story-variants.test.mjs && npm run check && npx prettier 
 ## Log
 
 - pending — sliced by the planner at M078's plan gate. This Log records the declaration count, the five rows with their selectors and source paths, each story file's variant rows and variant count, the reader boundary readings, and every mutant that reddened naming the component, selector, file, variant or number it moved.
+- 2026-12-16: task reset to pending — plan-files closure names research/raw/m077-story-explain-inputs.json via declared suite scripts/story-explain-inputs.test.mjs; declare it in files
