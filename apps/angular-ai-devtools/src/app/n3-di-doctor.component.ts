@@ -6,10 +6,11 @@ import { formatDiPath } from './di-path-display';
 import { diffDiPaths } from './di-diff-display';
 import { buildDiExplainFacts } from './di-explain';
 import { AnswerBlockComponent } from './answer-block.component';
+import { PromptCapabilityGuidanceComponent } from './prompt-capability-guidance.component';
 import type { DiffResult } from './di-diff-display';
 
 @Component({
-  imports: [AnswerBlockComponent],
+  imports: [AnswerBlockComponent, PromptCapabilityGuidanceComponent],
   selector: 'app-n3-di-doctor',
   template: `
     <h2>DI Doctor</h2>
@@ -57,8 +58,14 @@ import type { DiffResult } from './di-diff-display';
         }
       </div>
     }
-    <button (click)="explain()" data-testid="explain">Explain</button>
-    @if (answer()) {
+    @if (service.selectedPath()) {
+      @if (prompt.capability() === 'ready') {
+        <button (click)="explain()" data-testid="explain">Explain</button>
+      } @else {
+        <app-prompt-capability-guidance [state]="prompt.capability()" />
+      }
+    }
+    @if (prompt.capability() === 'ready' && answer()) {
       <app-answer [value]="answer()!" />
     }
   `,
@@ -100,9 +107,9 @@ export class N3DiDoctorComponent {
   protected async explain(): Promise<void> {
     const p = this.service.selectedPath();
     if (!p) return;
+    const capability = await this.prompt.readCapability();
+    if (capability !== 'ready') return;
     const facts = buildDiExplainFacts(p);
-    if (!this.prompt.ready()) await this.prompt.checkAvailability();
-    if (!this.prompt.ready()) return;
     const res = await this.prompt.explainFacts(facts);
     if (res.ok) this.answer.set(res.text);
   }

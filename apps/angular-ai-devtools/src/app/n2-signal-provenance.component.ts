@@ -3,9 +3,10 @@ import { SignalProvenanceService } from './signal-provenance.service';
 import { ExtensionMessageService } from './extension-message.service';
 import { ExtensionPromptService } from './extension-prompt.service';
 import { AnswerBlockComponent } from './answer-block.component';
+import { PromptCapabilityGuidanceComponent } from './prompt-capability-guidance.component';
 
 @Component({
-  imports: [AnswerBlockComponent],
+  imports: [AnswerBlockComponent, PromptCapabilityGuidanceComponent],
   selector: 'app-n2-signal-provenance',
   template: `
     <h2>Signal Provenance</h2>
@@ -78,35 +79,40 @@ import { AnswerBlockComponent } from './answer-block.component';
           }
         }
 
-        <div class="ai">
-          <button
-            (click)="explain()"
-            [disabled]="!prompt.ready() || prompt.working()"
-            class="ai-btn"
-            data-testid="explain"
-          >
-            {{ prompt.working() ? 'Asking AI…' : 'Explain' }}
-          </button>
-          @if (!prompt.ready()) {
-            <p class="ai-status" data-testid="availability-reason">
-              Prompt API: {{ prompt.availability() }}
-            </p>
+        @if (service.provenance(); as prov) {
+          @if (!prov.graphUnavailable && !prov.notFound) {
+            <div class="ai">
+              @if (prompt.capability() === 'ready') {
+                <button
+                  (click)="explain()"
+                  [disabled]="!prompt.ready() || prompt.working()"
+                  class="ai-btn"
+                  data-testid="explain"
+                >
+                  {{ prompt.working() ? 'Asking AI…' : 'Explain' }}
+                </button>
+                @if (cachedAnswer()) {
+                  <app-answer
+                    [value]="' ' + cachedAnswer()! + ' '"
+                    [className]="'ai-answer'"
+                  />
+                } @else if (prompt.answer()) {
+                  <app-answer
+                    [value]="' ' + prompt.answer()! + ' '"
+                    [className]="'ai-answer'"
+                  />
+                }
+                @if (prompt.error() && !prompt.answer()) {
+                  <p class="ai-error" data-testid="ai-error">
+                    {{ prompt.error() }}
+                  </p>
+                }
+              } @else {
+                <app-prompt-capability-guidance [state]="prompt.capability()" />
+              }
+            </div>
           }
-          @if (cachedAnswer()) {
-            <app-answer
-              [value]="' ' + cachedAnswer()! + ' '"
-              [className]="'ai-answer'"
-            />
-          } @else if (prompt.answer()) {
-            <app-answer
-              [value]="' ' + prompt.answer()! + ' '"
-              [className]="'ai-answer'"
-            />
-          }
-          @if (prompt.error() && !prompt.answer()) {
-            <p class="ai-error" data-testid="ai-error">{{ prompt.error() }}</p>
-          }
-        </div>
+        }
       } @else {
         <p class="emit empty">no components recorded yet</p>
       }
@@ -275,6 +281,8 @@ export class N2SignalProvenanceComponent {
     const prov = this.service.provenance();
     const ap = this.service.antiPatterns();
     if (!prov || prov.graphUnavailable || prov.notFound) return;
+    const capability = await this.prompt.readCapability();
+    if (capability !== 'ready') return;
 
     const facts = this.service.buildFacts(prov, ap);
     const key = `${this.service.selected()}::${JSON.stringify(facts)}`;
@@ -282,10 +290,6 @@ export class N2SignalProvenanceComponent {
       this.cachedAnswer.set(this.cache.get(key)!);
       return;
     }
-    if (!this.prompt.ready()) {
-      await this.prompt.checkAvailability();
-    }
-    if (!this.prompt.ready()) return;
     const res = await this.prompt.explainFacts(facts);
     if (res.ok) {
       this.cache.set(key, res.text);

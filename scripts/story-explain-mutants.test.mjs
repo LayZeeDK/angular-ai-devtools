@@ -833,8 +833,12 @@ export function input(initial) {
 const PROMPT_STUB = `export class ExtensionPromptService {}
 `;
 
+const GUIDANCE_STUB = `export class PromptCapabilityGuidanceComponent {}
+`;
+
 const CORE_STUB_URL = dataUrl(CORE_STUB);
 const PROMPT_STUB_URL = dataUrl(PROMPT_STUB);
+const GUIDANCE_STUB_URL = dataUrl(GUIDANCE_STUB);
 const CORE = await import(CORE_STUB_URL);
 const VIEW_STUB_URL = dataUrl(
   stripTypeScriptTypes(VIEW_SOURCE, { mode: 'strip' }),
@@ -1121,10 +1125,10 @@ function pinNoAutomaticPromptCall(source, what) {
       `${what}: ${COMPONENT_REL} calls explainFacts(...) exactly once, only on the explicit data-testid="explain" request; it calls it ${String(explainFactsCalls)} time(s) (E18, E19, N7)`,
     );
   }
-  const checkCalls = [...code.matchAll(/\.checkAvailability\s*\(/g)].length;
+  const checkCalls = [...code.matchAll(/\.readCapability\s*\(/g)].length;
   if (checkCalls !== 1) {
     throw new Error(
-      `${what}: ${COMPONENT_REL} checks prompt availability only on the explicit request; it calls checkAvailability(...) ${String(checkCalls)} time(s) (E18, E19, N7)`,
+      `${what}: ${COMPONENT_REL} reads the prompt capability only on the explicit request; it calls readCapability(...) ${String(checkCalls)} time(s) (E18, E19, N7)`,
     );
   }
   for (const pattern of [
@@ -1230,6 +1234,10 @@ async function loadComponent(source = COMPONENT_SOURCE) {
     ["from '@angular/core'", `from '${CORE_STUB_URL}'`],
     ["from './extension-prompt.service'", `from '${PROMPT_STUB_URL}'`],
     [
+      "from './prompt-capability-guidance.component'",
+      `from '${GUIDANCE_STUB_URL}'`,
+    ],
+    [
       "from '../../../../src/panel/story-explain-view'",
       `from '${VIEW_STUB_URL}'`,
     ],
@@ -1265,6 +1273,11 @@ function promptStub(options = {}) {
   const state = {
     ready: options.ready ?? true,
     available: options.available ?? true,
+    capability:
+      options.capability ??
+      (options.available === false || options.ready === false
+        ? 'no-prompt-api'
+        : 'ready'),
     ok: options.ok ?? true,
     text: options.text ?? 'the prompt answer',
     calls: [],
@@ -1272,6 +1285,18 @@ function promptStub(options = {}) {
   return {
     state,
     ready: () => state.ready,
+    capability: () => state.capability,
+    readCapability: async () => {
+      state.calls.push({ kind: 'readCapability' });
+      if (!state.available) {
+        state.ready = false;
+        state.capability = 'no-prompt-api';
+      } else {
+        state.ready = true;
+        state.capability = 'ready';
+      }
+      return state.capability;
+    },
     checkAvailability: async () => {
       state.calls.push({ kind: 'checkAvailability' });
       if (!state.available) state.ready = false;
@@ -2980,7 +3005,7 @@ describe('SC5: the explicit request, the shaped fact list and no invented answer
     const absentInstance = new component.StoryExplainComponent();
     await absentInstance.explain();
     const checkCalls = unavailable.state.calls.filter(
-      (call) => call.kind === 'checkAvailability',
+      (call) => call.kind === 'readCapability',
     );
     const absentExplainCalls = unavailable.state.calls.filter(
       (call) => call.kind === 'explainFacts',
@@ -2988,7 +3013,7 @@ describe('SC5: the explicit request, the shaped fact list and no invented answer
     assert.equal(
       checkCalls.length,
       1,
-      `${COMPONENT_REL} must check availability once on the explicit request when no model is ready`,
+      `${COMPONENT_REL} must read the prompt capability once on the explicit request when no model is ready`,
     );
     assert.equal(
       absentExplainCalls.length,

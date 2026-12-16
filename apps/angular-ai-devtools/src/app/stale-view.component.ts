@@ -5,19 +5,16 @@ import { ExtensionMessageService } from './extension-message.service';
 import { ExtensionPromptService } from './extension-prompt.service';
 import { UpdateCauseService } from './n1-update-cause.service';
 import { AnswerBlockComponent } from './answer-block.component';
+import { PromptCapabilityGuidanceComponent } from './prompt-capability-guidance.component';
 
 @Component({
-  imports: [AnswerBlockComponent],
+  imports: [AnswerBlockComponent, PromptCapabilityGuidanceComponent],
   selector: 'app-stale-view',
   template: `
     <h2>Stale View</h2>
     @if (ext.notSupported()) {
       <p class="unsupported" data-testid="unsupported">
         Unsupported: Angular {{ ext.notSupportedReason() }}
-      </p>
-    } @else if (svc.unavailable()) {
-      <p class="unavailable" data-testid="unavailable">
-        unavailable: signal graph destroyed
       </p>
     } @else if (scan.findings().length === 0) {
       <p class="empty" data-testid="empty-state">no stale-view findings</p>
@@ -31,7 +28,11 @@ import { AnswerBlockComponent } from './answer-block.component';
           <span class="component" data-testid="owning-component">{{
             f.component ?? 'no owning component'
           }}</span>
-          <button (click)="explain(f)" data-testid="explain">Explain</button>
+          @if (prompt.capability() === 'ready') {
+            <button (click)="explain(f)" data-testid="explain">Explain</button>
+          } @else {
+            <app-prompt-capability-guidance [state]="prompt.capability()" />
+          }
         </div>
       }
       @if (svc.missingFact()) {
@@ -39,7 +40,7 @@ import { AnswerBlockComponent } from './answer-block.component';
           missing fact: {{ svc.missingFact() }}
         </p>
       }
-      @if (svc.answer()) {
+      @if (prompt.capability() === 'ready' && svc.answer()) {
         <app-answer [value]="svc.answer()!" />
       }
     }

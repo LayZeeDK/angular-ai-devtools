@@ -7,9 +7,10 @@ import {
 } from './extension-prompt.service';
 import { walkChain, ChainResult } from './update-cause-chain';
 import { AnswerBlockComponent } from './answer-block.component';
+import { PromptCapabilityGuidanceComponent } from './prompt-capability-guidance.component';
 
 @Component({
-  imports: [AnswerBlockComponent],
+  imports: [AnswerBlockComponent, PromptCapabilityGuidanceComponent],
   selector: 'app-n1-update-cause',
   template: `
     <h2>Why did this update?</h2>
@@ -44,32 +45,33 @@ import { AnswerBlockComponent } from './answer-block.component';
           }
         }
         <div class="ai">
-          <button
-            (click)="explain()"
-            [disabled]="!prompt.ready() || prompt.working()"
-            class="ai-btn"
-            data-testid="explain"
-          >
-            {{ prompt.working() ? 'Asking AI…' : 'Explain' }}
-          </button>
-          @if (!prompt.ready()) {
-            <p class="ai-status" data-testid="availability-reason">
-              Prompt API: {{ prompt.availability() }}
-            </p>
-          }
-          @if (cachedAnswer()) {
-            <app-answer
-              [value]="' ' + cachedAnswer()! + ' '"
-              [className]="'ai-answer'"
-            />
-          } @else if (prompt.answer()) {
-            <app-answer
-              [value]="' ' + prompt.answer()! + ' '"
-              [className]="'ai-answer'"
-            />
-          }
-          @if (prompt.error() && !prompt.answer()) {
-            <p class="ai-error" data-testid="ai-error">{{ prompt.error() }}</p>
+          @if (prompt.capability() === 'ready') {
+            <button
+              (click)="explain()"
+              [disabled]="!prompt.ready() || prompt.working()"
+              class="ai-btn"
+              data-testid="explain"
+            >
+              {{ prompt.working() ? 'Asking AI…' : 'Explain' }}
+            </button>
+            @if (cachedAnswer()) {
+              <app-answer
+                [value]="' ' + cachedAnswer()! + ' '"
+                [className]="'ai-answer'"
+              />
+            } @else if (prompt.answer()) {
+              <app-answer
+                [value]="' ' + prompt.answer()! + ' '"
+                [className]="'ai-answer'"
+              />
+            }
+            @if (prompt.error() && !prompt.answer()) {
+              <p class="ai-error" data-testid="ai-error">
+                {{ prompt.error() }}
+              </p>
+            }
+          } @else {
+            <app-prompt-capability-guidance [state]="prompt.capability()" />
           }
         </div>
       } @else {
@@ -84,22 +86,28 @@ import { AnswerBlockComponent } from './answer-block.component';
       }
     }
 
-    <div class="ai">
-      <button
-        (click)="explainWithAi()"
-        [disabled]="prompt.working()"
-        class="ai-btn"
-        data-testid="ai-explain"
-      >
-        {{ prompt.working() ? 'Asking AI…' : 'Explain version with AI' }}
-      </button>
-      @if (prompt.answer()) {
-        <app-answer [value]="prompt.answer()!" [className]="'ai-answer'" />
-      }
-      @if (prompt.error() && !prompt.answer()) {
-        <p class="ai-error" data-testid="ai-error">{{ prompt.error() }}</p>
-      }
-    </div>
+    @if (selected()) {
+      <div class="ai">
+        @if (prompt.capability() === 'ready') {
+          <button
+            (click)="explainWithAi()"
+            [disabled]="prompt.working()"
+            class="ai-btn"
+            data-testid="ai-explain"
+          >
+            {{ prompt.working() ? 'Asking AI…' : 'Explain version with AI' }}
+          </button>
+          @if (prompt.answer()) {
+            <app-answer [value]="prompt.answer()!" [className]="'ai-answer'" />
+          }
+          @if (prompt.error() && !prompt.answer()) {
+            <p class="ai-error" data-testid="ai-error">{{ prompt.error() }}</p>
+          }
+        } @else {
+          <app-prompt-capability-guidance [state]="prompt.capability()" />
+        }
+      </div>
+    }
 
     <div class="status" [class.connected]="connected">
       {{
@@ -229,15 +237,11 @@ export class N1UpdateCauseComponent {
   protected async explain(): Promise<void> {
     const c = this.chainResult();
     if (!c) return;
+    const capability = await this.prompt.readCapability();
+    if (capability !== 'ready') return;
     const key = `${this.selected()}::${c.chain}::${this.lastCycle()?.cycleId}`;
     if (this.cache.has(key)) {
       this.cachedAnswer.set(this.cache.get(key)!);
-      return;
-    }
-    if (!this.prompt.ready()) {
-      await this.prompt.checkAvailability();
-    }
-    if (!this.prompt.ready()) {
       return;
     }
     const res = await this.prompt.explain(c);
@@ -247,7 +251,9 @@ export class N1UpdateCauseComponent {
     }
   }
 
-  protected explainWithAi(): void {
+  protected async explainWithAi(): Promise<void> {
+    const capability = await this.prompt.readCapability();
+    if (capability !== 'ready') return;
     const angularCause = [...this.service.recorded()]
       .reverse()
       .find((c) => c.component === 'Angular');

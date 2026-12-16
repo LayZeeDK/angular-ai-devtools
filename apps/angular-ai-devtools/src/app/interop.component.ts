@@ -7,9 +7,10 @@ import {
 import { ExtensionMessageService } from './extension-message.service';
 import { ExtensionPromptService } from './extension-prompt.service';
 import { AnswerBlockComponent } from './answer-block.component';
+import { PromptCapabilityGuidanceComponent } from './prompt-capability-guidance.component';
 
 @Component({
-  imports: [AnswerBlockComponent],
+  imports: [AnswerBlockComponent, PromptCapabilityGuidanceComponent],
   selector: 'app-interop',
   providers: [InteropService],
   template: `
@@ -17,10 +18,6 @@ import { AnswerBlockComponent } from './answer-block.component';
     @if (ext.notSupported()) {
       <p class="unsupported" data-testid="unsupported">
         Unsupported: Angular {{ ext.notSupportedReason() }}
-      </p>
-    } @else if (svc.unavailable()) {
-      <p class="unavailable" data-testid="unavailable">
-        unavailable: signal graph destroyed
       </p>
     } @else if (svc.slices().length === 0) {
       <p class="empty" data-testid="empty-state">no interop findings</p>
@@ -35,7 +32,11 @@ import { AnswerBlockComponent } from './answer-block.component';
           <p data-testid="producer">producers: {{ s.producers.join(', ') }}</p>
           <p data-testid="consumer">consumers: {{ s.consumers.join(', ') }}</p>
           <p data-testid="interop-inferred">attribution: {{ inferred }}</p>
-          <button (click)="explain(s)" data-testid="explain">Explain</button>
+          @if (prompt.capability() === 'ready') {
+            <button (click)="explain(s)" data-testid="explain">Explain</button>
+          } @else {
+            <app-prompt-capability-guidance [state]="prompt.capability()" />
+          }
         </div>
       }
       @if (svc.missingFact()) {
@@ -43,7 +44,7 @@ import { AnswerBlockComponent } from './answer-block.component';
           missing fact: {{ svc.missingFact() }}
         </p>
       }
-      @if (svc.answer()) {
+      @if (prompt.capability() === 'ready' && svc.answer()) {
         <app-answer [value]="svc.answer()!" />
       }
     }

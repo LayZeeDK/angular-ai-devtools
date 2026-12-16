@@ -83,10 +83,9 @@ export class StaleViewService {
     }
     const fl = shapeStaleViewFactList(finding)!;
     const facts = [fl.field, fl.component ?? 'no owning component', fl.pattern];
-    if (!this.prompt.ready()) await this.prompt.checkAvailability();
-    if (!this.prompt.ready()) {
-      this.unavailable.set(true);
-      return { ok: false, error: 'Prompt API unavailable' };
+    const capability = await this.prompt.readCapability();
+    if (capability !== 'ready') {
+      return { ok: false, error: `Prompt API capability: ${capability}` };
     }
     const res = await this.prompt.explainFacts(facts);
     if (res.ok) this.answer.set(res.text);

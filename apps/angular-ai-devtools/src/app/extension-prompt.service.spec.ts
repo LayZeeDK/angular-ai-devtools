@@ -148,4 +148,62 @@ describe('ExtensionPromptService', () => {
     await pending;
     expect(service.working()).toBe(false);
   });
+
+  it('reads the panel capability afresh on every readCapability() call through the pure module', async () => {
+    expect(service.capability()).toBe('capability-unreported');
+    expect(service.ready()).toBe(false);
+
+    expect(await service.readCapability()).toBe('no-prompt-api');
+    expect(service.capability()).toBe('no-prompt-api');
+    expect(service.ready()).toBe(false);
+
+    mockLanguageModel({ availability: 'unavailable' });
+    expect(await service.readCapability()).toBe('prompt-api-unavailable');
+    expect(service.capability()).toBe('prompt-api-unavailable');
+
+    mockLanguageModel({ availability: 'downloadable' });
+    expect(await service.readCapability()).toBe('model-downloadable');
+
+    mockLanguageModel({ availability: 'downloading' });
+    expect(await service.readCapability()).toBe('model-downloading');
+
+    mockLanguageModel({ availability: 'available' });
+    expect(await service.readCapability()).toBe('ready');
+    expect(service.capability()).toBe('ready');
+    expect(service.ready()).toBe(true);
+
+    mockLanguageModel({ availability: 'Available' });
+    expect(await service.readCapability()).toBe('capability-unreported');
+    expect(service.ready()).toBe(false);
+
+    globalLm.LanguageModel = { availability: 'available' };
+    expect(await service.readCapability()).toBe('no-prompt-api');
+
+    globalLm.LanguageModel = undefined;
+    expect(await service.readCapability()).toBe('no-prompt-api');
+  });
+
+  it('sets the same capability signal from checkAvailability() and reports ready only while it is ready', async () => {
+    mockLanguageModel({ availability: 'available' });
+    expect(await service.checkAvailability()).toBe(true);
+    expect(service.capability()).toBe('ready');
+    expect(service.ready()).toBe(true);
+
+    mockLanguageModel({ availability: 'unavailable' });
+    expect(await service.checkAvailability()).toBe(false);
+    expect(service.capability()).toBe('prompt-api-unavailable');
+    expect(service.ready()).toBe(false);
+  });
+
+  it('reports advertised-but-failing when availability is available and create() rejected', async () => {
+    mockLanguageModel({
+      availability: 'available',
+      createError: 'NotAllowedError: create rejected',
+    });
+    const result = await service.explain('22.2.2');
+    expect(result.ok).toBe(false);
+    expect(service.capability()).toBe('advertised-but-failing');
+    expect(service.ready()).toBe(false);
+    expect(await service.readCapability()).toBe('advertised-but-failing');
+  });
 });

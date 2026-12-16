@@ -253,6 +253,7 @@ interface Drove {
 class SubstitutedPrompt {
   readonly status = signal('ready');
   readonly availability = signal('available');
+  readonly capability = signal('ready');
   readonly answer = signal<string | null>(null);
   readonly error = signal<string | null>(null);
   readonly ready = computed(() => this.status() === 'ready');
@@ -261,6 +262,11 @@ class SubstitutedPrompt {
   async checkAvailability(): Promise<boolean> {
     this.status.set('ready');
     return true;
+  }
+
+  async readCapability(): Promise<string> {
+    this.capability.set('ready');
+    return 'ready';
   }
 
   /** The one place the answer is written, so a drive cannot pass by writing it another way. */
@@ -1582,11 +1588,17 @@ describe('the mutants', () => {
     const [spec] = SITES.filter((site) => site.surface === 'n3-di-doctor');
     expect(spec).toBeDefined();
     if (spec === undefined) return;
-    // The drive is replaced by a mount that never reaches the affordance: the surface is rendered,
-    // and the answer paragraph stays behind the @if the click would have opened.
+    // The drive is replaced by one that selects the path, so the surface renders its affordance,
+    // and never clicks it: the answer paragraph stays behind the @if the click would have opened.
     const skipped: SiteSpec = {
       ...spec,
-      drive: async () => mount(N3DiDoctorComponent),
+      drive: async () => {
+        const drove = mount(N3DiDoctorComponent);
+        TestBed.inject(DiDoctorService).availablePaths.set([diPath() as never]);
+        drove.fixture.detectChanges();
+        pick(drove, 'CartComponent');
+        return drove;
+      },
     };
     await expect(readSite(spec)).resolves.toBeDefined();
     const failure = await readSite(skipped).then(
