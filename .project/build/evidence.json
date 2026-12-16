@@ -1,0 +1,272 @@
+{
+  "canonical_project_dir": ".project",
+  "command": "verify-landed",
+  "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+  "project_dir": ".project",
+  "tasks": [
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "f99347c95d84ddd5192c52278961aa66aec4f92d",
+            "commit": "4092bd0f5a0dba80aa994bce64b2359a86f56ff9",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T001: Measure the five design-system declarations and the pins a Storybook application touches"
+      },
+      "landed_commit": "4092bd0f5a0dba80aa994bce64b2359a86f56ff9",
+      "reasons": [],
+      "task": {
+        "base": "f99347c95d84ddd5192c52278961aa66aec4f92d",
+        "id": "T001",
+        "status": "done",
+        "task_file": ".project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "9486aa7b4aa3e85333f74016212739bd68886589",
+            "commit": "90b657410f1dccd8e1e30b9d1fd8f88c5d7be577",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T002: Declare the design-system inventory and land one story per component with its variants"
+      },
+      "landed_commit": "90b657410f1dccd8e1e30b9d1fd8f88c5d7be577",
+      "reasons": [],
+      "task": {
+        "base": "9486aa7b4aa3e85333f74016212739bd68886589",
+        "id": "T002",
+        "status": "done",
+        "task_file": ".project/tasks/T002-declare-the-design-system-inventory-and-land-one-story-per-component-with-its-variants.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "b77ef46a756836ba8986dc3ed5418fbaa604a7c5",
+            "commit": "cacc13db37ee6708bf7362ba3d90c4d7993ed5e9",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T003: Author the Storybook application configuration and its single dependency pin"
+      },
+      "landed_commit": "cacc13db37ee6708bf7362ba3d90c4d7993ed5e9",
+      "reasons": [],
+      "task": {
+        "base": "b77ef46a756836ba8986dc3ed5418fbaa604a7c5",
+        "id": "T003",
+        "status": "done",
+        "task_file": ".project/tasks/T003-author-the-storybook-application-configuration-and-its-single-dependency-pin.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "babb785f27f4ffd2cba84ba19578c42eefb685b6",
+            "commit": "cbbb5a4edbc8945bb979ffee4b0d70a5b766a5d2",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T004: Prove the panel is unchanged: forty surfaces, ten written routes, the same budget"
+      },
+      "landed_commit": "cbbb5a4edbc8945bb979ffee4b0d70a5b766a5d2",
+      "reasons": [],
+      "task": {
+        "base": "babb785f27f4ffd2cba84ba19578c42eefb685b6",
+        "id": "T004",
+        "status": "done",
+        "task_file": ".project/tasks/T004-prove-the-panel-is-unchanged-forty-surfaces-ten-written-routes-the-same-budget.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "d8757c5f17524fa5e7f3dacd797db4197810be53",
+            "commit": "edb0d055ea35a35dc1b68d1be17c107d8f79f6d4",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T005: Add the mutants that prove each criterion's check bites"
+      },
+      "landed_commit": "edb0d055ea35a35dc1b68d1be17c107d8f79f6d4",
+      "reasons": [],
+      "task": {
+        "base": "d8757c5f17524fa5e7f3dacd797db4197810be53",
+        "id": "T005",
+        "status": "done",
+        "task_file": ".project/tasks/T005-add-the-mutants-that-prove-each-criterion-s-check-bites.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "70c28f029cb9300b7aa25be066e267c73d28eac0",
+            "commit": "5285e19c6df24900ae606de298835e3e9ebbccb6",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T006: Write this milestone's verdict-claims census and its record"
+      },
+      "landed_commit": "5285e19c6df24900ae606de298835e3e9ebbccb6",
+      "reasons": [],
+      "task": {
+        "base": "70c28f029cb9300b7aa25be066e267c73d28eac0",
+        "id": "T006",
+        "status": "done",
+        "task_file": ".project/tasks/T006-write-this-milestone-s-verdict-claims-census-and-its-record.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "ba3ada3a3752321abc45df65daa1135d2cbf18e3",
+            "commit": "ed5202b048d867041d5080c761e91dce9a6623b7",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T007: Land this milestone's recordings-manifest row and prove the manifest"
+      },
+      "landed_commit": "ed5202b048d867041d5080c761e91dce9a6623b7",
+      "reasons": [],
+      "task": {
+        "base": "ba3ada3a3752321abc45df65daa1135d2cbf18e3",
+        "id": "T007",
+        "status": "done",
+        "task_file": ".project/tasks/T007-land-this-milestone-s-recordings-manifest-row-and-prove-the-manifest.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "de9fdeed21a18cd06b835e253a51a9435d4bdf03",
+            "commit": "d8c8d61f94bd1f05f4daf55becd3789b8176339a",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T008: Update the story fixture readings and re-derive the two fixture records"
+      },
+      "landed_commit": "d8c8d61f94bd1f05f4daf55becd3789b8176339a",
+      "reasons": [],
+      "task": {
+        "base": "de9fdeed21a18cd06b835e253a51a9435d4bdf03",
+        "id": "T008",
+        "status": "done",
+        "task_file": ".project/tasks/T008-update-the-story-fixture-readings-and-re-derive-the-two-fixture-records.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "ba41f7bd5cd36bdd9718c696c2d289a8813f288b",
+            "commit": "4a15e8c8b535898f3eae67b7159603d6ef5bc4ae",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T009: Re-derive the shape records this milestone's suites and records stale"
+      },
+      "landed_commit": "4a15e8c8b535898f3eae67b7159603d6ef5bc4ae",
+      "reasons": [],
+      "task": {
+        "base": "ba41f7bd5cd36bdd9718c696c2d289a8813f288b",
+        "id": "T009",
+        "status": "done",
+        "task_file": ".project/tasks/T009-re-derive-the-shape-records-this-milestone-s-suites-and-records-stale.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "499d7c3a13c5eae0964668d3ee4d9d6bdd852fcc",
+            "commit": "bd09ed4163e9f54e6ddf984ea21993334cd8ace6",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T010: Re-derive the two story fixture records after the shape records"
+      },
+      "landed_commit": "bd09ed4163e9f54e6ddf984ea21993334cd8ace6",
+      "reasons": [],
+      "task": {
+        "base": "499d7c3a13c5eae0964668d3ee4d9d6bdd852fcc",
+        "id": "T010",
+        "status": "done",
+        "task_file": ".project/tasks/T010-re-derive-the-two-story-fixture-records-after-the-shape-records.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M078",
+        "candidates": [
+          {
+            "base": "8a527372aea629b62890b4980d6e65c6215dda80",
+            "commit": "6b91019ebe922ed72fffcb17350aae5a929cea41",
+            "valid": true
+          }
+        ],
+        "head": "65df5b8f5ed7595de2ac47e1b76a810fad8576ea",
+        "subject": "T011: Re-derive the stability record and run the project verify"
+      },
+      "landed_commit": "6b91019ebe922ed72fffcb17350aae5a929cea41",
+      "reasons": [],
+      "task": {
+        "base": "8a527372aea629b62890b4980d6e65c6215dda80",
+        "id": "T011",
+        "status": "done",
+        "task_file": ".project/tasks/T011-re-derive-the-stability-record-and-run-the-project-verify.md"
+      }
+    }
+  ]
+}
