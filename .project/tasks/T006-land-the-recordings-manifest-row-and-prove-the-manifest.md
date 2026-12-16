@@ -52,6 +52,12 @@ files:
   - scripts/tutor-answer.test.mjs
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m075-storybook-preview.json
+  - scripts/story-explain-inputs.test.mjs
+  - apps/angular-ai-devtools/src/app/story-explain.component.spec.ts
+  - scripts/story-explain-mutants.test.mjs
+  - research/raw/m077-story-explain-inputs.json
+  - scripts/story-explain.test.mjs
 ---
 
 # T006 — Land this milestone's recordings-manifest row and prove the manifest
@@ -136,3 +142,9 @@ node --test scripts/recordings-manifest.test.mjs scripts/answer-record-shape.tes
 ## Log
 
 - pending — sliced by the planner at M077's plan gate. This Log records the row added, the manifest's four readings, the suites re-run, the census suite's unarmed reading and that no record was re-derived here.
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m075-storybook-preview.json (storybook-preview.spec.ts writes it with M075_CAPTURE=1; story-explain.component.spec.ts reads it)
+- 2026-12-16: task reset to pending — plan-files closure: declare scripts/story-explain-inputs.test.mjs (reads scripts/recordings.json)
+- 2026-12-16: task reset to pending — plan-files closure: declare apps/angular-ai-devtools/src/app/story-explain.component.spec.ts (reads research/raw/m075-storybook-preview.json)
+- 2026-12-16: task reset to pending — plan-files closure: declare scripts/story-explain-mutants.test.mjs (reads research/raw/m075-storybook-preview.json)
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m077-story-explain-inputs.json (story-explain-inputs.test.mjs writes it with M077_CAPTURE=1)
+- 2026-12-16: task reset to pending — plan-files closure: declare scripts/story-explain.test.mjs (reads research/raw/m077-story-explain-inputs.json)
