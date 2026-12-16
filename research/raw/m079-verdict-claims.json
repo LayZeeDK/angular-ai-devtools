@@ -155,7 +155,7 @@
     "command": "M079_CAPTURE=1 node --test scripts/m079-verdict-claims.test.mjs",
     "check": "node --test scripts/m079-verdict-claims.test.mjs",
     "records": "research/raw/m079-verdict-claims.json",
-    "head": "30d770c6923f7170f63bd844e756ad3b4351744b",
+    "head": "c48b5625d367f8e3cf4b8eda48e469b036d54362",
     "armedBy": "M079_CAPTURE=1",
     "capturedAt": "2026-12-16T14:00:09.457Z",
     "criteria": [
