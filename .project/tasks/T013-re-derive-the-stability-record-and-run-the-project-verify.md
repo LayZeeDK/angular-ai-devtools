@@ -64,6 +64,7 @@ files:
   - research/raw/m079-capability-guidance-inputs.json
   - scripts/prompt-capability-guide.test.mjs
   - scripts/prompt-capability.test.mjs
+  - research/raw/m046-pane-and-copy.json
 ---
 
 # T013 — Re-derive the stability record and run the project verify
@@ -232,3 +233,4 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 - 2026-12-16: task reset to pending — plan-files requires scripts/prompt-capability.test.mjs declared: it reads research/raw/m079-capability-guidance-inputs.json
 - 2026-12-16: T013 claim, written before the armed capture at base head 757420bbf962afe96cd344353552a78f48c812f2 on branch gsd-path/M079: `research/raw/m056-gate-stability.json` is re-derived only by its own armed writer `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs`, write-only-on-move, never hand-edited, byte-stable on a second armed run and green unarmed; the suite pins the head it measures at (MEASURED_AT 757420bbf962afe96cd344353552a78f48c812f2, this landing's head, a commit this tree carries) as the record's capture.head rather than HEAD, so the commit carrying the record cannot move the range the two stage runs pin, and the live run over this branch is recorded beside it as plainRun. The M079 verdict-claims census suite is green unarmed at this head (node --test scripts/m079-verdict-claims.test.mjs: 16 tests, 16 pass, 0 fail) and `research/raw/m079-verdict-claims.json` is exactly what the census derives; it is declared here because npm test reads it and its bytes do not move in this task. The project verify line (node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test) is run at this head with the held-out corpus among the suites it runs, and nothing is weakened to reach it: no suite, tolerance, timeout, budget or pin widened, no dependency installed, no product source under the panel app or the extension changed. `extension/panel/index.html` is tracked build output the extension rebuild rewrites: it is restored with `git checkout -- extension/panel/index.html` after the verify and the readings appended here say whether the rebuild reproduced the committed bytes or genuinely changed them.
 - 2026-12-16: task reset to pending — m046-pane-and-copy record stale from T004 line shift: declare and repair
+- 2026-12-16: task reset to pending — stale record m046-pane-and-copy.json is repaired here: T004 shifted the lines it cites
