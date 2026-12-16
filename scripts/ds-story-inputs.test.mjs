@@ -1214,8 +1214,8 @@ describe('the design-system declaration baseline and the measured pins', () => {
     );
     assert.equal(
       measured.recordingsRows,
-      39,
-      `measured.recordingsRows is ${String(measured.recordingsRows)}, where scripts/recordings.json carries 39 rows beside this record own row`,
+      40,
+      `measured.recordingsRows is ${String(measured.recordingsRows)}, where scripts/recordings.json carries 40 rows beside this record own row`,
     );
     t.diagnostic(
       `measured: ${String(measured.panelSurfaces)} panel surfaces, ${String(measured.writtenRouteLiterals)} written route literals, budget ${measured.bundle.expectedInitialBudget.maximumWarning}/${measured.bundle.expectedInitialBudget.maximumError}, baseline ${String(measured.bundle.preMilestoneInitialKb)} kB, move ${measured.bundle.milestoneBudgetMove.milestone} ${String(measured.bundle.milestoneBudgetMove.costKb)} kB to ceiling ${String(measured.bundle.milestoneBudgetMove.ceilingKb)} kB, test chain ${String(measured.testChain.stages.length)} stages and ${String(measured.testChain.globs.length)} globs with ${String(measured.testChain.storyGlobMatches)} story matches, ${String(measured.recordingsRows)} recordings rows beside this record own row`,

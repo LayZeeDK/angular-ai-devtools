@@ -1305,28 +1305,34 @@ test('a seventh row added (story-explain, a panel-demo surface or a material ari
   const texts = realTexts();
   /** @type {Array<Record<string, string>>} */
   const seventhRows = [
-    {
-      surface: 'story-explain',
-      component: 'StoryExplainComponent',
-      selector: 'app-story-explain',
-      source: 'apps/angular-ai-devtools/src/app/story-explain.component.ts',
-      story: 'apps/angular-ai-devtools/src/showcase/story-explain.stories.ts',
-    },
-    {
-      surface: 'panel-demo',
-      component: 'PanelDemoComponent',
-      selector: 'app-panel-demo',
-      source: 'apps/angular-ai-devtools/src/app/panel-demo.ts',
-      story: 'apps/angular-ai-devtools/src/showcase/panel-demo.stories.ts',
-    },
-    {
-      surface: 'material-aria',
-      component: 'MatButton',
-      selector: '[matButton]',
-      source: 'node_modules/@angular/material/button/index.d.ts',
-      story: 'apps/angular-ai-devtools/src/showcase/material-aria.stories.ts',
-    },
-  ];
+    [
+      'story-explain',
+      'StoryExplainComponent',
+      'app-story-explain',
+      'apps/angular-ai-devtools/src/app/story-explain.component.ts',
+      'apps/angular-ai-devtools/src/showcase/story-explain.stories.ts',
+    ],
+    [
+      'panel-demo',
+      'PanelDemoComponent',
+      'app-panel-demo',
+      'apps/angular-ai-devtools/src/app/panel-demo.ts',
+      'apps/angular-ai-devtools/src/showcase/panel-demo.stories.ts',
+    ],
+    [
+      'material-aria',
+      'MatButton',
+      '[matButton]',
+      'node_modules/@angular/material/button/index.d.ts',
+      'apps/angular-ai-devtools/src/showcase/material-aria.stories.ts',
+    ],
+  ].map(([surface, component, selector, source, story]) => ({
+    surface,
+    component,
+    selector,
+    source,
+    story,
+  }));
   for (const seventh of seventhRows) {
     const declaration = spliceDeclaration(texts.declaration, {
       append: rowLiteral(seventh),

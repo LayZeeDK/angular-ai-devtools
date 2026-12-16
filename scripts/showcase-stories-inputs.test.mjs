@@ -1256,39 +1256,7 @@ describe('the showcase-stories baseline record', () => {
       `${RECORD_REL} designSystem.rowCount is ${String(designSystem.rowCount)}, where DS_COMPONENTS carries five rows`,
     );
     assert.equal(designSystem.rows.length, 5);
-    const expectedRows = [
-      {
-        component: 'PanelShellComponent',
-        selector: 'app-panel-shell',
-        source: 'apps/angular-ai-devtools/src/app/panel-shell.component.ts',
-        story: 'apps/angular-ai-devtools/src/ds/shell.stories.ts',
-      },
-      {
-        component: 'AnswerBlockComponent',
-        selector: 'app-answer',
-        source: 'apps/angular-ai-devtools/src/app/answer-block.component.ts',
-        story: 'apps/angular-ai-devtools/src/ds/answer-block.stories.ts',
-      },
-      {
-        component: 'PanelToastOutletComponent',
-        selector: 'app-panel-toast',
-        source: 'apps/angular-ai-devtools/src/app/panel-toast.service.ts',
-        story: 'apps/angular-ai-devtools/src/ds/toast.stories.ts',
-      },
-      {
-        component: 'PanelConfirmDialogComponent',
-        selector: 'app-panel-confirm-dialog',
-        source:
-          'apps/angular-ai-devtools/src/app/panel-confirm-dialog.component.ts',
-        story: 'apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts',
-      },
-      {
-        component: 'PanelTooltipDirective',
-        selector: '[appPanelTooltip]',
-        source: 'apps/angular-ai-devtools/src/app/panel-tooltip.ts',
-        story: 'apps/angular-ai-devtools/src/ds/tooltip.stories.ts',
-      },
-    ];
+    const expectedRows = readDsInventory(gitShowText(head, DS_DECL_REL)).rows;
     assert.deepEqual(
       designSystem.rows,
       expectedRows,

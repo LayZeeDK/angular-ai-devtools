@@ -1,13 +1,17 @@
 /**
  * The one Storybook application configuration and its single dependency pin — M078 T003
- * (INTENT.md SC3, SC4; E11, E12, E13, E14, E15, E16).
+ * (INTENT.md SC3, SC4; E11, E12, E13, E14, E15, E16), re-baselined by M080 T005 (INTENT.md SC4)
+ * to the one glob resolving to eleven story files: the five design-system story files
+ * `DS_COMPONENTS` names plus the six showcase story files `SHOWCASE_SURFACES` names.
  *
  * This suite reads the committed texts of `.storybook/main.ts`, `.storybook/preview.ts`,
  * `package.json`, `package-lock.json`, `apps/angular-ai-devtools/project.json`, the design-system
- * declaration `apps/angular-ai-devtools/src/ds/ds-components.ts` and the shipped tree's file list,
+ * declaration `apps/angular-ai-devtools/src/ds/ds-components.ts`, the showcase declaration
+ * `apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts` and the shipped tree's file list,
  * handing the texts to the pure readers of `scripts/ds-story-readers.mjs` (`readStorybookConfig`,
- * `readTestChain`, `readDependencyPin`, `readDsInventory`). Nothing is installed, no Storybook
- * application is started, no listener is opened, no watcher runs and no file is written.
+ * `readTestChain`, `readDependencyPin`, `readDsInventory`, `readShowcaseInventory`). Nothing is
+ * installed, no Storybook application is started, no listener is opened, no watcher runs and no
+ * file is written.
  *
  * SC3 — no Storybook test runs in `npm test`: the `test` script and every `npm run <stage>` it
  * calls and the panel app's test target options are enumerated stage by stage, proving no stage
@@ -16,8 +20,9 @@
  * `.stories.*` file.
  *
  * SC4 — the Storybook application is one declared workspace project: the one story glob in
- * `.storybook/main.ts` resolves from the `.storybook` directory to exactly the five design-system
- * story files the declaration names and no others; `.storybook/preview.ts` names the design
+ * `.storybook/main.ts` resolves from the `.storybook` directory to exactly the eleven story files
+ * — the five design-system story files the one declaration names and the six showcase story files
+ * the showcase declaration names — and no others; `.storybook/preview.ts` names the design
  * system's own token stylesheet `apps/angular-ai-devtools/src/styles.css` and no second or unknown
  * stylesheet; `@storybook/angular` is pinned at `11.0.6` identically in `package.json` and
  * `package-lock.json` in `devDependencies` with the matching locked entry carrying the same
@@ -38,6 +43,7 @@ import { test } from 'node:test';
 import {
   readDependencyPin,
   readDsInventory,
+  readShowcaseInventory,
   readStorybookConfig,
   readTestChain,
 } from './ds-story-readers.mjs';
@@ -49,14 +55,21 @@ const PACKAGE_REL = 'package.json';
 const PACKAGE_LOCK_REL = 'package-lock.json';
 const PROJECT_REL = 'apps/angular-ai-devtools/project.json';
 const DECL_REL = 'apps/angular-ai-devtools/src/ds/ds-components.ts';
+const SHOWCASE_DECL_REL =
+  'apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts';
 const SELF_REL = 'scripts/ds-storybook-app.test.mjs';
 
 /** The design system's one token stylesheet (M069) the preview names. */
 const TOKEN_STYLESHEET = 'apps/angular-ai-devtools/src/styles.css';
 
-/** The one story glob the configuration declares and the five DS story files it resolves to. */
-const EXPECTED_STORY_GLOB = '../apps/angular-ai-devtools/src/ds/*.stories.ts';
-const EXPECTED_STORIES = 5;
+/**
+ * The one story glob the configuration declares and the eleven story files it resolves to: the
+ * five design-system story files and the six showcase story files the two declarations name.
+ */
+const EXPECTED_STORY_GLOB = '../apps/angular-ai-devtools/src/**/*.stories.ts';
+const EXPECTED_DS_ROWS = 5;
+const EXPECTED_SHOWCASE_ROWS = 6;
+const EXPECTED_STORIES = 11;
 
 /** The single dependency pin and the version both manifests agree on. */
 const STORYBOOK_PACKAGE = '@storybook/angular';
@@ -504,7 +517,7 @@ function verifyTestChain(packageJsonText, projectText, treeFiles) {
  * passes the committed files; every mutant passes an in-memory copy with one text or the tree
  * changed, so the same check proves each rule bites.
  *
- * @param {{ mainText: string | null, previewText: string | null, packageJsonText: string | null, packageLockText: string | null, projectText: string | null, declarationText: string | null, treeFiles: string[] }} inputs
+ * @param {{ mainText: string | null, previewText: string | null, packageJsonText: string | null, packageLockText: string | null, projectText: string | null, declarationText: string | null, showcaseDeclarationText: string | null, treeFiles: string[] }} inputs
  * @returns {{ stories: string[], storyMatches: string[], declaredStories: string[], stylesheet: { spelled: string, resolved: string }, pin: { packageJsonRange: string | null, lockRootRange: string | null, lockedVersion: string | null }, chain: ReturnType<typeof verifyTestChain>, buildExtensionStrings: number }}
  */
 function verifyStorybookApp(inputs) {
@@ -556,6 +569,11 @@ function verifyStorybookApp(inputs) {
     DECL_REL,
     'the design-system declaration',
   );
+  const showcaseDeclarationText = requireInputText(
+    inputs.showcaseDeclarationText,
+    SHOWCASE_DECL_REL,
+    'the showcase declaration',
+  );
 
   // ------------------------------------------------------- SC4: the configuration ----
   const config = readStorybookConfig(mainText, previewText);
@@ -594,32 +612,55 @@ function verifyStorybookApp(inputs) {
   const matches = matchesByGlob[0]?.matches ?? [];
   if (matches.length === 0) {
     fail(
-      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to zero files under the shipped tree, so the one story glob list names no DS story file`,
+      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to zero files under the shipped tree, so the one story glob list names no story file among the eleven story files`,
     );
   }
   if (storyGlob !== EXPECTED_STORY_GLOB) {
     fail(
-      `the story glob in ${MAIN_REL} is ${JSON.stringify(storyGlob)} rather than ${JSON.stringify(EXPECTED_STORY_GLOB)}: the configuration declares one story glob list over the design-system story files`,
+      `the story glob in ${MAIN_REL} is ${JSON.stringify(storyGlob)} rather than ${JSON.stringify(EXPECTED_STORY_GLOB)}: the configuration declares one story glob list over the eleven story files — five design-system story files and six showcase story files`,
     );
   }
 
   const declaredRows = readDsInventory(declarationText).rows;
-  const declaredStories = declaredRows.map((row) => row.story);
+  if (declaredRows.length !== EXPECTED_DS_ROWS) {
+    fail(
+      `${DECL_REL} names ${String(declaredRows.length)} row(s), where the design-system inventory is ${String(EXPECTED_DS_ROWS)} rows and the eleven story files are the five DS stories plus the six showcase stories`,
+    );
+  }
+  const declaredShowcaseRows = readShowcaseInventory(
+    showcaseDeclarationText,
+  ).rows;
+  if (declaredShowcaseRows.length !== EXPECTED_SHOWCASE_ROWS) {
+    fail(
+      `${SHOWCASE_DECL_REL} names ${String(declaredShowcaseRows.length)} row(s), where the showcase inventory is ${String(EXPECTED_SHOWCASE_ROWS)} rows and the eleven story files are the five DS stories plus the six showcase stories`,
+    );
+  }
+  const declaredDsStories = declaredRows.map((row) => row.story);
+  const declaredShowcaseStories = declaredShowcaseRows.map((row) => row.story);
+  const sharedStories = declaredShowcaseStories.filter((file) =>
+    declaredDsStories.includes(file),
+  );
+  if (sharedStories.length > 0) {
+    fail(
+      `a showcase story is a design-system component row: ${sharedStories.map((file) => JSON.stringify(file)).join(', ')} is named by both ${DECL_REL} and ${SHOWCASE_DECL_REL}, and no showcase story may be a DS component row`,
+    );
+  }
+  const declaredStories = [...declaredDsStories, ...declaredShowcaseStories];
   if (declaredStories.length !== EXPECTED_STORIES) {
     fail(
-      `${DECL_REL} names ${String(declaredStories.length)} story file(s), where the design-system inventory is ${String(EXPECTED_STORIES)} story files`,
+      `${DECL_REL} and ${SHOWCASE_DECL_REL} name ${String(declaredStories.length)} story file(s) together, where the eleven story files are the ${String(EXPECTED_DS_ROWS)} design-system story files plus the ${String(EXPECTED_SHOWCASE_ROWS)} showcase story files`,
     );
   }
   if (new Set(declaredStories).size !== declaredStories.length) {
     fail(
-      `${DECL_REL} names one story file twice: ${JSON.stringify(declaredStories)}`,
+      `${DECL_REL} and ${SHOWCASE_DECL_REL} name one story file twice: ${JSON.stringify(declaredStories)}`,
     );
   }
   const extras = matches.filter((file) => !declaredStories.includes(file));
   const missing = declaredStories.filter((file) => !matches.includes(file));
   if (extras.length > 0 || missing.length > 0) {
     fail(
-      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to ${String(matches.length)} file(s) and not exactly the ${String(EXPECTED_STORIES)} DS story files ${DECL_REL} names${
+      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to ${String(matches.length)} file(s) and not exactly the ${String(EXPECTED_STORIES)} story files ${DECL_REL} and ${SHOWCASE_DECL_REL} name — five DS and six showcase stories${
         extras.length > 0
           ? `; extra: ${extras.map((file) => JSON.stringify(file)).join(', ')}`
           : ''
@@ -896,7 +937,7 @@ function isScannedCandidate(rel) {
   return SCANNED_EXTENSIONS.has(path.posix.extname(rel));
 }
 
-/** @returns {{ mainText: string, previewText: string, packageJsonText: string, packageLockText: string, projectText: string, declarationText: string, treeFiles: string[] }} */
+/** @returns {{ mainText: string, previewText: string, packageJsonText: string, packageLockText: string, projectText: string, declarationText: string, showcaseDeclarationText: string, treeFiles: string[] }} */
 let CACHED_INPUTS = null;
 function realInputs() {
   if (CACHED_INPUTS === null) {
@@ -907,6 +948,7 @@ function realInputs() {
       packageLockText: readReal(PACKAGE_LOCK_REL),
       projectText: readReal(PROJECT_REL),
       declarationText: readReal(DECL_REL),
+      showcaseDeclarationText: readReal(SHOWCASE_DECL_REL),
       treeFiles: shippedTreeFiles(),
     };
   }
@@ -1140,7 +1182,7 @@ test('SC3 mutants: a story file named *.spec.ts under the panel app and one unde
 
 // ------------------------------------------------------------------ SC4 ----
 
-test('SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {
+test('SC4: the one Storybook configuration names one story glob resolving to the eleven story files — five DS and six showcase — names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {
   const inputs = realInputs();
   const details = verifyStorybookApp(inputs);
   t.diagnostic(
@@ -1162,12 +1204,12 @@ test('SC4: the one Storybook configuration names one story glob resolving to the
   assert.equal(
     details.storyMatches.length,
     EXPECTED_STORIES,
-    `the one story glob must resolve to exactly ${String(EXPECTED_STORIES)} DS story files`,
+    `the one story glob must resolve to exactly ${String(EXPECTED_STORIES)} story files — the five DS story files plus the six showcase story files`,
   );
   assert.deepEqual(
     [...details.storyMatches].sort(),
     [...details.declaredStories].sort(),
-    'the resolved files must be exactly the five DS story files the declaration names',
+    'the resolved files must be exactly the eleven story files the two declarations name — five DS and six showcase',
   );
   assert.equal(
     details.stylesheet.resolved,
@@ -1306,9 +1348,9 @@ test('SC4 mutants: an empty story list, a glob at a directory holding no stories
 
 test('SC4 mutants: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', () => {
   const inputs = realInputs();
-  const showcaseGlob = '../apps/angular-ai-devtools/src/app/*.stories.ts';
+  const showcaseGlob = '../apps/angular-ai-devtools/showcase/*.stories.ts';
   const plantedShowcase =
-    'apps/angular-ai-devtools/src/app/panel-demo.stories.ts';
+    'apps/angular-ai-devtools/showcase/panel-demo.stories.ts';
   const mainText = `export default {
   stories: ['${EXPECTED_STORY_GLOB}', '${showcaseGlob}'],
 };
@@ -1339,6 +1381,81 @@ test('SC4 mutants: a second glob covering panel surface showcase stories reddens
       return true;
     },
     'a second glob covering panel surface showcase stories must redden naming the glob and the file',
+  );
+});
+
+test('SC4 mutants: a showcase story or a DS story removed from the glob match and an extra story added under src each redden naming the glob and the file', () => {
+  const inputs = realInputs();
+  const showcaseStory = readShowcaseInventory(inputs.showcaseDeclarationText)
+    .rows[0].story;
+  const dsStory = readDsInventory(inputs.declarationText).rows[0].story;
+  const removedShowcase = inputs.treeFiles.filter(
+    (file) => file !== showcaseStory,
+  );
+  assert.throws(
+    () =>
+      verifyStorybookApp({
+        ...cloneInputs(inputs),
+        treeFiles: removedShowcase,
+      }),
+    (error) => {
+      const message = messageOf(error);
+      assert.ok(
+        message.includes(EXPECTED_STORY_GLOB),
+        `the refusal must name the one story glob: ${message}`,
+      );
+      assert.ok(
+        message.includes(showcaseStory),
+        `the refusal must name the showcase story missing from the glob match: ${message}`,
+      );
+      assert.match(
+        message,
+        /missing/,
+        `the refusal must state the story is missing: ${message}`,
+      );
+      return true;
+    },
+    'a showcase story removed from the glob match must redden naming the glob and the file',
+  );
+  const removedDs = inputs.treeFiles.filter((file) => file !== dsStory);
+  assert.throws(
+    () =>
+      verifyStorybookApp({
+        ...cloneInputs(inputs),
+        treeFiles: removedDs,
+      }),
+    (error) => {
+      const message = messageOf(error);
+      assert.ok(
+        message.includes(dsStory),
+        `the refusal must name the DS story missing from the glob match: ${message}`,
+      );
+      assert.match(message, /missing/);
+      return true;
+    },
+    'a DS story removed from the glob match must redden naming the glob and the file',
+  );
+  const extraStory = 'apps/angular-ai-devtools/src/not-declared.stories.ts';
+  assert.throws(
+    () =>
+      verifyStorybookApp({
+        ...cloneInputs(inputs),
+        treeFiles: [...inputs.treeFiles, extraStory],
+      }),
+    (error) => {
+      const message = messageOf(error);
+      assert.ok(
+        message.includes(extraStory),
+        `the refusal must name the extra story the glob matched: ${message}`,
+      );
+      assert.match(
+        message,
+        /extra/,
+        `the refusal must state the extra file is outside the eleven: ${message}`,
+      );
+      return true;
+    },
+    'an extra story file added under src must redden naming the glob and the file',
   );
 });
 

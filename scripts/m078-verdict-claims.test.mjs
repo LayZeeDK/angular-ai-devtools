@@ -125,13 +125,14 @@ const MILESTONE_SUITES = Object.freeze([
 
 /**
  * How many test declarations each cited suite carries at this head: fourteen for the variants suite
- * T002 landed, twelve for the Storybook application suite T003 landed, ten for the panel-unchanged
- * suite T004 landed and twenty-two for the mutants suite T005 landed. Pinned so a suite that is
- * emptied or truncated reddens here instead of passing vacuously.
+ * T002 landed, thirteen for the Storybook application suite T003 landed (twelve at M078 plus the
+ * removed-or-added story match mutant M080 T005 re-cut), ten for the panel-unchanged suite T004
+ * landed and twenty-two for the mutants suite T005 landed. Pinned so a suite that is emptied or
+ * truncated reddens here instead of passing vacuously.
  */
 const SUITE_DECLARATIONS = Object.freeze({
   'scripts/ds-story-variants.test.mjs': 14,
-  'scripts/ds-storybook-app.test.mjs': 12,
+  'scripts/ds-storybook-app.test.mjs': 13,
   'scripts/ds-panel-unchanged.test.mjs': 10,
   'scripts/ds-story-mutants.test.mjs': 22,
 });
@@ -149,7 +150,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-variants.test.mjs',
       test: 'SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule',
-      line: 665,
+      line: 689,
       lineText:
         "test('SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule', (t) => {",
       holds:
@@ -158,7 +159,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-variants.test.mjs',
       test: 'SC1: the suite spells none of the rows itself — every value comes from the declaration',
-      line: 725,
+      line: 749,
       lineText:
         "test('SC1: the suite spells none of the rows itself — every value comes from the declaration', () => {",
       holds:
@@ -167,7 +168,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-variants.test.mjs',
       test: 'SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row',
-      line: 883,
+      line: 965,
       lineText:
         "test('SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row', () => {",
       holds:
@@ -176,7 +177,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved',
-      line: 1777,
+      line: 1819,
       lineText:
         "  it('SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved', (t) => {",
       holds:
@@ -185,7 +186,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC1: an absent story and an emptied, dropped or undefined-only args object each redden naming the row and file',
-      line: 1835,
+      line: 1877,
       lineText:
         "  it('SC1: an absent story and an emptied, dropped or undefined-only args object each redden naming the row and file', (t) => {",
       holds:
@@ -194,7 +195,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC1: a neighbour import with a similar selector, a re-exported import and a component copy inside the story each redden naming the component, selector and file',
-      line: 1924,
+      line: 1966,
       lineText:
         "  it('SC1: a neighbour import with a similar selector, a re-exported import and a component copy inside the story each redden naming the component, selector and file', (t) => {",
       holds:
@@ -205,7 +206,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-variants.test.mjs',
       test: 'SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants',
-      line: 1308,
+      line: 1390,
       lineText:
         "test('SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants', () => {",
       holds:
@@ -214,7 +215,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-variants.test.mjs',
       test: 'SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion',
-      line: 1392,
+      line: 1474,
       lineText:
         "test('SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion', () => {",
       holds:
@@ -223,7 +224,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-variants.test.mjs',
       test: 'SC2 mutants: a dropped last variant, an invented variant and a hardcoded count (typed or corpus total) each redden naming the variant or number',
-      line: 1096,
+      line: 1178,
       lineText:
         "test('SC2 mutants: a dropped last variant, an invented variant and a hardcoded count (typed or corpus total) each redden naming the variant or number', () => {",
       holds:
@@ -232,7 +233,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-variants.test.mjs',
       test: 'E10: readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers',
-      line: 1500,
+      line: 1582,
       lineText:
         "test('E10: readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers', () => {",
       holds:
@@ -241,7 +242,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file',
-      line: 2053,
+      line: 2095,
       lineText:
         "  it('SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file', (t) => {",
       holds:
@@ -249,17 +250,17 @@ const PROOFS = Object.freeze({
     },
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
-      test: 'SC2: a hardcoded count including the corpus total of five reddens naming the number and the list length',
-      line: 2197,
+      test: 'SC2: a hardcoded count including the corpus total of eleven reddens naming the number and the list length',
+      line: 2239,
       lineText:
-        "  it('SC2: a hardcoded count including the corpus total of five reddens naming the number and the list length', (t) => {",
+        "  it('SC2: a hardcoded count including the corpus total of eleven reddens naming the number and the list length', (t) => {",
       holds:
         'a typed hardcoded count of 1 and the corpus total of five each redden naming the number and the list length they moved (E8)',
     },
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC2: an override replacing the meta args and a reader returning only the override each redden naming the variant and arg',
-      line: 2233,
+      line: 2284,
       lineText:
         "  it('SC2: an override replacing the meta args and a reader returning only the override each redden naming the variant and arg', (t) => {",
       holds:
@@ -268,7 +269,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value',
-      line: 2327,
+      line: 2378,
       lineText:
         "  it('SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value', (t) => {",
       holds:
@@ -279,7 +280,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file',
-      line: 930,
+      line: 972,
       lineText:
         "test('SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file', (t) => {",
       holds:
@@ -288,7 +289,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'SC3 mutants: a test-storybook stage, a storybook test stage and an @storybook/addon-vitest stage each redden naming the stage it added',
-      line: 977,
+      line: 1019,
       lineText:
         "test('SC3 mutants: a test-storybook stage, a storybook test stage and an @storybook/addon-vitest stage each redden naming the stage it added', () => {",
       holds:
@@ -297,7 +298,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'SC3 mutants: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched',
-      line: 1094,
+      line: 1136,
       lineText:
         "test('SC3 mutants: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched', () => {",
       holds:
@@ -306,7 +307,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC3: a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage',
-      line: 2694,
+      line: 2745,
       lineText:
         "  it('SC3: a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage', (t) => {",
       holds:
@@ -315,7 +316,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC3: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file',
-      line: 2755,
+      line: 2806,
       lineText:
         "  it('SC3: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file', (t) => {",
       holds:
@@ -325,17 +326,17 @@ const PROOFS = Object.freeze({
   SC4: Object.freeze([
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
-      test: 'SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test',
-      line: 1143,
+      test: 'SC4: the one Storybook configuration names one story glob resolving to the eleven story files — five DS and six showcase — names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test',
+      line: 1185,
       lineText:
-        "test('SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
+        "test('SC4: the one Storybook configuration names one story glob resolving to the eleven story files — five DS and six showcase — names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
       holds:
         'the one Storybook configuration names one story glob resolving to the five DS story files, names the DS token stylesheet, pins @storybook/angular at 11.0.6 in both manifests and sits outside build-extension and npm test (E13, E14, E15)',
     },
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'SC4 mutants: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path',
-      line: 1182,
+      line: 1224,
       lineText:
         "test('SC4 mutants: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', () => {",
       holds:
@@ -344,7 +345,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'SC4 mutants: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in',
-      line: 1307,
+      line: 1349,
       lineText:
         "test('SC4 mutants: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', () => {",
       holds:
@@ -353,7 +354,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'SC4 mutants: a stylesheet the design system does not ship and a second stylesheet each redden naming the stylesheet',
-      line: 1345,
+      line: 1462,
       lineText:
         "test('SC4 mutants: a stylesheet the design system does not ship and a second stylesheet each redden naming the stylesheet', () => {",
       holds:
@@ -362,7 +363,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'SC4 mutants: one pin manifest edited without the other reddens naming the file pair and both values',
-      line: 1399,
+      line: 1516,
       lineText:
         "test('SC4 mutants: one pin manifest edited without the other reddens naming the file pair and both values', () => {",
       holds:
@@ -371,7 +372,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-storybook-app.test.mjs',
       test: 'E16: dismissed as concurrency — configuration, manifests and stories are static committed text read synchronously, with no listener, port or watcher',
-      line: 1619,
+      line: 1736,
       lineText:
         "test('E16: dismissed as concurrency — configuration, manifests and stories are static committed text read synchronously, with no listener, port or watcher', () => {",
       holds:
@@ -380,7 +381,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC4: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path',
-      line: 2786,
+      line: 2837,
       lineText:
         "  it('SC4: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', (t) => {",
       holds:
@@ -389,7 +390,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC4: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in',
-      line: 2926,
+      line: 2977,
       lineText:
         "  it('SC4: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', (t) => {",
       holds:
@@ -398,7 +399,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC4: a stylesheet the design system does not ship reddens naming the stylesheet and the token stylesheet',
-      line: 2953,
+      line: 3004,
       lineText:
         "  it('SC4: a stylesheet the design system does not ship reddens naming the stylesheet and the token stylesheet', (t) => {",
       holds:
@@ -407,7 +408,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC4: one pin manifest edited without the other reddens naming both files and both values',
-      line: 2972,
+      line: 3023,
       lineText:
         "  it('SC4: one pin manifest edited without the other reddens naming both files and both values', (t) => {",
       holds:
@@ -481,7 +482,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 40 or 10',
-      line: 3028,
+      line: 3079,
       lineText:
         "  it('SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 40 or 10', (t) => {",
       holds:
@@ -490,7 +491,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC5: a rendered value changed in a declaration and an assertion line changed in a pin suite each redden naming the file, its sha256 and the baseline',
-      line: 3076,
+      line: 3127,
       lineText:
         "  it('SC5: a rendered value changed in a declaration and an assertion line changed in a pin suite each redden naming the file, its sha256 and the baseline', (t) => {",
       holds:
@@ -499,7 +500,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC5: costKb grown past the declared move reddens naming the byte, value and ceiling it moved',
-      line: 3122,
+      line: 3173,
       lineText:
         "  it('SC5: costKb grown past the declared move reddens naming the byte, value and ceiling it moved', (t) => {",
       holds:
@@ -508,7 +509,7 @@ const PROOFS = Object.freeze({
     {
       suite: 'scripts/ds-story-mutants.test.mjs',
       test: 'SC5: a .stories import added to the panel entry reddens naming the file and the import it added',
-      line: 3146,
+      line: 3197,
       lineText:
         "  it('SC5: a .stories import added to the panel entry reddens naming the file and the import it added', (t) => {",
       holds:
@@ -530,7 +531,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 665,
+        line: 689,
         lineText:
           "test('SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule', (t) => {",
         holds:
@@ -538,14 +539,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 252,
+        line: 255,
         lineText: '  if (rows.length !== EXPECTED_ROWS) {',
         holds:
           'the inventory check refuses a declaration whose row count is not the expected five rows',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 254,
+        line: 257,
         lineText:
           '      `DS_COMPONENTS must carry exactly ${String(EXPECTED_ROWS)} rows and carries ${String(rows.length)}: ${rows',
         holds:
@@ -553,20 +554,20 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 847,
+        line: 929,
         lineText: '      assert.match(message, /carries 4/);',
         holds: 'the dropped-row mutant reddens naming the count it moved to 4',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 875,
+        line: 957,
         lineText: '      assert.match(message, /SyntheticSixthComponent/);',
         holds:
           'the sixth-row mutant reddens naming the added SyntheticSixthComponent row',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 876,
+        line: 958,
         lineText: '      assert.match(message, /exactly 5 rows/);',
         holds: 'the sixth-row mutant reddens naming the expected five rows',
       },
@@ -585,7 +586,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 1777,
+        line: 1819,
         lineText:
           "  it('SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved', (t) => {",
         holds:
@@ -593,14 +594,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 1789,
+        line: 1831,
         lineText: "      ['carries 4', 'exactly 5 rows'],",
         holds:
           'the removed-row mutant asserts the count moved to 4 and the expected five rows',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 1815,
+        line: 1857,
         lineText: "        'SyntheticSixthComponent',",
         holds:
           'the sixth-row mutant asserts the added SyntheticSixthComponent row and the count 6',
@@ -620,7 +621,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 883,
+        line: 965,
         lineText:
           "test('SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row', () => {",
         holds:
@@ -628,7 +629,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 306,
+        line: 309,
         lineText:
           '    const resolved = resolveRelative(row.story, story.importSpecifier);',
         holds:
@@ -636,13 +637,13 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 307,
+        line: 310,
         lineText: '    if (!resolved.includes(row.source)) {',
         holds: 'the resolved import must reach the row declared source path',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 309,
+        line: 312,
         lineText:
           "        `${where}: ${row.story} imports ${JSON.stringify(story.importSpecifier)}, which resolves to ${resolved[0]} and not to the row's declared source ${row.source}`,",
         holds:
@@ -650,7 +651,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 312,
+        line: 315,
         lineText: '    if (story.importName !== row.component) {',
         holds: 'the import binding must be the row exported class name',
       },
@@ -687,7 +688,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1011,
+        line: 1093,
         lineText:
           "        assert.match(message, /not to the row's declared source/);",
         holds:
@@ -695,14 +696,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1040,
+        line: 1122,
         lineText: '        assert.match(message, /imports binding/);',
         holds:
           'the wrong-binding mutant reddens saying the import binding differs',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 1924,
+        line: 1966,
         lineText:
           "  it('SC1: a neighbour import with a similar selector, a re-exported import and a component copy inside the story each redden naming the component, selector and file', (t) => {",
         holds:
@@ -723,7 +724,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 883,
+        line: 965,
         lineText:
           "test('SC1 mutants: a removed story, an emptied, dropped or undefined args and a copy, neighbour or wrong import each redden naming the row', () => {",
         holds:
@@ -731,26 +732,26 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 295,
+        line: 298,
         lineText: '    if (storyText === undefined || storyText === null) {',
         holds: 'an absent story text is refused rather than read as a pass',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 297,
+        line: 300,
         lineText:
           '        `${where}: the row names story ${row.story}, which is missing (a removed story file is refused)`,',
         holds: 'the missing-story refusal names the story file that is missing',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 322,
+        line: 325,
         lineText: '    if (story.args === null || !isObject(story.args)) {',
         holds: 'a default export with no args object is refused',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 328,
+        line: 331,
         lineText: '    if (argKeys.length === 0) {',
         holds: 'an args object with zero declared names is refused',
       },
@@ -770,26 +771,26 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 932,
+        line: 1014,
         lineText: '        assert.match(message, /empty args object/);',
         holds: 'the emptied-args mutant reddens naming the empty args object',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 953,
+        line: 1035,
         lineText: '        assert.match(message, /no args object/);',
         holds: 'the dropped-args mutant reddens naming the absent args object',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 977,
+        line: 1059,
         lineText: '        assert.match(message, /undefined/);',
         holds:
           'the undefined-only args mutant reddens naming the undefined arg',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 1835,
+        line: 1877,
         lineText:
           "  it('SC1: an absent story and an emptied, dropped or undefined-only args object each redden naming the row and file', (t) => {",
         holds:
@@ -810,7 +811,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1392,
+        line: 1474,
         lineText:
           "test('SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion', () => {",
         holds:
@@ -818,14 +819,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1394,
+        line: 1476,
         lineText: "  const decomposed = 're\\u0301sume\\u0301';",
         holds:
           'the decomposed non-ASCII spelling is exercised as distinct code points',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1429,
+        line: 1511,
         lineText:
           "    'a markup-bearing arg value must be carried verbatim with no HTML interpretation',",
         holds:
@@ -833,7 +834,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1434,
+        line: 1516,
         lineText:
           "    'a non-ASCII arg value must be reported code point for code point with no Unicode normalisation',",
         holds:
@@ -841,7 +842,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1444,
+        line: 1526,
         lineText:
           "    'a numeric literal must be reported as its source text with no numeric coercion',",
         holds:
@@ -865,13 +866,13 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1280,
+        line: 1362,
         lineText: '        story.args[key] = value.toLowerCase();',
         holds: 'the case-folded mutant lower-cases an arg value and reddens',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2327,
+        line: 2378,
         lineText:
           "  it('SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value', (t) => {",
         holds:
@@ -892,7 +893,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 748,
+        line: 772,
         lineText:
           "test('E5: a second copy of the row list under apps/ or scripts/ reddens naming both files, and the search space is refused when empty or comment-only', (t) => {",
         holds:
@@ -900,21 +901,21 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 604,
+        line: 628,
         lineText: '  if (offenders.length > 0) {',
         holds: 'a second copy found anywhere under apps/ or scripts/ reddens',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 606,
+        line: 630,
         lineText:
-          "      `the DS_COMPONENTS row list lives in ${declarationPath} and a second copy sits in ${offenders.join('; ')} - a second copy would let a suite pass on an inventory this milestone does not ship`,",
+          "      `the DS_COMPONENTS row list lives in ${declarationPath} and the showcase SHOWCASE_SURFACES row list lives in ${SHOWCASE_DECL_REL}; a second copy sits in ${offenders.join('; ')} - a second copy of either row list would let a suite pass on an inventory this milestone does not ship`,",
         holds:
           'the second-copy refusal names the one declaration and the file that carries the copy',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 725,
+        line: 749,
         lineText:
           "test('SC1: the suite spells none of the rows itself — every value comes from the declaration', () => {",
         holds:
@@ -922,13 +923,13 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 740,
+        line: 764,
         lineText: '        self.includes(value),',
         holds: 'the suite holds its own source to spelling no row value itself',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 830,
+        line: 912,
         lineText:
           "test('E5: the real declaration carries the rows it names, and dropping or adding a row reddens naming the number and the row it moved', () => {",
         holds:
@@ -936,7 +937,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 848,
+        line: 930,
         lineText: '      assert.match(message, /exactly 5 rows/);',
         holds: 'the dropped-row mutant reddens naming the expected five rows',
       },
@@ -949,7 +950,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 1777,
+        line: 1819,
         lineText:
           "  it('SC1: a removed row, an added sixth row and a zero-row declaration each redden naming the count or row moved', (t) => {",
         holds:
@@ -970,7 +971,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 665,
+        line: 689,
         lineText:
           "test('SC1/SC2: the committed declaration, the five stories and their sources satisfy every rule', (t) => {",
         holds:
@@ -978,14 +979,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 338,
+        line: 341,
         lineText: '    const exportedNames = namedExportsInStory(storyText);',
         holds:
           'an independent top-level export scan enumerates the named exports in file order',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 339,
+        line: 342,
         lineText:
           '    const variantNames = story.variants.map((variant) => variant.name);',
         holds:
@@ -993,7 +994,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 342,
+        line: 345,
         lineText:
           '      exportedNames.some((name, index) => name !== variantNames[index])',
         holds:
@@ -1022,14 +1023,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1473,
+        line: 1555,
         lineText: "    ['Café', 'Reserved'],",
         holds:
           'variant export names are reported verbatim in the file own order',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2053,
+        line: 2095,
         lineText:
           "  it('SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file', (t) => {",
         holds:
@@ -1050,7 +1051,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1308,
+        line: 1390,
         lineText:
           "test('SC2: a one-variant story answers one row, a three-variant story answers three, and a default-export-only story is refused naming zero variants', () => {",
         holds:
@@ -1058,32 +1059,32 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1316,
+        line: 1398,
         lineText:
           '  const three = real.storyRows.find((entry) => entry.count === 3);',
         holds: 'the committed three-variant story is found in the real corpus',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1322,
+        line: 1404,
         lineText: '    three.story.variants.length,',
         holds: 'the three-variant story carries three variant rows',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1343,
+        line: 1425,
         lineText: '    one.variants.length,',
         holds: 'a synthetic one-variant story answers exactly one row',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1369,
+        line: 1451,
         lineText: '      assert.match(message, /zero variants/);',
         holds: 'a default-export-only story is refused naming zero variants',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 360,
+        line: 363,
         lineText: '    if (story.variants.length === 0) {',
         holds: 'a story whose variant list is empty is refused at the check',
       },
@@ -1095,7 +1096,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2053,
+        line: 2095,
         lineText:
           "  it('SC2: a dropped last variant, a default-export-only story, an invented variant and two merged variants each redden naming the variant or file', (t) => {",
         holds:
@@ -1116,7 +1117,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1096,
+        line: 1178,
         lineText:
           "test('SC2 mutants: a dropped last variant, an invented variant and a hardcoded count (typed or corpus total) each redden naming the variant or number', () => {",
         holds:
@@ -1124,28 +1125,28 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 354,
+        line: 357,
         lineText: '    const count = variantCount(story.variants);',
         holds:
           'the variant count is read from the story own variant list length',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 371,
+        line: 374,
         lineText:
           '      if (JSON.stringify(variant.args) !== JSON.stringify(story.args)) {',
         holds: 'each variant row carries the meta args verbatim',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1168,
+        line: 1250,
         lineText:
           '        new RegExp(`${String(exported.length + 1)} variant row\\\\(s\\\\)`),',
         holds: 'an invented variant reddens naming the extra row count',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1190,
+        line: 1272,
         lineText:
           '      assert.match(message, new RegExp(`variant count ${String(typedCount)}`));',
         holds:
@@ -1153,7 +1154,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1212,
+        line: 1294,
         lineText:
           '      assert.match(message, new RegExp(`variant count ${String(corpusTotal)}`));',
         holds:
@@ -1176,15 +1177,15 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2197,
+        line: 2239,
         lineText:
-          "  it('SC2: a hardcoded count including the corpus total of five reddens naming the number and the list length', (t) => {",
+          "  it('SC2: a hardcoded count including the corpus total of eleven reddens naming the number and the list length', (t) => {",
         holds:
           'the mutants suite repeats the hardcoded count of 1 and the corpus total of five',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2233,
+        line: 2284,
         lineText:
           "  it('SC2: an override replacing the meta args and a reader returning only the override each redden naming the variant and arg', (t) => {",
         holds:
@@ -1205,7 +1206,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1392,
+        line: 1474,
         lineText:
           "test('SC2: names, arg keys and arg values are reported as the file carries them — markup, reserved words, quoted and computed spellings, non-ASCII and no coercion', () => {",
         holds:
@@ -1213,7 +1214,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1396,
+        line: 1478,
         lineText:
           "  const synthetic = `import { SyntheticWidget } from '../app/synthetic.component';",
         holds:
@@ -1221,35 +1222,35 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1402,
+        line: 1484,
         lineText: "    'data-testid': '${markup}',",
         holds:
           'a computed-style markup-bearing arg key and value is declared as the file carries it',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1404,
+        line: 1486,
         lineText: "    ['data-x']: '${entities}',",
         holds:
           'a quoted entity-bearing arg key is declared as the file carries it',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1473,
+        line: 1555,
         lineText: "    ['Café', 'Reserved'],",
         holds:
           'the non-ASCII variant name Café is reported verbatim beside Reserved',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1483,
+        line: 1565,
         lineText: "    '<i>naïve</i>',",
         holds:
           'a variant override carrying markup and non-ASCII is reported verbatim',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1266,
+        line: 1348,
         lineText: '      assert.match(message, /not carry verbatim/);',
         holds:
           'a title-derived arg value reddens saying the story text does not carry it verbatim',
@@ -1264,7 +1265,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2327,
+        line: 2378,
         lineText:
           "  it('SC2: trimmed, case-folded, Unicode-normalised, HTML-interpreted and number-coerced names, keys or values each redden naming the value', (t) => {",
         holds:
@@ -1285,7 +1286,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1500,
+        line: 1582,
         lineText:
           "test('E10: readDsInventory and readStory answer deep-equal values on a second call and write nothing into their inputs or answers', () => {",
         holds:
@@ -1293,7 +1294,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1506,
+        line: 1588,
         lineText:
           '  const firstInventory = readDsInventory(inputs.declarationText);',
         holds:
@@ -1301,21 +1302,21 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1508,
+        line: 1590,
         lineText:
           '  const secondInventory = readDsInventory(inputs.declarationText);',
         holds: 'readDsInventory is called a second time on the same text',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1514,
+        line: 1596,
         lineText:
           "  assertSameReading(firstInventory, secondInventory, 'readDsInventory');",
         holds: 'the two inventory readings must be field-by-field equal',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1515,
+        line: 1597,
         lineText:
           "  assertUnchanged(firstInventory, inventorySnapshot, 'readDsInventory');",
         holds:
@@ -1323,32 +1324,32 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1533,
+        line: 1615,
         lineText: "  assertSameReading(firstStory, secondStory, 'readStory');",
         holds: 'the two story readings must be field-by-field equal',
       },
       {
         file: 'scripts/ds-story-variants.test.mjs',
-        line: 1534,
+        line: 1616,
         lineText: "  assertUnchanged(firstStory, storySnapshot, 'readStory');",
         holds:
           'the first story reading must be unchanged after the second call',
       },
       {
         file: 'scripts/ds-story-readers.mjs',
-        line: 439,
+        line: 442,
         lineText: 'export function readDsInventory(declarationText) {',
         holds: 'readDsInventory is the pure reader the idempotency pin calls',
       },
       {
         file: 'scripts/ds-story-readers.mjs',
-        line: 664,
+        line: 753,
         lineText: 'export function readStory(storyText) {',
         holds: 'readStory is the pure reader the idempotency pin calls',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 1689,
+        line: 1731,
         lineText:
           '  it("AC1/E10: the readers answer deep-equal on a second call and the suite\'s own mutants write nothing into the inputs they are handed", (t) => {',
         holds:
@@ -1369,7 +1370,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 930,
+        line: 972,
         lineText:
           "test('SC3: the npm test chain runs no Storybook test runner and no chain glob matches a story file', (t) => {",
         holds:
@@ -1377,7 +1378,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 408,
+        line: 421,
         lineText:
           '  const chain = readTestChain(packageJsonText, projectText);',
         holds:
@@ -1385,21 +1386,21 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 409,
+        line: 422,
         lineText: '  if (chain.stages.length === 0) {',
         holds:
           'a chain with zero stages is refused rather than examined vacuously',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 414,
+        line: 427,
         lineText: '  if (chain.globs.length === 0) {',
         holds:
           'a chain with zero globs is refused rather than examined vacuously',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 436,
+        line: 449,
         lineText:
           "      `the npm test chain stage ${JSON.stringify(reportedHit.stage)} runs ${reportedHit.reasons.join(' / ')}, so Storybook is reachable from npm test (no test-storybook, storybook test, @storybook/addon-vitest or @storybook/test-runner stage is allowed)`,",
         holds:
@@ -1407,14 +1408,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 971,
+        line: 1013,
         lineText:
           '    chain.stages.some((stage) => /\\bstorybook\\b/i.test(stage)),',
         holds: 'no npm test chain stage names Storybook on the committed tree',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 977,
+        line: 1019,
         lineText:
           "test('SC3 mutants: a test-storybook stage, a storybook test stage and an @storybook/addon-vitest stage each redden naming the stage it added', () => {",
         holds:
@@ -1422,7 +1423,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-readers.mjs',
-        line: 899,
+        line: 988,
         lineText:
           'export function readTestChain(packageJsonText, panelProjectText) {',
         holds:
@@ -1430,7 +1431,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2694,
+        line: 2745,
         lineText:
           "  it('SC3: a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage and an @storybook/test-runner stage each redden naming the stage', (t) => {",
         holds:
@@ -1451,49 +1452,49 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1094,
+        line: 1136,
         lineText:
           "test('SC3 mutants: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file it matched', () => {",
         holds: 'the test declaration for the two *.spec.ts story-file mutants',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1106,
+        line: 1148,
         lineText: "          message.includes('**/*.spec.ts'),",
         holds:
           'the panel-app story mutant refusal names the test:app glob **/*.spec.ts',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1110,
+        line: 1152,
         lineText: '          message.includes(panelStorySpec),',
         holds:
           'the panel-app story mutant refusal names the story file the glob matched',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1127,
+        line: 1169,
         lineText: "          message.includes('src/**/*.spec.ts'),",
         holds:
           'the src story mutant refusal names the chain glob src/**/*.spec.ts',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1131,
+        line: 1173,
         lineText: '          message.includes(sourceStorySpec),',
         holds:
           'the src story mutant refusal names the story file the glob matched',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 483,
+        line: 496,
         lineText: '  const storyMatches = matched.filter((entry) =>',
         holds:
           'the story-file match filter tests every matched tree file against the .stories. suffix',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 490,
+        line: 503,
         lineText:
           "      `the test chain glob ${JSON.stringify(first?.glob)} (${String(first?.source)}) matches story file(s) ${files.map((file) => JSON.stringify(file)).join(', ')}; a chain glob must match no .stories.* file, so npm test runs no story file`,",
         holds:
@@ -1501,13 +1502,13 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 965,
+        line: 1007,
         lineText: '  assert.deepEqual(',
         holds: 'the committed tree asserts no chain glob matches a story file',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2755,
+        line: 2806,
         lineText:
           "  it('SC3: a story file named *.spec.ts under the panel app and one under src each redden naming the glob and the file', (t) => {",
         holds: 'the mutants suite repeats the two *.spec.ts story-file mutants',
@@ -1523,27 +1524,27 @@ const EDGE_CLAIMS = Object.freeze({
   E13: {
     claim:
       'The story glob boundary reads the configuration story list from .storybook/main.ts and applies it to the shipped tree: the files it resolves to are exactly the five DS story files the one declaration names and no others, and a glob resolving to zero files or whose matches include a panel surface file reddens naming the glob and the file it failed to reach or pulled in.',
-    test: 'SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test',
+    test: 'SC4: the one Storybook configuration names one story glob resolving to the eleven story files — five DS and six showcase — names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test',
     citations: [
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1143,
+        line: 1185,
         lineText:
-          "test('SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
+          "test('SC4: the one Storybook configuration names one story glob resolving to the eleven story files — five DS and six showcase — names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
         holds:
           'the SC4 test declaration that resolves the one story glob against the shipped tree',
       },
       {
         file: '.storybook/main.ts',
-        line: 5,
+        line: 7,
         lineText:
-          "  stories: ['../apps/angular-ai-devtools/src/ds/*.stories.ts'],",
+          "  stories: ['../apps/angular-ai-devtools/src/**/*.stories.ts'],",
         holds:
           'the one configuration declares the one story glob list over the DS story directory',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 561,
+        line: 579,
         lineText:
           '  const config = readStorybookConfig(mainText, previewText);',
         holds:
@@ -1551,39 +1552,39 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 564,
+        line: 582,
         lineText: '  if (stories.length === 0) {',
         holds: 'an empty story glob list is refused rather than accepted',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 573,
+        line: 591,
         lineText: '  if (stories.length > 1) {',
         holds: 'a second story glob is refused naming the extra glob',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 600,
+        line: 618,
         lineText: '  if (storyGlob !== EXPECTED_STORY_GLOB) {',
         holds: 'the story glob must be the one expected DS story glob',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 618,
+        line: 659,
         lineText:
           '  const extras = matches.filter((file) => !declaredStories.includes(file));',
         holds: 'files matched outside the five declared DS stories are extras',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 619,
+        line: 660,
         lineText:
           '  const missing = declaredStories.filter((file) => !matches.includes(file));',
         holds: 'declared DS story files not matched are missing',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1307,
+        line: 1349,
         lineText:
           "test('SC4 mutants: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', () => {",
         holds:
@@ -1591,7 +1592,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2926,
+        line: 2977,
         lineText:
           "  it('SC4: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', (t) => {",
         holds: 'the mutants suite repeats the second showcase glob mutant',
@@ -1607,13 +1608,13 @@ const EDGE_CLAIMS = Object.freeze({
   E14: {
     claim:
       'The dependency pin is one pair: @storybook/angular at 11.0.6 appears identically in package.json and package-lock.json (both or neither), in devDependencies with the locked node_modules entry at the same version and no fabricated resolved or integrity hash; and the configuration names the design system own token stylesheet apps/angular-ai-devtools/src/styles.css, never a second or unknown stylesheet.',
-    test: 'SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test',
+    test: 'SC4: the one Storybook configuration names one story glob resolving to the eleven story files — five DS and six showcase — names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test',
     citations: [
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1143,
+        line: 1185,
         lineText:
-          "test('SC4: the one Storybook configuration names one story glob resolving to the five DS stories, names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
+          "test('SC4: the one Storybook configuration names one story glob resolving to the eleven story files — five DS and six showcase — names the token stylesheet, pins @storybook/angular at 11.0.6 in both manifests, and sits outside build-extension and npm test', (t) => {",
         holds:
           'the SC4 test declaration that reads the one pin pair and the one stylesheet',
       },
@@ -1653,26 +1654,26 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 645,
+        line: 686,
         lineText: '  if (resolvedStylesheet !== TOKEN_STYLESHEET) {',
         holds:
           'a stylesheet resolving anywhere else than the token stylesheet reddens naming the stylesheet',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 663,
+        line: 704,
         lineText: '    pin.packageJsonRange !== STORYBOOK_VERSION ||',
         holds: 'the three pin readings must all equal the pinned version',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 768,
+        line: 809,
         lineText: "    Object.hasOwn(lockedEntry, 'resolved') ||",
         holds: 'a locked entry carrying resolved or integrity is refused',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1399,
+        line: 1516,
         lineText:
           "test('SC4 mutants: one pin manifest edited without the other reddens naming the file pair and both values', () => {",
         holds:
@@ -1680,7 +1681,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1345,
+        line: 1462,
         lineText:
           "test('SC4 mutants: a stylesheet the design system does not ship and a second stylesheet each redden naming the stylesheet', () => {",
         holds:
@@ -1688,14 +1689,14 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2972,
+        line: 3023,
         lineText:
           "  it('SC4: one pin manifest edited without the other reddens naming both files and both values', (t) => {",
         holds: 'the mutants suite repeats the one-manifest-edited mutant',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2953,
+        line: 3004,
         lineText:
           "  it('SC4: a stylesheet the design system does not ship reddens naming the stylesheet and the token stylesheet', (t) => {",
         holds: 'the mutants suite repeats the unshipped stylesheet mutant',
@@ -1715,7 +1716,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1182,
+        line: 1224,
         lineText:
           "test('SC4 mutants: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', () => {",
         holds:
@@ -1723,42 +1724,42 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 566,
+        line: 584,
         lineText:
           '      `the story glob list in ${MAIN_REL} is empty: 0 globs declared, where the one Storybook configuration carries one story glob list with one glob`,',
         holds: 'an empty story glob list is refused naming 0 globs',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 595,
+        line: 613,
         lineText: '  if (matches.length === 0) {',
         holds:
           'a story glob resolving to zero files is refused naming the glob',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 517,
+        line: 530,
         lineText: '  if (!treeFiles.includes(MAIN_REL)) {',
         holds:
           'a missing main configuration in the shipped tree is refused naming the missing path',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 527,
+        line: 540,
         lineText: '  assertOneStorybookDirectory(treeFiles);',
         holds:
           'the one .storybook directory rule is asserted over the tree file list',
       },
       {
         file: '.storybook/main.ts',
-        line: 5,
+        line: 7,
         lineText:
-          "  stories: ['../apps/angular-ai-devtools/src/ds/*.stories.ts'],",
+          "  stories: ['../apps/angular-ai-devtools/src/**/*.stories.ts'],",
         holds: 'the committed main configuration declares one story glob list',
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 2786,
+        line: 2837,
         lineText:
           "  it('SC4: an empty story list, a glob at a directory holding no stories and a missing configuration each redden naming the glob or the missing path', (t) => {",
         holds:
@@ -1779,7 +1780,7 @@ const EDGE_CLAIMS = Object.freeze({
     citations: [
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1619,
+        line: 1736,
         lineText:
           "test('E16: dismissed as concurrency — configuration, manifests and stories are static committed text read synchronously, with no listener, port or watcher', () => {",
         holds:
@@ -1787,34 +1788,34 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1623,
+        line: 1740,
         lineText: "    code.includes('readFileSync('),",
         holds:
           'the suite reads its committed texts through readFileSync synchronously',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1627,
+        line: 1744,
         lineText: '    /\\bawait\\b/.test(code),',
         holds:
           'the suite carries no await, so no asynchronous step can race another writer',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1632,
+        line: 1749,
         lineText: '    /\\basync\\b/.test(code),',
         holds: 'the suite carries no async function over the committed text',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1647,
+        line: 1764,
         lineText: '  for (const token of forbidden) {',
         holds:
           'the forbidden listener, timer, watcher, network and page tokens are scanned for',
       },
       {
         file: 'scripts/ds-storybook-app.test.mjs',
-        line: 1658,
+        line: 1775,
         lineText:
           "test('every real file this suite read is byte-identical by sha256 at the end', (t) => {",
         holds:
@@ -1822,7 +1823,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-readers.mjs',
-        line: 791,
+        line: 880,
         lineText:
           'export function readStorybookConfig(mainText, previewText) {',
         holds:
@@ -1967,7 +1968,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 3028,
+        line: 3079,
         lineText:
           "  it('SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 40 or 10', (t) => {",
         holds:
@@ -1975,7 +1976,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 3122,
+        line: 3173,
         lineText:
           "  it('SC5: costKb grown past the declared move reddens naming the byte, value and ceiling it moved', (t) => {",
         holds: 'the mutants suite repeats the grown-costKb mutant',
@@ -2066,7 +2067,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 3076,
+        line: 3127,
         lineText:
           "  it('SC5: a rendered value changed in a declaration and an assertion line changed in a pin suite each redden naming the file, its sha256 and the baseline', (t) => {",
         holds:
@@ -2074,7 +2075,7 @@ const EDGE_CLAIMS = Object.freeze({
       },
       {
         file: 'scripts/ds-story-mutants.test.mjs',
-        line: 3146,
+        line: 3197,
         lineText:
           "  it('SC5: a .stories import added to the panel entry reddens naming the file and the import it added', (t) => {",
         holds: 'the mutants suite repeats the story-import panel entry mutant',

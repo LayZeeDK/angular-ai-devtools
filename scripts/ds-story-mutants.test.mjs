@@ -1,15 +1,19 @@
 /**
  * The mutants that prove each criterion's check bites — M078 T005 (INTENT.md SC1-SC5; E1-E18,
- * N1-N10).
+ * N1-N10), re-baselined by M080 T005 (INTENT.md SC4) to the one story glob resolving to eleven
+ * story files: the five design-system story files `DS_COMPONENTS` names plus the six showcase
+ * story files `SHOWCASE_SURFACES` names.
  *
- * This suite imports the six pure readers of `scripts/ds-story-readers.mjs` and reads the committed
- * declaration `apps/angular-ai-devtools/src/ds/ds-components.ts`, the five `.stories.ts` files,
- * `.storybook/main.ts` and `.storybook/preview.ts`, `package.json`, `package-lock.json`,
- * `apps/angular-ai-devtools/project.json`, `apps/angular-ai-devtools/src/app/app.routes.ts`,
- * `scripts/panel-bundle-budget.test.mjs`, `apps/angular-ai-devtools/src/main.ts`,
- * `apps/angular-ai-devtools/src/app/app.ts`, `apps/angular-ai-devtools/src/app/app.html` and the
- * baseline `research/raw/m078-ds-story-inputs.json` synchronously as static text. Nothing is
- * built, no Storybook server is started, the panel is not driven and no product source, story,
+ * This suite imports the seven pure readers of `scripts/ds-story-readers.mjs` and reads the
+ * committed declaration `apps/angular-ai-devtools/src/ds/ds-components.ts`, the showcase
+ * declaration `apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts`, the five DS
+ * `.stories.ts` files, `.storybook/main.ts` and `.storybook/preview.ts`, `package.json`,
+ * `package-lock.json`, `apps/angular-ai-devtools/project.json`,
+ * `apps/angular-ai-devtools/src/app/app.routes.ts`, `scripts/panel-bundle-budget.test.mjs`,
+ * `apps/angular-ai-devtools/src/main.ts`, `apps/angular-ai-devtools/src/app/app.ts`,
+ * `apps/angular-ai-devtools/src/app/app.html` and the baseline
+ * `research/raw/m078-ds-story-inputs.json` synchronously as static text. Nothing is built, no
+ * Storybook server is started, the panel is not driven and no product source, story,
  * configuration, manifest or record is changed.
  *
  * The untouched files run first so a pin that was never green reddens here. Then every mutant is
@@ -23,16 +27,16 @@
  *        with a similar selector, an import re-exported through another file and a component copy
  *        declared inside the story (E1-E4, E6-E9, N1-N4).
  *   SC2  a dropped last variant, a default-export-only story, an invented variant, two merged
- *        variants, a hardcoded count including the corpus total of five, an override replacing
+ *        variants, a hardcoded count including the corpus total of eleven, an override replacing
  *        the meta args and trimmed, case-folded, Unicode-normalised, HTML-interpreted or
  *        number-coerced names, keys or values (E1-E4, E6-E9, N1-N4).
  *   SC3  a test-storybook stage, a storybook test call, an @storybook/addon-vitest stage, an
  *        @storybook/test-runner stage, and a story file named `*.spec.ts` under the panel app and
  *        under `src` that the chain's globs match (E11, E12, N5, N7).
  *   SC4  a story glob pointed at a directory holding no stories, an empty story list, a missing
- *        configuration, a second glob covering panel surface showcase stories, a stylesheet the
- *        design system does not ship and one pin manifest edited without the other (E13-E15, N5,
- *        N7).
+ *        configuration, a second glob covering panel surface showcase stories outside the one
+ *        glob's match, a stylesheet the design system does not ship and one pin manifest edited
+ *        without the other (E13-E15, N5, N7).
  *   SC5  a surface added to `PANEL_SURFACES`, a written `path: '` literal added, a rendered value
  *        changed in a declaration, an assertion line changed in a pin suite, `costKb` grown past
  *        the declared move and a `.stories` import added to the panel entry (E17, E18, N8).
@@ -65,6 +69,7 @@ import {
   readDependencyPin,
   readDsInventory,
   readPanelPins,
+  readShowcaseInventory,
   readStory,
   readStorybookConfig,
   readTestChain,
@@ -75,6 +80,8 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const SELF_REL = 'scripts/ds-story-mutants.test.mjs';
 const READERS_REL = 'scripts/ds-story-readers.mjs';
 const DECL_REL = 'apps/angular-ai-devtools/src/ds/ds-components.ts';
+const SHOWCASE_DECL_REL =
+  'apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts';
 const MAIN_REL = '.storybook/main.ts';
 const PREVIEW_REL = '.storybook/preview.ts';
 const PACKAGE_REL = 'package.json';
@@ -89,9 +96,10 @@ const RECORD_REL = 'research/raw/m078-ds-story-inputs.json';
 const GATE_REL = 'scripts/gate-integrity.test.mjs';
 
 const TOKEN_STYLESHEET = 'apps/angular-ai-devtools/src/styles.css';
-const EXPECTED_STORY_GLOB = '../apps/angular-ai-devtools/src/ds/*.stories.ts';
+const EXPECTED_STORY_GLOB = '../apps/angular-ai-devtools/src/**/*.stories.ts';
 const EXPECTED_ROWS = 5;
-const EXPECTED_STORIES = 5;
+const EXPECTED_SHOWCASE_ROWS = 6;
+const EXPECTED_STORIES = 11;
 const STORYBOOK_PACKAGE = '@storybook/angular';
 const STORYBOOK_VERSION = '11.0.6';
 
@@ -310,10 +318,11 @@ function shippedTreeFiles() {
 /**
  * The committed texts this suite reads, each through `readReal` so its sha256 is recorded for the
  * byte-identity proof at the end.
- * @returns {{ declarationText: string, storyTexts: Map<string, string | null>, sourceTexts: Map<string, string | null>, treeFiles: string[], mainText: string, previewText: string, packageJsonText: string, packageLockText: string, projectText: string, routesText: string, budgetText: string, entryMainText: string, entryAppText: string, entryHtmlText: string, recordText: string }}
+ * @returns {{ declarationText: string, showcaseDeclarationText: string, storyTexts: Map<string, string | null>, sourceTexts: Map<string, string | null>, treeFiles: string[], mainText: string, previewText: string, packageJsonText: string, packageLockText: string, projectText: string, routesText: string, budgetText: string, entryMainText: string, entryAppText: string, entryHtmlText: string, recordText: string }}
  */
 function loadRealInputs() {
   const declarationText = readReal(DECL_REL);
+  const showcaseDeclarationText = readReal(SHOWCASE_DECL_REL);
   const rows = readDsInventory(declarationText).rows;
   /** @type {Map<string, string | null>} */
   const storyTexts = new Map();
@@ -331,6 +340,7 @@ function loadRealInputs() {
   }
   return {
     declarationText,
+    showcaseDeclarationText,
     storyTexts,
     sourceTexts,
     treeFiles: shippedTreeFiles(),
@@ -369,6 +379,7 @@ function cloneInputs(inputs) {
 function snapshotInputs(inputs) {
   return {
     declarationText: inputs.declarationText,
+    showcaseDeclarationText: inputs.showcaseDeclarationText,
     storyTexts: Object.fromEntries(inputs.storyTexts),
     sourceTexts: Object.fromEntries(inputs.sourceTexts),
     treeFiles: [...inputs.treeFiles],
@@ -1001,6 +1012,11 @@ function verifyStorybookApp(inputs) {
     DECL_REL,
     'the design-system declaration',
   );
+  const showcaseDeclarationText = requireInputText(
+    inputs.showcaseDeclarationText,
+    SHOWCASE_DECL_REL,
+    'the showcase declaration',
+  );
   const config = readStorybookConfig(mainText, previewText);
   const stories = config.stories;
   if (stories.length === 0) {
@@ -1035,12 +1051,12 @@ function verifyStorybookApp(inputs) {
   const matches = matchesByGlob[0]?.matches ?? [];
   if (matches.length === 0) {
     fail(
-      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to zero files under the shipped tree, so the one story glob list names no DS story file`,
+      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to zero files under the shipped tree, so the one story glob list names no story file among the eleven story files`,
     );
   }
   if (storyGlob !== EXPECTED_STORY_GLOB) {
     fail(
-      `the story glob in ${MAIN_REL} is ${JSON.stringify(storyGlob)} rather than ${JSON.stringify(EXPECTED_STORY_GLOB)}: the configuration declares one story glob list over the design-system story files`,
+      `the story glob in ${MAIN_REL} is ${JSON.stringify(storyGlob)} rather than ${JSON.stringify(EXPECTED_STORY_GLOB)}: the configuration declares one story glob list over the eleven story files — five design-system story files and six showcase story files`,
     );
   }
   let declaredRows;
@@ -1049,22 +1065,48 @@ function verifyStorybookApp(inputs) {
   } catch (error) {
     fail(`${DECL_REL}: ${messageOf(error)}`);
   }
-  const declaredStories = declaredRows.map((row) => row.story);
+  let declaredShowcaseRows;
+  try {
+    declaredShowcaseRows = readShowcaseInventory(showcaseDeclarationText).rows;
+  } catch (error) {
+    fail(`${SHOWCASE_DECL_REL}: ${messageOf(error)}`);
+  }
+  if (declaredRows.length !== EXPECTED_ROWS) {
+    fail(
+      `${DECL_REL} names ${String(declaredRows.length)} row(s), where the design-system inventory is ${String(EXPECTED_ROWS)} rows and the eleven story files are the five DS stories plus the six showcase stories`,
+    );
+  }
+  if (declaredShowcaseRows.length !== EXPECTED_SHOWCASE_ROWS) {
+    fail(
+      `${SHOWCASE_DECL_REL} names ${String(declaredShowcaseRows.length)} row(s), where the showcase inventory is ${String(EXPECTED_SHOWCASE_ROWS)} rows and the eleven story files are the five DS stories plus the six showcase stories`,
+    );
+  }
+  const declaredDsStories = declaredRows.map((row) => row.story);
+  const declaredShowcaseStories = declaredShowcaseRows.map((row) => row.story);
+  const sharedStories = declaredShowcaseStories.filter((file) =>
+    declaredDsStories.includes(file),
+  );
+  if (sharedStories.length > 0) {
+    fail(
+      `a showcase story is a design-system component row: ${sharedStories.map((file) => JSON.stringify(file)).join(', ')} is named by both ${DECL_REL} and ${SHOWCASE_DECL_REL}, and no showcase story may be a DS component row`,
+    );
+  }
+  const declaredStories = [...declaredDsStories, ...declaredShowcaseStories];
   if (declaredStories.length !== EXPECTED_STORIES) {
     fail(
-      `${DECL_REL} names ${String(declaredStories.length)} story file(s), where the design-system inventory is ${String(EXPECTED_STORIES)} story files`,
+      `${DECL_REL} and ${SHOWCASE_DECL_REL} name ${String(declaredStories.length)} story file(s) together, where the eleven story files are the ${String(EXPECTED_ROWS)} design-system story files plus the ${String(EXPECTED_SHOWCASE_ROWS)} showcase story files`,
     );
   }
   if (new Set(declaredStories).size !== declaredStories.length) {
     fail(
-      `${DECL_REL} names one story file twice: ${JSON.stringify(declaredStories)}`,
+      `${DECL_REL} and ${SHOWCASE_DECL_REL} name one story file twice: ${JSON.stringify(declaredStories)}`,
     );
   }
   const extras = matches.filter((file) => !declaredStories.includes(file));
   const missing = declaredStories.filter((file) => !matches.includes(file));
   if (extras.length > 0 || missing.length > 0) {
     fail(
-      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to ${String(matches.length)} file(s) and not exactly the ${String(EXPECTED_STORIES)} DS story files ${DECL_REL} names${
+      `the story glob ${JSON.stringify(storyGlob)} in ${MAIN_REL} resolves to ${String(matches.length)} file(s) and not exactly the ${String(EXPECTED_STORIES)} story files ${DECL_REL} and ${SHOWCASE_DECL_REL} name — five DS and six showcase stories${
         extras.length > 0
           ? `; extra: ${extras.map((file) => JSON.stringify(file)).join(', ')}`
           : ''
@@ -2194,7 +2236,7 @@ describe('the SC2 mutants redden (AC2; E1-E4, E6-E9, N1-N4)', () => {
     }
   });
 
-  it('SC2: a hardcoded count including the corpus total of five reddens naming the number and the list length', (t) => {
+  it('SC2: a hardcoded count including the corpus total of eleven reddens naming the number and the list length', (t) => {
     const inputs = realInputs();
     const rows = realRows();
     const row = rows[0];
@@ -2202,9 +2244,18 @@ describe('the SC2 mutants redden (AC2; E1-E4, E6-E9, N1-N4)', () => {
     const real = verifyInventory(inputs);
     const count = real.storyRows[0]?.count;
     assert.ok(typeof count === 'number' && count > 0);
+    const corpusTotal = real.storyRows.reduce(
+      (sum, entry) => sum + entry.count,
+      0,
+    );
+    assert.equal(
+      corpusTotal,
+      11,
+      `the variant corpus total is ${String(corpusTotal)}, where the committed eleven story files carry eleven variants together`,
+    );
     for (const [hardcoded, label] of [
       [1, 'a typed count of 1'],
-      [EXPECTED_STORIES, 'the corpus total of five'],
+      [corpusTotal, 'the corpus total of eleven'],
     ]) {
       assert.notEqual(
         hardcoded,
@@ -2925,9 +2976,9 @@ describe('the SC4 mutants redden (AC3; E13, E14, E15, N5, N7)', () => {
 
   it('SC4: a second glob covering panel surface showcase stories reddens naming the extra glob and the file it pulled in', (t) => {
     const inputs = realInputs();
-    const showcaseGlob = '../apps/angular-ai-devtools/src/app/*.stories.ts';
+    const showcaseGlob = '../apps/angular-ai-devtools/showcase/*.stories.ts';
     const plantedShowcase =
-      'apps/angular-ai-devtools/src/app/panel-demo.stories.ts';
+      'apps/angular-ai-devtools/showcase/panel-demo.stories.ts';
     const mainText = `export default {
   stories: ['${EXPECTED_STORY_GLOB}', '${showcaseGlob}'],
 };
@@ -3253,6 +3304,7 @@ describe('the empty search spaces, the census row and the committed bytes (AC1, 
       [PACKAGE_REL, 'packageJsonText'],
       [PACKAGE_LOCK_REL, 'packageLockText'],
       [PROJECT_REL, 'projectText'],
+      [SHOWCASE_DECL_REL, 'showcaseDeclarationText'],
     ]) {
       const emptyFailure = reddens(
         () =>

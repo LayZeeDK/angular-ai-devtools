@@ -1,7 +1,8 @@
 /**
- * The pure story/design-system readers — M078 T002 (INTENT.md SC1, SC2, E10).
+ * The pure story/design-system readers — M078 T002 (INTENT.md SC1, SC2, E10), extended by M080
+ * T005 (INTENT.md SC4) with the showcase inventory reader.
  *
- * One module, six synchronous readers, every later suite reading the committed text through it.
+ * One module, seven synchronous readers, every later suite reading the committed text through it.
  * Nothing here imports a file-system module and nothing reads a file of its own: each reader
  * answers only from the text or objects it is handed. No reader writes into any input, keeps any
  * state between calls, or answers a different second value for the same input — a text is parsed
@@ -17,6 +18,8 @@
  * The interface contract shared with the storybook, panel-pin and mutant tasks:
  *
  *   readDsInventory(declarationText)  -> { rows: [{ component, selector, source, story }] }
+ *   readShowcaseInventory(declarationText) ->
+ *     { rows: [{ surface, component, selector, source, story }] }
  *   readStory(storyText)              -> { importSpecifier, importName, storyPath, args, variants }
  *   readStorybookConfig(main, preview) -> { stories, stylesheets }
  *   readTestChain(packageJson, panelProject) -> { stages, globs, storybookStages }
@@ -506,6 +509,92 @@ export function readDsInventory(declarationText) {
   if (rows.length === 0) {
     throw new Error(
       'DS_COMPONENTS declares zero rows: the declaration carries no row, and an empty inventory is refused rather than walked',
+    );
+  }
+  return { rows };
+}
+
+// ------------------------------------------------------- readShowcaseInventory ----
+
+/**
+ * `readShowcaseInventory(declarationText)` -> `{ rows }`: one row per `SHOWCASE_SURFACES` entry
+ * in the declaration's own order, each `{ surface, component, selector, source, story }` verbatim
+ * as the declaration carries it. An empty or rowless declaration is refused naming the emptiness.
+ *
+ * @param {string} declarationText
+ * @returns {{ rows: Array<{ surface: string, component: string, selector: string, source: string, story: string }> }}
+ */
+export function readShowcaseInventory(declarationText) {
+  const handed = requireText(declarationText, 'the showcase declaration text');
+  const text = blankComments(handed);
+  if (text.trim() === '') {
+    throw new Error(
+      'the showcase declaration text is empty: SHOWCASE_SURFACES declares zero rows (an empty declaration is refused, not walked)',
+    );
+  }
+  const declarations = text.match(/\bconst\s+SHOWCASE_SURFACES\b/g) ?? [];
+  if (declarations.length === 0) {
+    throw new Error(
+      'the showcase declaration text declares no SHOWCASE_SURFACES constant, so it carries zero rows (a rowless declaration is refused, not walked)',
+    );
+  }
+  if (declarations.length > 1) {
+    throw new Error(
+      `the showcase declaration text declares SHOWCASE_SURFACES ${String(declarations.length)} times; the inventory is one declaration`,
+    );
+  }
+  const assignment = /\bSHOWCASE_SURFACES\b\s*(?::[^=;]*)?=/.exec(text);
+  if (assignment === null) {
+    throw new Error(
+      'SHOWCASE_SURFACES carries no initialiser, so it declares zero rows (a rowless declaration is refused, not walked)',
+    );
+  }
+  const open = skipWhitespace(text, assignment.index + assignment[0].length);
+  if (text[open] !== '[') {
+    throw new Error(
+      `SHOWCASE_SURFACES is initialised with ${JSON.stringify(text[open] ?? '')} rather than an array literal, so it declares zero rows (an empty declaration is refused, not walked)`,
+    );
+  }
+  const close = findClose(text, open);
+  const fields = ['surface', 'component', 'selector', 'source', 'story'];
+  /** @type {Array<{ surface: string, component: string, selector: string, source: string, story: string }>} */
+  const rows = [];
+  for (const part of splitTopLevel(text, open + 1, close)) {
+    const span = trimSpan(text, part.start, part.end);
+    if (span === null) continue;
+    if (text[span.start] !== '{') {
+      throw new Error(
+        `SHOWCASE_SURFACES carries an entry at offset ${span.start} that is not an object literal, so its row cannot be read`,
+      );
+    }
+    const { entries } = parseObject(text, span.start);
+    /** @type {Record<string, { key: string, kind: string, value: unknown, raw: string }>} */
+    const found = {};
+    for (const entry of entries) found[entry.key] = entry;
+    /** @type {Record<string, string>} */
+    const row = {};
+    for (const field of fields) {
+      const entry = found[field];
+      if (entry === undefined || entry.kind !== 'string') {
+        throw new Error(
+          `SHOWCASE_SURFACES row ${String(rows.length + 1)} carries no ${field} string${
+            entry === undefined
+              ? ''
+              : ` (read ${entry.kind} ${JSON.stringify(entry.value)})`
+          }`,
+        );
+      }
+      row[field] = String(entry.value);
+    }
+    rows.push(
+      /** @type {{ surface: string, component: string, selector: string, source: string, story: string }} */ (
+        row
+      ),
+    );
+  }
+  if (rows.length === 0) {
+    throw new Error(
+      'SHOWCASE_SURFACES declares zero rows: the declaration carries no row, and an empty inventory is refused rather than walked',
     );
   }
   return { rows };
