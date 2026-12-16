@@ -1,0 +1,21 @@
+# Review — wave 11, cycle 1
+
+Cycle: 1
+Depth: full
+Wave verdict: pass
+Tasks reviewed: 1
+Reviewed HEAD: 6b91019ebe922ed72fffcb17350aae5a929cea41
+
+## T011 — Re-derive the stability record and run the project verify: pass
+
+- ✅ `M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-extension && npm run check && npm test && git checkout -- extension/panel/index.html && npx prettier --check research/raw/m056-gate-stability.json scripts/gate-stability-record.test.mjs` passed at f6a0ff66 (verify ledger)
+
+- ✅ `research/raw/m056-gate-stability.json` at review head is 6568 bytes sha256 `7dfff6acad64ec18e8ee8d0317fa6cd1004ff47cc2e9321e5e6d40754980c9b1`; its `capture.head` is the fixed measured head `5290d939497448823ca0f5d1ce5c1d777805ddb8` at `research/raw/m056-gate-stability.json:87`, the held-to-M044 archive stage reads `gate-integrity: pass - 0 finding(s), 7 mention(s)` at `:12`, the live plain run reads milestone `M078` with `gate-integrity: pass - 0 finding(s), 53 mention(s)` at `:28-33`, the fix-record stage reads 3 of 3 watched green and 0 red at `:43-47` and the predecessor reads `0 finding(s), 4 mention(s)` at `:62`; T011's Log records the re-derivation from `ee037772…` to `7dfff6ac…` with a second armed run moving no byte, and `node --test scripts/gate-stability-record.test.mjs` passes at review head 6b91019e (8 tests, 8 pass, 0 fail).
+
+- ✅ The project verify ran at this head and exited 0, recorded as ledger entry 11 (`commit` `f6a0ff66d1f49ab976a8642b5ce47e4e44713d25`, `result` `pass`, recorded `2026-12-16T09:02:52+00:00`, exact command and outputs in `.project/build/verify-ledger.jsonl`): T011's Log records the node stage 2861 passed of 2861 tests in 404 suites, user-scope 60 of 60 in 9 suites, skills 320 of 320, the app target 490 of 490 in 44 files and the held-out corpus 22 suites / 85 tests passed, with the build's initial bundle at 603.84 kB against the 520 kB warning and 603.85 kB ceiling; the rebuild reproduced `extension/panel/index.html` at 829 bytes sha256 `9aca1a9ae3ac50c01085fbf9982189ce32dac8311e34b9a846df6bd1c5d1e729` and T011's Log records it restored with `git checkout -- extension/panel/index.html`, which is its state at review head.
+
+- ✅ T011's owned cross-suite repairs are present and green at review head 6b91019e: the E5 second-copy scan masks string and template literal contents through `maskStringLiterals` at `scripts/ds-story-variants.test.mjs:1867`, used at `:586`, with `node --test scripts/ds-story-variants.test.mjs` passing 14/14; the SC4 second-story-glob scan reads code masked through `maskStringLiterals` at `scripts/ds-storybook-app.test.mjs:862` and `:1738`, with the citation-versus-code tests at `:1699` and `:1725`, and the suite passing 12/12; the tooltip definition pattern at `scripts/panel-services-guard.test.mjs:311-316` matches a selector inside an `@Directive` decorator and the data-row-versus-definition proof is at `:825-858`, with the suite passing 8/8; the byte-statement prose at `research/raw/m078-ds-story-inputs.json:85` states the 11648-byte stylesheet total and `node --test scripts/recording-consistency.test.mjs` passes 7/7; `research/raw/m044-gate-shapes.json` was re-derived to its current 345233 bytes sha256 `eb2fbe682b4fdeac68cf57b5b35d125dd9c6dfdc061ed7ccb92830932ffc2f93` (`capture.at` at `:4568`) and the stale field-binder fixture sentence in `apps/angular-ai-devtools/src/app/panel-demo.ts:1332` now states `package.json declares 32 packages of which 1 is @angular/material or @angular/cdk`.
+
+- ✅ T011's Log records that the M078 verdict-claims census suite is green unarmed at this head (16 tests, 16 pass, 0 fail), with `research/raw/m078-verdict-claims.json` at 160681 bytes sha256 `6179c952bc1a27a7d98f162e85131a23141b2896c30214c86f74dcc98b20a831` and `capture.head` `f6a0ff66d1f49ab976a8642b5ce47e4e44713d25` held at `research/raw/m078-verdict-claims.json:137` (re-captured through its own armed writer after `land` refused the earlier `78f51e4111b0…` head, as T011's Log states); no suite, tolerance, timeout, budget or pin was widened, no dependency was installed and no product source under the panel app or the extension was changed apart from that one fixture sentence.
+
+## Intent coverage
