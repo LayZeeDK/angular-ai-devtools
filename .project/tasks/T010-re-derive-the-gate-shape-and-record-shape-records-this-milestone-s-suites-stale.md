@@ -57,6 +57,7 @@ files:
   - scripts/storybook-mutants.test.mjs
   - scripts/token-baseline.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T010 — Re-derive the gate-shape and record-shape records this milestone's suites stale
@@ -147,3 +148,4 @@ M044_CAPTURE=1 node --test scripts/gate-integrity.test.mjs && M059_CAPTURE=1 nod
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records each re-derived record's bytes and sha256 before and after, the head recorded, the suite enumeration and counts the records now carry, any fixed reading updated honestly and that no record was hand-edited.
+- 2026-12-16: task reset to pending — plan-files named five head-pinned records undeclared by T010 (research/raw/m078-ds-story-inputs.json, research/raw/m078-verdict-claims.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json and research/raw/m055-record-shapes.json, written by armed writer suites T010 declares and read by scripts/showcase-stories-inputs.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts the records in this Log, touching no record
