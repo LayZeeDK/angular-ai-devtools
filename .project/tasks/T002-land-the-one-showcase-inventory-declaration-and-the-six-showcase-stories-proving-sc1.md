@@ -62,6 +62,12 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - research/raw/m078-ds-story-inputs.json
+  - research/raw/m078-verdict-claims.json
+  - research/raw/m077-story-explain-inputs.json
+  - research/raw/m076-story-gap-inputs.json
+  - research/raw/m059-record-shapes.json
+  - research/raw/m055-record-shapes.json
 ---
 
 # T002 — Land the one showcase inventory declaration and the six showcase stories, proving SC1
@@ -210,3 +216,9 @@ node --test scripts/showcase-inventory.test.mjs && npm run check && npx prettier
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the six declaration rows, the six story files landed, the component imports and recorded data they carry, the named mutants, the suite's green readings and that no component, manifest, configuration or record was changed.
+- 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m078-ds-story-inputs.json undeclared by T002 (written by an armed suite T002 declares, read by scripts/showcase-stories-inputs.test.mjs); declared so the closure is closed, and the file is not touched by this task
+- 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m078-verdict-claims.json undeclared by T002 (written by an armed suite T002 declares, read by scripts/showcase-stories-inputs.test.mjs); declared so the closure is closed, and the file is not touched by this task
+- 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m077-story-explain-inputs.json undeclared by T002 (written by an armed suite T002 declares, read by scripts/showcase-stories-inputs.test.mjs); declared so the closure is closed, and the file is not touched by this task
+- 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m076-story-gap-inputs.json undeclared by T002 (written by an armed suite T002 declares, read by scripts/showcase-stories-inputs.test.mjs); declared so the closure is closed, and the file is not touched by this task
+- 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m059-record-shapes.json undeclared by T002 (written by an armed suite T002 declares, read by scripts/showcase-stories-inputs.test.mjs); declared so the closure is closed, and the file is not touched by this task
+- 2026-12-16: task reset to pending — plan-files named the head-pinned record research/raw/m055-record-shapes.json undeclared by T002 (written by an armed suite T002 declares, read by scripts/showcase-stories-inputs.test.mjs); declared so the closure is closed, and the file is not touched by this task
