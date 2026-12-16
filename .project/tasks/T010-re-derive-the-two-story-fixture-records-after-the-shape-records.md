@@ -50,6 +50,7 @@ files:
   - scripts/ds-story-inputs.test.mjs
   - research/raw/m078-ds-story-inputs.json
   - scripts/ds-panel-unchanged.test.mjs
+  - scripts/ds-story-mutants.test.mjs
 ---
 
 # T010 — Re-derive the two story fixture records after the shape records
@@ -130,3 +131,4 @@ M077_CAPTURE=1 node --test scripts/story-explain-inputs.test.mjs && M076_CAPTURE
 - 2026-12-16: task reset to pending — plan-files requires scripts/ds-story-inputs.test.mjs declared by T010
 - 2026-12-16: task reset to pending — plan-files requires research/raw/m078-ds-story-inputs.json declared by T010
 - 2026-12-16: task reset to pending — plan-files requires scripts/ds-panel-unchanged.test.mjs declared by T010
+- 2026-12-16: task reset to pending — plan-files requires scripts/ds-story-mutants.test.mjs declared by T010
