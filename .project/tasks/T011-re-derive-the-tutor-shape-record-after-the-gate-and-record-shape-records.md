@@ -55,6 +55,7 @@ files:
   - scripts/token-baseline.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T011 — Re-derive the tutor shape record after the gate and record shape records
@@ -122,3 +123,4 @@ M055_CAPTURE=1 node --test scripts/tutor-record-shapes.test.mjs && npm run check
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the re-derived record's bytes and sha256 before and after, the head recorded, the moved map and citation readings and that no record was hand-edited.
+- 2026-12-16: task reset to pending — plan-files named six head-pinned records undeclared by T011 (research/raw/m078-ds-story-inputs.json, research/raw/m078-verdict-claims.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json, research/raw/m059-record-shapes.json and research/raw/m080-showcase-stories-inputs.json) and land refuses a declared recording whose capture.head is not the landing head, so this task declares their reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts those records in this Log, touching no record
