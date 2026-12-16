@@ -61,6 +61,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
 ---
 
 # T005 — Prove the one Storybook configuration hosts eleven story files and re-baseline the M078 pins, owning SC4
@@ -217,3 +218,4 @@ M078_CAPTURE=1 node --test scripts/m078-verdict-claims.test.mjs scripts/ds-story
 ## Log
 
 - pending — sliced by the planner at M080's plan gate. This Log records the one glob landed and the eleven files it resolves to, the M078 pins re-baselined, both re-derived records' before and after bytes and sha256, the heads recorded, the named mutants and that no other record, manifest or product source was changed.
+- 2026-12-16: task reset to pending — plan-files named four head-pinned records undeclared by T005 (research/raw/m077-story-explain-inputs.json, m076-story-gap-inputs.json, m059-record-shapes.json and m055-record-shapes.json, written by armed writer suites T005 declares and read by scripts/showcase-stories-inputs.test.mjs) and land refuses a declared recording whose capture.head is not the landing head, so this task declares the one reader suite scripts/showcase-stories-inputs.test.mjs instead and exempts the four records in this Log, touching no record
