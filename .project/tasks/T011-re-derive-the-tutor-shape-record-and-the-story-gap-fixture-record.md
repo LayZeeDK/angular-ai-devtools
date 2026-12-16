@@ -51,6 +51,8 @@ files:
   - scripts/teardown-leak.test.mjs
   - scripts/token-baseline.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m078-ds-story-inputs.json
+  - research/raw/m079-capability-guidance-inputs.json
 ---
 
 # T011 — Re-derive the tutor shape record and the story-gap fixture record
@@ -178,3 +180,5 @@ M055_CAPTURE=1 node --test scripts/tutor-record-shapes.test.mjs && M076_CAPTURE=
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-story-explain-inputs.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-verdict-claims.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m078-verdict-claims.json and declare its readers
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m078-ds-story-inputs.json declared: scripts/ds-story-inputs.test.mjs writes it with M078_CAPTURE=1, and scripts/capability-guidance-inputs.test.mjs reads it
+- 2026-12-16: task reset to pending — plan-files requires research/raw/m079-capability-guidance-inputs.json declared: scripts/capability-guidance-inputs.test.mjs writes it with M079_CAPTURE=1, and scripts/prompt-capability-guide.test.mjs reads it
