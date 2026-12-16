@@ -418,7 +418,7 @@ describe('PagePickerComponent', () => {
     // that, while M053 adds `webmcp-rehearsal` between `console-read` and `webmcp` — and M059 adds `teardown-leak` between
     // `webmcp` and `components` — and M060 adds `error-routing` between `interaction-story` and
     // `dead-click` — and M064 adds `chunk-failure` after `what-changed` — and M066 adds `schema` after
-    // `title-input` — and M068 adds `head-state` after `field-binder` and M075 adds `story-index` after `outlet` — so a route that quietly
+    // `title-input` — and M068 adds `head-state` after `field-binder` and M075 adds `story-index` after `outlet` — and M076 adds `story-gap` after `story-index` and M077 adds the written lazy route `story-explain` after `image-budget` — so a route that quietly
     // stopped being lazy reddens
     // here as well as in the app suite rather than going unread. The list of lazy paths is one
     // reading of the table and it is not the count: the whole table is pinned below, so an eager
@@ -441,6 +441,7 @@ describe('PagePickerComponent', () => {
     expect(lazy).toContain('outlet');
     expect(lazy).toContain('story-index');
     expect(lazy).toContain('story-gap');
+    expect(lazy).toContain('story-explain');
     expect(lazy).toContain('visual-qa');
     expect(lazy).toContain('tutor-foundations');
     expect(lazy).toContain('tutor-signals');
@@ -462,6 +463,7 @@ describe('PagePickerComponent', () => {
       'chat',
       'picker',
       'image-budget',
+      'story-explain',
       'after-render',
       'sanitizer',
       'redirect',
@@ -504,7 +506,7 @@ describe('PagePickerComponent', () => {
       'what-changed',
     ]);
 
-    // The whole table, in order and to the count — forty-six paths, exactly the ordered list
+    // The whole table, in order and to the count — fifty paths, exactly the ordered list
     // `app.spec.ts`, `chat-entry.component.spec.ts` and `panel-demo.spec.ts` pin. The lazy list above
     // is one reading of the table; without this one an eager route appended to the end would leave
     // this suite green, which is what M045 T007 repairs here.
@@ -518,6 +520,7 @@ describe('PagePickerComponent', () => {
       'chat',
       'picker',
       'image-budget',
+      'story-explain',
       'after-render',
       'sanitizer',
       'redirect',
@@ -559,7 +562,7 @@ describe('PagePickerComponent', () => {
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
     ]);
-    expect(appRoutes).toHaveLength(49);
+    expect(appRoutes).toHaveLength(50);
   });
 });
 

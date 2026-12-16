@@ -6,7 +6,9 @@
 // `storybook-fixture--labeled` sharing the markup-bearing title `Storybook Fixture — café
 // <b>bold</b>`, and `example--default` carrying the odd title `storybook-fixture--labeled`. No entry
 // carries `args`, `argTypes` or `variants` anywhere, no Storybook application, package or `.stories.*`
-// file exists at this head, and no story-explain code, route, view or record exists.
+// file exists at this head, and the story-explain grep reading is re-measured on every run: T001
+// recorded the pre-join absence (exit 1, 0 matches), and T003 moved it to exit 0 with the join,
+// view, component, route and suites this head carries.
 //
 // This suite publishes `research/raw/m077-story-explain-inputs.json` behind its own armed flag
 // `M077_CAPTURE=1` and reads it back unarmed. The record states:
@@ -1434,7 +1436,7 @@ describe('the mutants', () => {
         'measured.bundle.milestone',
         (reported) => {
           reported.measured.bundle.milestone =
-            derived.measured.bundle.milestone === 'M076' ? 'M075' : 'M076';
+            derived.measured.bundle.milestone === 'M077' ? 'M076' : 'M077';
         },
       ],
       [

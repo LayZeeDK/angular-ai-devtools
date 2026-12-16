@@ -695,8 +695,8 @@ describe('the chat route', () => {
       'chat',
       'picker',
       'image-budget', // M026 COM-1 surface
-      'after-render', // M028 SC4 surface: the ordered chain or the state that names its absence
-      'sanitizer', // M029 SC4 surface: the sanitizer finding from a fact list, or its absence state
+      'story-explain', // M077 SC4, SC5 surface: the story's fields, variants, count and args absence, or the named absence
+      ...['after-render', 'sanitizer'], // M028 SC4 surface: the ordered chain or the state that names its absence; M029 SC4 surface: the sanitizer finding from a fact list, or its absence state
       'redirect', // M030 SC4 surface: the walked redirect chain, or its absence state
       'fields', // M031 SC4 surface: the field set, or its absence state
       'lint', // M032 SC4 surface: the diagnostic joined to its input, or its absence state
@@ -745,8 +745,8 @@ describe('the chat route', () => {
       'chat',
       'picker',
       'image-budget', // M026 COM-1 surface
-      'after-render', // M028 SC4 surface
-      'sanitizer', // M029 SC4 surface
+      'story-explain', // M077 SC4, SC5 surface
+      ...['after-render', 'sanitizer'], // M028 SC4 surface; M029 SC4 surface
       'redirect', // M030 SC4 surface
       'fields', // M031 SC4 surface
       'lint', // M032 SC4 surface
@@ -862,5 +862,16 @@ describe('the chat route', () => {
       expect(await route.loadComponent()).toBe(PanelDemoComponent);
       expect(route.data?.['surface']).toBe(surface);
     }
+
+    const storyExplain = appRoutes.find(
+      (route) => route.path === 'story-explain',
+    );
+    if (storyExplain?.loadComponent === undefined) {
+      throw new Error('the story-explain route must load lazily');
+    }
+    expect(storyExplain.component).toBeUndefined();
+    expect(await storyExplain.loadComponent()).toBe(
+      (await import('./story-explain.component')).StoryExplainComponent,
+    );
   });
 });

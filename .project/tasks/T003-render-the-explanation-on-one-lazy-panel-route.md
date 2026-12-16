@@ -2,10 +2,10 @@
 id: T003
 title: Render the explanation on one lazy panel route, move every pin and declare the budget move
 wave: 3
-status: pending
+status: done
 deps: [T002]
-agent: null
-base: null
+agent: build_T003
+base: d1d557eaee2d043380c80364c446ef0b4e128c46
 worktree: null
 task_branch: null
 files:

@@ -3069,7 +3069,7 @@ describe('the panel demo', () => {
     }
     expect(surfaceName).toBe('console');
 
-    // The whole table, in order and to the count — forty-nine paths, the same ordered list
+    // The whole table, in order and to the count — fifty paths, the same ordered list
     // `app.spec.ts`, `chat-entry.component.spec.ts` and `page-picker.component.spec.ts` pin. This
     // suite reads the table for this one route, so without it an appended route would leave it
     // green while the other suites reddened (M045 T007, M047 T003).
@@ -3083,8 +3083,8 @@ describe('the panel demo', () => {
       'chat',
       'picker',
       'image-budget',
-      'after-render',
-      'sanitizer',
+      'story-explain',
+      ...['after-render', 'sanitizer'],
       'redirect',
       'fields',
       'lint',
@@ -3124,7 +3124,7 @@ describe('the panel demo', () => {
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
     ]);
-    expect(appRoutes).toHaveLength(49);
+    expect(appRoutes).toHaveLength(50);
 
     // The capture's own payload shape, and the digest the join reads: both are the recording's.
     expect(recording.capture.payload.keys).toEqual([

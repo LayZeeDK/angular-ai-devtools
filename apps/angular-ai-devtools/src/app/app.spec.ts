@@ -83,8 +83,8 @@ describe('the route table', () => {
       'chat',
       'picker',
       'image-budget',
-      'after-render',
-      'sanitizer',
+      'story-explain',
+      ...['after-render', 'sanitizer'],
       'redirect',
       'fields',
       'lint', // M032 SC4 surface: the diagnostic joined to its input, or its absence state
@@ -575,5 +575,25 @@ describe('the route table', () => {
     expect(
       appRoutes.filter((route) => route.path === 'story-gap'),
     ).toHaveLength(1);
+
+    const storyExplain = appRoutes.find(
+      (route) => route.path === 'story-explain',
+    );
+    expect(storyExplain?.component).toBeUndefined();
+    if (storyExplain?.loadComponent === undefined) {
+      throw new Error('the story-explain route must load lazily');
+    }
+    expect(await storyExplain.loadComponent()).toBe(
+      (await import('./story-explain.component')).StoryExplainComponent,
+    );
+    // The written lazy route carries no surface data: it is not a PANEL_SURFACES entry.
+    expect(storyExplain.data).toBeUndefined();
+    // One entry, so the route this task adds is the only one that answers at that path.
+    expect(
+      appRoutes.filter((route) => route.path === 'story-explain'),
+    ).toHaveLength(1);
+    expect(appRoutes.findIndex((route) => route.path === 'story-explain')).toBe(
+      appRoutes.findIndex((route) => route.path === 'image-budget') + 1,
+    );
   });
 });

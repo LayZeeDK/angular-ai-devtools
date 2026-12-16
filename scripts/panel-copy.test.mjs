@@ -982,10 +982,10 @@ test('the counts the record states are the counts the tree carries', () => {
     'this key adds exactly one loader, and the record says which number it moved',
   );
 
-  // The ordered paths are the nine named routes the table writes out plus one per surface: the
+  // The ordered paths are the ten named routes the table writes out plus one per surface: the
   // mapped literal builds the rest from the list, so the sum is the whole table.
   const written = [...routes.matchAll(/path: '/g)].length;
-  assert.equal(written, 9, 'the table writes out the nine non-surface routes');
+  assert.equal(written, 10, 'the table writes out the ten non-surface routes');
   assert.equal(
     record.counts.orderedPaths,
     written + panelSurfaces,
@@ -1298,5 +1298,189 @@ test('the story-gap pane declares no sentence: its whole copy is a label table',
     /story-gap/,
     'the sentence mutant must redden the copy pin naming the surface: ' +
       sentenceFailure.message,
+  );
+});
+
+test('the story-explain view declares no sentence: its whole copy is a label table', async () => {
+  // M077 T003's view: it lives in `src/panel/story-explain-view.ts`, outside the `panel-*.ts`
+  // copy-surface glob, so the copy digest gains no row and the copy record gains no surface and no
+  // sentence. It renders the join's answer under eight labels and writes no sentence of its own;
+  // every literal in its code is one of those labels or one of its closed state/absence words.
+  const storyExplainView = 'src/panel/story-explain-view.ts';
+  const view = await import(pathToFileURL(join(ROOT, storyExplainView)).href);
+  assert.deepEqual(
+    Object.values(view.LABELS),
+    [
+      'state',
+      'id',
+      'title',
+      'component',
+      'variant',
+      'variantCount',
+      'argsAbsence',
+      'reason',
+    ],
+    'the story-explain view renders under exactly these eight labels',
+  );
+  assert.deepEqual(
+    [...view.FIELDS],
+    ['state', 'story', 'variants', 'variantCount', 'argsAbsence', 'reason'],
+    'the story-explain view enumerates the join’s six rendered fields and no seventh',
+  );
+  assert.deepEqual(
+    [...view.STATES],
+    [
+      'explained',
+      'story-not-in-index',
+      'storybook-absent',
+      'index-unreadable',
+      'on-request',
+      'no-language-model',
+    ],
+    'the story-explain view enumerates its six state words and no seventh',
+  );
+  assert.deepEqual(
+    codeScan(storyExplainView).sentences,
+    [],
+    `the story-explain view writes no sentence-shaped literal, so its whole copy is a label table; it carries ${JSON.stringify(codeScan(storyExplainView).sentences)}`,
+  );
+
+  // The view sits outside the `panel-*.ts` copy-surface glob: neither copy record carries a row for
+  // it, so the digest gains no row and the copy-record counts do not move.
+  const census = JSON.parse(readFileSync(join(ROOT, RECORD), 'utf8'));
+  assert.equal(
+    census.surfaces.find(
+      (/** @type {any} */ row) => row.file === storyExplainView,
+    ),
+    undefined,
+    'the surface census carries no row for the view outside the panel-*.ts glob',
+  );
+  const copyRecord = JSON.parse(readFileSync(join(ROOT, COPY_RECORD), 'utf8'));
+  assert.equal(
+    copyRecord.surfaces.find(
+      (/** @type {any} */ row) => row.file === storyExplainView,
+    ),
+    undefined,
+    'the copy record carries no surface row for the view outside the panel-*.ts glob',
+  );
+
+  const allowed = new Set([
+    ...Object.values(view.LABELS),
+    ...view.STATES,
+    ...view.FIELDS,
+    view.NO_VARIANT_IN_ID,
+    view.NO_DECLARED_ARGS,
+    '',
+    '\\n',
+    'object',
+    'string',
+    'number',
+  ]);
+  /**
+   * Every string literal in the view's code is one of its own table words or a typeof word, and the
+   * one template literal is its label/value line. A mutant that writes a sentence, a remedy or a
+   * file name reddens here naming the literal and the view.
+   * @param {string} source
+   */
+  const assertOnlyTokens = (source) => {
+    const code = source
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/\/\/[^\n]*/g, '');
+    const literals = [...code.matchAll(/(['"])([^'"\n]*)\1/g)].map(
+      (match) => match[2] ?? '',
+    );
+    for (const literal of literals) {
+      assert.ok(
+        allowed.has(literal),
+        `the story-explain view writes only its own label and state tokens; it writes ${JSON.stringify(literal)}`,
+      );
+    }
+    const templates = [...code.matchAll(/`([^`\n]*)`/g)].map(
+      (match) => match[1] ?? '',
+    );
+    assert.deepEqual(
+      templates,
+      ['${label}: ${value}'],
+      `the story-explain view writes only its one label/value line template; it writes ${JSON.stringify(templates)}`,
+    );
+  };
+  assertOnlyTokens(sourceText(storyExplainView));
+
+  // Mutant: a remedy sentence added to the view as a literal. The copy pin must redden naming the
+  // string it wrote and the surface it belongs to.
+  const sentence = 'install storybook to see every story of this component';
+  const sentenceMutant = sourceText(storyExplainView).replace(
+    'export const EXPLAINED = ',
+    `export const PANE_NOTE = '${sentence}';\nexport const EXPLAINED = `,
+  );
+  assert.notEqual(
+    sentenceMutant,
+    sourceText(storyExplainView),
+    'the sentence mutant must change the story-explain view',
+  );
+  const sentenceFailure = reddens(
+    () =>
+      assert.deepEqual(
+        sentencesOf(sentenceMutant),
+        [],
+        `the story-explain view writes no sentence-shaped literal; it carries ${JSON.stringify(sentencesOf(sentenceMutant))}`,
+      ),
+    'a sentence the join did not produce',
+  );
+  assert.match(
+    sentenceFailure.message,
+    /install storybook to see every story of this component/,
+    'the sentence mutant must redden the copy pin naming the sentence: ' +
+      sentenceFailure.message,
+  );
+
+  // Mutant: a suggested story file named in the view, a literal no state word or label covers.
+  const suggestedFile = 'src/app/app.stories.ts';
+  const fileMutant = sourceText(storyExplainView).replace(
+    'export const EXPLAINED = ',
+    `export const SUGGESTED_FILE = '${suggestedFile}';\nexport const EXPLAINED = `,
+  );
+  assert.notEqual(
+    fileMutant,
+    sourceText(storyExplainView),
+    'the suggested-file mutant must change the story-explain view',
+  );
+  const fileFailure = reddens(
+    () => assertOnlyTokens(fileMutant),
+    'a suggested story file named by the view',
+  );
+  assert.match(
+    fileFailure.message,
+    /src\/app\/app\.stories\.ts/,
+    'the file mutant must redden the copy pin naming the file: ' +
+      fileFailure.message,
+  );
+  assert.match(
+    fileFailure.message,
+    /story-explain view/,
+    'the file mutant must redden the copy pin naming the view: ' +
+      fileFailure.message,
+  );
+
+  // Mutant: a remedy command added to the view as a literal.
+  const remedy = 'run the storybook init command to scaffold a story';
+  const remedyMutant = sourceText(storyExplainView).replace(
+    'export const EXPLAINED = ',
+    `export const REMEDY = '${remedy}';\nexport const EXPLAINED = `,
+  );
+  assert.notEqual(
+    remedyMutant,
+    sourceText(storyExplainView),
+    'the remedy mutant must change the story-explain view',
+  );
+  const remedyFailure = reddens(
+    () => assertOnlyTokens(remedyMutant),
+    'a remedy the join did not produce',
+  );
+  assert.match(
+    remedyFailure.message,
+    /run the storybook init command to scaffold a story/,
+    'the remedy mutant must redden the copy pin naming the remedy: ' +
+      remedyFailure.message,
   );
 });
