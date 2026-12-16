@@ -52,6 +52,8 @@ files:
   - scripts/storybook-mutants.test.mjs
   - scripts/token-baseline.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - research/raw/m078-ds-story-inputs.json
+  - research/raw/m079-capability-guidance-inputs.json
 ---
 
 # T010 — Re-derive the gate-shape and record-shape records this milestone's suites stale
@@ -188,3 +190,5 @@ M044_CAPTURE=1 node --test scripts/gate-integrity.test.mjs && M059_CAPTURE=1 nod
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-story-explain-inputs.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-verdict-claims.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m078-verdict-claims.json and declare its readers
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m078-ds-story-inputs.json
+- 2026-12-16: task reset to pending — plan-files closure: declare research/raw/m079-capability-guidance-inputs.json
