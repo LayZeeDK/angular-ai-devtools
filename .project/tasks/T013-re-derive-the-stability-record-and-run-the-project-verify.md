@@ -58,6 +58,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
+  - scripts/m079-verdict-claims.test.mjs
 ---
 
 # T013 — Re-derive the stability record and run the project verify
@@ -218,3 +219,4 @@ M056_CAPTURE=1 node --test scripts/gate-stability-record.test.mjs && node script
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-story-explain-inputs.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m077-verdict-claims.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m078-verdict-claims.json and declare its readers
+- 2026-12-16: task reset to pending — plan-files requires scripts/m079-verdict-claims.test.mjs declared: it reads research/raw/m079-verdict-claims.json
