@@ -1,0 +1,277 @@
+head: 839fc320d1f792216e347daf35b16df77a3deaf6 at 2026-12-16T04:53:26.082Z
+▶ the design-system declaration baseline and panel pins, armed
+  ✔ M078_CAPTURE=1 re-derives, writes only what moved, and a second armed run changes no byte (290.8569ms)
+  ℹ armed run: nothing moved, nothing written
+  ℹ armed idempotence: 6328 bytes, sha256 29aa49d6b270a85f54716d8b44db72a24dc3b0c7aeb301f404611e06ec0e9af0 before and after the second run
+✔ the design-system declaration baseline and panel pins, armed (291.5366ms)
+▶ the design-system declaration baseline and the measured pins
+  ✔ unarmed: the record is exactly what this head derives from the tree (128.1156ms)
+  ℹ record: head 839fc320d1f792216e347daf35b16df77a3deaf6, 6328 bytes, sha256 29aa49d6b270a85f54716d8b44db72a24dc3b0c7aeb301f404611e06ec0e9af0
+  ✔ the five design-system declarations are carried verbatim with their class, selector, source and sha256 (1.2108ms)
+  ✔ the eight pin suites carry their paths and sha256, and the stylesheet its lines, bytes and sha256 (0.9948ms)
+  ✔ the measured panel pins are re-measured from the tree and recorded (126.6311ms)
+  ℹ measured: 40 panel surfaces, 10 written route literals, budget 520kb/1mb, baseline 535.44 kB, move M077 68.41 kB to ceiling 603.85 kB, test chain 5 stages and 6 globs with 0 story matches, 36 recordings rows beside this record own row
+  ✔ the pre-milestone Storybook absence is frozen provenance at capture.head (144.1483ms)
+  ℹ preMilestone: head 839fc320d1f792216e347daf35b16df77a3deaf6, 0 .stories.* files, 0 Storybook package mentions, 0 .storybook director(ies), 36 recordings rows
+  ✔ the manifest row and the census reason row name this suite and its arm (1.557ms)
+  ✔ a default run is a read: the record bytes hash the same before and after (0.549ms)
+  ℹ research/raw/m078-ds-story-inputs.json at load: 6328 bytes, sha256 29aa49d6b270a85f54716d8b44db72a24dc3b0c7aeb301f404611e06ec0e9af0
+  ℹ research/raw/m078-ds-story-inputs.json after the run: sha256 29aa49d6b270a85f54716d8b44db72a24dc3b0c7aeb301f404611e06ec0e9af0
+✔ the design-system declaration baseline and the measured pins (403.8884ms)
+▶ the mutants
+  ✔ a changed selector reddens naming declarations[0].selector and both values (142.3071ms)
+  ℹ changed-selector mutant red: a changed selector: the recorded value and this head's reading first differ at declarations[0].selector: recorded "app-mutant-shell", derived "app-panel-shell"
+  ✔ a moved declaration sha256 or pin-suite hash reddens naming the row it changed (130.2884ms)
+  ℹ moved-declaration-hash mutant red: a moved declaration hash: the recorded value and this head's reading first differ at declarations[1].sha256: recorded "099eb221725322c4da022ea2e9f08d2eb54788d350e0d25fa3598847c95ade0f", derived "a99eb221725322c4da022ea2e9f08d2eb54788d350e0d25fa3598847c95ade0f"
+  ℹ moved-pin-suite-hash mutant red: a moved pin-suite hash: the recorded value and this head's reading first differ at pinSuites[2].sha256: recorded "0806611e7a61582b236c9d54338902137f22c43a11229a51a2c7bae231bcddeb", derived "c806611e7a61582b236c9d54338902137f22c43a11229a51a2c7bae231bcddeb"
+  ℹ moved-pin-suite-path mutant red: a moved pin-suite path: the recorded value and this head's reading first differ at pinSuites[0].path: recorded "apps/angular-ai-devtools/src/app/answer-block.component.spec.ts", derived "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts"
+  ℹ dropped-pin-suite mutant red: a dropped pin suite: the recorded value and this head's reading first differ at pinSuites: recorded 7 item(s), derived 8 item(s) (pinSuites[7] = {"path":"scripts/panel-copy.test.mjs","sha256":"f87052421788029b6b6550bb7f3bcdb0f7aaccbbbea5cea69cecb09c36d488cd"})
+  ✔ a sixth declaration invented reddens naming the row it added (129.2783ms)
+  ℹ sixth-declaration mutant red: a sixth declaration: the recorded value and this head's reading first differ at declarations: recorded 6 item(s), derived 5 item(s) (declarations[5] = {"class":"PanelSixthComponent","selector":"app-sixth","source":"apps/angular-ai-devtools/src/app/panel-sixth.component.ts","sha256":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"})
+  ✔ a changed stylesheet reading reddens naming the field and both values (126.3875ms)
+  ℹ stylesheet lines mutant red: a mutant stylesheet lines: the recorded value and this head's reading first differ at stylesheet.lines: recorded 302, derived 301
+  ℹ stylesheet bytes mutant red: a mutant stylesheet bytes: the recorded value and this head's reading first differ at stylesheet.bytes: recorded 11649, derived 11648
+  ℹ stylesheet sha256 mutant red: a mutant stylesheet sha256: the recorded value and this head's reading first differ at stylesheet.sha256: recorded "0926ba86a8553bb2216247e1fc5459026af0eac680fd0f0ad8a65e3eb05ec799", derived "4926ba86a8553bb2216247e1fc5459026af0eac680fd0f0ad8a65e3eb05ec799"
+  ✔ a mutant moving any measured count, constant or glob reddens naming it against the tree own reading (129.2438ms)
+  ℹ panel surfaces mutant red: a mutant panel surfaces pin: the recorded value and this head's reading first differ at measured.panelSurfaces: recorded 41, derived 40
+  ℹ written route literals mutant red: a mutant written route literals pin: the recorded value and this head's reading first differ at measured.writtenRouteLiterals: recorded 11, derived 10
+  ℹ expected initial budget warning mutant red: a mutant expected initial budget warning pin: the recorded value and this head's reading first differ at measured.bundle.expectedInitialBudget.maximumWarning: recorded "600kb", derived "520kb"
+  ℹ expected initial budget error mutant red: a mutant expected initial budget error pin: the recorded value and this head's reading first differ at measured.bundle.expectedInitialBudget.maximumError: recorded "2mb", derived "1mb"
+  ℹ project initial budget warning mutant red: a mutant project initial budget warning pin: the recorded value and this head's reading first differ at measured.bundle.projectInitialBudget.maximumWarning: recorded "600kb", derived "520kb"
+  ℹ pre-milestone baseline mutant red: a mutant pre-milestone baseline pin: the recorded value and this head's reading first differ at measured.bundle.preMilestoneInitialKb: recorded 535.45, derived 535.44
+  ℹ budget milestone mutant red: a mutant budget milestone pin: the recorded value and this head's reading first differ at measured.bundle.milestoneBudgetMove.milestone: recorded "M076", derived "M077"
+  ℹ budget declared move mutant red: a mutant budget declared move pin: the recorded value and this head's reading first differ at measured.bundle.milestoneBudgetMove.costKb: recorded 68.42, derived 68.41
+  ℹ budget ceiling mutant red: a mutant budget ceiling pin: the recorded value and this head's reading first differ at measured.bundle.milestoneBudgetMove.ceilingKb: recorded 603.86, derived 603.85
+  ℹ tsconfig.check include mutant red: a mutant tsconfig.check include pin: the recorded value and this head's reading first differ at measured.tsconfigCheck.include: recorded 3 item(s), derived 2 item(s) (measured.tsconfigCheck.include[2] = "src/**/*.spec.ts")
+  ℹ tsconfig.check exclude mutant red: a mutant tsconfig.check exclude pin: the recorded value and this head's reading first differ at measured.tsconfigCheck.exclude[0]: recorded "src/**/*.stories.ts", derived "src/**/*.node.test.ts"
+  ℹ tsconfig.app include mutant red: a mutant tsconfig.app include pin: the recorded value and this head's reading first differ at measured.tsconfigApp.include: recorded 2 item(s), derived 1 item(s) (measured.tsconfigApp.include[1] = "src/**/*.stories.ts")
+  ℹ tsconfig.app exclude mutant red: a mutant tsconfig.app exclude pin: the recorded value and this head's reading first differ at measured.tsconfigApp.exclude: recorded 3 item(s), derived 2 item(s) (measured.tsconfigApp.exclude[2] = "src/**/*.stories.ts")
+  ℹ panel test target include mutant red: a mutant panel test target include pin: the recorded value and this head's reading first differ at measured.panelTestTarget.include: recorded 2 item(s), derived 1 item(s) (measured.panelTestTarget.include[1] = "**/*.stories.ts")
+  ℹ panel test target exclude mutant red: a mutant panel test target exclude pin: the recorded value and this head's reading first differ at measured.panelTestTarget.exclude: recorded 2 item(s), derived 1 item(s) (measured.panelTestTarget.exclude[1] = "**/*.stories.ts")
+  ℹ test chain stage mutant red: a mutant test chain stage pin: the recorded value and this head's reading first differ at measured.testChain.stages[0]: recorded "node --experimental-strip-types --test \"apps/**/*.stories.ts\"", derived "node --experimental-strip-types --test \"scripts/**/*.test.mjs\" \"extension/**/*.test.mjs\" \"src/**/*.test.ts\" \"src/**/*.spec.ts\""
+  ℹ test chain glob mutant red: a mutant test chain glob pin: the recorded value and this head's reading first differ at measured.testChain.globs: recorded 7 item(s), derived 6 item(s) (measured.testChain.globs[6] = "apps/**/*.stories.ts")
+  ℹ test chain story matches mutant red: a mutant test chain story matches pin: the recorded value and this head's reading first differ at measured.testChain.storyGlobMatches: recorded 1, derived 0
+  ℹ recordings rows mutant red: a mutant recordings rows pin: the recorded value and this head's reading first differ at measured.recordingsRows: recorded 37, derived 36
+  ✔ a mutant changing any absence value reddens naming the field (130.9534ms)
+  ℹ story files mutant red: a mutant story files: the recorded value and this head's reading first differ at preMilestone.storyFiles: recorded 1, derived 0
+  ℹ storybook package.json mentions mutant red: a mutant storybook package.json mentions: the recorded value and this head's reading first differ at preMilestone.storybookPackage.packageJson: recorded 1, derived 0
+  ℹ storybook package-lock mentions mutant red: a mutant storybook package-lock mentions: the recorded value and this head's reading first differ at preMilestone.storybookPackage.packageLockJson: recorded 1, derived 0
+  ℹ storybook package total mutant red: a mutant storybook package total: the recorded value and this head's reading first differ at preMilestone.storybookPackage.total: recorded 1, derived 0
+  ℹ storybook directory found count mutant red: a mutant storybook directory found count: the recorded value and this head's reading first differ at preMilestone.storybookDirectory.found: recorded 1, derived 0
+  ℹ storybook directory presence mutant red: a mutant storybook directory presence: the recorded value and this head's reading first differ at preMilestone.storybookDirectory.present: recorded true, derived false
+  ℹ pre-milestone recordings rows mutant red: a mutant pre-milestone recordings rows: the recorded value and this head's reading first differ at preMilestone.recordingsRows: recorded 35, derived 36
+  ℹ pre-milestone head mutant red: a mutant pre-milestone head: the recorded value and this head's reading first differ at preMilestone.head: recorded "039fc320d1f792216e347daf35b16df77a3deaf6", derived "839fc320d1f792216e347daf35b16df77a3deaf6"
+✔ the mutants (788.8199ms)
+ℹ tests 14
+ℹ suites 3
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1611.2845
+▶ the design-system declaration baseline and the measured pins
+  ✔ unarmed: the record is exactly what this head derives from the tree (181.1129ms)
+  ℹ record: head 839fc320d1f792216e347daf35b16df77a3deaf6, 6328 bytes, sha256 29aa49d6b270a85f54716d8b44db72a24dc3b0c7aeb301f404611e06ec0e9af0
+  ✔ the five design-system declarations are carried verbatim with their class, selector, source and sha256 (1.1419ms)
+  ✔ the eight pin suites carry their paths and sha256, and the stylesheet its lines, bytes and sha256 (1.8623ms)
+  ✔ the measured panel pins are re-measured from the tree and recorded (172.9561ms)
+  ℹ measured: 40 panel surfaces, 10 written route literals, budget 520kb/1mb, baseline 535.44 kB, move M077 68.41 kB to ceiling 603.85 kB, test chain 5 stages and 6 globs with 0 story matches, 36 recordings rows beside this record own row
+  ✔ the pre-milestone Storybook absence is frozen provenance at capture.head (163.9689ms)
+  ℹ preMilestone: head 839fc320d1f792216e347daf35b16df77a3deaf6, 0 .stories.* files, 0 Storybook package mentions, 0 .storybook director(ies), 36 recordings rows
+  ✔ the manifest row and the census reason row name this suite and its arm (1.3026ms)
+  ✔ a default run is a read: the record bytes hash the same before and after (0.2739ms)
+  ℹ research/raw/m078-ds-story-inputs.json at load: 6328 bytes, sha256 29aa49d6b270a85f54716d8b44db72a24dc3b0c7aeb301f404611e06ec0e9af0
+  ℹ research/raw/m078-ds-story-inputs.json after the run: sha256 29aa49d6b270a85f54716d8b44db72a24dc3b0c7aeb301f404611e06ec0e9af0
+✔ the design-system declaration baseline and the measured pins (523.6776ms)
+▶ the mutants
+  ✔ a changed selector reddens naming declarations[0].selector and both values (160.7517ms)
+  ℹ changed-selector mutant red: a changed selector: the recorded value and this head's reading first differ at declarations[0].selector: recorded "app-mutant-shell", derived "app-panel-shell"
+  ✔ a moved declaration sha256 or pin-suite hash reddens naming the row it changed (162.3658ms)
+  ℹ moved-declaration-hash mutant red: a moved declaration hash: the recorded value and this head's reading first differ at declarations[1].sha256: recorded "099eb221725322c4da022ea2e9f08d2eb54788d350e0d25fa3598847c95ade0f", derived "a99eb221725322c4da022ea2e9f08d2eb54788d350e0d25fa3598847c95ade0f"
+  ℹ moved-pin-suite-hash mutant red: a moved pin-suite hash: the recorded value and this head's reading first differ at pinSuites[2].sha256: recorded "0806611e7a61582b236c9d54338902137f22c43a11229a51a2c7bae231bcddeb", derived "c806611e7a61582b236c9d54338902137f22c43a11229a51a2c7bae231bcddeb"
+  ℹ moved-pin-suite-path mutant red: a moved pin-suite path: the recorded value and this head's reading first differ at pinSuites[0].path: recorded "apps/angular-ai-devtools/src/app/answer-block.component.spec.ts", derived "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts"
+  ℹ dropped-pin-suite mutant red: a dropped pin suite: the recorded value and this head's reading first differ at pinSuites: recorded 7 item(s), derived 8 item(s) (pinSuites[7] = {"path":"scripts/panel-copy.test.mjs","sha256":"f87052421788029b6b6550bb7f3bcdb0f7aaccbbbea5cea69cecb09c36d488cd"})
+  ✔ a sixth declaration invented reddens naming the row it added (161.5311ms)
+  ℹ sixth-declaration mutant red: a sixth declaration: the recorded value and this head's reading first differ at declarations: recorded 6 item(s), derived 5 item(s) (declarations[5] = {"class":"PanelSixthComponent","selector":"app-sixth","source":"apps/angular-ai-devtools/src/app/panel-sixth.component.ts","sha256":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"})
+  ✔ a changed stylesheet reading reddens naming the field and both values (169.6364ms)
+  ℹ stylesheet lines mutant red: a mutant stylesheet lines: the recorded value and this head's reading first differ at stylesheet.lines: recorded 302, derived 301
+  ℹ stylesheet bytes mutant red: a mutant stylesheet bytes: the recorded value and this head's reading first differ at stylesheet.bytes: recorded 11649, derived 11648
+  ℹ stylesheet sha256 mutant red: a mutant stylesheet sha256: the recorded value and this head's reading first differ at stylesheet.sha256: recorded "0926ba86a8553bb2216247e1fc5459026af0eac680fd0f0ad8a65e3eb05ec799", derived "4926ba86a8553bb2216247e1fc5459026af0eac680fd0f0ad8a65e3eb05ec799"
+  ✔ a mutant moving any measured count, constant or glob reddens naming it against the tree own reading (172.7463ms)
+  ℹ panel surfaces mutant red: a mutant panel surfaces pin: the recorded value and this head's reading first differ at measured.panelSurfaces: recorded 41, derived 40
+  ℹ written route literals mutant red: a mutant written route literals pin: the recorded value and this head's reading first differ at measured.writtenRouteLiterals: recorded 11, derived 10
+  ℹ expected initial budget warning mutant red: a mutant expected initial budget warning pin: the recorded value and this head's reading first differ at measured.bundle.expectedInitialBudget.maximumWarning: recorded "600kb", derived "520kb"
+  ℹ expected initial budget error mutant red: a mutant expected initial budget error pin: the recorded value and this head's reading first differ at measured.bundle.expectedInitialBudget.maximumError: recorded "2mb", derived "1mb"
+  ℹ project initial budget warning mutant red: a mutant project initial budget warning pin: the recorded value and this head's reading first differ at measured.bundle.projectInitialBudget.maximumWarning: recorded "600kb", derived "520kb"
+  ℹ pre-milestone baseline mutant red: a mutant pre-milestone baseline pin: the recorded value and this head's reading first differ at measured.bundle.preMilestoneInitialKb: recorded 535.45, derived 535.44
+  ℹ budget milestone mutant red: a mutant budget milestone pin: the recorded value and this head's reading first differ at measured.bundle.milestoneBudgetMove.milestone: recorded "M076", derived "M077"
+  ℹ budget declared move mutant red: a mutant budget declared move pin: the recorded value and this head's reading first differ at measured.bundle.milestoneBudgetMove.costKb: recorded 68.42, derived 68.41
+  ℹ budget ceiling mutant red: a mutant budget ceiling pin: the recorded value and this head's reading first differ at measured.bundle.milestoneBudgetMove.ceilingKb: recorded 603.86, derived 603.85
+  ℹ tsconfig.check include mutant red: a mutant tsconfig.check include pin: the recorded value and this head's reading first differ at measured.tsconfigCheck.include: recorded 3 item(s), derived 2 item(s) (measured.tsconfigCheck.include[2] = "src/**/*.spec.ts")
+  ℹ tsconfig.check exclude mutant red: a mutant tsconfig.check exclude pin: the recorded value and this head's reading first differ at measured.tsconfigCheck.exclude[0]: recorded "src/**/*.stories.ts", derived "src/**/*.node.test.ts"
+  ℹ tsconfig.app include mutant red: a mutant tsconfig.app include pin: the recorded value and this head's reading first differ at measured.tsconfigApp.include: recorded 2 item(s), derived 1 item(s) (measured.tsconfigApp.include[1] = "src/**/*.stories.ts")
+  ℹ tsconfig.app exclude mutant red: a mutant tsconfig.app exclude pin: the recorded value and this head's reading first differ at measured.tsconfigApp.exclude: recorded 3 item(s), derived 2 item(s) (measured.tsconfigApp.exclude[2] = "src/**/*.stories.ts")
+  ℹ panel test target include mutant red: a mutant panel test target include pin: the recorded value and this head's reading first differ at measured.panelTestTarget.include: recorded 2 item(s), derived 1 item(s) (measured.panelTestTarget.include[1] = "**/*.stories.ts")
+  ℹ panel test target exclude mutant red: a mutant panel test target exclude pin: the recorded value and this head's reading first differ at measured.panelTestTarget.exclude: recorded 2 item(s), derived 1 item(s) (measured.panelTestTarget.exclude[1] = "**/*.stories.ts")
+  ℹ test chain stage mutant red: a mutant test chain stage pin: the recorded value and this head's reading first differ at measured.testChain.stages[0]: recorded "node --experimental-strip-types --test \"apps/**/*.stories.ts\"", derived "node --experimental-strip-types --test \"scripts/**/*.test.mjs\" \"extension/**/*.test.mjs\" \"src/**/*.test.ts\" \"src/**/*.spec.ts\""
+  ℹ test chain glob mutant red: a mutant test chain glob pin: the recorded value and this head's reading first differ at measured.testChain.globs: recorded 7 item(s), derived 6 item(s) (measured.testChain.globs[6] = "apps/**/*.stories.ts")
+  ℹ test chain story matches mutant red: a mutant test chain story matches pin: the recorded value and this head's reading first differ at measured.testChain.storyGlobMatches: recorded 1, derived 0
+  ℹ recordings rows mutant red: a mutant recordings rows pin: the recorded value and this head's reading first differ at measured.recordingsRows: recorded 37, derived 36
+  ✔ a mutant changing any absence value reddens naming the field (175.1333ms)
+  ℹ story files mutant red: a mutant story files: the recorded value and this head's reading first differ at preMilestone.storyFiles: recorded 1, derived 0
+  ℹ storybook package.json mentions mutant red: a mutant storybook package.json mentions: the recorded value and this head's reading first differ at preMilestone.storybookPackage.packageJson: recorded 1, derived 0
+  ℹ storybook package-lock mentions mutant red: a mutant storybook package-lock mentions: the recorded value and this head's reading first differ at preMilestone.storybookPackage.packageLockJson: recorded 1, derived 0
+  ℹ storybook package total mutant red: a mutant storybook package total: the recorded value and this head's reading first differ at preMilestone.storybookPackage.total: recorded 1, derived 0
+  ℹ storybook directory found count mutant red: a mutant storybook directory found count: the recorded value and this head's reading first differ at preMilestone.storybookDirectory.found: recorded 1, derived 0
+  ℹ storybook directory presence mutant red: a mutant storybook directory presence: the recorded value and this head's reading first differ at preMilestone.storybookDirectory.present: recorded true, derived false
+  ℹ pre-milestone recordings rows mutant red: a mutant pre-milestone recordings rows: the recorded value and this head's reading first differ at preMilestone.recordingsRows: recorded 35, derived 36
+  ℹ pre-milestone head mutant red: a mutant pre-milestone head: the recorded value and this head's reading first differ at preMilestone.head: recorded "039fc320d1f792216e347daf35b16df77a3deaf6", derived "839fc320d1f792216e347daf35b16df77a3deaf6"
+✔ the mutants (1002.6195ms)
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (16.6381ms)
+  ✔ refuses an empty manifest (0.2303ms)
+  ✔ refuses a manifest with the m068 row dropped (11.8772ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (12.6978ms)
+✔ recordings-manifest (42.4407ms)
+▶ recordings-manifest reverse
+  ✔ every capture-backed record on disk has a row stating its derived suite and arm (25.7658ms)
+  ✔ mutant: the m076 verdict-claims row deleted in memory reddens naming the record it orphaned (48.2989ms)
+  ✔ mutant: an arm disagreeing with its record capture reddens naming the arm (20.4951ms)
+  ✔ mutant: the m077 verdict-claims row deleted in memory reddens naming the record it orphaned (36.9047ms)
+  ✔ mutant: the m077 verdict-claims row arm changed away from its record capture reddens naming the arm (17.8124ms)
+✔ recordings-manifest reverse (149.6985ms)
+ℹ tests 22
+ℹ suites 4
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1675.5618
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M078; stages archive-paths
+gate-integrity: archive-paths clean - examined 24 live path reference(s) of 243 reference(s) in 242 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M078; stages fix-record
+gate-integrity: fix-record clean - examined 0 claim(s) in 11 task log(s) of .project/tasks (logs of M078) against 16 changed path(s) of 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6 (rule ship: M077's ship commit, 371725a0 (ship: M077 — storybook-story-explain); the head is this tree's HEAD, 839fc320 (state: settle before T001); claims: declared)
+gate-integrity: fix-record pins - 54 declared path(s) byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as changes
+gate-integrity: pin research/raw/m078-ds-story-inputs.json at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:206 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/recordings.json at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:212 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-inputs.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:212 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-inputs.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:212 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:212 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/story-explain.component.spec.ts at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin research/raw/m078-ds-story-inputs.json at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-inputs.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m076-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/m077-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/recordings.json at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-inputs.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-mutants.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-inputs.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-mutants.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-reader.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-five-design-system-declarations-and-the-pins-a-storybook-application-touches.md:214 (T001) - declared and byte-identical across 371725a01e8a04c8e20a9a0192f7d4e555dd1ef6..839fc320d1f792216e347daf35b16df77a3deaf6, recorded and not judged as a change
+gate-integrity: pass - 0 finding(s), 0 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check scripts/ds-story-inputs.test.mjs research/raw/m078-ds-story-inputs.json scripts/recordings.json scripts/gate-integrity.test.mjs

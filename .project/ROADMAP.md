@@ -2647,8 +2647,8 @@ Open questions
 Depends on: [M069]
 Programme: Generation 4 · Batch: design system · Group: design system
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/078-ds-story-variants
 Integrated: null
 
 Goal: Every design-system component ships a story that exposes its args and at least one variant, so the design system can be reviewed in its own Storybook.
