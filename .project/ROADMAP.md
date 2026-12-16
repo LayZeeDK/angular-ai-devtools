@@ -2618,8 +2618,8 @@ Open questions
 Depends on: [M076]
 Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/077-storybook-story-explain
 Integrated: null
 
 Goal: The panel explains one story: its args, its variants and what it does not exercise.
