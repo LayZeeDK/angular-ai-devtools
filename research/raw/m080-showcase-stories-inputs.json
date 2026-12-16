@@ -1,0 +1,695 @@
+{
+  "schema": "m080-showcase-stories-inputs/v1",
+  "milestone": "M080",
+  "task": "T001",
+  "question": "Which Storybook configuration, which package pin, which design-system inventory, which six explainer surfaces with which recorded facts and which panel pins does this milestone host at this head, and which records does it stale?",
+  "capture": {
+    "command": "M080_CAPTURE=1 node --test scripts/showcase-stories-inputs.test.mjs",
+    "check": "node --test scripts/showcase-stories-inputs.test.mjs",
+    "records": "research/raw/m080-showcase-stories-inputs.json",
+    "head": "2d852260e668eeb03cd142c7ef754e020985315b",
+    "armedBy": "M080_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives every invariant field from the tree at capture.head and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against the tree at capture.head rather than against its own head, so a later task that lands the showcase stories, the Storybook configuration or a recordings row moves nothing in this baseline; the one reading taken from the working tree is the absence of node_modules/@storybook, because node_modules is not committed and the absence is the invariant"
+  },
+  "storybook": {
+    "main": {
+      "path": ".storybook/main.ts",
+      "lines": 6,
+      "bytes": 355,
+      "sha256": "1bf96299117d7dcc0867ccd2f3ce4f8beb2b7b9865341feb22c69548e75eec19",
+      "stories": [
+        "../apps/angular-ai-devtools/src/ds/*.stories.ts"
+      ],
+      "framework": false,
+      "addons": false,
+      "byteStatement": "The Storybook main configuration this record measures is 355 bytes, the total storybook.main.bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+    },
+    "preview": {
+      "path": ".storybook/preview.ts",
+      "lines": 5,
+      "bytes": 249,
+      "sha256": "0888a697f3f34b2537f148e7cd2a8fe784ddadd601dacf6abf10a3006565ddd2",
+      "byteStatement": "The Storybook preview configuration this record measures is 249 bytes, the total storybook.preview.bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+    },
+    "stylesheets": [
+      "../apps/angular-ai-devtools/src/styles.css"
+    ]
+  },
+  "pin": {
+    "name": "@storybook/angular",
+    "version": "11.0.6",
+    "packageJson": {
+      "file": "package.json",
+      "line": 42,
+      "range": "11.0.6",
+      "lineText": "\"@storybook/angular\": \"11.0.6\","
+    },
+    "packageLock": {
+      "file": "package-lock.json",
+      "rootLine": 34,
+      "rootRange": "11.0.6",
+      "rootLineText": "\"@storybook/angular\": \"11.0.6\",",
+      "lockedPath": "node_modules/@storybook/angular",
+      "lockedVersion": "11.0.6",
+      "lockedLines": "8904-8907"
+    },
+    "installed": {
+      "path": "node_modules/@storybook",
+      "present": false
+    }
+  },
+  "designSystem": {
+    "declaration": {
+      "path": "apps/angular-ai-devtools/src/ds/ds-components.ts",
+      "lines": 59,
+      "bytes": 2586,
+      "sha256": "643b86784210a55751a4b85e1703e52e1db3074efe555faea0ec34422abbe742",
+      "byteStatement": "The design-system inventory declaration this record measures is 2586 bytes, the total designSystem.declaration.bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+    },
+    "rowCount": 5,
+    "rows": [
+      {
+        "component": "PanelShellComponent",
+        "selector": "app-panel-shell",
+        "source": "apps/angular-ai-devtools/src/app/panel-shell.component.ts",
+        "story": "apps/angular-ai-devtools/src/ds/shell.stories.ts"
+      },
+      {
+        "component": "AnswerBlockComponent",
+        "selector": "app-answer",
+        "source": "apps/angular-ai-devtools/src/app/answer-block.component.ts",
+        "story": "apps/angular-ai-devtools/src/ds/answer-block.stories.ts"
+      },
+      {
+        "component": "PanelToastOutletComponent",
+        "selector": "app-panel-toast",
+        "source": "apps/angular-ai-devtools/src/app/panel-toast.service.ts",
+        "story": "apps/angular-ai-devtools/src/ds/toast.stories.ts"
+      },
+      {
+        "component": "PanelConfirmDialogComponent",
+        "selector": "app-panel-confirm-dialog",
+        "source": "apps/angular-ai-devtools/src/app/panel-confirm-dialog.component.ts",
+        "story": "apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts"
+      },
+      {
+        "component": "PanelTooltipDirective",
+        "selector": "[appPanelTooltip]",
+        "source": "apps/angular-ai-devtools/src/app/panel-tooltip.ts",
+        "story": "apps/angular-ai-devtools/src/ds/tooltip.stories.ts"
+      }
+    ],
+    "storyFiles": [
+      "apps/angular-ai-devtools/src/ds/answer-block.stories.ts",
+      "apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts",
+      "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+      "apps/angular-ai-devtools/src/ds/toast.stories.ts",
+      "apps/angular-ai-devtools/src/ds/tooltip.stories.ts"
+    ],
+    "stories": [
+      {
+        "path": "apps/angular-ai-devtools/src/ds/answer-block.stories.ts",
+        "lines": 18,
+        "bytes": 511,
+        "sha256": "cb4f9869c55a873dd9606457c0a7801b938bae82b836321b7e66d194691c77ef",
+        "importSpecifier": "../app/answer-block.component",
+        "importName": "AnswerBlockComponent",
+        "storyPath": "apps/angular-ai-devtools/src/ds/answer-block.stories.ts",
+        "args": {
+          "value": "The answer arrives as <b>text</b>, not markup — café",
+          "className": "ai-answer"
+        },
+        "variantNames": [
+          "Default",
+          "Unclassed"
+        ],
+        "variantCount": 2,
+        "byteStatement": "The design-system story file apps/angular-ai-devtools/src/ds/answer-block.stories.ts this record measures is 511 bytes, the total designSystem.stories[0].bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts",
+        "lines": 20,
+        "bytes": 634,
+        "sha256": "048f82c3fed580e4959fb2a2ccfae59fe94e65253e80fc5b3b09d3baf1edcef3",
+        "importSpecifier": "../app/panel-confirm-dialog.component",
+        "importName": "PanelConfirmDialogComponent",
+        "storyPath": "apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts",
+        "args": {
+          "title": "Confirm action",
+          "body": "Do you want to continue with this action?",
+          "acceptLabel": "Accept",
+          "dismissLabel": "Dismiss"
+        },
+        "variantNames": [
+          "Default",
+          "Destructive"
+        ],
+        "variantCount": 2,
+        "byteStatement": "The design-system story file apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts this record measures is 634 bytes, the total designSystem.stories[1].bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+        "lines": 22,
+        "bytes": 601,
+        "sha256": "357e19c474cb02b811eaf116d2273458c2a2a92370b5c83d5b28130def95d4b9",
+        "importSpecifier": "../app/panel-shell.component",
+        "importName": "PanelShellComponent",
+        "storyPath": "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+        "args": {
+          "confirmTitle": "Confirm action",
+          "toastMessage": "Panel shell controls are ready"
+        },
+        "variantNames": [
+          "Default",
+          "Confirming",
+          "ToastRaised"
+        ],
+        "variantCount": 3,
+        "byteStatement": "The design-system story file apps/angular-ai-devtools/src/ds/shell.stories.ts this record measures is 601 bytes, the total designSystem.stories[2].bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/ds/toast.stories.ts",
+        "lines": 17,
+        "bytes": 461,
+        "sha256": "81654b9ae524f3b332683f64fa0b3e1e4e3c9e6e9f02ba5b2f82159b13fc1849",
+        "importSpecifier": "../app/panel-toast.service",
+        "importName": "PanelToastOutletComponent",
+        "storyPath": "apps/angular-ai-devtools/src/ds/toast.stories.ts",
+        "args": {
+          "message": "Copied to the clipboard"
+        },
+        "variantNames": [
+          "Default",
+          "Dismissed"
+        ],
+        "variantCount": 2,
+        "byteStatement": "The design-system story file apps/angular-ai-devtools/src/ds/toast.stories.ts this record measures is 461 bytes, the total designSystem.stories[3].bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+      },
+      {
+        "path": "apps/angular-ai-devtools/src/ds/tooltip.stories.ts",
+        "lines": 17,
+        "bytes": 522,
+        "sha256": "319a18e9f322d3ed88b5451c1037ed091d9c44c3a3c1560595ae6ea585c3b52e",
+        "importSpecifier": "../app/panel-tooltip",
+        "importName": "PanelTooltipDirective",
+        "storyPath": "apps/angular-ai-devtools/src/ds/tooltip.stories.ts",
+        "args": {
+          "appPanelTooltip": "Copy the panel summary to the clipboard"
+        },
+        "variantNames": [
+          "Default",
+          "NonAsciiSentence"
+        ],
+        "variantCount": 2,
+        "byteStatement": "The design-system story file apps/angular-ai-devtools/src/ds/tooltip.stories.ts this record measures is 522 bytes, the total designSystem.stories[4].bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+      }
+    ]
+  },
+  "surfaces": [
+    {
+      "surface": "n1-update-cause",
+      "selector": "app-n1-update-cause",
+      "component": "N1UpdateCauseComponent",
+      "source": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+      "route": "",
+      "fact": "cycle",
+      "sha256": "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9"
+    },
+    {
+      "surface": "n2-signal-provenance",
+      "selector": "app-n2-signal-provenance",
+      "component": "N2SignalProvenanceComponent",
+      "source": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+      "route": "signal-provenance",
+      "fact": "cycle",
+      "sha256": "f1f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a"
+    },
+    {
+      "surface": "n3-di-doctor",
+      "selector": "app-n3-di-doctor",
+      "component": "N3DiDoctorComponent",
+      "source": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+      "route": "di-doctor",
+      "fact": "diPath",
+      "sha256": "198d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1"
+    },
+    {
+      "surface": "error-explainer",
+      "selector": "app-error-explainer",
+      "component": "ErrorExplainerComponent",
+      "source": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+      "route": "error-explainer",
+      "fact": "error",
+      "sha256": "2d7dc542b76e01a75fb23f1b96cc767aa4106c195ee6e9244ad1a7c49eaf365c"
+    },
+    {
+      "surface": "interop",
+      "selector": "app-interop",
+      "component": "InteropComponent",
+      "source": "apps/angular-ai-devtools/src/app/interop.component.ts",
+      "route": "interop",
+      "fact": "graph",
+      "sha256": "a28aaba1f5d3c9c6e937fce5d4f5684a7826081b59caa52b8aaa56a90b558053"
+    },
+    {
+      "surface": "stale-view",
+      "selector": "app-stale-view",
+      "component": "StaleViewComponent",
+      "source": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+      "route": "stale-view",
+      "fact": "finding",
+      "sha256": "3ec06d98feeaa11e16955f53d9f2fa09edc61a330632338d7b63e2c72e39687a"
+    }
+  ],
+  "recordedFacts": {
+    "source": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+    "answer": "The answer the record was taken with.",
+    "cycle": {
+      "cycleId": 1,
+      "startedAt": 0,
+      "trigger": {
+        "kind": "output",
+        "listenerName": "click"
+      },
+      "checks": [
+        {
+          "componentName": "AppCounter",
+          "className": "AppCounter",
+          "changeDetection": 0,
+          "graph": {
+            "nodes": [
+              {
+                "id": 1,
+                "kind": "template",
+                "label": "AppCounter template"
+              },
+              {
+                "id": 2,
+                "kind": "signal",
+                "label": "count"
+              }
+            ],
+            "edges": [
+              {
+                "consumer": 1,
+                "producer": 2
+              }
+            ]
+          },
+          "changedNodeIds": [
+            "2"
+          ]
+        }
+      ]
+    },
+    "diPath": {
+      "component": "CartComponent",
+      "path": [
+        {
+          "id": 0,
+          "metadata": {
+            "source": "ElementInjector",
+            "type": "element"
+          },
+          "providers": [
+            {
+              "token": "CartService",
+              "isViewProvider": false,
+              "provider": null
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "metadata": {
+            "source": "EnvironmentInjector",
+            "type": "environment"
+          },
+          "providers": []
+        }
+      ],
+      "available": true
+    },
+    "error": {
+      "code": "NG0100",
+      "message": "expression changed after it was checked",
+      "component": "CartComponent",
+      "timestamp": 1
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "node-1",
+          "label": "toSignal.source"
+        }
+      ],
+      "edges": []
+    },
+    "finding": {
+      "nodeLabel": "cart",
+      "field": "total",
+      "component": "CartComponent",
+      "pattern": "direct write in subscribe callback"
+    },
+    "facts": {
+      "file": "apps/angular-ai-devtools/src/app/panel-demo.ts",
+      "line": 81,
+      "keys": [
+        "fields",
+        "redirect",
+        "sanitizer",
+        "after-render",
+        "lint",
+        "router",
+        "legacy",
+        "onpush",
+        "resource",
+        "linked-state",
+        "render-phase",
+        "performance",
+        "navigation",
+        "error-boundary",
+        "stability",
+        "console",
+        "console-read",
+        "components",
+        "copy-check",
+        "interaction-story",
+        "dead-click",
+        "what-changed",
+        "webmcp",
+        "webmcp-rehearsal"
+      ],
+      "count": 24,
+      "namedSurfaces": [],
+      "namedCount": 0
+    },
+    "mirror": {
+      "path": "research/raw/m070-answer-blocks.json",
+      "surfaceCount": 6,
+      "siteCount": 9,
+      "surfaces": [
+        "n1-update-cause",
+        "n2-signal-provenance",
+        "n3-di-doctor",
+        "error-explainer",
+        "interop",
+        "stale-view"
+      ],
+      "statedCounts": {
+        "surfaces": 6,
+        "sites": 9
+      }
+    },
+    "sources": [
+      {
+        "path": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+        "sha256": "83764f2b0468e6a0d8ad617eac149e98e6b72a8c2d4407daa808a8476961efb3"
+      },
+      {
+        "path": "research/raw/m070-answer-blocks.json",
+        "sha256": "6b91da7b3b779a8b70d2450edacb5b91c5a81c17423dd6aad76e41ab9afe2928"
+      },
+      {
+        "path": "scripts/answer-record-shape.test.mjs",
+        "sha256": "d2212c29e39a64104f6523d4f34d6607d9217048605785d4d69b910b47104367"
+      }
+    ]
+  },
+  "panelPins": {
+    "panelSurfaces": 40,
+    "panelSurfaceNames": [
+      "after-render",
+      "sanitizer",
+      "redirect",
+      "fields",
+      "lint",
+      "router",
+      "legacy",
+      "onpush",
+      "resource",
+      "linked-state",
+      "render-phase",
+      "performance",
+      "navigation",
+      "error-boundary",
+      "stability",
+      "console",
+      "console-read",
+      "title-input",
+      "schema",
+      "field-binder",
+      "head-state",
+      "outlet",
+      "story-index",
+      "story-gap",
+      "visual-qa",
+      "tutor-foundations",
+      "tutor-signals",
+      "tutor-routing",
+      "webmcp-rehearsal",
+      "webmcp",
+      "teardown-leak",
+      "components",
+      "copy-check",
+      "interaction-story",
+      "error-routing",
+      "locale-correctness",
+      "guard-phase",
+      "chunk-failure",
+      "dead-click",
+      "what-changed"
+    ],
+    "writtenRouteLiterals": 10,
+    "writtenRoutes": [
+      "",
+      "signal-provenance",
+      "di-doctor",
+      "error-explainer",
+      "stale-view",
+      "interop",
+      "chat",
+      "picker",
+      "image-budget",
+      "story-explain"
+    ],
+    "loaderKeys": 40,
+    "loaderKeyNames": [
+      "fields",
+      "redirect",
+      "sanitizer",
+      "after-render",
+      "lint",
+      "router",
+      "legacy",
+      "onpush",
+      "resource",
+      "linked-state",
+      "render-phase",
+      "performance",
+      "navigation",
+      "error-boundary",
+      "stability",
+      "console",
+      "console-read",
+      "components",
+      "copy-check",
+      "interaction-story",
+      "dead-click",
+      "what-changed",
+      "webmcp",
+      "webmcp-rehearsal",
+      "visual-qa",
+      "tutor-foundations",
+      "tutor-signals",
+      "tutor-routing",
+      "teardown-leak",
+      "error-routing",
+      "locale-correctness",
+      "outlet",
+      "guard-phase",
+      "chunk-failure",
+      "title-input",
+      "schema",
+      "field-binder",
+      "head-state",
+      "story-index",
+      "story-gap"
+    ],
+    "orderedPaths": 50,
+    "digestRows": 204,
+    "copyRecordSurfaces": 31,
+    "copyRecordSentencesCompared": 213,
+    "m061Counts": {
+      "panelSurfaces": 40,
+      "loaderKeys": 40,
+      "orderedPaths": 50,
+      "digestRows": 204,
+      "copyRecordSurfaces": 31,
+      "copyRecordSentencesCompared": 213
+    },
+    "budget": {
+      "expectedInitialBudget": {
+        "maximumWarning": "520kb",
+        "maximumError": "1mb"
+      },
+      "preMilestoneInitialKb": 535.44,
+      "milestoneBudgetMove": {
+        "milestone": "M079",
+        "costKb": 75.95,
+        "ceilingKb": 611.39
+      },
+      "declarations": {
+        "EXPECTED_INITIAL_BUDGET": {
+          "line": 81,
+          "lineText": "export const EXPECTED_INITIAL_BUDGET = {"
+        },
+        "PRE_MILESTONE_INITIAL_KB": {
+          "line": 103,
+          "lineText": "export const PRE_MILESTONE_INITIAL_KB = 535.44;"
+        },
+        "MILESTONE_BUDGET_MOVE": {
+          "line": 110,
+          "lineText": "export const MILESTONE_BUDGET_MOVE = {"
+        },
+        "MILESTONE_INITIAL_KB": {
+          "line": 138,
+          "lineText": "export const MILESTONE_INITIAL_KB ="
+        }
+      }
+    },
+    "tsconfigCheck": {
+      "path": "apps/angular-ai-devtools/tsconfig.check.json",
+      "include": [
+        "src/**/*.ts",
+        "src/**/*.d.ts"
+      ],
+      "exclude": [
+        "src/**/*.node.test.ts",
+        "src/**/*.node.spec.ts"
+      ]
+    },
+    "tsconfigApp": {
+      "path": "apps/angular-ai-devtools/tsconfig.app.json",
+      "include": [
+        "src/**/*.ts"
+      ],
+      "exclude": [
+        "src/**/*.spec.ts",
+        "src/**/*.test.ts"
+      ]
+    },
+    "panelTestTarget": {
+      "include": [
+        "**/*.spec.ts"
+      ],
+      "exclude": [
+        "**/*.node.test.ts"
+      ]
+    },
+    "testChain": {
+      "script": "test",
+      "stages": [
+        "node --experimental-strip-types --test \"scripts/**/*.test.mjs\" \"extension/**/*.test.mjs\" \"src/**/*.test.ts\" \"src/**/*.spec.ts\"",
+        "node scripts/run-user-scope-tests.mjs",
+        "npm run test:skills",
+        "npm run test:app",
+        "npm run test:held-out"
+      ],
+      "globs": [
+        "scripts/**/*.test.mjs",
+        "extension/**/*.test.mjs",
+        "src/**/*.test.ts",
+        "src/**/*.spec.ts",
+        ".commandcode/skills/**/*.test.mjs",
+        "tests/held-out/**/*.test.mjs"
+      ],
+      "storybookStages": [],
+      "storyGlobProbes": [
+        "apps/angular-ai-devtools/src/ds/answer-block.stories.ts",
+        "apps/angular-ai-devtools/src/ds/confirm-dialog.stories.ts",
+        "apps/angular-ai-devtools/src/ds/shell.stories.ts",
+        "apps/angular-ai-devtools/src/ds/toast.stories.ts",
+        "apps/angular-ai-devtools/src/ds/tooltip.stories.ts",
+        "apps/angular-ai-devtools/src/ds/sample.stories.ts"
+      ],
+      "storyGlobMatches": 0
+    },
+    "recordingsRows": 40
+  },
+  "m078Pins": {
+    "suite": "scripts/ds-storybook-app.test.mjs",
+    "variantsSuite": "scripts/ds-story-variants.test.mjs",
+    "expectedStoryGlob": "../apps/angular-ai-devtools/src/ds/*.stories.ts",
+    "expectedStories": 5,
+    "expectedRows": 5,
+    "lines": {
+      "EXPECTED_STORY_GLOB": 58,
+      "EXPECTED_STORIES": 59,
+      "EXPECTED_ROWS": 49
+    },
+    "sources": [
+      {
+        "path": "scripts/ds-storybook-app.test.mjs",
+        "sha256": "50ae4dbff9348a332ecf2d33dacad7d5f0fcd39958de74ed134788146b8b06a2"
+      },
+      {
+        "path": "scripts/ds-story-variants.test.mjs",
+        "sha256": "29fb69d944b4ba9dd81c82f64110a882a9998b84a6821a5bcdab9644b33fd854"
+      }
+    ]
+  },
+  "recordings": {
+    "manifest": "scripts/recordings.json",
+    "row": {
+      "recording": "research/raw/m080-showcase-stories-inputs.json",
+      "suite": "scripts/showcase-stories-inputs.test.mjs",
+      "arm": "M080_CAPTURE=1"
+    },
+    "rowsAtHead": 40,
+    "ownRowsAtHead": 0,
+    "rowsBesideOwn": 40,
+    "staleRecords": [
+      {
+        "record": "research/raw/m078-ds-story-inputs.json",
+        "arm": "M078_CAPTURE=1",
+        "manifestRow": true
+      },
+      {
+        "record": "research/raw/m078-verdict-claims.json",
+        "arm": "M078_CAPTURE=1",
+        "manifestRow": true
+      },
+      {
+        "record": "research/raw/m076-story-gap-inputs.json",
+        "arm": "M076_CAPTURE=1",
+        "manifestRow": true
+      },
+      {
+        "record": "research/raw/m077-story-explain-inputs.json",
+        "arm": "M077_CAPTURE=1",
+        "manifestRow": true
+      },
+      {
+        "record": "research/raw/m044-gate-shapes.json",
+        "arm": "M044_CAPTURE=1",
+        "manifestRow": true
+      },
+      {
+        "record": "research/raw/m059-record-shapes.json",
+        "arm": "M059_CAPTURE=1",
+        "manifestRow": true
+      },
+      {
+        "record": "research/raw/m055-record-shapes.json",
+        "arm": "M055_CAPTURE=1",
+        "manifestRow": true
+      },
+      {
+        "record": "research/raw/m056-gate-stability.json",
+        "arm": "M056_CAPTURE=1",
+        "manifestRow": true
+      }
+    ]
+  }
+}
