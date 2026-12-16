@@ -62,6 +62,7 @@ files:
   - scripts/teardown-leak.test.mjs
   - apps/angular-ai-devtools/src/app/prompt-capability-absent.spec.ts
   - scripts/prompt-capability-absent.test.mjs
+  - scripts/capability-guidance-inputs.test.mjs
 ---
 
 # T008 — Land this milestone's verdict-claims recordings-manifest row and prove the manifest
@@ -209,3 +210,4 @@ node --test scripts/recordings-manifest.test.mjs scripts/m079-verdict-claims.tes
 - 2026-12-16: task reset to pending — plan-files closure: drop forced record research/raw/m059-record-shapes.json and declare its readers
 - 2026-12-16: task reset to pending — plan-files requires apps/angular-ai-devtools/src/app/prompt-capability-absent.spec.ts declared: it reads research/raw/m075-storybook-preview.json
 - 2026-12-16: task reset to pending — plan-files requires scripts/prompt-capability-absent.test.mjs declared: it reads research/raw/m075-storybook-preview.json
+- 2026-12-16: task reset to pending — plan-files requires scripts/capability-guidance-inputs.test.mjs declared: it reads research/raw/m078-ds-story-inputs.json and research/raw/m079-capability-guidance-inputs.json
