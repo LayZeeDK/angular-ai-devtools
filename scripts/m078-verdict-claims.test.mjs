@@ -38,9 +38,10 @@
 // table. One milestone later this file is the predecessor, so it stands down rather than throwing at
 // import: npm test globs scripts/**/*.test.mjs, and a module that throws while importing takes the
 // whole run down with it. Under a branch that binds another milestone it registers one skipped suite
-// naming that branch, and no test of its own. The hard refusal survives where it is load-bearing: the
-// **armed** capture is the case that would write research/raw/m078-verdict-claims.json from another
-// milestone's documents, so M078_CAPTURE=1 on such a branch still refuses.
+// naming that branch, and no test of its own. The one exception is the armed capture: a later
+// milestone's task that changed a cited line re-captures research/raw/m078-verdict-claims.json from
+// M078's own archived intent and plan, so M078_CAPTURE=1 on such a branch derives M078's documents
+// and writes M078's record rather than reading the bound milestone's documents into it.
 //
 // The intent is asked of scripts/verdict-claims-intent.mjs, so the archive move is that resolver's
 // decision and not a second one taken here.
@@ -1836,7 +1837,7 @@ const EDGE_CLAIMS = Object.freeze({
   },
   E17: {
     claim:
-      'The panel-unchanged boundary is the three counts that pin it: the route table declares 40 PANEL_SURFACES names and 10 written path literals, and the panel initial-bundle budget holds EXPECTED_INITIAL_BUDGET 520kb warning and 1mb error, PRE_MILESTONE_INITIAL_KB 535.44 kB and the declared M077 cumulative move of 68.41 kB to the 603.85 kB ceiling; a mutant adding a surface or a written route or growing the move reddens naming the count or the byte.',
+      'The panel-unchanged boundary is the three counts that pin it: the route table declares 40 PANEL_SURFACES names and 10 written path literals, and the panel initial-bundle budget holds EXPECTED_INITIAL_BUDGET 520kb warning and 1mb error, PRE_MILESTONE_INITIAL_KB 535.44 kB and the declared M079 cumulative move of 75.95 kB to the 611.39 kB ceiling; a mutant adding a surface or a written route or growing the move reddens naming the count or the byte.',
     test: 'SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell',
     citations: [
       {
@@ -1889,14 +1890,14 @@ const EDGE_CLAIMS = Object.freeze({
         lineText:
           '    `${source}: MILESTONE_BUDGET_MOVE costKb reads ${String(costKb)} kB (${String(Math.round(Number(costKb) * 1000))} B) with ceiling ${String(ceilingKb)} kB, where the ${EXPECTED_BUDGET_MOVE_MILESTONE} declared move is ${String(EXPECTED_BUDGET_MOVE_COST_KB)} kB (${String(Math.round(EXPECTED_BUDGET_MOVE_COST_KB * 1000))} B) to the ${String(EXPECTED_BUDGET_CEILING_KB)} kB ceiling — the budget move byte changed`,',
         holds:
-          'MILESTONE_BUDGET_MOVE costKb must read the declared 68.41 kB move',
+          'MILESTONE_BUDGET_MOVE costKb must read the declared 75.95 kB move',
       },
       {
         file: 'scripts/ds-panel-unchanged.test.mjs',
         line: 363,
         lineText:
           '    `${source}: the declared budget ceiling reads ${String(ceilingKb)} kB (${String(Math.round(Number(ceilingKb) * 1000))} B), where ${String(EXPECTED_PRE_MILESTONE_INITIAL_KB)} kB + ${String(EXPECTED_BUDGET_MOVE_COST_KB)} kB is ${String(EXPECTED_BUDGET_CEILING_KB)} kB (${String(Math.round(EXPECTED_BUDGET_CEILING_KB * 1000))} B) — the ceiling byte moved`,',
-        holds: 'the budget ceiling must read 603.85 kB',
+        holds: 'the budget ceiling must read 611.39 kB',
       },
       {
         file: 'apps/angular-ai-devtools/src/app/app.routes.ts',
@@ -1937,8 +1938,8 @@ const EDGE_CLAIMS = Object.freeze({
       {
         file: 'scripts/panel-bundle-budget.test.mjs',
         line: 112,
-        lineText: '  costKb: 68.41,',
-        holds: 'MILESTONE_BUDGET_MOVE declares costKb 68.41',
+        lineText: '  costKb: 75.95,',
+        holds: 'MILESTONE_BUDGET_MOVE declares costKb 75.95',
       },
       {
         file: 'scripts/ds-panel-unchanged.test.mjs',
@@ -2164,13 +2165,25 @@ function refuseUnlessOwn(milestone) {
 
 /**
  * The milestone the bound branch names: the state file's own reading, taken once and not refused here.
- * `refuseUnlessOwn` is the refusal, and it is the armed path's; a default run compares this value with
- * the one this census owns and stands down when they differ.
+ * `refuseUnlessOwn` is the refusal a standalone probe of another milestone answers; this run compares
+ * the bound milestone with the one this census owns and stands down when they differ.
  */
-const MILESTONE = boundMilestone();
+const BOUND_MILESTONE = boundMilestone();
 
 /** Whether the bound branch carries the milestone this census is the census of. */
-const OWNS_THE_BOUND_MILESTONE = MILESTONE === OWN_MILESTONE;
+const OWNS_THE_BOUND_MILESTONE = BOUND_MILESTONE === OWN_MILESTONE;
+
+/**
+ * The milestone this run derives. On its own branch the bound milestone is this census's own; an
+ * armed capture run from a later milestone's branch derives this census's own milestone from its
+ * archived intent and plan rather than the bound one, so M078's record is re-derived from the
+ * documents that produced it. The unarmed run still stands down on a branch binding another
+ * milestone, so this census never judges that milestone's record with M078's proof table.
+ */
+const MILESTONE = ARMED ? OWN_MILESTONE : BOUND_MILESTONE;
+
+/** Whether this run derives its own milestone: on its own branch, or as an armed re-capture. */
+const CENSUS_RUNS = ARMED || OWNS_THE_BOUND_MILESTONE;
 
 /**
  * The numbered success criteria of an intent, parsed with the routine
@@ -2563,7 +2576,8 @@ function assignedSuite(edge) {
  * @param {string} resolved @returns {string}
  */
 function recordedSpelling(resolved) {
-  const at = `/${DOTTED}/archive/`;
+  const relativeAt = `${DOTTED}/archive/`;
+  const at = resolved.startsWith(relativeAt) ? relativeAt : `/${relativeAt}`;
   if (!resolved.startsWith(at)) return resolved;
   const matched = /^\d{3}-[^/]+\/((?:intent|plan)\/(?:INTENT|PLAN)\.md)$/.exec(
     resolved.slice(at.length),
@@ -3500,10 +3514,9 @@ function captureClaims(path) {
 // table. Standing down rather than throwing at import is what keeps `npm test`'s
 // `scripts/**/*.test.mjs` glob whole.
 //
-// The armed capture is the one case that may not stand down: it would write
-// `research/raw/m078-verdict-claims.json`, and writing M078's record from another milestone's
-// documents is the defect the refusal names. So the refusal runs first, before the skipped suite is
-// registered.
+// The armed capture resolves its own milestone's archived intent and plan even on a later branch, so
+// it re-captures `research/raw/m078-verdict-claims.json` from M078's own documents rather than the
+// bound milestone's; it registers its suites on such a branch while the unarmed run stands down.
 
 /**
  * Registers one suite of this census, and only on the branch this census is the census of. Called for
@@ -3512,16 +3525,14 @@ function captureClaims(path) {
  * @param {string} name @param {() => void} body @returns {void}
  */
 function describeIfOwned(name, body) {
-  if (!OWNS_THE_BOUND_MILESTONE) return;
+  if (!CENSUS_RUNS) return;
   describe(name, body);
 }
 
 /** The reason the stand-down names: the branch it read, and why this census cannot judge it. */
-const STAND_DOWN_REASON = `${SUITE_REL} is ${OWN_MILESTONE}'s census and the bound branch names ${MILESTONE}: this suite stands down rather than read ${MILESTONE}'s record with ${OWN_MILESTONE}'s proof table, whose criteria, edges and citations are ${OWN_MILESTONE}'s own. Re-run it on the branch that binds ${OWN_MILESTONE}. An armed run of this suite on this branch is refused rather than stood down: it would write ${OWN_MILESTONE}'s record from another milestone's documents.`;
+const STAND_DOWN_REASON = `${SUITE_REL} is ${OWN_MILESTONE}'s census and the bound branch names ${BOUND_MILESTONE}: this suite stands down rather than read ${BOUND_MILESTONE}'s record with ${OWN_MILESTONE}'s proof table, whose criteria, edges and citations are ${OWN_MILESTONE}'s own. Re-run it on the branch that binds ${OWN_MILESTONE}. An armed run of this suite on this branch re-captures ${OWN_MILESTONE}'s record from ${OWN_MILESTONE}'s own archived intent and plan.`;
 
-if (!OWNS_THE_BOUND_MILESTONE) {
-  // The armed path stops here, before anything is registered: this is the refusal, not a skip.
-  if (ARMED) refuseUnlessOwn(MILESTONE);
+if (!CENSUS_RUNS) {
   // A skipped suite and no test of its own: node reports `skipped 0` for a suite registered this way
   // and exits 0, so the glob runs to its end and this file says in one line why it has nothing to say.
   describe(

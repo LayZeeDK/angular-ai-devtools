@@ -134,7 +134,7 @@
     "command": "M078_CAPTURE=1 node --test scripts/m078-verdict-claims.test.mjs",
     "check": "node --test scripts/m078-verdict-claims.test.mjs",
     "records": "research/raw/m078-verdict-claims.json",
-    "head": "f6a0ff66d1f49ab976a8642b5ce47e4e44713d25",
+    "head": "291ceaa47f501d09cb0bc58d5950c9ec75751b8f",
     "armedBy": "M078_CAPTURE=1",
     "capturedAt": "2026-12-16T06:23:15.265Z",
     "criteria": [
@@ -1876,7 +1876,7 @@
       "category": "boundary",
       "disposition": "criterion SC5",
       "detail": "The panel-unchanged boundary is the three counts that pin it: `PANEL_SURFACES` 40 and the 10 written routes read from `app.routes.ts`, and the panel initial bundle against `EXPECTED_INITIAL_BUDGET` 520kb/1mb, `PRE_MILESTONE_INITIAL_KB` 535.44 kB and the declared cumulative move; a mutant that adds a surface or a written route, or grows the measured initial bundle past the declared move, reddens naming the count or the byte. SC5 states the counts, the budget pin and the mutant.",
-      "claim": "The panel-unchanged boundary is the three counts that pin it: the route table declares 40 PANEL_SURFACES names and 10 written path literals, and the panel initial-bundle budget holds EXPECTED_INITIAL_BUDGET 520kb warning and 1mb error, PRE_MILESTONE_INITIAL_KB 535.44 kB and the declared M077 cumulative move of 68.41 kB to the 603.85 kB ceiling; a mutant adding a surface or a written route or growing the move reddens naming the count or the byte.",
+      "claim": "The panel-unchanged boundary is the three counts that pin it: the route table declares 40 PANEL_SURFACES names and 10 written path literals, and the panel initial-bundle budget holds EXPECTED_INITIAL_BUDGET 520kb warning and 1mb error, PRE_MILESTONE_INITIAL_KB 535.44 kB and the declared M079 cumulative move of 75.95 kB to the 611.39 kB ceiling; a mutant adding a surface or a written route or growing the move reddens naming the count or the byte.",
       "suite": "scripts/ds-panel-unchanged.test.mjs",
       "test": "SC5/AC1: the route table reads 40 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell",
       "citations": [
@@ -1920,13 +1920,13 @@
           "file": "scripts/ds-panel-unchanged.test.mjs",
           "line": 358,
           "lineText": "    `${source}: MILESTONE_BUDGET_MOVE costKb reads ${String(costKb)} kB (${String(Math.round(Number(costKb) * 1000))} B) with ceiling ${String(ceilingKb)} kB, where the ${EXPECTED_BUDGET_MOVE_MILESTONE} declared move is ${String(EXPECTED_BUDGET_MOVE_COST_KB)} kB (${String(Math.round(EXPECTED_BUDGET_MOVE_COST_KB * 1000))} B) to the ${String(EXPECTED_BUDGET_CEILING_KB)} kB ceiling — the budget move byte changed`,",
-          "holds": "MILESTONE_BUDGET_MOVE costKb must read the declared 68.41 kB move"
+          "holds": "MILESTONE_BUDGET_MOVE costKb must read the declared 75.95 kB move"
         },
         {
           "file": "scripts/ds-panel-unchanged.test.mjs",
           "line": 363,
           "lineText": "    `${source}: the declared budget ceiling reads ${String(ceilingKb)} kB (${String(Math.round(Number(ceilingKb) * 1000))} B), where ${String(EXPECTED_PRE_MILESTONE_INITIAL_KB)} kB + ${String(EXPECTED_BUDGET_MOVE_COST_KB)} kB is ${String(EXPECTED_BUDGET_CEILING_KB)} kB (${String(Math.round(EXPECTED_BUDGET_CEILING_KB * 1000))} B) — the ceiling byte moved`,",
-          "holds": "the budget ceiling must read 603.85 kB"
+          "holds": "the budget ceiling must read 611.39 kB"
         },
         {
           "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
@@ -1967,8 +1967,8 @@
         {
           "file": "scripts/panel-bundle-budget.test.mjs",
           "line": 112,
-          "lineText": "  costKb: 68.41,",
-          "holds": "MILESTONE_BUDGET_MOVE declares costKb 68.41"
+          "lineText": "  costKb: 75.95,",
+          "holds": "MILESTONE_BUDGET_MOVE declares costKb 75.95"
         },
         {
           "file": "scripts/ds-panel-unchanged.test.mjs",

@@ -8,7 +8,7 @@
     "command": "set \"M073_CAPTURE=1\"&& npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
     "check": "npx nx run angular-ai-devtools:test --include=apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
     "records": "research/raw/m073-harness-measurement.json",
-    "head": "cb0fda990bc31cfc96f026ac102cf547c568c111",
+    "head": "2690c49baccb79b5e999a5ce293cb89f746f6a10",
     "writes": "one: the armed spec re-derives this record from two mounted fixtures and six templates re-read from the tree, and writes it only when a value moved, after refusing a candidate that is not a fixed point of its own default read",
     "armedBy": "M073_CAPTURE=1",
     "note": "capturedAt is the instant this record was first written and every re-capture derives through it, so the record moves for no clock; head is the commit the armed capture ran at, and a default run compares every other field against this tree while taking head and capturedAt from the record it holds"
@@ -146,7 +146,7 @@
       {
         "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
         "lines": [
-          38
+          43
         ],
         "sources": [
           "<app-answer [value]=\"answer()!\" />"
@@ -155,7 +155,7 @@
       {
         "file": "apps/angular-ai-devtools/src/app/interop.component.ts",
         "lines": [
-          47
+          48
         ],
         "sources": [
           "<app-answer [value]=\"svc.answer()!\" />"
@@ -164,9 +164,9 @@
       {
         "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
         "lines": [
-          61,
-          66,
-          97
+          58,
+          63,
+          101
         ],
         "sources": [
           "<app-answer",
@@ -177,8 +177,8 @@
       {
         "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
         "lines": [
-          96,
-          101
+          95,
+          100
         ],
         "sources": [
           "<app-answer",
@@ -188,7 +188,7 @@
       {
         "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
         "lines": [
-          62
+          69
         ],
         "sources": [
           "<app-answer [value]=\"answer()!\" />"
@@ -197,7 +197,7 @@
       {
         "file": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
         "lines": [
-          43
+          44
         ],
         "sources": [
           "<app-answer [value]=\"svc.answer()!\" />"

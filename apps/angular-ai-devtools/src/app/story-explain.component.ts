@@ -22,6 +22,7 @@
  */
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { ExtensionPromptService } from './extension-prompt.service';
+import { PromptCapabilityGuidanceComponent } from './prompt-capability-guidance.component';
 import {
   EXPLAINED,
   NO_LANGUAGE_MODEL,
@@ -101,6 +102,7 @@ export function explainFactsOf(answer: StoryExplainAnswer): string[] {
 }
 
 @Component({
+  imports: [PromptCapabilityGuidanceComponent],
   selector: 'app-story-explain',
   template: `
     <h2>Story Explain</h2>
@@ -113,7 +115,11 @@ export function explainFactsOf(answer: StoryExplainAnswer): string[] {
         <p class="line" data-testid="story-explain-line">{{ line }}</p>
       }
       @if (canRequest()) {
-        <button (click)="explain()" data-testid="explain">Explain</button>
+        @if (prompt.capability() === 'ready') {
+          <button (click)="explain()" data-testid="explain">Explain</button>
+        } @else {
+          <app-prompt-capability-guidance [state]="prompt.capability()" />
+        }
       }
       @if (requestSurface(); as requestState) {
         @for (line of requestState.lines; track $index) {
@@ -150,7 +156,10 @@ export class StoryExplainComponent {
   protected readonly requestNotice = signal<string | null>(null);
   protected readonly requestSurface = computed<StoryExplainSurface | null>(
     () => {
-      const state = this.requestNotice();
+      const state =
+        this.canRequest() && this.prompt.capability() !== 'ready'
+          ? NO_LANGUAGE_MODEL
+          : this.requestNotice();
       if (state === null) return null;
       return storyExplainPanel({
         state,
@@ -171,8 +180,8 @@ export class StoryExplainComponent {
     this.promptAnswerText.set(null);
     this.requestNotice.set(ON_REQUEST);
 
-    if (!this.prompt.ready()) await this.prompt.checkAvailability();
-    if (!this.prompt.ready()) {
+    const capability = await this.prompt.readCapability();
+    if (capability !== 'ready') {
       this.requestNotice.set(NO_LANGUAGE_MODEL);
       return;
     }

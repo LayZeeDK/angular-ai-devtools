@@ -38,6 +38,7 @@ import type {
   StoryExplainAnswer,
   StoryExplainSurface,
 } from '../../../../src/panel/story-explain-view';
+import type { PromptCapabilityState } from '../../../../src/panel/prompt-capability';
 
 /** The vite `import.meta.glob` surface this spec uses, cast rather than declared globally. */
 interface GlobSurface {
@@ -556,10 +557,10 @@ function assertNoAutomaticPromptCall(source: string): void {
       `the story-explain component calls explainFacts(...) exactly once, only on the explicit request; it calls it ${String(explainFactsCalls)} time(s)`,
     );
   }
-  const checkCalls = [...code.matchAll(/\.checkAvailability\s*\(/g)].length;
+  const checkCalls = [...code.matchAll(/\.readCapability\s*\(/g)].length;
   if (checkCalls !== 1) {
     throw new Error(
-      `the story-explain component checks availability only on the explicit request; it calls checkAvailability(...) ${String(checkCalls)} time(s)`,
+      `the story-explain component reads the capability only on the explicit request; it calls readCapability(...) ${String(checkCalls)} time(s)`,
     );
   }
   for (const pattern of [
@@ -662,9 +663,10 @@ class SubstitutedPrompt {
   readonly calls: { kind: string; facts?: string[] }[] = [];
   readonly status = signal<'ready' | 'unavailable' | 'working'>('ready');
   readonly availability = signal('available');
+  readonly capability = signal<PromptCapabilityState>('ready');
   readonly answer = signal<string | null>(null);
   readonly error = signal<string | null>(null);
-  readonly ready = computed(() => this.status() === 'ready');
+  readonly ready = computed(() => this.capability() === 'ready');
   readonly working = computed(() => this.status() === 'working');
 
   private gate: Promise<void> = Promise.resolve();
@@ -675,7 +677,10 @@ class SubstitutedPrompt {
       'available' | 'unavailable' | 'failing' | 'pending' = 'available',
     private readonly text = 'the prompt answer',
   ) {
-    if (mode === 'unavailable') this.status.set('unavailable');
+    if (mode === 'unavailable') {
+      this.status.set('unavailable');
+      this.capability.set('no-prompt-api');
+    }
   }
 
   hold(): void {
@@ -688,13 +693,27 @@ class SubstitutedPrompt {
     this.releaseGate();
   }
 
+  async readCapability(): Promise<PromptCapabilityState> {
+    this.calls.push({ kind: 'readCapability' });
+    if (this.mode === 'unavailable') {
+      this.status.set('unavailable');
+      this.capability.set('no-prompt-api');
+      return 'no-prompt-api';
+    }
+    this.status.set('ready');
+    this.capability.set('ready');
+    return 'ready';
+  }
+
   async checkAvailability(): Promise<boolean> {
     this.calls.push({ kind: 'checkAvailability' });
     if (this.mode === 'unavailable') {
       this.status.set('unavailable');
+      this.capability.set('no-prompt-api');
       return false;
     }
     this.status.set('ready');
+    this.capability.set('ready');
     return true;
   }
 
@@ -1600,19 +1619,33 @@ describe('the story-explain surface', () => {
     expect(renderedLines(host, 'prompt-state-line')).toEqual([]);
   });
 
-  it('E19: with no LanguageModel in the panel the surface makes no call, states no-language-model and invents no answer', async () => {
+  it('E19: with no LanguageModel in the panel the surface makes no call, states no-language-model beside the guidance and invents no answer', async () => {
     const prompt = new SubstitutedPrompt('unavailable');
     const { fixture, host } = mount(prompt);
     expect(prompt.calls).toEqual([]);
-
-    const button = explainButton(host);
-    if (button === null)
-      throw new Error('the sample offers no explain affordance');
-    button.click();
-    await settle(fixture);
-
+    expect(explainButton(host)).toBeNull();
     expect(
-      prompt.calls.filter((call) => call.kind === 'checkAvailability'),
+      host.querySelectorAll('[data-testid="capability-guidance"]'),
+    ).toHaveLength(1);
+    expect(renderedText(host, 'capability-guidance-missing')).toBe(
+      'This browser exposes no Prompt API object (LanguageModel) to the panel.',
+    );
+    expect(
+      host.querySelectorAll('[data-testid="capability-guidance-row"]').length,
+    ).toBeGreaterThan(0);
+    expect(renderedLines(host, 'prompt-state-line')).toEqual([
+      'state: no-language-model',
+    ]);
+    expect(renderedText(host, 'prompt-answer')).toBeNull();
+    expect(host.textContent ?? '').not.toContain('the prompt answer');
+
+    const component = fixture.componentInstance as unknown as {
+      explain(): Promise<void>;
+    };
+    await component.explain();
+    await settle(fixture);
+    expect(
+      prompt.calls.filter((call) => call.kind === 'readCapability'),
     ).toHaveLength(1);
     expect(
       prompt.calls.filter((call) => call.kind === 'explainFacts'),
@@ -1658,6 +1691,18 @@ describe('the story-explain surface', () => {
       expect(prompt.calls).toEqual([]);
       expect(renderedText(host, 'prompt-answer')).toBeNull();
       expect(renderedLines(host, 'story-explain-line')).toEqual(
+        StoryExplainView.storyExplainPanel(answer).lines,
+      );
+      const withoutPrompt = new SubstitutedPrompt('unavailable');
+      const absent = mount(withoutPrompt, answer);
+      expect(explainButton(absent.host)).toBeNull();
+      expect(
+        absent.host.querySelectorAll('[data-testid="capability-guidance"]'),
+      ).toHaveLength(0);
+      expect(withoutPrompt.calls).toEqual([]);
+      expect(renderedText(absent.host, 'prompt-answer')).toBeNull();
+      expect(renderedLines(absent.host, 'prompt-state-line')).toEqual([]);
+      expect(renderedLines(absent.host, 'story-explain-line')).toEqual(
         StoryExplainView.storyExplainPanel(answer).lines,
       );
     }

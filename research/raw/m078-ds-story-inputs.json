@@ -95,9 +95,9 @@
       },
       "preMilestoneInitialKb": 535.44,
       "milestoneBudgetMove": {
-        "milestone": "M077",
-        "costKb": 68.41,
-        "ceilingKb": 603.85
+        "milestone": "M079",
+        "costKb": 75.95,
+        "ceilingKb": 611.39
       },
       "projectInitialBudget": {
         "maximumWarning": "520kb",
@@ -154,7 +154,7 @@
       ],
       "storyGlobMatches": 0
     },
-    "recordingsRows": 37
+    "recordingsRows": 39
   },
   "preMilestone": {
     "head": "839fc320d1f792216e347daf35b16df77a3deaf6",

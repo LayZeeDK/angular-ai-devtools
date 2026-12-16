@@ -2649,7 +2649,7 @@ Programme: Generation 4 · Batch: design system · Group: design system
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/078-ds-story-variants
-Integrated: null
+Integrated: 62a22aa63e0b3c68768ff5d8e6e8d5c78eb35163
 
 Goal: Every design-system component ships a story that exposes its args and at least one variant, so the design system can be reviewed in its own Storybook.
 
@@ -2677,8 +2677,8 @@ Open questions
 Depends on: [M075]
 Programme: Generation 4 · Batch: Storybook · Group: panel
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/079-cap-1-capability-guidance
 Integrated: null
 
 Goal: The panel turns a missing Prompt API into a stated capability gap with the guidance to enable it, never a silent failure.

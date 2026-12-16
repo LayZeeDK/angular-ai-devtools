@@ -89,10 +89,10 @@
     "pane": "apps/angular-ai-devtools/src/app/panel-story-index.ts",
     "paneSentences": 0,
     "bundle": {
-      "milestone": "M077",
+      "milestone": "M079",
       "baselineKb": 535.44,
-      "declaredMoveKb": 68.41,
-      "ceilingKb": 603.85
+      "declaredMoveKb": 75.95,
+      "ceilingKb": 611.39
     },
     "contentScripts": {
       "declarations": 3,

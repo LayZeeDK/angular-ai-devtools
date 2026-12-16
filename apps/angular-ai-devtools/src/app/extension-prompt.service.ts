@@ -1,4 +1,8 @@
 import { Injectable, computed, signal } from '@angular/core';
+import {
+  readPromptCapability,
+  type PromptCapabilityState,
+} from '../../../../src/panel/prompt-capability';
 
 export type PromptStatus =
   'idle' | 'checking' | 'ready' | 'unavailable' | 'working' | 'error';
@@ -43,37 +47,75 @@ function languageModel(): LanguageModelApi | undefined {
 export class ExtensionPromptService {
   readonly status = signal<PromptStatus>('idle');
   readonly availability = signal<string>('unknown');
+  // The panel-local capability word, read afresh from the current globalThis.LanguageModel on
+  // every readCapability() call and never latched at startup, construction or module load. The
+  // neutral state before any read is the one the pure module answers for no observation.
+  readonly capability = signal<PromptCapabilityState>('capability-unreported');
   readonly answer = signal<string | null>(null);
   readonly error = signal<string | null>(null);
-  readonly ready = computed(() => this.status() === 'ready');
+  readonly ready = computed(() => this.capability() === 'ready');
   // Also while availability is checked, so a second click cannot start a second session.
   readonly working = computed(
     () => this.status() === 'working' || this.status() === 'checking',
   );
 
+  /** Whether the last explicit create() rejected while availability answered available. */
+  private createRejected = false;
+
+  /**
+   * Observes the panel-local `globalThis.LanguageModel` afresh, through the pure capability
+   * module, and sets the capability signal to the state word that observation earns. Never reads
+   * or caches the capability at construction or module load, so a later read sees a mid-session
+   * change without a reload.
+   */
+  async readCapability(): Promise<PromptCapabilityState> {
+    const lm = languageModel();
+    const globalPresent =
+      lm !== undefined &&
+      lm !== null &&
+      typeof (lm as { availability?: unknown }).availability === 'function' &&
+      typeof (lm as { create?: unknown }).create === 'function';
+    let availability: unknown;
+    let error: string | null = null;
+    if (globalPresent) {
+      try {
+        availability = await lm.availability();
+      } catch (err) {
+        error = String(err);
+      }
+    }
+    const createRejected = availability === 'available' && this.createRejected;
+    const capability = readPromptCapability({
+      globalPresent,
+      availability,
+      createRejected,
+    });
+    this.capability.set(capability);
+    if (!globalPresent) {
+      this.availability.set('no LanguageModel');
+    } else {
+      const avail =
+        typeof availability === 'string'
+          ? availability
+          : availability === undefined || availability === null
+            ? ''
+            : String(availability);
+      this.availability.set(avail || 'unknown');
+    }
+    if (error !== null) {
+      this.error.set(error);
+      if (this.status() !== 'working') this.status.set('error');
+    } else if (this.status() !== 'working') {
+      this.status.set(capability === 'ready' ? 'ready' : 'unavailable');
+    }
+    return capability;
+  }
+
   async checkAvailability(): Promise<boolean> {
     this.status.set('checking');
     this.error.set(null);
-    const lm = languageModel();
-    if (!lm) {
-      this.availability.set('no LanguageModel');
-      this.status.set('unavailable');
-      return false;
-    }
-    try {
-      const avail = String(await lm.availability());
-      this.availability.set(avail || 'unknown');
-      if (avail === 'available') {
-        this.status.set('ready');
-        return true;
-      }
-      this.status.set('unavailable');
-      return false;
-    } catch (err) {
-      this.status.set('error');
-      this.error.set(String(err));
-      return false;
-    }
+    const capability = await this.readCapability();
+    return capability === 'ready';
   }
 
   private buildPrompt(version: string | null): string {
@@ -90,26 +132,38 @@ export class ExtensionPromptService {
     this.answer.set(null);
     this.error.set(null);
 
-    const ready =
-      this.status() === 'ready' ? true : await this.checkAvailability();
+    const ready = this.ready() ? true : await this.checkAvailability();
     const lm = languageModel();
     if (!ready || !lm) {
       const message =
         this.error() ??
-        `Prompt API unavailable in the panel (availability: ${this.availability()})`;
+        `Prompt API capability: ${this.capability()} (availability: ${this.availability()})`;
       this.error.set(message);
       return { ok: false, error: message };
     }
 
     this.status.set('working');
     let session: LanguageModelSession | undefined;
+    let created = false;
     try {
       session = await lm.create();
+      created = true;
+      this.createRejected = false;
       const text = (await session.prompt(buildPrompt())).trim();
       this.answer.set(text);
       this.status.set('ready');
       return { ok: true, text };
     } catch (err) {
+      if (!created) {
+        this.createRejected = true;
+        this.capability.set(
+          readPromptCapability({
+            globalPresent: true,
+            availability: this.availability(),
+            createRejected: true,
+          }),
+        );
+      }
       this.status.set('error');
       const message = String(err);
       this.error.set(message);

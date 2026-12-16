@@ -188,5 +188,15 @@
     "recording": "research/raw/m078-verdict-claims.json",
     "suite": "scripts/m078-verdict-claims.test.mjs",
     "arm": "M078_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m079-capability-guidance-inputs.json",
+    "suite": "scripts/capability-guidance-inputs.test.mjs",
+    "arm": "M079_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m079-verdict-claims.json",
+    "suite": "scripts/m079-verdict-claims.test.mjs",
+    "arm": "M079_CAPTURE=1"
   }
 ]
