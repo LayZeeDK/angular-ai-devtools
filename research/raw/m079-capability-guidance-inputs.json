@@ -1,0 +1,649 @@
+{
+  "schema": "m079-capability-guidance-inputs/v1",
+  "milestone": "M079",
+  "task": "T001",
+  "question": "Which panel Prompt API capability does ExtensionPromptService read at this head, what does each of the seven surfaces that can call it do when the capability is absent, which panel, copy, budget, test-chain, recordings and held-out pins does this milestone touch, and which cited sources may the guide rest on?",
+  "capture": {
+    "command": "M079_CAPTURE=1 node --test scripts/capability-guidance-inputs.test.mjs",
+    "check": "node --test scripts/capability-guidance-inputs.test.mjs",
+    "records": "research/raw/m079-capability-guidance-inputs.json",
+    "head": "dcc75beac67d927bdc94efb5ee7c98da776d58c0",
+    "armedBy": "M079_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives every invariant field from the tree at capture.head and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against the tree at capture.head rather than against its own head, so a later task that edits a surface, the budget or the recordings manifest moves nothing in this baseline; the cited sources are frozen provenance re-read from the committed boundary texts at capture.head and never re-derived from a later tree"
+  },
+  "service": {
+    "file": "apps/angular-ai-devtools/src/app/extension-prompt.service.ts",
+    "spec": "apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts",
+    "function": {
+      "name": "languageModel",
+      "line": 38,
+      "lineText": "function languageModel(): LanguageModelApi | undefined {"
+    },
+    "globalRead": {
+      "global": "globalThis",
+      "property": "LanguageModel",
+      "line": 39,
+      "lineText": "return (globalThis as { LanguageModel?: LanguageModelApi }).LanguageModel;"
+    },
+    "signals": {
+      "status": {
+        "name": "status",
+        "type": "PromptStatus",
+        "initial": "idle",
+        "line": 44,
+        "lineText": "readonly status = signal<PromptStatus>('idle');"
+      },
+      "availability": {
+        "name": "availability",
+        "type": "string",
+        "initial": "unknown",
+        "line": 45,
+        "lineText": "readonly availability = signal<string>('unknown');"
+      }
+    },
+    "answers": {
+      "noLanguageModel": {
+        "value": "no LanguageModel",
+        "line": 59,
+        "lineText": "this.availability.set('no LanguageModel');"
+      },
+      "emptyUnknown": {
+        "value": "unknown",
+        "expression": "avail || 'unknown'",
+        "line": 65,
+        "lineText": "this.availability.set(avail || 'unknown');"
+      },
+      "available": {
+        "value": "available",
+        "line": 66,
+        "lineText": "if (avail === 'available') {"
+      }
+    },
+    "availabilityWords": [
+      "available",
+      "downloadable",
+      "downloading",
+      "unavailable"
+    ],
+    "session": {
+      "create": {
+        "line": 107,
+        "lineText": "session = await lm.create();"
+      },
+      "prompt": {
+        "line": 108,
+        "lineText": "const text = (await session.prompt(buildPrompt())).trim();"
+      },
+      "destroy": {
+        "line": 118,
+        "lineText": "session?.destroy();"
+      }
+    }
+  },
+  "surfaces": [
+    {
+      "id": "error-explainer",
+      "files": [
+        "apps/angular-ai-devtools/src/app/error-explainer.component.ts"
+      ],
+      "callSites": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+          "line": 69,
+          "lineText": "const res = await this.prompt.explainFacts(facts);"
+        }
+      ],
+      "absent": {
+        "kind": "silent-return",
+        "behaviour": "checks availability and then returns silently: the button stays enabled, no status line is rendered and neither what is missing nor how to enable it is stated",
+        "cites": [
+          {
+            "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+            "line": 67,
+            "lineText": "if (!this.prompt.ready()) await this.prompt.checkAvailability();"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+            "line": 68,
+            "lineText": "if (!this.prompt.ready()) return;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n3-di-doctor",
+      "files": [
+        "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts"
+      ],
+      "callSites": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+          "line": 106,
+          "lineText": "const res = await this.prompt.explainFacts(facts);"
+        }
+      ],
+      "absent": {
+        "kind": "silent-return",
+        "behaviour": "checks availability and then returns silently: the button stays enabled, no status line is rendered and neither what is missing nor how to enable it is stated",
+        "cites": [
+          {
+            "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+            "line": 104,
+            "lineText": "if (!this.prompt.ready()) await this.prompt.checkAvailability();"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+            "line": 105,
+            "lineText": "if (!this.prompt.ready()) return;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n1-update-cause",
+      "files": [
+        "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts"
+      ],
+      "callSites": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+          "line": 243,
+          "lineText": "const res = await this.prompt.explain(c);"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+          "line": 255,
+          "lineText": "void this.prompt.explain(version && version !== '?' ? version : null);"
+        }
+      ],
+      "absent": {
+        "kind": "raw-availability-word",
+        "behaviour": "renders Prompt API: {{ prompt.availability() }} under data-testid=\"availability-reason\": the browser raw answer word, with no statement of what is missing and no remedy",
+        "cites": [
+          {
+            "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+            "line": 55,
+            "lineText": "@if (!prompt.ready()) {"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+            "line": 56,
+            "lineText": "<p class=\"ai-status\" data-testid=\"availability-reason\">"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+            "line": 57,
+            "lineText": "Prompt API: {{ prompt.availability() }}"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+            "line": 58,
+            "lineText": "</p>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n2-signal-provenance",
+      "files": [
+        "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts"
+      ],
+      "callSites": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+          "line": 289,
+          "lineText": "const res = await this.prompt.explainFacts(facts);"
+        }
+      ],
+      "absent": {
+        "kind": "raw-availability-word",
+        "behaviour": "renders Prompt API: {{ prompt.availability() }} under data-testid=\"availability-reason\": the browser raw answer word, with no statement of what is missing and no remedy",
+        "cites": [
+          {
+            "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+            "line": 90,
+            "lineText": "@if (!prompt.ready()) {"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+            "line": 91,
+            "lineText": "<p class=\"ai-status\" data-testid=\"availability-reason\">"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+            "line": 92,
+            "lineText": "Prompt API: {{ prompt.availability() }}"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+            "line": 93,
+            "lineText": "</p>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "interop",
+      "files": [
+        "apps/angular-ai-devtools/src/app/interop.component.ts",
+        "apps/angular-ai-devtools/src/app/interop.service.ts"
+      ],
+      "callSites": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/interop.service.ts",
+          "line": 372,
+          "lineText": "const res = await this.prompt.explainFacts(facts);"
+        }
+      ],
+      "absent": {
+        "kind": "unavailable-signal-graph-destroyed",
+        "behaviour": "the service sets unavailable true on a prompt absence and the component renders unavailable: signal graph destroyed under data-testid=\"unavailable\" - a cause that is not the cause",
+        "cites": [
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.component.ts",
+            "line": 21,
+            "lineText": "} @else if (svc.unavailable()) {"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.component.ts",
+            "line": 22,
+            "lineText": "<p class=\"unavailable\" data-testid=\"unavailable\">"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.component.ts",
+            "line": 23,
+            "lineText": "unavailable: signal graph destroyed"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.component.ts",
+            "line": 24,
+            "lineText": "</p>"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.service.ts",
+            "line": 367,
+            "lineText": "if (!this.prompt.ready()) await this.prompt.checkAvailability();"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.service.ts",
+            "line": 368,
+            "lineText": "if (!this.prompt.ready()) {"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.service.ts",
+            "line": 369,
+            "lineText": "this.unavailable.set(true);"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.service.ts",
+            "line": 370,
+            "lineText": "return { ok: false, error: 'Prompt API unavailable' };"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/interop.service.ts",
+            "line": 371,
+            "lineText": "}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale-view",
+      "files": [
+        "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+        "apps/angular-ai-devtools/src/app/stale-view.service.ts"
+      ],
+      "callSites": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/stale-view.service.ts",
+          "line": 91,
+          "lineText": "const res = await this.prompt.explainFacts(facts);"
+        }
+      ],
+      "absent": {
+        "kind": "unavailable-signal-graph-destroyed",
+        "behaviour": "the service sets unavailable true on a prompt absence and the component renders unavailable: signal graph destroyed under data-testid=\"unavailable\" - a cause that is not the cause",
+        "cites": [
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+            "line": 18,
+            "lineText": "} @else if (svc.unavailable()) {"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+            "line": 19,
+            "lineText": "<p class=\"unavailable\" data-testid=\"unavailable\">"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+            "line": 20,
+            "lineText": "unavailable: signal graph destroyed"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.component.ts",
+            "line": 21,
+            "lineText": "</p>"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.service.ts",
+            "line": 86,
+            "lineText": "if (!this.prompt.ready()) await this.prompt.checkAvailability();"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.service.ts",
+            "line": 87,
+            "lineText": "if (!this.prompt.ready()) {"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.service.ts",
+            "line": 88,
+            "lineText": "this.unavailable.set(true);"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.service.ts",
+            "line": 89,
+            "lineText": "return { ok: false, error: 'Prompt API unavailable' };"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/stale-view.service.ts",
+            "line": 90,
+            "lineText": "}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "story-explain",
+      "files": [
+        "apps/angular-ai-devtools/src/app/story-explain.component.ts"
+      ],
+      "callSites": [
+        {
+          "file": "apps/angular-ai-devtools/src/app/story-explain.component.ts",
+          "line": 180,
+          "lineText": "const result = await this.prompt.explainFacts("
+        }
+      ],
+      "absent": {
+        "kind": "no-language-model",
+        "behaviour": "sets the notice to the closed word no-language-model and returns, with no remedy; the word stays verbatim and the pure view enumerates it",
+        "cites": [
+          {
+            "file": "apps/angular-ai-devtools/src/app/story-explain.component.ts",
+            "line": 174,
+            "lineText": "if (!this.prompt.ready()) await this.prompt.checkAvailability();"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/story-explain.component.ts",
+            "line": 175,
+            "lineText": "if (!this.prompt.ready()) {"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/story-explain.component.ts",
+            "line": 176,
+            "lineText": "this.requestNotice.set(NO_LANGUAGE_MODEL);"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/story-explain.component.ts",
+            "line": 177,
+            "lineText": "return;"
+          },
+          {
+            "file": "apps/angular-ai-devtools/src/app/story-explain.component.ts",
+            "line": 178,
+            "lineText": "}"
+          }
+        ]
+      }
+    }
+  ],
+  "heldOutPins": {
+    "suite": "tests/held-out/fixture-explainers-unchanged.test.mjs",
+    "suiteSha256": "5bc93663fff3e132f7b1ba7ecbc270a0e950755ca2b207862c7945d3b280ab0d",
+    "pinsAt": {
+      "startLine": 79,
+      "endLine": 88
+    },
+    "questionsAtLine": 589,
+    "pins": [
+      {
+        "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+        "sha256": "a1d72dbb49a4281d8264a63c5603ef107f417c325df60044ede1550076d34523",
+        "pinnedSha256": "a1d72dbb49a4281d8264a63c5603ef107f417c325df60044ede1550076d34523"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+        "sha256": "6c38e53061b44d94cda818e1ebbe133c6aa16e1af0caf85a683c2a0729439c63",
+        "pinnedSha256": "6c38e53061b44d94cda818e1ebbe133c6aa16e1af0caf85a683c2a0729439c63"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+        "sha256": "45931e31102a2b2018300040995e588cacf13a1be0517c8bb7bb6847afc94ca5",
+        "pinnedSha256": "45931e31102a2b2018300040995e588cacf13a1be0517c8bb7bb6847afc94ca5"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+        "sha256": "ee616093b6fd0ca6d748f91a57069822869fcf3ab02432f228689ea99b7bc18f",
+        "pinnedSha256": "ee616093b6fd0ca6d748f91a57069822869fcf3ab02432f228689ea99b7bc18f"
+      }
+    ]
+  },
+  "measured": {
+    "panelSurfaces": 40,
+    "panelSurfaceNames": [
+      "after-render",
+      "sanitizer",
+      "redirect",
+      "fields",
+      "lint",
+      "router",
+      "legacy",
+      "onpush",
+      "resource",
+      "linked-state",
+      "render-phase",
+      "performance",
+      "navigation",
+      "error-boundary",
+      "stability",
+      "console",
+      "console-read",
+      "title-input",
+      "schema",
+      "field-binder",
+      "head-state",
+      "outlet",
+      "story-index",
+      "story-gap",
+      "visual-qa",
+      "tutor-foundations",
+      "tutor-signals",
+      "tutor-routing",
+      "webmcp-rehearsal",
+      "webmcp",
+      "teardown-leak",
+      "components",
+      "copy-check",
+      "interaction-story",
+      "error-routing",
+      "locale-correctness",
+      "guard-phase",
+      "chunk-failure",
+      "dead-click",
+      "what-changed"
+    ],
+    "writtenRouteLiterals": 10,
+    "writtenRoutes": [
+      "",
+      "signal-provenance",
+      "di-doctor",
+      "error-explainer",
+      "stale-view",
+      "interop",
+      "chat",
+      "picker",
+      "image-budget",
+      "story-explain"
+    ],
+    "loaderKeys": 40,
+    "loaderKeyNames": [
+      "fields",
+      "redirect",
+      "sanitizer",
+      "after-render",
+      "lint",
+      "router",
+      "legacy",
+      "onpush",
+      "resource",
+      "linked-state",
+      "render-phase",
+      "performance",
+      "navigation",
+      "error-boundary",
+      "stability",
+      "console",
+      "console-read",
+      "components",
+      "copy-check",
+      "interaction-story",
+      "dead-click",
+      "what-changed",
+      "webmcp",
+      "webmcp-rehearsal",
+      "visual-qa",
+      "tutor-foundations",
+      "tutor-signals",
+      "tutor-routing",
+      "teardown-leak",
+      "error-routing",
+      "locale-correctness",
+      "outlet",
+      "guard-phase",
+      "chunk-failure",
+      "title-input",
+      "schema",
+      "field-binder",
+      "head-state",
+      "story-index",
+      "story-gap"
+    ],
+    "orderedPaths": 50,
+    "digestRows": 204,
+    "copyRecordSurfaces": 31,
+    "copyRecordSentencesCompared": 213,
+    "m061Counts": {
+      "panelSurfaces": 40,
+      "loaderKeys": 40,
+      "orderedPaths": 50,
+      "digestRows": 204,
+      "copyRecordSurfaces": 31,
+      "copyRecordSentencesCompared": 213
+    },
+    "budget": {
+      "suite": "scripts/panel-bundle-budget.test.mjs",
+      "expectedInitialBudget": {
+        "maximumWarning": "520kb",
+        "maximumError": "1mb"
+      },
+      "preMilestoneInitialKb": 535.44,
+      "milestoneBudgetMove": {
+        "milestone": "M077",
+        "costKb": 68.41,
+        "ceilingKb": 603.85
+      },
+      "declarations": {
+        "EXPECTED_INITIAL_BUDGET": {
+          "line": 81,
+          "lineText": "export const EXPECTED_INITIAL_BUDGET = {"
+        },
+        "PRE_MILESTONE_INITIAL_KB": {
+          "line": 103,
+          "lineText": "export const PRE_MILESTONE_INITIAL_KB = 535.44;"
+        },
+        "MILESTONE_BUDGET_MOVE": {
+          "line": 110,
+          "lineText": "export const MILESTONE_BUDGET_MOVE = {"
+        },
+        "MILESTONE_INITIAL_KB": {
+          "line": 138,
+          "lineText": "export const MILESTONE_INITIAL_KB ="
+        }
+      }
+    },
+    "testChain": {
+      "script": "test",
+      "stages": [
+        "node --experimental-strip-types --test \"scripts/**/*.test.mjs\" \"extension/**/*.test.mjs\" \"src/**/*.test.ts\" \"src/**/*.spec.ts\"",
+        "node scripts/run-user-scope-tests.mjs",
+        "npm run test:skills",
+        "npm run test:app",
+        "npm run test:held-out"
+      ],
+      "globs": [
+        "scripts/**/*.test.mjs",
+        "extension/**/*.test.mjs",
+        "src/**/*.test.ts",
+        "src/**/*.spec.ts",
+        ".commandcode/skills/**/*.test.mjs",
+        "tests/held-out/**/*.test.mjs"
+      ],
+      "panelTestTarget": {
+        "project": "apps/angular-ai-devtools/project.json",
+        "target": "test",
+        "include": [
+          "**/*.spec.ts"
+        ],
+        "exclude": [
+          "**/*.node.test.ts"
+        ]
+      }
+    },
+    "recordingsRows": 38
+  },
+  "sources": {
+    "head": "dcc75beac67d927bdc94efb5ee7c98da776d58c0",
+    "rows": {
+      "chrome": {
+        "id": "chrome",
+        "browser": "Chrome",
+        "url": "https://developer.chrome.com/docs/ai/prompt-api",
+        "present": true,
+        "status": 200,
+        "lastUpdated": "2026-11-23",
+        "captured": "2026-12-16",
+        "statements": [
+          "states the same four answers for `LanguageModel.availability()`",
+          "the model is downloaded separately the first time an origin uses the API"
+        ]
+      },
+      "edge": {
+        "id": "edge",
+        "browser": "Edge",
+        "url": "https://learn.microsoft.com/en-us/microsoft-edge/web-platform/prompt-api",
+        "present": true,
+        "status": 200,
+        "lastUpdated": "2026-11-23",
+        "captured": "2026-12-16",
+        "statements": [
+          "the four `LanguageModel.availability()` answers",
+          "the enable steps (`edge://flags`, search `Prompt API`, select `Enabled`, restart Edge)",
+          "the internal page `edge://on-device-internals` with the device performance class",
+          "the `On-device AI` option under `Settings > Copilot and AI`",
+          "that the model downloads on the first call"
+        ]
+      }
+    }
+  },
+  "recordings": {
+    "manifest": "scripts/recordings.json",
+    "row": {
+      "recording": "research/raw/m079-capability-guidance-inputs.json",
+      "suite": "scripts/capability-guidance-inputs.test.mjs",
+      "arm": "M079_CAPTURE=1"
+    },
+    "rowsAtHead": 38,
+    "ownRowsAtHead": 0,
+    "rowsBesideOwn": 38
+  }
+}
