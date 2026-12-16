@@ -1,0 +1,320 @@
+{
+  "canonical_project_dir": ".project",
+  "command": "verify-landed",
+  "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+  "project_dir": ".project",
+  "tasks": [
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "7c64a7a46dd4224052ede4311c88fdb5dd7839ce",
+            "commit": "3f686e59a3820123a7e982e6a29944208bfe5e35",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T001: Measure the panel prompt capability, the seven surfaces and the pins this milestone touches"
+      },
+      "landed_commit": "3f686e59a3820123a7e982e6a29944208bfe5e35",
+      "reasons": [],
+      "task": {
+        "base": "7c64a7a46dd4224052ede4311c88fdb5dd7839ce",
+        "id": "T001",
+        "status": "done",
+        "task_file": ".project/tasks/T001-measure-the-panel-prompt-capability-the-seven-surfaces-and-the-pins-this-milestone-touches.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "0c95631fa1fa84dc4255957935fa859f71652962",
+            "commit": "1b5c9753615dc7fd338af867a97697400e19a7e9",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T002: Land the pure prompt-capability state module and prove SC1"
+      },
+      "landed_commit": "1b5c9753615dc7fd338af867a97697400e19a7e9",
+      "reasons": [],
+      "task": {
+        "base": "0c95631fa1fa84dc4255957935fa859f71652962",
+        "id": "T002",
+        "status": "done",
+        "task_file": ".project/tasks/T002-land-the-pure-prompt-capability-state-module-and-prove-sc1.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "1231e6e18e8cb395964497d4e5c30e3e59228fd5",
+            "commit": "cfa15f3e92d9a9ab190c383fa92171108a5cbb44",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T003: Capture the cited sources and land the guide data file and the guidance rendering component, proving SC2"
+      },
+      "landed_commit": "cfa15f3e92d9a9ab190c383fa92171108a5cbb44",
+      "reasons": [],
+      "task": {
+        "base": "1231e6e18e8cb395964497d4e5c30e3e59228fd5",
+        "id": "T003",
+        "status": "done",
+        "task_file": ".project/tasks/T003-capture-the-cited-sources-and-land-the-guide-data-file-and-the-guidance-rendering-component-proving-sc2.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "152e8ffa23b9563860ae6a3fcf476d64bc00cfe7",
+            "commit": "cf775409aec58bb05627910b44af5108c0f69719",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T004: Read the capability through the panel service and render guidance in place of the call on all seven surfaces, proving SC3"
+      },
+      "landed_commit": "cf775409aec58bb05627910b44af5108c0f69719",
+      "reasons": [],
+      "task": {
+        "base": "152e8ffa23b9563860ae6a3fcf476d64bc00cfe7",
+        "id": "T004",
+        "status": "done",
+        "task_file": ".project/tasks/T004-read-the-capability-through-the-panel-service-and-render-guidance-in-place-of-the-call-on-all-seven-surfaces-proving-sc3.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "6682629e41524bf621dc9bd9f7e2704e8a3a7339",
+            "commit": "fb69afaac1b441b3eef8e746ad0a1d3b08a7815d",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T005: Prove the ready state, the explicit-click-only path, the unchanged questions and the live capability read on all seven surfaces"
+      },
+      "landed_commit": "fb69afaac1b441b3eef8e746ad0a1d3b08a7815d",
+      "reasons": [],
+      "task": {
+        "base": "6682629e41524bf621dc9bd9f7e2704e8a3a7339",
+        "id": "T005",
+        "status": "done",
+        "task_file": ".project/tasks/T005-prove-the-ready-state-the-explicit-click-only-path-the-unchanged-questions-and-the-live-capability-read-on-all-seven-surfaces.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "2d27d81441c2f2b87f94ae8cb2846b9d0de55a78",
+            "commit": "336bc9208bf76e0b147d726279fc75a29b6b89a2",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T006: Measure and declare the milestone's bundle share and prove the panel counts, the budget and the untouched extension reading"
+      },
+      "landed_commit": "336bc9208bf76e0b147d726279fc75a29b6b89a2",
+      "reasons": [],
+      "task": {
+        "base": "2d27d81441c2f2b87f94ae8cb2846b9d0de55a78",
+        "id": "T006",
+        "status": "done",
+        "task_file": ".project/tasks/T006-measure-and-declare-the-milestone-s-bundle-share-and-prove-the-panel-counts-the-budget-and-the-untouched-extension-reading.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "8630bf6f45eaaf2e965340d18c2e6e7b8c134a66",
+            "commit": "e057cd0b24d0c4cb48786cd1a4348cf60f64203d",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T007: Write this milestone's verdict-claims census and its record"
+      },
+      "landed_commit": "e057cd0b24d0c4cb48786cd1a4348cf60f64203d",
+      "reasons": [],
+      "task": {
+        "base": "8630bf6f45eaaf2e965340d18c2e6e7b8c134a66",
+        "id": "T007",
+        "status": "done",
+        "task_file": ".project/tasks/T007-write-this-milestone-s-verdict-claims-census-and-its-record.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "504529259b514988dcd7da7331d5961f18d0f899",
+            "commit": "6eb99298d56687dfdda59b4baa5b5fc546b8fab9",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T008: Land this milestone's verdict-claims recordings-manifest row and prove the manifest"
+      },
+      "landed_commit": "6eb99298d56687dfdda59b4baa5b5fc546b8fab9",
+      "reasons": [],
+      "task": {
+        "base": "504529259b514988dcd7da7331d5961f18d0f899",
+        "id": "T008",
+        "status": "done",
+        "task_file": ".project/tasks/T008-land-this-milestone-s-verdict-claims-recordings-manifest-row-and-prove-the-manifest.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "ec243785c475bce6dd1b1300206176c5e87bae58",
+            "commit": "c7d92fe512811888e64f10359a4940ddcca5629b",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T009: Update the story fixture readings and re-derive the two story input records"
+      },
+      "landed_commit": "c7d92fe512811888e64f10359a4940ddcca5629b",
+      "reasons": [],
+      "task": {
+        "base": "ec243785c475bce6dd1b1300206176c5e87bae58",
+        "id": "T009",
+        "status": "done",
+        "task_file": ".project/tasks/T009-update-the-story-fixture-readings-and-re-derive-the-two-story-input-records.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "fe040130f97696d27d5a120c2652d8ac3d91ff37",
+            "commit": "c3cf3031a5a41345ede3b0fb798b08d415a79c9f",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T010: Re-derive the gate-shape and record-shape records this milestone's suites stale"
+      },
+      "landed_commit": "c3cf3031a5a41345ede3b0fb798b08d415a79c9f",
+      "reasons": [],
+      "task": {
+        "base": "fe040130f97696d27d5a120c2652d8ac3d91ff37",
+        "id": "T010",
+        "status": "done",
+        "task_file": ".project/tasks/T010-re-derive-the-gate-shape-and-record-shape-records-this-milestone-s-suites-stale.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "b87d1accb4a66ed8f11346841425e5ea10a6e899",
+            "commit": "635e059d7ca787af037022352293da06a28d5274",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T011: Re-derive the tutor shape record and the story-gap fixture record"
+      },
+      "landed_commit": "635e059d7ca787af037022352293da06a28d5274",
+      "reasons": [],
+      "task": {
+        "base": "b87d1accb4a66ed8f11346841425e5ea10a6e899",
+        "id": "T011",
+        "status": "done",
+        "task_file": ".project/tasks/T011-re-derive-the-tutor-shape-record-and-the-story-gap-fixture-record.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "a15c29a25c37d141cb9b08622fa5b88e6da3011c",
+            "commit": "f5e1deebe9f7abbfd918f19e4f31056c82f7c603",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T012: Re-derive the two story fixture records after the shape records"
+      },
+      "landed_commit": "f5e1deebe9f7abbfd918f19e4f31056c82f7c603",
+      "reasons": [],
+      "task": {
+        "base": "a15c29a25c37d141cb9b08622fa5b88e6da3011c",
+        "id": "T012",
+        "status": "done",
+        "task_file": ".project/tasks/T012-re-derive-the-two-story-fixture-records-after-the-shape-records.md"
+      }
+    },
+    {
+      "classification": "proven-landed",
+      "command": "reconcile",
+      "history": {
+        "branch": "gsd-path/M079",
+        "candidates": [
+          {
+            "base": "da84cdbd753e75a548b27630d202b37033b866c7",
+            "commit": "165cb1d16d9c7eb98ac153d8f87836df650bedd7",
+            "valid": true
+          }
+        ],
+        "head": "d769b45e15cd83ede47c8604526b3f0f091c2012",
+        "subject": "T013: Re-derive the stability record and run the project verify"
+      },
+      "landed_commit": "165cb1d16d9c7eb98ac153d8f87836df650bedd7",
+      "reasons": [],
+      "task": {
+        "base": "da84cdbd753e75a548b27630d202b37033b866c7",
+        "id": "T013",
+        "status": "done",
+        "task_file": ".project/tasks/T013-re-derive-the-stability-record-and-run-the-project-verify.md"
+      }
+    }
+  ]
+}
