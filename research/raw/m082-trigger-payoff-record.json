@@ -1,0 +1,85 @@
+{
+  "schema": "m082-trigger-payoff-record/v1",
+  "milestone": "M082",
+  "task": "T002",
+  "question": "Which defer block recorded a before and after state movement, which configured trigger strings does the record carry verbatim in its own order, and what observation-window pairing limit does the joined answer state?",
+  "capture": {
+    "command": "M082_CAPTURE=1 node --test scripts/trigger-payoff.test.mjs",
+    "check": "node --test scripts/trigger-payoff.test.mjs",
+    "records": "research/raw/m082-trigger-payoff-record.json",
+    "head": "5b21115c144a49af4fe3b79ba0ad7740ca51eb15",
+    "armedBy": "M082_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives the record from the committed SSR-fixture observation at capture.head and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against the tree at capture.head rather than against its own head, so a later task that moves the panel, the recordings manifest or anything else moves nothing in this derivation"
+  },
+  "observation": {
+    "source": "research/raw/ssr-defer.json",
+    "measuredAt": "2026-10-12T09:50:57.440Z",
+    "base": "http://localhost:4223"
+  },
+  "observations": [
+    {
+      "observationId": "ssr-fixture-b0:before",
+      "blockId": "ssr-fixture-b0",
+      "side": "before",
+      "type": 0,
+      "state": "initial",
+      "incrementalHydrationState": "dehydrated",
+      "hasErrorBlock": false,
+      "loadingBlock": {
+        "exists": false,
+        "minimumTime": null,
+        "afterTime": null
+      },
+      "placeholderBlock": {
+        "exists": true,
+        "minimumTime": null
+      },
+      "triggers": [
+        "hydrate on interaction",
+        "on idle"
+      ],
+      "hostNode": "<!--ngh=d0-->",
+      "rootNodes": [
+        "<app-deferred>"
+      ]
+    },
+    {
+      "observationId": "ssr-fixture-b0:after",
+      "blockId": "ssr-fixture-b0",
+      "side": "after",
+      "type": 0,
+      "state": "complete",
+      "incrementalHydrationState": "hydrated",
+      "hasErrorBlock": false,
+      "loadingBlock": {
+        "exists": false,
+        "minimumTime": null,
+        "afterTime": null
+      },
+      "placeholderBlock": {
+        "exists": true,
+        "minimumTime": null
+      },
+      "triggers": [
+        "hydrate on interaction",
+        "on idle"
+      ],
+      "hostNode": "<!--ngh=d0-->",
+      "rootNodes": [
+        "<app-deferred>"
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "blockId": "ssr-fixture-b0",
+      "beforeId": "ssr-fixture-b0:before",
+      "afterId": "ssr-fixture-b0:after"
+    }
+  ],
+  "label": {
+    "label": "ssr-fixture-committed-pair",
+    "blockId": "ssr-fixture-b0",
+    "statement": "This pair is the committed SSR-fixture observation research/raw/ssr-defer.json read as text: the app-root type-0 defer block before and after hydration. It is a committed observation and no live capture was taken."
+  }
+}
