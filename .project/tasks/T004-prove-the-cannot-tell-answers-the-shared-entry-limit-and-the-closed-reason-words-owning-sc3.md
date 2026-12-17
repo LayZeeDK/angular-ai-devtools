@@ -60,6 +60,8 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/defer-payload-cost-inputs.test.mjs
+  - scripts/defer-payload-record-shape.test.mjs
 ---
 
 # T004 — Prove the cannot-tell answers, the shared-entry limit and the closed reason words, owning SC3
@@ -235,3 +237,5 @@ node --test scripts/defer-payload-cannot-tell.test.mjs && npm run check && npx p
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records the closed reason words and states read, the cannot-tell and measured-zero cases proved, the named mutants and that no record or product source was changed.
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m080-verdict-claims.json (capture.head aa54e9d4, not T004 to re-derive); declare its reader suite scripts/defer-payload-cost-inputs.test.mjs instead
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m081-defer-payload-cost-inputs.json (capture.head 425fb5d2, not T004 to re-derive); declare its reader suite scripts/defer-payload-record-shape.test.mjs instead
