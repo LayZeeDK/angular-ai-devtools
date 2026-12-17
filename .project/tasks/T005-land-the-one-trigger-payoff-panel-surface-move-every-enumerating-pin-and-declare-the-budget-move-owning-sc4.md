@@ -96,6 +96,7 @@ files:
   - scripts/story-gap.test.mjs
   - scripts/teardown-leak.test.mjs
   - scripts/trigger-payoff-inputs.test.mjs
+  - scripts/trigger-payoff-record-shape.test.mjs
 ---
 
 # T005 — Land the one trigger-payoff panel surface, move every enumerating pin and declare the budget move, owning SC4
@@ -321,3 +322,4 @@ node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-ext
 
 - pending — sliced by the planner at M082's plan gate. This Log records the moved surface, loader key and ordered path counts, the M061 census readings before and after, the arm that re-derived it, the declared budget move with its measured byte total, the restore of the tracked panel entry and that no fixture, dependency or mock was added, with no path named here.
 - 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m081-verdict-claims.json (capture.head b334115bb2094b0797307cd6dac5faca87f1a6ec, captured at M081, capture contract not pinned by T005): declaring its reader suite scripts/trigger-payoff-inputs.test.mjs instead of the record
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m082-trigger-payoff-inputs.json (capture.head bcab982ab0aa17c5a61c0c7c61dfbe21f4981ec2, captured at M082 T001, capture contract not pinned by T005): declaring its reader suite scripts/trigger-payoff-record-shape.test.mjs instead of the record
