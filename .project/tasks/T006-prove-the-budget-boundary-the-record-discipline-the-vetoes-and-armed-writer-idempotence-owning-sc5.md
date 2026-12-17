@@ -66,6 +66,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
   - scripts/defer-payload-cost-inputs.test.mjs
+  - scripts/defer-payload-record-shape.test.mjs
 ---
 
 # T006 — Prove the budget boundary, the record discipline, the vetoes and armed-writer idempotence, owning SC5
@@ -207,3 +208,4 @@ node --test scripts/defer-payload-unchanged.test.mjs && npm run check && npx pre
 
 - pending — sliced by the planner at M081's plan gate. This Log records the budget constants and measured byte evidence read, the manifest and gate rows read, the armed-writer idempotence runs of the held-out E22, the vetoes checked and that no record or product source was changed.
 - 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m080-verdict-claims.json (M080 capture, not T006 to re-derive); declare its reader suite scripts/defer-payload-cost-inputs.test.mjs instead
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m081-defer-payload-cost-inputs.json (M081 capture, not T006 to re-derive); declare its reader suite scripts/defer-payload-record-shape.test.mjs instead
