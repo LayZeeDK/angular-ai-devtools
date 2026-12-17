@@ -1,0 +1,448 @@
+head: 425fb5d27b887eca6555d4cab4dab485221882fa at 2026-12-17T02:46:29.207Z
+▶ the defer-payload-cost baseline and pins, armed
+  ✔ M081_CAPTURE=1 re-derives, writes only what moved, and a second armed run changes no byte (867.3292ms)
+  ℹ armed run: nothing moved, nothing written
+  ℹ armed idempotence: 30982 bytes, sha256 5f0bdde1fc13149c670cb646ce8ecbeef601e194604acdeee1be12783a5fcb7f before and after the second run
+✔ the defer-payload-cost baseline and pins, armed (867.9685ms)
+▶ the defer-payload-cost baseline record
+  ✔ unarmed: the record is exactly what its capture head derives from the tree (101.9501ms)
+  ℹ record: head 425fb5d27b887eca6555d4cab4dab485221882fa, 30982 bytes, sha256 5f0bdde1fc13149c670cb646ce8ecbeef601e194604acdeee1be12783a5fcb7f
+  ✔ the two observation readings carry the nine defer keys, the six resource keys, per-result counts and no paired entry (97.3923ms)
+  ℹ observations: defer sha256 5bd31833755b keys 9 state initial->complete; transfer sha256 d27e9864b8f3 keys 6 results /=0, /?transfer=0=1, /client=1; paired 0
+  ✔ the panel pins are re-measured from the tree at capture.head with 40/40/10/50/204/31/213 and the 24 FACTS keys (95.8955ms)
+  ℹ panelPins: 40/40/10/50/204/31/213, FACTS 24 keys at :81, copy declared 179 inline 34 citations 582, M061 surfaces 18
+  ✔ the four budget constants carry 520kb/1mb over 535.44 kB with the M079 move at its 611.39 kB ceiling (94.2029ms)
+  ℹ budget: 520kb/1mb baseline 535.44 kB move M079 75.95 kB ceiling 611.39 kB; declarations at :81/:103/:110/:138
+  ✔ the recordings manifest and SUITE_DIFF_REASONS read at capture.head carry 42 rows, the manifest bytes and the gate anchor (94.4143ms)
+  ℹ manifest: scripts/recordings.json 42 rows, 6315 bytes, sha256 649b8ff538b9; gate anchor :3594 literal 24 + assigned 124 = 148 rows
+  ✔ the DevTools-limit line pair, four pinned explainer hashes, two fixture tree hashes and dependency snapshot are carried (151.023ms)
+  ℹ diagnostics: devtools-limit.ts lines 8-9 sha256 653b006a08f9; pins 4 at :79-88, questions :589; fixtures spikes/ng222-ssr=7db0d1b35915/29 files, spikes/ng222-app=f91dafbfaf01/53 files; dependencies 9 + 23 names, lock root match true/true
+  ✔ the recordings manifest row and the SUITE_DIFF_REASONS row name this suite and its arm (24.5712ms)
+  ℹ rows: scripts/recordings.json 43 rows with one added for research/raw/m081-defer-payload-cost-inputs.json; scripts/gate-integrity.test.mjs row appended at row 148 of 149
+  ✔ a default run is a read: the record bytes hash the same before and after (0.3587ms)
+  ℹ research/raw/m081-defer-payload-cost-inputs.json at load: 30982 bytes, sha256 5f0bdde1fc13149c670cb646ce8ecbeef601e194604acdeee1be12783a5fcb7f
+  ℹ research/raw/m081-defer-payload-cost-inputs.json after the run: sha256 5f0bdde1fc13149c670cb646ce8ecbeef601e194604acdeee1be12783a5fcb7f
+✔ the defer-payload-cost baseline record (660.3593ms)
+▶ the pure readers
+  ✔ the readers module exports the nine readers and reads no file of its own (0.8016ms)
+  ✔ every reader answers deep-equal on a second call and moves nothing in its inputs (127.4166ms)
+  ✔ every reader refuses an empty or comment-only search space by name (16.1815ms)
+  ✔ the readers distinguish a quotation inside a comment or a string literal from a declaration in code (85.7379ms)
+  ✔ the readers read the committed observations, pins, manifest, gate, budget, panel and package texts (28.4434ms)
+  ✔ every real file the suite read is byte-identical by sha256 at the end (1.6941ms)
+✔ the pure readers (260.5467ms)
+▶ the mutants
+  ✔ a changed observation key, value, count or sha256 reddens naming the field and both values (109.8095ms)
+  ℹ the defer block key mutant red: a mutant the defer block key: the recorded value and this head's reading first differ at fields.deferBlock[1]: recorded "mutantKey", derived "state"
+  ℹ the resource entry key mutant red: a mutant the resource entry key: the recorded value and this head's reading first differ at fields.resourceEntry[4]: recorded "bytes", derived "transferSize"
+  ℹ the after block state value mutant red: a mutant the after block state value: the recorded value and this head's reading first differ at observations.defer.after.values.state: recorded "error", derived "complete"
+  ℹ the after block trigger list mutant red: a mutant the after block trigger list: the recorded value and this head's reading first differ at observations.defer.after.values.triggers[1]: recorded "on load", derived "on idle"
+  ℹ the after block host node mutant red: a mutant the after block host node: the recorded value and this head's reading first differ at observations.defer.after.values.hostNode: recorded "<!--mutant-->", derived "<!--ngh=d0-->"
+  ℹ the before block state value mutant red: a mutant the before block state value: the recorded value and this head's reading first differ at observations.defer.before.values.state: recorded "complete", derived "initial"
+  ℹ the hydration transition mutant red: a mutant the hydration transition: the recorded value and this head's reading first differ at observations.defer.transition.incrementalHydrationState.after: recorded "dehydrated", derived "hydrated"
+  ℹ the defer observation sha256 mutant red: a mutant the defer observation sha256: the recorded value and this head's reading first differ at observations.defer.sha256: recorded "0bd31833755b2c25160d327a3ac204603b84e162ea2d19c50bed5ec00c740a0f", derived "5bd31833755b2c25160d327a3ac204603b84e162ea2d19c50bed5ec00c740a0f"
+  ℹ the transfer observation sha256 mutant red: a mutant the transfer observation sha256: the recorded value and this head's reading first differ at observations.transfer.sha256: recorded "027e9864b8f3748e4d8729a8ba29534e24c85b3b6d3315f53ed72c6b4e9e55d2", derived "d27e9864b8f3748e4d8729a8ba29534e24c85b3b6d3315f53ed72c6b4e9e55d2"
+  ℹ the resource key order mutant red: a mutant the resource key order: the recorded value and this head's reading first differ at observations.transfer.resourceKeys[5]: recorded "responseStatusMutant", derived "responseStatus"
+  ℹ the first result entry count mutant red: a mutant the first result entry count: the recorded value and this head's reading first differ at observations.transfer.results[0].entries: recorded 1, derived 0
+  ℹ the second result entry count mutant red: a mutant the second result entry count: the recorded value and this head's reading first differ at observations.transfer.results[1].entries: recorded 2, derived 1
+  ℹ the third result path mutant red: a mutant the third result path: the recorded value and this head's reading first differ at observations.transfer.results[2].path: recorded "/mutant", derived "/client"
+  ℹ the total entry count mutant red: a mutant the total entry count: the recorded value and this head's reading first differ at observations.transfer.totalEntries: recorded 3, derived 2
+  ℹ the result count mutant red: a mutant the result count: the recorded value and this head's reading first differ at observations.transfer.resultCount: recorded 4, derived 3
+  ℹ the paired absence flag mutant red: a mutant the paired absence flag: the recorded value and this head's reading first differ at observations.paired.absent: recorded false, derived true
+  ℹ the paired entry count mutant red: a mutant the paired entry count: the recorded value and this head's reading first differ at observations.paired.pairedEntryCount: recorded 1, derived 0
+  ℹ the paired entry itself mutant red: a mutant the paired entry itself: the recorded value and this head's reading first differ at observations.paired.pairedResourceEntry: recorded {"name":"http://localhost:4223/api/items"}, derived null
+  ✔ a changed panel count, selector, budget constant, manifest row or gate reading reddens naming it (105.1839ms)
+  ℹ the panel surface count mutant red: a mutant the panel surface count: the recorded value and this head's reading first differ at panelPins.panelSurfaces: recorded 41, derived 40
+  ℹ a panel surface selector mutant red: a mutant a panel surface selector: the recorded value and this head's reading first differ at panelPins.panelSurfaceNames[0]: recorded "mutant-surface", derived "after-render"
+  ℹ the written route count mutant red: a mutant the written route count: the recorded value and this head's reading first differ at panelPins.writtenRouteLiterals: recorded 11, derived 10
+  ℹ a written route mutant red: a mutant a written route: the recorded value and this head's reading first differ at panelPins.writtenRoutes[1]: recorded "mutant-route", derived "signal-provenance"
+  ℹ the loader key count mutant red: a mutant the loader key count: the recorded value and this head's reading first differ at panelPins.loaderKeys: recorded 41, derived 40
+  ℹ a loader key name mutant red: a mutant a loader key name: the recorded value and this head's reading first differ at panelPins.loaderKeyNames[3]: recorded "mutant-loader", derived "after-render"
+  ℹ the FACTS key count mutant red: a mutant the FACTS key count: the recorded value and this head's reading first differ at panelPins.facts.count: recorded 25, derived 24
+  ℹ a FACTS key mutant red: a mutant a FACTS key: the recorded value and this head's reading first differ at panelPins.facts.keys[0]: recorded "mutant-fact", derived "fields"
+  ℹ the FACTS declaration line mutant red: a mutant the FACTS declaration line: the recorded value and this head's reading first differ at panelPins.facts.line: recorded 82, derived 81
+  ℹ the ordered path count mutant red: a mutant the ordered path count: the recorded value and this head's reading first differ at panelPins.orderedPaths: recorded 51, derived 50
+  ℹ the digest row count mutant red: a mutant the digest row count: the recorded value and this head's reading first differ at panelPins.digestRows: recorded 205, derived 204
+  ℹ the copy record surface count mutant red: a mutant the copy record surface count: the recorded value and this head's reading first differ at panelPins.copyRecord.surfaces: recorded 32, derived 31
+  ℹ the copy record declared sentence count mutant red: a mutant the copy record declared sentence count: the recorded value and this head's reading first differ at panelPins.copyRecord.declaredSentences: recorded 180, derived 179
+  ℹ the copy record inline sentence count mutant red: a mutant the copy record inline sentence count: the recorded value and this head's reading first differ at panelPins.copyRecord.inlineSentences: recorded 35, derived 34
+  ℹ the copy record compared sentence count mutant red: a mutant the copy record compared sentence count: the recorded value and this head's reading first differ at panelPins.copyRecord.sentencesCompared: recorded 214, derived 213
+  ℹ the copy record citation count mutant red: a mutant the copy record citation count: the recorded value and this head's reading first differ at panelPins.copyRecord.citations: recorded 583, derived 582
+  ℹ the M061 panel surface count mutant red: a mutant the M061 panel surface count: the recorded value and this head's reading first differ at panelPins.m061.counts.panelSurfaces: recorded 41, derived 40
+  ℹ the M061 loader key count mutant red: a mutant the M061 loader key count: the recorded value and this head's reading first differ at panelPins.m061.counts.loaderKeys: recorded 41, derived 40
+  ℹ the M061 ordered path count mutant red: a mutant the M061 ordered path count: the recorded value and this head's reading first differ at panelPins.m061.counts.orderedPaths: recorded 51, derived 50
+  ℹ the M061 digest row count mutant red: a mutant the M061 digest row count: the recorded value and this head's reading first differ at panelPins.m061.counts.digestRows: recorded 205, derived 204
+  ℹ the M061 copy record surface count mutant red: a mutant the M061 copy record surface count: the recorded value and this head's reading first differ at panelPins.m061.counts.copyRecordSurfaces: recorded 32, derived 31
+  ℹ the M061 copy record compared sentence count mutant red: a mutant the M061 copy record compared sentence count: the recorded value and this head's reading first differ at panelPins.m061.counts.copyRecordSentencesCompared: recorded 214, derived 213
+  ℹ the M061 surface row count mutant red: a mutant the M061 surface row count: the recorded value and this head's reading first differ at panelPins.m061.surfaceRows: recorded 19, derived 18
+  ℹ the expected initial budget warning mutant red: a mutant the expected initial budget warning: the recorded value and this head's reading first differ at budget.expectedInitialBudget.maximumWarning: recorded "600kb", derived "520kb"
+  ℹ the expected initial budget error mutant red: a mutant the expected initial budget error: the recorded value and this head's reading first differ at budget.expectedInitialBudget.maximumError: recorded "2mb", derived "1mb"
+  ℹ the pre-milestone baseline mutant red: a mutant the pre-milestone baseline: the recorded value and this head's reading first differ at budget.preMilestoneInitialKb: recorded 535.45, derived 535.44
+  ℹ the budget milestone mutant red: a mutant the budget milestone: the recorded value and this head's reading first differ at budget.milestoneBudgetMove.milestone: recorded "M080", derived "M079"
+  ℹ the budget declared move mutant red: a mutant the budget declared move: the recorded value and this head's reading first differ at budget.milestoneBudgetMove.costKb: recorded 75.96, derived 75.95
+  ℹ the budget move ceiling mutant red: a mutant the budget move ceiling: the recorded value and this head's reading first differ at budget.milestoneBudgetMove.ceilingKb: recorded 611.4, derived 611.39
+  ℹ the milestone initial constant mutant red: a mutant the milestone initial constant: the recorded value and this head's reading first differ at budget.milestoneInitialKb: recorded 611.4, derived 611.39
+  ℹ the pre-milestone declaration line mutant red: a mutant the pre-milestone declaration line: the recorded value and this head's reading first differ at budget.declarations.PRE_MILESTONE_INITIAL_KB.line: recorded 104, derived 103
+  ℹ the manifest row count mutant red: a mutant the manifest row count: the recorded value and this head's reading first differ at manifest.recordings.rowsAtHead: recorded 43, derived 42
+  ℹ the manifest rows beside own mutant red: a mutant the manifest rows beside own: the recorded value and this head's reading first differ at manifest.recordings.rowsBesideOwn: recorded 43, derived 42
+  ℹ a manifest row suite mutant red: a mutant a manifest row suite: the recorded value and this head's reading first differ at manifest.recordings.rows[0].suite: recorded "scripts/mutant.test.mjs", derived "scripts/gate-integrity.test.mjs"
+  ℹ a manifest row arm mutant red: a mutant a manifest row arm: the recorded value and this head's reading first differ at manifest.recordings.rows[0].arm: recorded "M099_CAPTURE=1", derived "M044_CAPTURE=1"
+  ℹ the manifest byte total mutant red: a mutant the manifest byte total: the recorded value and this head's reading first differ at manifest.recordings.bytes: recorded 6316, derived 6315
+  ℹ the manifest sha256 mutant red: a mutant the manifest sha256: the recorded value and this head's reading first differ at manifest.recordings.sha256: recorded "049b8ff538b994f364fa47d86e9530544fc6b7f9fba12ecc3fdf03790fa4a140", derived "649b8ff538b994f364fa47d86e9530544fc6b7f9fba12ecc3fdf03790fa4a140"
+  ℹ the gate anchor line mutant red: a mutant the gate anchor line: the recorded value and this head's reading first differ at manifest.gateReasons.anchorLine: recorded 3595, derived 3594
+  ℹ the gate anchor line text mutant red: a mutant the gate anchor line text: the recorded value and this head's reading first differ at manifest.gateReasons.anchor.lineText: recorded "const MUTANT = {", derived "const SUITE_DIFF_REASONS = {"
+  ℹ the gate literal row count mutant red: a mutant the gate literal row count: the recorded value and this head's reading first differ at manifest.gateReasons.literalRows: recorded 25, derived 24
+  ℹ the gate assigned row count mutant red: a mutant the gate assigned row count: the recorded value and this head's reading first differ at manifest.gateReasons.assignedRows: recorded 125, derived 124
+  ℹ the gate total row count mutant red: a mutant the gate total row count: the recorded value and this head's reading first differ at manifest.gateReasons.rowCount: recorded 149, derived 148
+  ℹ a gate reason row mutant red: a mutant a gate reason row: the recorded value and this head's reading first differ at manifest.gateReasons.rows[0]: recorded "scripts/mutant.test.mjs", derived "scripts/panel-bundle-budget.test.mjs"
+  ℹ the gate file sha256 mutant red: a mutant the gate file sha256: the recorded value and this head's reading first differ at manifest.gateReasons.sha256: recorded "0c6fdb0d7f623910df7f0f193fc72ba963a4c3211f026e27aa17a3f79228882c", derived "9c6fdb0d7f623910df7f0f193fc72ba963a4c3211f026e27aa17a3f79228882c"
+  ✔ a changed limit line, pin hash, fixture tree hash or dependency name reddens naming it (95.4901ms)
+  ℹ the limit line pair start mutant red: a mutant the limit line pair start: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.linePair.start: recorded 9, derived 8
+  ℹ the limit line pair end mutant red: a mutant the limit line pair end: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.linePair.end: recorded 10, derived 9
+  ℹ a limit line text mutant red: a mutant a limit line text: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.lineTexts[1]: recorded "mutant", derived "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.';"
+  ℹ the limit declaration sha256 mutant red: a mutant the limit declaration sha256: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.sha256: recorded "053b006a08f970323de874ee9e1e6a7bc3a27282d7e3105654c9550c55aa2f3f", derived "653b006a08f970323de874ee9e1e6a7bc3a27282d7e3105654c9550c55aa2f3f"
+  ℹ the pin suite sha256 mutant red: a mutant the pin suite sha256: the recorded value and this head's reading first differ at pins.suiteSha256: recorded "0e2ebc2e9e60ef45a78ef6994a7d468c06e2c78a5e2a1d6716d170512fc2a2b6", derived "6e2ebc2e9e60ef45a78ef6994a7d468c06e2c78a5e2a1d6716d170512fc2a2b6"
+  ℹ the pins table start line mutant red: a mutant the pins table start line: the recorded value and this head's reading first differ at pins.table.startLine: recorded 80, derived 79
+  ℹ the pins table end line mutant red: a mutant the pins table end line: the recorded value and this head's reading first differ at pins.table.endLine: recorded 89, derived 88
+  ℹ the questions note line mutant red: a mutant the questions note line: the recorded value and this head's reading first differ at pins.questionsLine: recorded 590, derived 589
+  ℹ a pinned sha256 mutant red: a mutant a pinned sha256: the recorded value and this head's reading first differ at pins.rows[0].pinnedSha256: recorded "0aa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9", derived "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9"
+  ℹ a pinned source sha256 mutant red: a mutant a pinned source sha256: the recorded value and this head's reading first differ at pins.rows[2].sha256: recorded "098d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1", derived "198d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1"
+  ℹ a pinned file path mutant red: a mutant a pinned file path: the recorded value and this head's reading first differ at pins.rows[1].file: recorded "apps/angular-ai-devtools/src/app/mutant.component.ts", derived "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts"
+  ℹ an explainer source sha256 mutant red: a mutant an explainer source sha256: the recorded value and this head's reading first differ at explainers.sources[1].sha256: recorded "01f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a", derived "f1f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a"
+  ℹ the first fixture tree hash mutant red: a mutant the first fixture tree hash: the recorded value and this head's reading first differ at explainers.fixtures[0].treeHash: recorded "0db0d1b35915fcff34d8bc42ceafaa28ef1beabe", derived "7db0d1b35915fcff34d8bc42ceafaa28ef1beabe"
+  ℹ the first fixture file count mutant red: a mutant the first fixture file count: the recorded value and this head's reading first differ at explainers.fixtures[0].files: recorded 30, derived 29
+  ℹ the second fixture path mutant red: a mutant the second fixture path: the recorded value and this head's reading first differ at explainers.fixtures[1].path: recorded "spikes/mutant", derived "spikes/ng222-app"
+  ℹ the second fixture tree hash mutant red: a mutant the second fixture tree hash: the recorded value and this head's reading first differ at explainers.fixtures[1].treeHash: recorded "091dafbfaf01d24f000cbb3230405ac95d772713", derived "f91dafbfaf01d24f000cbb3230405ac95d772713"
+  ℹ a dependency name mutant red: a mutant a dependency name: the recorded value and this head's reading first differ at dependencies.dependencies[0]: recorded "@angular/cdk-mutant", derived "@angular/cdk"
+  ℹ a devDependency name mutant red: a mutant a devDependency name: the recorded value and this head's reading first differ at dependencies.devDependencies[0]: recorded "mutant-dev", derived "@angular-devkit/core"
+  ℹ a lock root dependency name mutant red: a mutant a lock root dependency name: the recorded value and this head's reading first differ at dependencies.lockRoot.dependencies[1]: recorded "@angular/common-mutant", derived "@angular/common"
+  ℹ a lock root devDependency name mutant red: a mutant a lock root devDependency name: the recorded value and this head's reading first differ at dependencies.lockRoot.devDependencies[1]: recorded "mutant-dev", derived "@angular-devkit/schematics"
+  ℹ the lock root name mutant red: a mutant the lock root name: the recorded value and this head's reading first differ at dependencies.lockRoot.name: recorded "mutant-workspace", derived "angular-ai-devtools-workspace"
+  ℹ a lock root entry key mutant red: a mutant a lock root entry key: the recorded value and this head's reading first differ at dependencies.lockRoot.entryKeys[0]: recorded "mutant-key", derived "name"
+  ℹ the dependency match flag mutant red: a mutant the dependency match flag: the recorded value and this head's reading first differ at dependencies.match.dependencies: recorded false, derived true
+  ℹ the devDependency match flag mutant red: a mutant the devDependency match flag: the recorded value and this head's reading first differ at dependencies.match.devDependencies: recorded false, derived true
+  ✔ a reader that answers differently, mutates its input or reads a quotation reddens naming what it moved (70.9209ms)
+  ℹ mutant panelPins refusal: panelSurfaceNames[0]: recorded "after-render", derived "after-mutant"
+  ℹ mutant budget refusal: expectedInitialBudget.maximumWarning: recorded "520kb", derived "521kb"
+  ℹ mutant defer refusal: after.values.state: recorded "complete", derived "error"
+  ℹ mutant transfer refusal: entries[0].entry.transferSize: recorded 372, derived 373
+  ℹ mutant manifest refusal: rows[0].suite: recorded "scripts/gate-integrity.test.mjs", derived "scripts/mutant.test.mjs"
+  ℹ mutant gate refusal: rows[23]: recorded "scripts/component-search.test.mjs", derived "scripts/mutant.test.mjs"
+  ℹ mutant held-out pins refusal: rows[0].pinnedSha256: recorded "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9", derived "daa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9"
+  ℹ mutant package refusal: dependencies[0]: recorded "@angular/cdk", derived "@angular/cdk-mutant"
+✔ the mutants (381.7181ms)
+ℹ tests 19
+ℹ suites 4
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2298.0869
+▶ the defer-payload-cost baseline record
+  ✔ unarmed: the record is exactly what its capture head derives from the tree (815.0606ms)
+  ℹ record: head 425fb5d27b887eca6555d4cab4dab485221882fa, 30982 bytes, sha256 5f0bdde1fc13149c670cb646ce8ecbeef601e194604acdeee1be12783a5fcb7f
+  ✔ the two observation readings carry the nine defer keys, the six resource keys, per-result counts and no paired entry (120.7264ms)
+  ℹ observations: defer sha256 5bd31833755b keys 9 state initial->complete; transfer sha256 d27e9864b8f3 keys 6 results /=0, /?transfer=0=1, /client=1; paired 0
+  ✔ the panel pins are re-measured from the tree at capture.head with 40/40/10/50/204/31/213 and the 24 FACTS keys (101.173ms)
+  ℹ panelPins: 40/40/10/50/204/31/213, FACTS 24 keys at :81, copy declared 179 inline 34 citations 582, M061 surfaces 18
+  ✔ the four budget constants carry 520kb/1mb over 535.44 kB with the M079 move at its 611.39 kB ceiling (91.0274ms)
+  ℹ budget: 520kb/1mb baseline 535.44 kB move M079 75.95 kB ceiling 611.39 kB; declarations at :81/:103/:110/:138
+  ✔ the recordings manifest and SUITE_DIFF_REASONS read at capture.head carry 42 rows, the manifest bytes and the gate anchor (93.7505ms)
+  ℹ manifest: scripts/recordings.json 42 rows, 6315 bytes, sha256 649b8ff538b9; gate anchor :3594 literal 24 + assigned 124 = 148 rows
+  ✔ the DevTools-limit line pair, four pinned explainer hashes, two fixture tree hashes and dependency snapshot are carried (143.3555ms)
+  ℹ diagnostics: devtools-limit.ts lines 8-9 sha256 653b006a08f9; pins 4 at :79-88, questions :589; fixtures spikes/ng222-ssr=7db0d1b35915/29 files, spikes/ng222-app=f91dafbfaf01/53 files; dependencies 9 + 23 names, lock root match true/true
+  ✔ the recordings manifest row and the SUITE_DIFF_REASONS row name this suite and its arm (22.8248ms)
+  ℹ rows: scripts/recordings.json 43 rows with one added for research/raw/m081-defer-payload-cost-inputs.json; scripts/gate-integrity.test.mjs row appended at row 148 of 149
+  ✔ a default run is a read: the record bytes hash the same before and after (0.3206ms)
+  ℹ research/raw/m081-defer-payload-cost-inputs.json at load: 30982 bytes, sha256 5f0bdde1fc13149c670cb646ce8ecbeef601e194604acdeee1be12783a5fcb7f
+  ℹ research/raw/m081-defer-payload-cost-inputs.json after the run: sha256 5f0bdde1fc13149c670cb646ce8ecbeef601e194604acdeee1be12783a5fcb7f
+✔ the defer-payload-cost baseline record (1389.341ms)
+▶ the pure readers
+  ✔ the readers module exports the nine readers and reads no file of its own (0.7794ms)
+  ✔ every reader answers deep-equal on a second call and moves nothing in its inputs (136.743ms)
+  ✔ every reader refuses an empty or comment-only search space by name (16.0027ms)
+  ✔ the readers distinguish a quotation inside a comment or a string literal from a declaration in code (71.1314ms)
+  ✔ the readers read the committed observations, pins, manifest, gate, budget, panel and package texts (27.6448ms)
+  ✔ every real file the suite read is byte-identical by sha256 at the end (1.7359ms)
+✔ the pure readers (254.3332ms)
+▶ the mutants
+  ✔ a changed observation key, value, count or sha256 reddens naming the field and both values (97.401ms)
+  ℹ the defer block key mutant red: a mutant the defer block key: the recorded value and this head's reading first differ at fields.deferBlock[1]: recorded "mutantKey", derived "state"
+  ℹ the resource entry key mutant red: a mutant the resource entry key: the recorded value and this head's reading first differ at fields.resourceEntry[4]: recorded "bytes", derived "transferSize"
+  ℹ the after block state value mutant red: a mutant the after block state value: the recorded value and this head's reading first differ at observations.defer.after.values.state: recorded "error", derived "complete"
+  ℹ the after block trigger list mutant red: a mutant the after block trigger list: the recorded value and this head's reading first differ at observations.defer.after.values.triggers[1]: recorded "on load", derived "on idle"
+  ℹ the after block host node mutant red: a mutant the after block host node: the recorded value and this head's reading first differ at observations.defer.after.values.hostNode: recorded "<!--mutant-->", derived "<!--ngh=d0-->"
+  ℹ the before block state value mutant red: a mutant the before block state value: the recorded value and this head's reading first differ at observations.defer.before.values.state: recorded "complete", derived "initial"
+  ℹ the hydration transition mutant red: a mutant the hydration transition: the recorded value and this head's reading first differ at observations.defer.transition.incrementalHydrationState.after: recorded "dehydrated", derived "hydrated"
+  ℹ the defer observation sha256 mutant red: a mutant the defer observation sha256: the recorded value and this head's reading first differ at observations.defer.sha256: recorded "0bd31833755b2c25160d327a3ac204603b84e162ea2d19c50bed5ec00c740a0f", derived "5bd31833755b2c25160d327a3ac204603b84e162ea2d19c50bed5ec00c740a0f"
+  ℹ the transfer observation sha256 mutant red: a mutant the transfer observation sha256: the recorded value and this head's reading first differ at observations.transfer.sha256: recorded "027e9864b8f3748e4d8729a8ba29534e24c85b3b6d3315f53ed72c6b4e9e55d2", derived "d27e9864b8f3748e4d8729a8ba29534e24c85b3b6d3315f53ed72c6b4e9e55d2"
+  ℹ the resource key order mutant red: a mutant the resource key order: the recorded value and this head's reading first differ at observations.transfer.resourceKeys[5]: recorded "responseStatusMutant", derived "responseStatus"
+  ℹ the first result entry count mutant red: a mutant the first result entry count: the recorded value and this head's reading first differ at observations.transfer.results[0].entries: recorded 1, derived 0
+  ℹ the second result entry count mutant red: a mutant the second result entry count: the recorded value and this head's reading first differ at observations.transfer.results[1].entries: recorded 2, derived 1
+  ℹ the third result path mutant red: a mutant the third result path: the recorded value and this head's reading first differ at observations.transfer.results[2].path: recorded "/mutant", derived "/client"
+  ℹ the total entry count mutant red: a mutant the total entry count: the recorded value and this head's reading first differ at observations.transfer.totalEntries: recorded 3, derived 2
+  ℹ the result count mutant red: a mutant the result count: the recorded value and this head's reading first differ at observations.transfer.resultCount: recorded 4, derived 3
+  ℹ the paired absence flag mutant red: a mutant the paired absence flag: the recorded value and this head's reading first differ at observations.paired.absent: recorded false, derived true
+  ℹ the paired entry count mutant red: a mutant the paired entry count: the recorded value and this head's reading first differ at observations.paired.pairedEntryCount: recorded 1, derived 0
+  ℹ the paired entry itself mutant red: a mutant the paired entry itself: the recorded value and this head's reading first differ at observations.paired.pairedResourceEntry: recorded {"name":"http://localhost:4223/api/items"}, derived null
+  ✔ a changed panel count, selector, budget constant, manifest row or gate reading reddens naming it (98.0458ms)
+  ℹ the panel surface count mutant red: a mutant the panel surface count: the recorded value and this head's reading first differ at panelPins.panelSurfaces: recorded 41, derived 40
+  ℹ a panel surface selector mutant red: a mutant a panel surface selector: the recorded value and this head's reading first differ at panelPins.panelSurfaceNames[0]: recorded "mutant-surface", derived "after-render"
+  ℹ the written route count mutant red: a mutant the written route count: the recorded value and this head's reading first differ at panelPins.writtenRouteLiterals: recorded 11, derived 10
+  ℹ a written route mutant red: a mutant a written route: the recorded value and this head's reading first differ at panelPins.writtenRoutes[1]: recorded "mutant-route", derived "signal-provenance"
+  ℹ the loader key count mutant red: a mutant the loader key count: the recorded value and this head's reading first differ at panelPins.loaderKeys: recorded 41, derived 40
+  ℹ a loader key name mutant red: a mutant a loader key name: the recorded value and this head's reading first differ at panelPins.loaderKeyNames[3]: recorded "mutant-loader", derived "after-render"
+  ℹ the FACTS key count mutant red: a mutant the FACTS key count: the recorded value and this head's reading first differ at panelPins.facts.count: recorded 25, derived 24
+  ℹ a FACTS key mutant red: a mutant a FACTS key: the recorded value and this head's reading first differ at panelPins.facts.keys[0]: recorded "mutant-fact", derived "fields"
+  ℹ the FACTS declaration line mutant red: a mutant the FACTS declaration line: the recorded value and this head's reading first differ at panelPins.facts.line: recorded 82, derived 81
+  ℹ the ordered path count mutant red: a mutant the ordered path count: the recorded value and this head's reading first differ at panelPins.orderedPaths: recorded 51, derived 50
+  ℹ the digest row count mutant red: a mutant the digest row count: the recorded value and this head's reading first differ at panelPins.digestRows: recorded 205, derived 204
+  ℹ the copy record surface count mutant red: a mutant the copy record surface count: the recorded value and this head's reading first differ at panelPins.copyRecord.surfaces: recorded 32, derived 31
+  ℹ the copy record declared sentence count mutant red: a mutant the copy record declared sentence count: the recorded value and this head's reading first differ at panelPins.copyRecord.declaredSentences: recorded 180, derived 179
+  ℹ the copy record inline sentence count mutant red: a mutant the copy record inline sentence count: the recorded value and this head's reading first differ at panelPins.copyRecord.inlineSentences: recorded 35, derived 34
+  ℹ the copy record compared sentence count mutant red: a mutant the copy record compared sentence count: the recorded value and this head's reading first differ at panelPins.copyRecord.sentencesCompared: recorded 214, derived 213
+  ℹ the copy record citation count mutant red: a mutant the copy record citation count: the recorded value and this head's reading first differ at panelPins.copyRecord.citations: recorded 583, derived 582
+  ℹ the M061 panel surface count mutant red: a mutant the M061 panel surface count: the recorded value and this head's reading first differ at panelPins.m061.counts.panelSurfaces: recorded 41, derived 40
+  ℹ the M061 loader key count mutant red: a mutant the M061 loader key count: the recorded value and this head's reading first differ at panelPins.m061.counts.loaderKeys: recorded 41, derived 40
+  ℹ the M061 ordered path count mutant red: a mutant the M061 ordered path count: the recorded value and this head's reading first differ at panelPins.m061.counts.orderedPaths: recorded 51, derived 50
+  ℹ the M061 digest row count mutant red: a mutant the M061 digest row count: the recorded value and this head's reading first differ at panelPins.m061.counts.digestRows: recorded 205, derived 204
+  ℹ the M061 copy record surface count mutant red: a mutant the M061 copy record surface count: the recorded value and this head's reading first differ at panelPins.m061.counts.copyRecordSurfaces: recorded 32, derived 31
+  ℹ the M061 copy record compared sentence count mutant red: a mutant the M061 copy record compared sentence count: the recorded value and this head's reading first differ at panelPins.m061.counts.copyRecordSentencesCompared: recorded 214, derived 213
+  ℹ the M061 surface row count mutant red: a mutant the M061 surface row count: the recorded value and this head's reading first differ at panelPins.m061.surfaceRows: recorded 19, derived 18
+  ℹ the expected initial budget warning mutant red: a mutant the expected initial budget warning: the recorded value and this head's reading first differ at budget.expectedInitialBudget.maximumWarning: recorded "600kb", derived "520kb"
+  ℹ the expected initial budget error mutant red: a mutant the expected initial budget error: the recorded value and this head's reading first differ at budget.expectedInitialBudget.maximumError: recorded "2mb", derived "1mb"
+  ℹ the pre-milestone baseline mutant red: a mutant the pre-milestone baseline: the recorded value and this head's reading first differ at budget.preMilestoneInitialKb: recorded 535.45, derived 535.44
+  ℹ the budget milestone mutant red: a mutant the budget milestone: the recorded value and this head's reading first differ at budget.milestoneBudgetMove.milestone: recorded "M080", derived "M079"
+  ℹ the budget declared move mutant red: a mutant the budget declared move: the recorded value and this head's reading first differ at budget.milestoneBudgetMove.costKb: recorded 75.96, derived 75.95
+  ℹ the budget move ceiling mutant red: a mutant the budget move ceiling: the recorded value and this head's reading first differ at budget.milestoneBudgetMove.ceilingKb: recorded 611.4, derived 611.39
+  ℹ the milestone initial constant mutant red: a mutant the milestone initial constant: the recorded value and this head's reading first differ at budget.milestoneInitialKb: recorded 611.4, derived 611.39
+  ℹ the pre-milestone declaration line mutant red: a mutant the pre-milestone declaration line: the recorded value and this head's reading first differ at budget.declarations.PRE_MILESTONE_INITIAL_KB.line: recorded 104, derived 103
+  ℹ the manifest row count mutant red: a mutant the manifest row count: the recorded value and this head's reading first differ at manifest.recordings.rowsAtHead: recorded 43, derived 42
+  ℹ the manifest rows beside own mutant red: a mutant the manifest rows beside own: the recorded value and this head's reading first differ at manifest.recordings.rowsBesideOwn: recorded 43, derived 42
+  ℹ a manifest row suite mutant red: a mutant a manifest row suite: the recorded value and this head's reading first differ at manifest.recordings.rows[0].suite: recorded "scripts/mutant.test.mjs", derived "scripts/gate-integrity.test.mjs"
+  ℹ a manifest row arm mutant red: a mutant a manifest row arm: the recorded value and this head's reading first differ at manifest.recordings.rows[0].arm: recorded "M099_CAPTURE=1", derived "M044_CAPTURE=1"
+  ℹ the manifest byte total mutant red: a mutant the manifest byte total: the recorded value and this head's reading first differ at manifest.recordings.bytes: recorded 6316, derived 6315
+  ℹ the manifest sha256 mutant red: a mutant the manifest sha256: the recorded value and this head's reading first differ at manifest.recordings.sha256: recorded "049b8ff538b994f364fa47d86e9530544fc6b7f9fba12ecc3fdf03790fa4a140", derived "649b8ff538b994f364fa47d86e9530544fc6b7f9fba12ecc3fdf03790fa4a140"
+  ℹ the gate anchor line mutant red: a mutant the gate anchor line: the recorded value and this head's reading first differ at manifest.gateReasons.anchorLine: recorded 3595, derived 3594
+  ℹ the gate anchor line text mutant red: a mutant the gate anchor line text: the recorded value and this head's reading first differ at manifest.gateReasons.anchor.lineText: recorded "const MUTANT = {", derived "const SUITE_DIFF_REASONS = {"
+  ℹ the gate literal row count mutant red: a mutant the gate literal row count: the recorded value and this head's reading first differ at manifest.gateReasons.literalRows: recorded 25, derived 24
+  ℹ the gate assigned row count mutant red: a mutant the gate assigned row count: the recorded value and this head's reading first differ at manifest.gateReasons.assignedRows: recorded 125, derived 124
+  ℹ the gate total row count mutant red: a mutant the gate total row count: the recorded value and this head's reading first differ at manifest.gateReasons.rowCount: recorded 149, derived 148
+  ℹ a gate reason row mutant red: a mutant a gate reason row: the recorded value and this head's reading first differ at manifest.gateReasons.rows[0]: recorded "scripts/mutant.test.mjs", derived "scripts/panel-bundle-budget.test.mjs"
+  ℹ the gate file sha256 mutant red: a mutant the gate file sha256: the recorded value and this head's reading first differ at manifest.gateReasons.sha256: recorded "0c6fdb0d7f623910df7f0f193fc72ba963a4c3211f026e27aa17a3f79228882c", derived "9c6fdb0d7f623910df7f0f193fc72ba963a4c3211f026e27aa17a3f79228882c"
+  ✔ a changed limit line, pin hash, fixture tree hash or dependency name reddens naming it (95.4745ms)
+  ℹ the limit line pair start mutant red: a mutant the limit line pair start: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.linePair.start: recorded 9, derived 8
+  ℹ the limit line pair end mutant red: a mutant the limit line pair end: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.linePair.end: recorded 10, derived 9
+  ℹ a limit line text mutant red: a mutant a limit line text: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.lineTexts[1]: recorded "mutant", derived "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.';"
+  ℹ the limit declaration sha256 mutant red: a mutant the limit declaration sha256: the recorded value and this head's reading first differ at diagnostics.devtoolsLimit.sha256: recorded "053b006a08f970323de874ee9e1e6a7bc3a27282d7e3105654c9550c55aa2f3f", derived "653b006a08f970323de874ee9e1e6a7bc3a27282d7e3105654c9550c55aa2f3f"
+  ℹ the pin suite sha256 mutant red: a mutant the pin suite sha256: the recorded value and this head's reading first differ at pins.suiteSha256: recorded "0e2ebc2e9e60ef45a78ef6994a7d468c06e2c78a5e2a1d6716d170512fc2a2b6", derived "6e2ebc2e9e60ef45a78ef6994a7d468c06e2c78a5e2a1d6716d170512fc2a2b6"
+  ℹ the pins table start line mutant red: a mutant the pins table start line: the recorded value and this head's reading first differ at pins.table.startLine: recorded 80, derived 79
+  ℹ the pins table end line mutant red: a mutant the pins table end line: the recorded value and this head's reading first differ at pins.table.endLine: recorded 89, derived 88
+  ℹ the questions note line mutant red: a mutant the questions note line: the recorded value and this head's reading first differ at pins.questionsLine: recorded 590, derived 589
+  ℹ a pinned sha256 mutant red: a mutant a pinned sha256: the recorded value and this head's reading first differ at pins.rows[0].pinnedSha256: recorded "0aa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9", derived "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9"
+  ℹ a pinned source sha256 mutant red: a mutant a pinned source sha256: the recorded value and this head's reading first differ at pins.rows[2].sha256: recorded "098d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1", derived "198d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1"
+  ℹ a pinned file path mutant red: a mutant a pinned file path: the recorded value and this head's reading first differ at pins.rows[1].file: recorded "apps/angular-ai-devtools/src/app/mutant.component.ts", derived "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts"
+  ℹ an explainer source sha256 mutant red: a mutant an explainer source sha256: the recorded value and this head's reading first differ at explainers.sources[1].sha256: recorded "01f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a", derived "f1f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a"
+  ℹ the first fixture tree hash mutant red: a mutant the first fixture tree hash: the recorded value and this head's reading first differ at explainers.fixtures[0].treeHash: recorded "0db0d1b35915fcff34d8bc42ceafaa28ef1beabe", derived "7db0d1b35915fcff34d8bc42ceafaa28ef1beabe"
+  ℹ the first fixture file count mutant red: a mutant the first fixture file count: the recorded value and this head's reading first differ at explainers.fixtures[0].files: recorded 30, derived 29
+  ℹ the second fixture path mutant red: a mutant the second fixture path: the recorded value and this head's reading first differ at explainers.fixtures[1].path: recorded "spikes/mutant", derived "spikes/ng222-app"
+  ℹ the second fixture tree hash mutant red: a mutant the second fixture tree hash: the recorded value and this head's reading first differ at explainers.fixtures[1].treeHash: recorded "091dafbfaf01d24f000cbb3230405ac95d772713", derived "f91dafbfaf01d24f000cbb3230405ac95d772713"
+  ℹ a dependency name mutant red: a mutant a dependency name: the recorded value and this head's reading first differ at dependencies.dependencies[0]: recorded "@angular/cdk-mutant", derived "@angular/cdk"
+  ℹ a devDependency name mutant red: a mutant a devDependency name: the recorded value and this head's reading first differ at dependencies.devDependencies[0]: recorded "mutant-dev", derived "@angular-devkit/core"
+  ℹ a lock root dependency name mutant red: a mutant a lock root dependency name: the recorded value and this head's reading first differ at dependencies.lockRoot.dependencies[1]: recorded "@angular/common-mutant", derived "@angular/common"
+  ℹ a lock root devDependency name mutant red: a mutant a lock root devDependency name: the recorded value and this head's reading first differ at dependencies.lockRoot.devDependencies[1]: recorded "mutant-dev", derived "@angular-devkit/schematics"
+  ℹ the lock root name mutant red: a mutant the lock root name: the recorded value and this head's reading first differ at dependencies.lockRoot.name: recorded "mutant-workspace", derived "angular-ai-devtools-workspace"
+  ℹ a lock root entry key mutant red: a mutant a lock root entry key: the recorded value and this head's reading first differ at dependencies.lockRoot.entryKeys[0]: recorded "mutant-key", derived "name"
+  ℹ the dependency match flag mutant red: a mutant the dependency match flag: the recorded value and this head's reading first differ at dependencies.match.dependencies: recorded false, derived true
+  ℹ the devDependency match flag mutant red: a mutant the devDependency match flag: the recorded value and this head's reading first differ at dependencies.match.devDependencies: recorded false, derived true
+  ✔ a reader that answers differently, mutates its input or reads a quotation reddens naming what it moved (73.3871ms)
+  ℹ mutant panelPins refusal: panelSurfaceNames[0]: recorded "after-render", derived "after-mutant"
+  ℹ mutant budget refusal: expectedInitialBudget.maximumWarning: recorded "520kb", derived "521kb"
+  ℹ mutant defer refusal: after.values.state: recorded "complete", derived "error"
+  ℹ mutant transfer refusal: entries[0].entry.transferSize: recorded 372, derived 373
+  ℹ mutant manifest refusal: rows[0].suite: recorded "scripts/gate-integrity.test.mjs", derived "scripts/mutant.test.mjs"
+  ℹ mutant gate refusal: rows[23]: recorded "scripts/component-search.test.mjs", derived "scripts/mutant.test.mjs"
+  ℹ mutant held-out pins refusal: rows[0].pinnedSha256: recorded "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9", derived "daa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9"
+  ℹ mutant package refusal: dependencies[0]: recorded "@angular/cdk", derived "@angular/cdk-mutant"
+✔ the mutants (364.621ms)
+✔ every byte count a recording states in prose is a byte total the recording records (39.7352ms)
+✔ reports the stale reconciliation note the M035 recording carried (0.2091ms)
+✔ accepts the corrected note, which states the total the recording measures (0.0921ms)
+✔ holds a movement narrative to the totals the recording records (0.1291ms)
+✔ rejects a stated count that no field of the recording records (0.093ms)
+✔ does not read a byte tolerance as a measurement of the bundle (0.0737ms)
+✔ scans the committed recordings, not a fixture beside this file (28.3146ms)
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (19.963ms)
+  ✔ refuses an empty manifest (0.2619ms)
+  ✔ refuses a manifest with the m068 row dropped (12.6317ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (14.9136ms)
+✔ recordings-manifest (48.6799ms)
+▶ recordings-manifest reverse
+  ✔ every capture-backed record on disk has a row stating its derived suite and arm (29.4264ms)
+  ✔ mutant: the m076 verdict-claims row deleted in memory reddens naming the record it orphaned (47.2737ms)
+  ✔ mutant: an arm disagreeing with its record capture reddens naming the arm (21.1268ms)
+  ✔ mutant: the m077 verdict-claims row deleted in memory reddens naming the record it orphaned (48.7558ms)
+  ✔ mutant: the m077 verdict-claims row arm changed away from its record capture reddens naming the arm (30.9347ms)
+  ✔ mutant: the m078 verdict-claims row deleted in memory reddens naming the record it orphaned (45.8895ms)
+  ✔ mutant: the m078 verdict-claims row re-armed away from its record capture reddens naming the arm it changed (22.7611ms)
+  ✔ mutant: the m079 verdict-claims row deleted in memory reddens naming the record it orphaned (42.0515ms)
+  ✔ mutant: the m079 verdict-claims row re-armed away from its record capture reddens naming the arm it changed (19.6014ms)
+  ✔ mutant: the m080 verdict-claims row deleted in memory reddens naming the record it orphaned (45.4676ms)
+  ✔ mutant: the m080 verdict-claims row re-armed away from its record capture reddens naming the arm it changed (19.0264ms)
+✔ recordings-manifest reverse (373.0883ms)
+ℹ tests 40
+ℹ suites 5
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2140.0966
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M081; stages archive-paths
+gate-integrity: archive-paths clean - examined 26 live path reference(s) of 254 reference(s) in 265 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M081; stages fix-record
+gate-integrity: fix-record clean - examined 0 claim(s) in 13 task log(s) of .project/tasks (logs of M081) against 25 changed path(s) of 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa (rule ship: M080's ship commit, 39d769c4 (ship: M080 — show-1-showcase-stories); the head is this tree's HEAD, 425fb5d2 (state: settle before T001); claims: declared)
+gate-integrity: fix-record pins - 74 declared path(s) byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as changes
+gate-integrity: pin research/raw/m081-defer-payload-cost-inputs.json at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:220 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/recordings.json at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:224 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin research/raw/m081-defer-payload-cost-inputs.json at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:224 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:224 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:224 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:224 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-readers.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:224 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:224 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-readers.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin research/raw/m081-defer-payload-cost-inputs.json at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/recordings.json at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability-guide.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/capability-guidance-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-panel-unchanged.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/story-explain.component.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/prompt-capability-absent.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/ds-panel-unchanged.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-stories-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability-absent.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-data.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m076-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m077-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m078-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m079-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m080-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability-unchanged.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-inventory.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-reader.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..425fb5d27b887eca6555d4cab4dab485221882fa, recorded and not judged as a change
+gate-integrity: pass - 0 finding(s), 0 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check scripts/defer-payload-readers.mjs scripts/defer-payload-cost-inputs.test.mjs research/raw/m081-defer-payload-cost-inputs.json scripts/recordings.json scripts/gate-integrity.test.mjs

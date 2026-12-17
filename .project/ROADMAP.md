@@ -2708,7 +2708,7 @@ Programme: Generation 4 · Batch: design system · Group: design system
 Surfaces: panel
 Status: shipped
 Archive: .project/archive/080-show-1-showcase-stories
-Integrated: null
+Integrated: fa3fe66d089367206dca0d67a95f8aeee7cbebcd
 
 Goal: The design system's Storybook also hosts the six panel surfaces as showcase stories, so the shell and the surfaces are reviewed on one surface.
 
@@ -2738,8 +2738,8 @@ Goal: Name what a deferred chunk costs in bytes, so the panel explains a block's
 Depends on: [M020]
 Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
 Surfaces: panel
-Status: active
-Archive: null
+Status: shipped
+Archive: .project/archive/081-defer-payload-cost
 Integrated: null
 
 Scope: in
