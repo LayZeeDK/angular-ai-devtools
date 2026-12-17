@@ -61,6 +61,7 @@ files:
   - scripts/teardown-leak.test.mjs
   - scripts/defer-payload-unchanged.test.mjs
   - scripts/defer-payload-cost-inputs.test.mjs
+  - scripts/defer-payload-record-shape.test.mjs
 ---
 
 # T012 — Re-derive the two story fixture records after the shape records
@@ -136,3 +137,4 @@ M077_CAPTURE=1 node --experimental-strip-types --test scripts/story-explain-inpu
 - pending — sliced by the planner at M081's plan gate. This Log records each re-derived record's bytes and sha256 before and after, the head each was captured at, the moved grep and row readings, the second armed runs' idempotence and that no other assertion was weakened.
 - 2026-12-17: task reset to pending — plan-files named the head-pinned records research/raw/m078-ds-story-inputs.json, research/raw/m059-record-shapes.json and research/raw/m055-record-shapes.json (written by declared suites scripts/ds-story-inputs.test.mjs, scripts/teardown-leak-shapes.test.mjs and scripts/tutor-record-shapes.test.mjs) and research/raw/m076-story-gap-inputs.json (declared) undeclared by T012, and all are read by scripts/defer-payload-unchanged.test.mjs, so this task declares the reader suite scripts/defer-payload-unchanged.test.mjs instead and exempts the records in this Log, touching no record
 - 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m080-verdict-claims.json (written by declared suite scripts/m080-verdict-claims.test.mjs and read by scripts/defer-payload-cost-inputs.test.mjs) and the head-pinned record research/raw/m081-verdict-claims.json (written by scripts/m081-verdict-claims.test.mjs and read by scripts/defer-payload-cost-inputs.test.mjs) undeclared by T012, both whose capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-cost-inputs.test.mjs instead and exempts the records in this Log, touching no record
+- 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m081-defer-payload-cost-inputs.json (written by declared suite scripts/defer-payload-cost-inputs.test.mjs with M081_CAPTURE=1 and read by scripts/defer-payload-record-shape.test.mjs) undeclared by T012, whose capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-record-shape.test.mjs instead and exempts the record in this Log, touching no record
