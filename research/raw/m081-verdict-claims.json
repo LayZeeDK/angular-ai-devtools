@@ -1,0 +1,1849 @@
+{
+  "schema": "m081-verdict-claims/v1",
+  "milestone": "M081",
+  "quotes": {
+    "from": "scripts/verdict-claims-intent.mjs (intentPathForMilestone(ROOT, \"M081\")) and planEdgeMapping(ROOT, \"M081\")",
+    "how": "parsed with the same routine scripts/overlay-verdict-claims.test.mjs uses, extracted into this file and run over the resolved intent, so every criterionText is the intent's own text: the 5 criteria it declares are [\"SC1\",\"SC2\",\"SC3\",\"SC4\",\"SC5\"] and scripts/overlay-verdict-claims.test.mjs compares them character for character",
+    "edges": "read from the intent's own five-column edge-coverage table (Edge | Criterion | Category | Disposition | Detail) for the edge-to-criterion rows, and the edge-to-suite mapping read through scripts/verdict-claims-intent.mjs planEdgeMapping from the plan's ## Held-out checks rows of both forms this plan writes (the two-row table of E8 and E22 and the twenty-one bullets of E1-E7, E9-E21, E23: 23 row(s), 23 written) rather than stated by this census: [\"E1 -> scripts/defer-payload-cost.test.mjs\",\"E2 -> scripts/defer-payload-cost.test.mjs\",\"E3 -> scripts/defer-payload-cost.test.mjs\",\"E4 -> scripts/defer-payload-cost.test.mjs\",\"E5 -> scripts/defer-payload-cost.test.mjs\",\"E6 -> scripts/defer-payload-record-shape.test.mjs\",\"E7 -> scripts/defer-payload-record-shape.test.mjs\",\"E8 -> scripts/defer-payload-record-shape.test.mjs\",\"E9 -> scripts/defer-payload-record-shape.test.mjs\",\"E10 -> scripts/defer-payload-record-shape.test.mjs\",\"E11 -> scripts/defer-payload-cannot-tell.test.mjs\",\"E12 -> scripts/defer-payload-cannot-tell.test.mjs\",\"E13 -> scripts/defer-payload-cannot-tell.test.mjs\",\"E14 -> scripts/defer-payload-cannot-tell.test.mjs\",\"E15 -> scripts/defer-payload-pane.test.mjs\",\"E16 -> scripts/defer-payload-pane.test.mjs\",\"E17 -> scripts/defer-payload-pane.test.mjs\",\"E18 -> scripts/defer-payload-pane.test.mjs\",\"E19 -> scripts/defer-payload-unchanged.test.mjs\",\"E20 -> scripts/defer-payload-unchanged.test.mjs\",\"E21 -> scripts/defer-payload-unchanged.test.mjs\",\"E22 -> scripts/defer-payload-unchanged.test.mjs\",\"E23 -> scripts/defer-payload-pane.test.mjs\"], so every criterion's claim cites every suite its own edges resolve to. The plan's ## Held-out checks and its ## Intent coverage table disagree at 0 row(s) [], recorded under evidence.plan.disagreements rather than refused, because the census scripts/navigation-blocking.test.mjs refuses to derive across the two tables and holds this record to the list",
+    "citations": "every citation is a line this checkout carries at capture: 27 test-declaration citation(s) over [\"scripts/defer-payload-cost.test.mjs\",\"scripts/defer-payload-record-shape.test.mjs\",\"scripts/defer-payload-cannot-tell.test.mjs\",\"scripts/defer-payload-pane.test.mjs\",\"scripts/defer-payload-unchanged.test.mjs\"], each opened at the line it states and each held to the test title that line declares, and 139 further line citation(s) over the 23 edge claims, each opened and read back"
+  },
+  "ruling": {
+    "required": 0,
+    "notRequired": 5,
+    "why": [
+      "No row is required, and the record therefore names no driver, no instance and no verdict path: scripts/overlay-verdict-claims.test.mjs refuses a list with no required row that names a driver, so naming one would be the opposite defect.",
+      "The reason is not convenience. A required row must name the driver a control-ai-browsers run expression takes to the wave gate, and that driver must return the gate's four readings - toolElements, drawnRect, descriptor and noDevContext. Every fact the 5 criteria this milestone declares is written about is a fact about the defer-payload-cost join this milestone ships: the pure extension/defer-payload-cost.js answered from the committed record research/raw/m081-defer-payload-record.json, the one lazy panel surface panel-defer-payload-cost.ts rendering its answer, and the panel's own counts, budget and record manifest read node-side as text; none of them is an element's rect or a dev context, so naming a driver would make the gate return a page reading for a claim about the defer-payload-cost join.",
+      "The portal is not lost by that ruling: each reason names the clause that would have made a row required, and each claim names the suite, the test, the line and the commands that prove it."
+    ]
+  },
+  "evidence": {
+    "intent": {
+      "path": ".project/intent/INTENT.md",
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ]
+    },
+    "plan": {
+      "path": ".project/plan/PLAN.md",
+      "heldOut": [
+        "E1",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E2",
+        "E20",
+        "E21",
+        "E22",
+        "E23",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "coverage": [
+        "SC1 T002 AC2",
+        "SC2 T003 AC2",
+        "SC3 T004 AC2",
+        "SC4 T005 AC2",
+        "SC5 T006 AC2"
+      ],
+      "assigned": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ],
+      "missingTasks": [],
+      "disagreements": [],
+      "edgeSuites": [
+        "E1 scripts/defer-payload-cost.test.mjs",
+        "E2 scripts/defer-payload-cost.test.mjs",
+        "E3 scripts/defer-payload-cost.test.mjs",
+        "E4 scripts/defer-payload-cost.test.mjs",
+        "E5 scripts/defer-payload-cost.test.mjs",
+        "E6 scripts/defer-payload-record-shape.test.mjs",
+        "E7 scripts/defer-payload-record-shape.test.mjs",
+        "E8 scripts/defer-payload-record-shape.test.mjs",
+        "E9 scripts/defer-payload-record-shape.test.mjs",
+        "E10 scripts/defer-payload-record-shape.test.mjs",
+        "E11 scripts/defer-payload-cannot-tell.test.mjs",
+        "E12 scripts/defer-payload-cannot-tell.test.mjs",
+        "E13 scripts/defer-payload-cannot-tell.test.mjs",
+        "E14 scripts/defer-payload-cannot-tell.test.mjs",
+        "E15 scripts/defer-payload-pane.test.mjs",
+        "E16 scripts/defer-payload-pane.test.mjs",
+        "E17 scripts/defer-payload-pane.test.mjs",
+        "E18 scripts/defer-payload-pane.test.mjs",
+        "E19 scripts/defer-payload-unchanged.test.mjs",
+        "E20 scripts/defer-payload-unchanged.test.mjs",
+        "E21 scripts/defer-payload-unchanged.test.mjs",
+        "E22 scripts/defer-payload-unchanged.test.mjs",
+        "E23 scripts/defer-payload-pane.test.mjs"
+      ]
+    },
+    "edges": {
+      "rows": 23,
+      "criteria": [
+        "SC1",
+        "SC2",
+        "SC3",
+        "SC4",
+        "SC5"
+      ],
+      "columns": [
+        "Edge",
+        "Criterion",
+        "Category",
+        "Disposition",
+        "Detail"
+      ]
+    },
+    "suites": [
+      {
+        "path": "scripts/defer-payload-cost.test.mjs",
+        "tests": 27,
+        "groups": 6
+      },
+      {
+        "path": "scripts/defer-payload-record-shape.test.mjs",
+        "tests": 12,
+        "groups": 7
+      },
+      {
+        "path": "scripts/defer-payload-cannot-tell.test.mjs",
+        "tests": 13,
+        "groups": 6
+      },
+      {
+        "path": "scripts/defer-payload-pane.test.mjs",
+        "tests": 15,
+        "groups": 8
+      },
+      {
+        "path": "scripts/defer-payload-unchanged.test.mjs",
+        "tests": 19,
+        "groups": 0
+      }
+    ],
+    "recordings": [
+      "research/raw/m081-defer-payload-cost-inputs.json",
+      "research/raw/m081-defer-payload-record.json"
+    ],
+    "absences": []
+  },
+  "capture": {
+    "command": "M081_CAPTURE=1 node --test scripts/m081-verdict-claims.test.mjs",
+    "check": "node --test scripts/m081-verdict-claims.test.mjs",
+    "records": "research/raw/m081-verdict-claims.json",
+    "head": "3fa06409e7ceec29b44b2fd6882778fd6dd5e1c8",
+    "armedBy": "M081_CAPTURE=1",
+    "capturedAt": "2026-12-17T05:43:04.489Z",
+    "criteria": [
+      "SC1",
+      "SC2",
+      "SC3",
+      "SC4",
+      "SC5"
+    ],
+    "reading": "an armed run re-derives the record from the intent this checkout binds, its five-column edge coverage, the plan’s own held-out mapping through planEdgeMapping and every line it cites, and writes it only when a value moved; a default run reads the file and asserts it is exactly what this head derives, naming the field that moved when it is not, and the writer refuses a candidate that is not the fixed point of this pin. capture.head and capture.capturedAt are inputs: the armed capture takes them from the tree and from the record it replaces, and a default run takes both from the record it is holding to, so the head the record states is the head it was captured at rather than HEAD, and the later task that declares this record for the project verify does not re-capture it."
+  },
+  "claims": [
+    {
+      "criterion": "SC1",
+      "criterionText": "A defer block the record carries as loaded — `state` `complete` and paired by the record's own recorded observation window with one completed Resource Timing entry — produces a finding naming the block facts the defer record carries (`state`, `incrementalHydrationState`, `triggers`), the loaded resource's URL (`name` verbatim) and its byte cost read from that entry's `transferSize` alone; the cost is a non-negative finite number as the entry states it (a `transferSize` of `0` the entry states is the 0 the entry states with the field named, never confused with an absent entry), the answer names the field it read (`transferSize`) and never a generic byte count, and the URL and number are reported as exact code points with no trimming, URL normalisation, number formatting, unit conversion or locale grouping. A mutant that hardcodes a cost, takes it from another field (`encodedBodySize`, `decodedBodySize`, `duration`), takes it from another entry, adds arithmetic or unit conversion, or names a resource entry the record did not pair with the block reddens naming the block and the resource it changed; a block the record carries as not loaded or without a paired entry produces no cost finding and is the SC3 cannot-tell state; a mutant that pairs a non-loaded block or reports a cost for one reddens naming the block.",
+      "criterionCharacters": 1329,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC1 is \"A defer block the record carries as loaded — `state` `complete` and paired by the record's own recorded observation window with one completed Resource Timing entry — produces a finding naming the block facts the defer record carries (`state`, `incrementalHydrationState`, `triggers`), the loaded resource's URL (`name` verbatim) and its byte cost read from that entry's `transferSize` alone; the cost is a non-negative finite number as the entry states it (a `transferSize` of `0` the entry states is the 0 the entry states with the field named, never confused with an absent entry), the answer names the field it read (`transferSize`) and never a generic byte count, and the URL and number are reported as exact code points with no trimming, URL normalisation, number formatting, unit conversion or locale grouping. A mutant that hardcodes a cost, takes it from another field (`encodedBodySize`, `decodedBodySize`, `duration`), takes it from another entry, adds arithmetic or unit conversion, or names a resource entry the record did not pair with the block reddens naming the block and the resource it changed; a block the record carries as not loaded or without a paired entry produces no cost finding and is the SC3 cannot-tell state; a mutant that pairs a non-loaded block or reports a cost for one reddens naming the block.\" - a fact this milestone proves node-side over one committed defer-block-and-resources record, the pure join extension/defer-payload-cost.js, the one lazy panel surface panel-defer-payload-cost.ts and the panel's own counts, budget and record manifest read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which block the record pairs with which Resource Timing entry, what transferSize that entry states, what the join answers as cannot-tell and with which closed reason word, what the one pane renders from the join's answer, or what the panel's counts, budget and record manifest measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent itself assigns the criterion, each held by [\"scripts/defer-payload-cost.test.mjs\",\"scripts/defer-payload-cost.test.mjs\",\"scripts/defer-payload-cost.test.mjs\",\"scripts/defer-payload-cost.test.mjs\",\"scripts/defer-payload-cost.test.mjs\"] as the plan's own held-out mapping states, and the 6 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/defer-payload-cost.test.mjs",
+      "test": "E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit",
+      "citations": [
+        {
+          "suite": "scripts/defer-payload-cost.test.mjs",
+          "test": "E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit",
+          "line": 1333,
+          "lineText": "it('E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit', (t) => {",
+          "holds": "the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim with the field named transferSize and the stated limit"
+        },
+        {
+          "suite": "scripts/defer-payload-cost.test.mjs",
+          "test": "E1 a non-loaded block paired with a completed entry reports cannot-tell and never a cost",
+          "line": 1392,
+          "lineText": "it('E1 a non-loaded block paired with a completed entry reports cannot-tell and never a cost', (t) => {",
+          "holds": "a non-loaded block paired with a completed entry answers cannot-tell and never a cost"
+        },
+        {
+          "suite": "scripts/defer-payload-cost.test.mjs",
+          "test": "E2 the byte cost is the paired entry transferSize alone: 0 is answered as 0 with the field named and every unusable size answers cannot-tell",
+          "line": 1468,
+          "lineText": "it('E2 the byte cost is the paired entry transferSize alone: 0 is answered as 0 with the field named and every unusable size answers cannot-tell', (t) => {",
+          "holds": "the byte cost is the paired entry transferSize alone, 0 answered as 0 with the field named and every unusable size answered cannot-tell"
+        },
+        {
+          "suite": "scripts/defer-payload-cost.test.mjs",
+          "test": "E3 the URL and cost are exact code points: no trimming, URL normalisation, rounding or locale grouping",
+          "line": 1565,
+          "lineText": "it('E3 the URL and cost are exact code points: no trimming, URL normalisation, rounding or locale grouping', (t) => {",
+          "holds": "the URL and cost are exact code points with no trimming, URL normalisation, rounding or locale grouping"
+        },
+        {
+          "suite": "scripts/defer-payload-cost.test.mjs",
+          "test": "E4 blocks and their paired entries keep the record order and are never re-sorted",
+          "line": 1600,
+          "lineText": "it('E4 blocks and their paired entries keep the record order and are never re-sorted', (t) => {",
+          "holds": "blocks and their paired entries keep the record order and are never re-sorted"
+        },
+        {
+          "suite": "scripts/defer-payload-cost.test.mjs",
+          "test": "E5 an entry the record pairs with one block is kept to that block and an unpaired entry is never a block cost",
+          "line": 1631,
+          "lineText": "it('E5 an entry the record pairs with one block is kept to that block and an unpaired entry is never a block cost', (t) => {",
+          "holds": "an entry the record pairs with one block is kept to that block and an unpaired entry is never a block cost"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E1",
+          "category": "boundary",
+          "disposition": "criterion SC1",
+          "detail": "The loaded-and-paired boundary is exactly `state: complete` with `incrementalHydrationState: hydrated` and one entry the record pairs with the block in its observation window: such a block reports the entry's `name` and `transferSize`; a block in `initial`, `placeholder`, `loading` or `error`, or one with no paired entry, produces no cost finding and goes to the SC3 cannot-tell state. A mutant pairing a non-loaded block or reporting a cost the record does not support reddens naming the block.",
+          "suite": "scripts/defer-payload-cost.test.mjs"
+        },
+        {
+          "edge": "E2",
+          "category": "precision",
+          "disposition": "criterion SC1",
+          "detail": "The byte cost is the paired entry's `transferSize` value alone: no hardcoded number, no value from `encodedBodySize`, `decodedBodySize`, `duration` or another entry, no arithmetic, no unit conversion and no field the entry did not carry. A mutant that hardcodes a cost, changes the field it reads or names an unpaired resource reddens naming the block and the resource it changed.",
+          "suite": "scripts/defer-payload-cost.test.mjs"
+        },
+        {
+          "edge": "E3",
+          "category": "encoding",
+          "disposition": "criterion SC1",
+          "detail": "The resource URL (`name`) and cost are rendered as exact code points: no trimming, case folding, URL normalisation, number formatting, rounding, locale digit grouping or HTML escaping; `transferSize` 0 stated by the entry renders as the 0 the entry states with the field named. A mutant that trims or normalises a URL, formats or rounds the number, or renames the field reddens naming what it changed.",
+          "suite": "scripts/defer-payload-cost.test.mjs"
+        },
+        {
+          "edge": "E4",
+          "category": "ordering",
+          "disposition": "criterion SC1",
+          "detail": "Blocks and their paired entries appear in the record's own order and are never re-sorted by URL, size, state or start time; one block's paired entry is never rendered as another block's cost. A mutant that sorts, deduplicates two blocks' rows or attributes one block's entry to its neighbour reddens naming the block or order it changed.",
+          "suite": "scripts/defer-payload-cost.test.mjs"
+        },
+        {
+          "edge": "E5",
+          "category": "adjacency",
+          "disposition": "criterion SC1",
+          "detail": "A resource entry the record pairs with one block is kept to that block: an entry the record paired with block A is not reported against block B, and an entry no block pairs with is never reported as a block's cost. A mutant that attributes an entry across blocks or to an unpaired block reddens naming both blocks and the entry.",
+          "suite": "scripts/defer-payload-cost.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/defer-payload-cost.test.mjs",
+      "artefact": "scripts/defer-payload-cost.test.mjs (test \"E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit\" at line 1333; edge [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] of the intent's own coverage: E1 boundary criterion SC1: The loaded-and-paired boundary is exactly `state: complete` with `incrementalHydrationState: hydrated` and one entry the record pairs with the block in its observation window: such a block reports the entry's `name` and `transferSize`; a block in `initial`, `placeholder`, `loading` or `error`, or one with no paired entry, produces no cost finding and goes to the SC3 cannot-tell state. A mutant pairing a non-loaded block or reporting a cost the record does not support reddens naming the block.; E2 precision criterion SC1: The byte cost is the paired entry's `transferSize` value alone: no hardcoded number, no value from `encodedBodySize`, `decodedBodySize`, `duration` or another entry, no arithmetic, no unit conversion and no field the entry did not carry. A mutant that hardcodes a cost, changes the field it reads or names an unpaired resource reddens naming the block and the resource it changed.; E3 encoding criterion SC1: The resource URL (`name`) and cost are rendered as exact code points: no trimming, case folding, URL normalisation, number formatting, rounding, locale digit grouping or HTML escaping; `transferSize` 0 stated by the entry renders as the 0 the entry states with the field named. A mutant that trims or normalises a URL, formats or rounds the number, or renames the field reddens naming what it changed.; E4 ordering criterion SC1: Blocks and their paired entries appear in the record's own order and are never re-sorted by URL, size, state or start time; one block's paired entry is never rendered as another block's cost. A mutant that sorts, deduplicates two blocks' rows or attributes one block's entry to its neighbour reddens naming the block or order it changed.; E5 adjacency criterion SC1: A resource entry the record pairs with one block is kept to that block: an entry the record paired with block A is not reported against block B, and an entry no block pairs with is never reported as a block's cost. A mutant that attributes an entry across blocks or to an unpaired block reddens naming both blocks and the entry.; the suite carries 27 test declaration(s) in 6 group(s)) -> the plan's ## Held-out checks row for [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 1 suite(s) hold SC1 through the edge row(s) [\"E1\",\"E2\",\"E3\",\"E4\",\"E5\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cost.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC2",
+      "criterionText": "The finding is produced from the record this milestone writes and nothing else: the defer block fields read from the page's existing `ng.ɵgetControlFlowBlocks(node)` (`DeferBlockData`: `type`, `state`, `incrementalHydrationState`, `hasErrorBlock`, `loadingBlock`, `placeholderBlock`, `triggers`, `hostNode`, `rootNodes`; C2) and the page's loaded resource entries read from the browser's Resource Timing (`name`, `initiatorType`, `startTime`, `duration`, `transferSize`, `responseStatus`; C3) — with no injected script, no monkey-patch of `ng` or Angular's defer loader, no new DOM, no `chrome.*` mock, no manifest entry or message type, no network read and no second tap; the record's fields and the join's inputs are the same list, asserted in one place, and the record is written by its own armed writer (never hand-edited) as the only source of a block, a resource URL and a byte cost. The join (`extension/defer-payload-cost.js`) is a pure function of the record it is handed: it reads no DOM, no page global (`ng`, `performance`), no `chrome.*`, no clock, no URL, no network and no second record, writes nothing into its input and answers deep-equal on a second run over the same record; its committed text is scanned for those reads as M064's `extension/import-failure.js` suite does (C8). A mutant that adds any of those reads to the join, reads a second source for a cost or a block, adds a page-side tap or `chrome.*` member, or changes the record/join input list reddens naming the read, token or field it changed.",
+      "criterionCharacters": 1525,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC2 is \"The finding is produced from the record this milestone writes and nothing else: the defer block fields read from the page's existing `ng.ɵgetControlFlowBlocks(node)` (`DeferBlockData`: `type`, `state`, `incrementalHydrationState`, `hasErrorBlock`, `loadingBlock`, `placeholderBlock`, `triggers`, `hostNode`, `rootNodes`; C2) and the page's loaded resource entries read from the browser's Resource Timing (`name`, `initiatorType`, `startTime`, `duration`, `transferSize`, `responseStatus`; C3) — with no injected script, no monkey-patch of `ng` or Angular's defer loader, no new DOM, no `chrome.*` mock, no manifest entry or message type, no network read and no second tap; the record's fields and the join's inputs are the same list, asserted in one place, and the record is written by its own armed writer (never hand-edited) as the only source of a block, a resource URL and a byte cost. The join (`extension/defer-payload-cost.js`) is a pure function of the record it is handed: it reads no DOM, no page global (`ng`, `performance`), no `chrome.*`, no clock, no URL, no network and no second record, writes nothing into its input and answers deep-equal on a second run over the same record; its committed text is scanned for those reads as M064's `extension/import-failure.js` suite does (C8). A mutant that adds any of those reads to the join, reads a second source for a cost or a block, adds a page-side tap or `chrome.*` member, or changes the record/join input list reddens naming the read, token or field it changed.\" - a fact this milestone proves node-side over one committed defer-block-and-resources record, the pure join extension/defer-payload-cost.js, the one lazy panel surface panel-defer-payload-cost.ts and the panel's own counts, budget and record manifest read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which block the record pairs with which Resource Timing entry, what transferSize that entry states, what the join answers as cannot-tell and with which closed reason word, what the one pane renders from the join's answer, or what the panel's counts, budget and record manifest measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] the intent itself assigns the criterion, each held by [\"scripts/defer-payload-record-shape.test.mjs\",\"scripts/defer-payload-record-shape.test.mjs\",\"scripts/defer-payload-record-shape.test.mjs\",\"scripts/defer-payload-record-shape.test.mjs\",\"scripts/defer-payload-record-shape.test.mjs\"] as the plan's own held-out mapping states, and the 6 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/defer-payload-record-shape.test.mjs",
+      "test": "E6 the record block rows, resource rows, pairs and observation carry exactly the join’s published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS",
+      "citations": [
+        {
+          "suite": "scripts/defer-payload-record-shape.test.mjs",
+          "test": "E6 the record block rows, resource rows, pairs and observation carry exactly the join’s published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS",
+          "line": 1152,
+          "lineText": "it('E6 the record block rows, resource rows, pairs and observation carry exactly the join’s published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS', (t) => {",
+          "holds": "the record block rows, resource rows, pairs and observation carry exactly the join published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS"
+        },
+        {
+          "suite": "scripts/defer-payload-record-shape.test.mjs",
+          "test": "E6 the join reads no top-level record field outside observation, blocks, resources and pairs, and a mutant reading one reddens naming the field and both lists",
+          "line": 1280,
+          "lineText": "it('E6 the join reads no top-level record field outside observation, blocks, resources and pairs, and a mutant reading one reddens naming the field and both lists', (t) => {",
+          "holds": "the join reads no top-level record field outside observation, blocks, resources and pairs and a mutant reading one reddens naming the field and both lists"
+        },
+        {
+          "suite": "scripts/defer-payload-record-shape.test.mjs",
+          "test": "E7 the join’s committed text names no DOM, page global, chrome member, clock, URL, network, process, require, timer, dynamic import or second-record path",
+          "line": 1330,
+          "lineText": "it('E7 the join’s committed text names no DOM, page global, chrome member, clock, URL, network, process, require, timer, dynamic import or second-record path', (t) => {",
+          "holds": "the join committed text names no DOM, page global, chrome member, clock, URL, network, process, require, timer, dynamic import or second-record path"
+        },
+        {
+          "suite": "scripts/defer-payload-record-shape.test.mjs",
+          "test": "E9 the record writer and the record carry no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read, and the record is the armed writer’s own",
+          "line": 1438,
+          "lineText": "it('E9 the record writer and the record carry no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read, and the record is the armed writer’s own', (t) => {",
+          "holds": "the record writer and the record carry no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read and the record is the armed writer own"
+        },
+        {
+          "suite": "scripts/defer-payload-record-shape.test.mjs",
+          "test": "E8 the join answers deep-equal twice over the same record in the same block order, writes nothing into the record and touches no forbidden host member",
+          "line": 1614,
+          "lineText": "it('E8 the join answers deep-equal twice over the same record in the same block order, writes nothing into the record and touches no forbidden host member', (t) => {",
+          "holds": "the join answers deep-equal twice over the same record in the same block order, writes nothing into the record and touches no forbidden host member"
+        },
+        {
+          "suite": "scripts/defer-payload-record-shape.test.mjs",
+          "test": "E10 a record with zero blocks answers cannot-tell with blocks [], reason no-paired-entry and limit null, and zero resource entries answer cannot-tell with no-paired-entry for its block",
+          "line": 1744,
+          "lineText": "it('E10 a record with zero blocks answers cannot-tell with blocks [], reason no-paired-entry and limit null, and zero resource entries answer cannot-tell with no-paired-entry for its block', (t) => {",
+          "holds": "a record with zero blocks answers cannot-tell with blocks [], reason no-paired-entry and limit null and zero resource entries answer no-paired-entry for its block"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E6",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "The join's inputs are exactly the record fields this milestone writes: the defer block fields `type`, `state`, `incrementalHydrationState`, `hasErrorBlock`, `loadingBlock`, `placeholderBlock`, `triggers`, `hostNode`, `rootNodes` from `ng.ɵgetControlFlowBlocks` and the resource fields `name`, `initiatorType`, `startTime`, `duration`, `transferSize`, `responseStatus` from Resource Timing, plus the record's own observation-window pairing fields. A field outside that list, or a record/join field list that differs, reddens naming the field.",
+          "suite": "scripts/defer-payload-record-shape.test.mjs"
+        },
+        {
+          "edge": "E7",
+          "category": "adjacency",
+          "disposition": "criterion SC2",
+          "detail": "The join reads no DOM, no page global (`ng`, `performance`, `window`, `document`), no `chrome.*`, no clock, no URL, no network, no `process` or `require` and no second record; its committed text is scanned for those tokens the way M064's `extension/import-failure.js` suite scans its module. A mutant adding any one read reddens naming the token and the file.",
+          "suite": "scripts/defer-payload-record-shape.test.mjs"
+        },
+        {
+          "edge": "E8",
+          "category": "idempotency",
+          "disposition": "held-out",
+          "detail": "Evaluating the join twice over the same record answers deep-equal results in the same order, writes nothing into the record object it is handed, and leaves no mutation after a call; its committed text carries no clock, page-global, DOM or network read, proved with a throw-on-touch host context. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/defer-payload-record-shape.test.mjs"
+        },
+        {
+          "edge": "E9",
+          "category": "boundary",
+          "disposition": "criterion SC2",
+          "detail": "No new instrumentation tap, monkey-patch, injected script, DOM node, `chrome.*` mock, manifest entry, message type or network read is added: the record writer reads only `ng.ɵgetControlFlowBlocks` and Resource Timing entries, and the record is the only source the join reads. A mutant adding a tap, patch, mock, message type or network read reddens naming it.",
+          "suite": "scripts/defer-payload-record-shape.test.mjs"
+        },
+        {
+          "edge": "E10",
+          "category": "empty",
+          "disposition": "criterion SC2",
+          "detail": "A record with zero blocks or zero resource entries is answered as the empty case without inventing a block, a resource entry or a cost; a record missing the fields the join reads answers cannot-tell or the named absence rather than fabricating one. A mutant fabricating a block, entry or field from nothing reddens naming it.",
+          "suite": "scripts/defer-payload-record-shape.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/defer-payload-record-shape.test.mjs",
+      "artefact": "scripts/defer-payload-record-shape.test.mjs (test \"E6 the record block rows, resource rows, pairs and observation carry exactly the join’s published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS\" at line 1152; edge [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] of the intent's own coverage: E6 boundary criterion SC2: The join's inputs are exactly the record fields this milestone writes: the defer block fields `type`, `state`, `incrementalHydrationState`, `hasErrorBlock`, `loadingBlock`, `placeholderBlock`, `triggers`, `hostNode`, `rootNodes` from `ng.ɵgetControlFlowBlocks` and the resource fields `name`, `initiatorType`, `startTime`, `duration`, `transferSize`, `responseStatus` from Resource Timing, plus the record's own observation-window pairing fields. A field outside that list, or a record/join field list that differs, reddens naming the field.; E7 adjacency criterion SC2: The join reads no DOM, no page global (`ng`, `performance`, `window`, `document`), no `chrome.*`, no clock, no URL, no network, no `process` or `require` and no second record; its committed text is scanned for those tokens the way M064's `extension/import-failure.js` suite scans its module. A mutant adding any one read reddens naming the token and the file.; E8 idempotency held-out: Evaluating the join twice over the same record answers deep-equal results in the same order, writes nothing into the record object it is handed, and leaves no mutation after a call; its committed text carries no clock, page-global, DOM or network read, proved with a throw-on-touch host context. Pinned by a named test in the plan's Held-out checks.; E9 boundary criterion SC2: No new instrumentation tap, monkey-patch, injected script, DOM node, `chrome.*` mock, manifest entry, message type or network read is added: the record writer reads only `ng.ɵgetControlFlowBlocks` and Resource Timing entries, and the record is the only source the join reads. A mutant adding a tap, patch, mock, message type or network read reddens naming it.; E10 empty criterion SC2: A record with zero blocks or zero resource entries is answered as the empty case without inventing a block, a resource entry or a cost; a record missing the fields the join reads answers cannot-tell or the named absence rather than fabricating one. A mutant fabricating a block, entry or field from nothing reddens naming it.; the suite carries 12 test declaration(s) in 7 group(s)) -> the plan's ## Held-out checks row for [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 1 suite(s) hold SC2 through the edge row(s) [\"E6\",\"E7\",\"E8\",\"E9\",\"E10\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-record-shape.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC3",
+      "criterionText": "A defer block with no loaded chunk — no paired resource entry in the record, a block whose state is not `complete` (or whose `incrementalHydrationState` is not `hydrated`), or a record whose resource list is empty — reports `cannot-tell` with a named reason and never zero bytes; a paired entry whose `transferSize` is not a numeric non-negative finite number (absent, null, NaN, a string, negative, infinite), or whose size cannot be attributed to that block, also reports `cannot-tell` naming the reason and the limit; a block paired with more than one entry, or one entry paired with several blocks, reports `cannot-tell` naming the shared entries or blocks rather than picking one or borrowing a size. A block the record pairs with one entry reports the cost together with the stated attribution limit — the pairing is the record's observation-window pairing, because the defer record names no chunk itself (C2, C4) — and the answer never claims Angular recorded which chunk a block loaded; the answer carries no cause and no remedy. A mutant that reports zero bytes for an absent entry, coerces a missing or non-numeric size to 0, rejects a measured 0, borrows a size from an unpaired entry, picks one of several shared entries, drops the stated limit, claims a recorded chunk identity, or adds a cause or remedy reddens naming the block, the reason and the limit it changed.",
+      "criterionCharacters": 1380,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC3 is \"A defer block with no loaded chunk — no paired resource entry in the record, a block whose state is not `complete` (or whose `incrementalHydrationState` is not `hydrated`), or a record whose resource list is empty — reports `cannot-tell` with a named reason and never zero bytes; a paired entry whose `transferSize` is not a numeric non-negative finite number (absent, null, NaN, a string, negative, infinite), or whose size cannot be attributed to that block, also reports `cannot-tell` naming the reason and the limit; a block paired with more than one entry, or one entry paired with several blocks, reports `cannot-tell` naming the shared entries or blocks rather than picking one or borrowing a size. A block the record pairs with one entry reports the cost together with the stated attribution limit — the pairing is the record's observation-window pairing, because the defer record names no chunk itself (C2, C4) — and the answer never claims Angular recorded which chunk a block loaded; the answer carries no cause and no remedy. A mutant that reports zero bytes for an absent entry, coerces a missing or non-numeric size to 0, rejects a measured 0, borrows a size from an unpaired entry, picks one of several shared entries, drops the stated limit, claims a recorded chunk identity, or adds a cause or remedy reddens naming the block, the reason and the limit it changed.\" - a fact this milestone proves node-side over one committed defer-block-and-resources record, the pure join extension/defer-payload-cost.js, the one lazy panel surface panel-defer-payload-cost.ts and the panel's own counts, budget and record manifest read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which block the record pairs with which Resource Timing entry, what transferSize that entry states, what the join answers as cannot-tell and with which closed reason word, what the one pane renders from the join's answer, or what the panel's counts, budget and record manifest measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E11\",\"E12\",\"E13\",\"E14\"] the intent itself assigns the criterion, each held by [\"scripts/defer-payload-cannot-tell.test.mjs\",\"scripts/defer-payload-cannot-tell.test.mjs\",\"scripts/defer-payload-cannot-tell.test.mjs\",\"scripts/defer-payload-cannot-tell.test.mjs\"] as the plan's own held-out mapping states, and the 5 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+      "test": "E11 a block in initial, placeholder, loading or error, or whose incrementalHydrationState is not hydrated, answers cannot-tell with block-not-loaded and no cost and no URL",
+      "citations": [
+        {
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+          "test": "E11 a block in initial, placeholder, loading or error, or whose incrementalHydrationState is not hydrated, answers cannot-tell with block-not-loaded and no cost and no URL",
+          "line": 1449,
+          "lineText": "it('E11 a block in initial, placeholder, loading or error, or whose incrementalHydrationState is not hydrated, answers cannot-tell with block-not-loaded and no cost and no URL', (t) => {",
+          "holds": "a block in initial, placeholder, loading or error or not hydrated answers cannot-tell with block-not-loaded and no cost and no URL"
+        },
+        {
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+          "test": "E11 a block with no paired entry, an empty pair list, an empty resource list and a gone paired entry each answer no-paired-entry, and mutants reporting zero bytes or an empty cost string redden naming the block and the reason",
+          "line": 1468,
+          "lineText": "it('E11 a block with no paired entry, an empty pair list, an empty resource list and a gone paired entry each answer no-paired-entry, and mutants reporting zero bytes or an empty cost string redden naming the block and the reason', (t) => {",
+          "holds": "a block with no paired entry, an empty pair list, an empty resource list or a gone paired entry answers no-paired-entry and mutants reporting zero bytes redden naming the block and the reason"
+        },
+        {
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+          "test": "E12 a paired entry whose transferSize is absent, null, NaN, a string, a negative number or Infinity answers cannot-tell with missing-or-non-numeric-size naming the unusable field and never 0",
+          "line": 1525,
+          "lineText": "it('E12 a paired entry whose transferSize is absent, null, NaN, a string, a negative number or Infinity answers cannot-tell with missing-or-non-numeric-size naming the unusable field and never 0', (t) => {",
+          "holds": "a paired entry whose transferSize is absent, null, NaN, a string, negative or infinite answers cannot-tell with missing-or-non-numeric-size naming the unusable field and never 0"
+        },
+        {
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+          "test": "E13 an ordinary single pair answers cost with the limit observation-window-pairing-no-recorded-chunk-identity and carries no chunk identity and no claim that Angular recorded the chunk",
+          "line": 1600,
+          "lineText": "it('E13 an ordinary single pair answers cost with the limit observation-window-pairing-no-recorded-chunk-identity and carries no chunk identity and no claim that Angular recorded the chunk', (t) => {",
+          "holds": "an ordinary single pair answers cost with the limit observation-window-pairing-no-recorded-chunk-identity and carries no chunk identity and no claim that Angular recorded the chunk"
+        },
+        {
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+          "test": "E14 the join publishes exactly the five closed reason words, the two states and the one limit word",
+          "line": 1666,
+          "lineText": "it('E14 the join publishes exactly the five closed reason words, the two states and the one limit word', (t) => {",
+          "holds": "the join publishes exactly the five closed reason words, the two states and the one limit word"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E11",
+          "category": "empty",
+          "disposition": "criterion SC3",
+          "detail": "No loaded chunk for a block — a block not complete or not hydrated, no paired entry, an empty resource list, or a record with no resource entries — reports `cannot-tell` with a named reason and never zero bytes. A mutant that reports zero bytes for the absence reddens naming the block and the reason.",
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs"
+        },
+        {
+          "edge": "E12",
+          "category": "boundary",
+          "disposition": "criterion SC3",
+          "detail": "A paired entry without a numeric non-negative finite `transferSize` (absent, null, NaN, a string, negative, infinite) reports `cannot-tell` naming the missing or unusable field and never 0; a `transferSize` 0 the entry states is reported as 0 with the field named and never confused with the absent entry. A mutant coercing a missing or non-numeric size to 0, or rejecting a measured 0, reddens naming which it changed.",
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs"
+        },
+        {
+          "edge": "E13",
+          "category": "precision",
+          "disposition": "criterion SC3",
+          "detail": "Attribution limits are stated: a block paired with more than one entry, or one entry paired with several blocks, reports `cannot-tell` naming the shared entries or blocks rather than picking one, borrowing a size or claiming a per-block cost; an ordinary single pair states that the pairing is the record's observation-window pairing and that the defer record names no chunk. A mutant that picks one, drops a shared entry, drops the limit statement or claims a recorded chunk identity reddens naming the block and the limit.",
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs"
+        },
+        {
+          "edge": "E14",
+          "category": "boundary",
+          "disposition": "criterion SC3",
+          "detail": "The cannot-tell answer names a closed reason word for each cause (no paired entry, block not loaded, missing or non-numeric size, shared entry or block, record unreadable) and writes no cost, no URL and no invented cause or remedy beside it; an answered cost also carries no cause or remedy. A mutant that adds a cause, remedy or cost beside the absence reddens naming it.",
+          "suite": "scripts/defer-payload-cannot-tell.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/defer-payload-cannot-tell.test.mjs",
+      "artefact": "scripts/defer-payload-cannot-tell.test.mjs (test \"E11 a block in initial, placeholder, loading or error, or whose incrementalHydrationState is not hydrated, answers cannot-tell with block-not-loaded and no cost and no URL\" at line 1449; edge [\"E11\",\"E12\",\"E13\",\"E14\"] of the intent's own coverage: E11 empty criterion SC3: No loaded chunk for a block — a block not complete or not hydrated, no paired entry, an empty resource list, or a record with no resource entries — reports `cannot-tell` with a named reason and never zero bytes. A mutant that reports zero bytes for the absence reddens naming the block and the reason.; E12 boundary criterion SC3: A paired entry without a numeric non-negative finite `transferSize` (absent, null, NaN, a string, negative, infinite) reports `cannot-tell` naming the missing or unusable field and never 0; a `transferSize` 0 the entry states is reported as 0 with the field named and never confused with the absent entry. A mutant coercing a missing or non-numeric size to 0, or rejecting a measured 0, reddens naming which it changed.; E13 precision criterion SC3: Attribution limits are stated: a block paired with more than one entry, or one entry paired with several blocks, reports `cannot-tell` naming the shared entries or blocks rather than picking one, borrowing a size or claiming a per-block cost; an ordinary single pair states that the pairing is the record's observation-window pairing and that the defer record names no chunk. A mutant that picks one, drops a shared entry, drops the limit statement or claims a recorded chunk identity reddens naming the block and the limit.; E14 boundary criterion SC3: The cannot-tell answer names a closed reason word for each cause (no paired entry, block not loaded, missing or non-numeric size, shared entry or block, record unreadable) and writes no cost, no URL and no invented cause or remedy beside it; an answered cost also carries no cause or remedy. A mutant that adds a cause, remedy or cost beside the absence reddens naming it.; the suite carries 13 test declaration(s) in 6 group(s)) -> the plan's ## Held-out checks row for [\"E11\",\"E12\",\"E13\",\"E14\"] and the 4 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "5 test declaration citation(s) over 1 suite(s) hold SC3 through the edge row(s) [\"E11\",\"E12\",\"E13\",\"E14\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cannot-tell.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC4",
+      "criterionText": "The panel renders exactly the object the join returns on one new surface: one entry in `PANEL_SURFACES` (`apps/angular-ai-devtools/src/app/app.routes.ts:18`), one `LOADERS` key and one `FACTS` entry (`panel-demo.ts:35,81`), and the surface module `apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts` rendering the join's state word, the block facts and the resource URL plus `transferSize` only where the join answered them, and the named `cannot-tell` reason otherwise — from a short fact list and nothing else: no cause, no remedy, no schematic, no suggestion and no identity the answer did not carry; the pane declares no sentence and adds no digest row, and `panel-demo.spec.ts` re-derives the sample fact from the record and the shipped join field for field so a fact the join did not answer reddens there. That one surface moves every enumerating pin in the same landing — `PANEL_SURFACES` 40 to 41, `LOADERS` 40 to 41, written route literals stay 10, `orderedPaths` 50 to 51 (`scripts/panel-copy.test.mjs:987-993`), the M061 surface record counts and `surfaces` row (`research/raw/m061-surface.json`, written by `M061_CAPTURE=1 node --test scripts/copy-check.test.mjs`), the copy-record coverage row for the new `panel-*.ts` file (`scripts/copy-check.test.mjs:58-59,754,1394`), and the route-table/ordered-path pins M068 T003 measured (`app.spec.ts`, `chat-entry.component.spec.ts`, `page-picker.component.spec.ts`, `panel-demo.spec.ts`, `scripts/panel-routes.test.mjs` and any citation-line suite the moved lines shift) — while the digest rows stay 204 and the copy record's 31 surfaces and 213 sentences stay (the new pane declares no sentence). A mutant that omits any one of the route entry, loader key, fact, ordered path, surface-record count or copy-record row, adds a second surface or digest row, or writes a remedy, cause or sentence in the pane reddens naming the missing or added item.",
+      "criterionCharacters": 1914,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC4 is \"The panel renders exactly the object the join returns on one new surface: one entry in `PANEL_SURFACES` (`apps/angular-ai-devtools/src/app/app.routes.ts:18`), one `LOADERS` key and one `FACTS` entry (`panel-demo.ts:35,81`), and the surface module `apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts` rendering the join's state word, the block facts and the resource URL plus `transferSize` only where the join answered them, and the named `cannot-tell` reason otherwise — from a short fact list and nothing else: no cause, no remedy, no schematic, no suggestion and no identity the answer did not carry; the pane declares no sentence and adds no digest row, and `panel-demo.spec.ts` re-derives the sample fact from the record and the shipped join field for field so a fact the join did not answer reddens there. That one surface moves every enumerating pin in the same landing — `PANEL_SURFACES` 40 to 41, `LOADERS` 40 to 41, written route literals stay 10, `orderedPaths` 50 to 51 (`scripts/panel-copy.test.mjs:987-993`), the M061 surface record counts and `surfaces` row (`research/raw/m061-surface.json`, written by `M061_CAPTURE=1 node --test scripts/copy-check.test.mjs`), the copy-record coverage row for the new `panel-*.ts` file (`scripts/copy-check.test.mjs:58-59,754,1394`), and the route-table/ordered-path pins M068 T003 measured (`app.spec.ts`, `chat-entry.component.spec.ts`, `page-picker.component.spec.ts`, `panel-demo.spec.ts`, `scripts/panel-routes.test.mjs` and any citation-line suite the moved lines shift) — while the digest rows stay 204 and the copy record's 31 surfaces and 213 sentences stay (the new pane declares no sentence). A mutant that omits any one of the route entry, loader key, fact, ordered path, surface-record count or copy-record row, adds a second surface or digest row, or writes a remedy, cause or sentence in the pane reddens naming the missing or added item.\" - a fact this milestone proves node-side over one committed defer-block-and-resources record, the pure join extension/defer-payload-cost.js, the one lazy panel surface panel-defer-payload-cost.ts and the panel's own counts, budget and record manifest read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which block the record pairs with which Resource Timing entry, what transferSize that entry states, what the join answers as cannot-tell and with which closed reason word, what the one pane renders from the join's answer, or what the panel's counts, budget and record manifest measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E15\",\"E16\",\"E17\",\"E18\",\"E23\"] the intent itself assigns the criterion, each held by [\"scripts/defer-payload-pane.test.mjs\",\"scripts/defer-payload-pane.test.mjs\",\"scripts/defer-payload-pane.test.mjs\",\"scripts/defer-payload-pane.test.mjs\",\"scripts/defer-payload-pane.test.mjs\"] as the plan's own held-out mapping states, and the 6 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/defer-payload-pane.test.mjs",
+      "test": "E15 the pane enumerates the join’s two states, four rendered fields, nine labels and five closed reason words, and its state word is the join’s own",
+      "citations": [
+        {
+          "suite": "scripts/defer-payload-pane.test.mjs",
+          "test": "E15 the pane enumerates the join’s two states, four rendered fields, nine labels and five closed reason words, and its state word is the join’s own",
+          "line": 1031,
+          "lineText": "it('E15 the pane enumerates the join’s two states, four rendered fields, nine labels and five closed reason words, and its state word is the join’s own', (t) => {",
+          "holds": "the pane enumerates the join two states, four rendered fields, nine labels and five closed reason words and its state word is the join own"
+        },
+        {
+          "suite": "scripts/defer-payload-pane.test.mjs",
+          "test": "E15 every line the pane writes is one of its labels joined to a value the answer carries, and the cannot-tell reason word prints with no cost and no URL beside it",
+          "line": 1096,
+          "lineText": "it('E15 every line the pane writes is one of its labels joined to a value the answer carries, and the cannot-tell reason word prints with no cost and no URL beside it', (t) => {",
+          "holds": "every line the pane writes is one of its labels joined to a value the answer carries and the cannot-tell reason word prints with no cost and no URL beside it"
+        },
+        {
+          "suite": "scripts/defer-payload-pane.test.mjs",
+          "test": "E16 PANEL_SURFACES carries 41 names, LOADERS 41 keys, 10 written routes and 51 ordered paths, and the M061 counts and copy record name the new pane",
+          "line": 1278,
+          "lineText": "it('E16 PANEL_SURFACES carries 41 names, LOADERS 41 keys, 10 written routes and 51 ordered paths, and the M061 counts and copy record name the new pane', (t) => {",
+          "holds": "PANEL_SURFACES carries 41 names, LOADERS 41 keys, 10 written routes and 51 ordered paths and the M061 counts and copy record name the new pane"
+        },
+        {
+          "suite": "scripts/defer-payload-pane.test.mjs",
+          "test": "E17 the demo sample fact is the shipped join’s own answer over research/raw/m081-defer-payload-record.json, field for field",
+          "line": 1562,
+          "lineText": "it('E17 the demo sample fact is the shipped join’s own answer over research/raw/m081-defer-payload-record.json, field for field', (t) => {",
+          "holds": "the demo sample fact is the shipped join own answer over research/raw/m081-defer-payload-record.json field for field"
+        },
+        {
+          "suite": "scripts/defer-payload-pane.test.mjs",
+          "test": "E18 the pane renders the URL, the amount, the state word and the reason word verbatim with no trimming, rounding, locale grouping, case folding or HTML interpretation",
+          "line": 1728,
+          "lineText": "it('E18 the pane renders the URL, the amount, the state word and the reason word verbatim with no trimming, rounding, locale grouping, case folding or HTML interpretation', (t) => {",
+          "holds": "the pane renders the URL, the amount, the state word and the reason word verbatim with no trimming, rounding, locale grouping, case folding or HTML interpretation"
+        },
+        {
+          "suite": "scripts/defer-payload-pane.test.mjs",
+          "test": "E23 the suite reads committed text synchronously and starts no browser, server, watcher, timer or port",
+          "line": 1980,
+          "lineText": "it('E23 the suite reads committed text synchronously and starts no browser, server, watcher, timer or port', (t) => {",
+          "holds": "the suite reads committed text synchronously and starts no browser, server, watcher, timer or port"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E15",
+          "category": "boundary",
+          "disposition": "criterion SC4",
+          "detail": "The one new panel surface renders exactly the join's answer: state word, block facts, resource URL and `transferSize` only where the join answered, and the named cannot-tell reason otherwise; it writes no cause, remedy, schematic, suggestion or identity the answer did not carry and no line the join did not produce. A mutant adding a remedy, cause or unreturned line to the pane reddens naming the pane and the line.",
+          "suite": "scripts/defer-payload-pane.test.mjs"
+        },
+        {
+          "edge": "E16",
+          "category": "boundary",
+          "disposition": "criterion SC4",
+          "detail": "The surface's enumerating pins move together in one landing: `PANEL_SURFACES` 40 to 41, `LOADERS` 40 to 41, written routes stay 10, `orderedPaths` 50 to 51, `research/raw/m061-surface.json` counts move (before values 40/40/50 and after 41/41/51), a copy-record row names the new `panel-*.ts`, and `app.spec.ts`, `chat-entry.component.spec.ts`, `page-picker.component.spec.ts`, `panel-demo.spec.ts` and `scripts/panel-routes.test.mjs` are updated with the moved citation lines. A mutant omitting any one of the route entry, loader key, fact, ordered path, census count or copy row reddens naming the missing one.",
+          "suite": "scripts/defer-payload-pane.test.mjs"
+        },
+        {
+          "edge": "E17",
+          "category": "precision",
+          "disposition": "criterion SC4",
+          "detail": "The sample fact in `panel-demo.ts` `FACTS` is the join's own answer over the record this milestone writes, re-derived field for field by `panel-demo.spec.ts`, and the pane declares no sentence while digest rows stay 204 and copy-record counts stay 31 surfaces and 213 sentences; a mutant inlining a different fact, adding a digest row or declaring a sentence reddens naming both the record and the fact or row.",
+          "suite": "scripts/defer-payload-pane.test.mjs"
+        },
+        {
+          "edge": "E18",
+          "category": "encoding",
+          "disposition": "criterion SC4",
+          "detail": "The pane renders the join's URL, amount, state word and reason word verbatim — no trimming, rounding, locale grouping, case folding or HTML interpretation — and its `data-state` is the join's state word; a mutant that formats, rounds or escapes differently reddens naming the line and the value it changed.",
+          "suite": "scripts/defer-payload-pane.test.mjs"
+        },
+        {
+          "edge": "E23",
+          "category": "concurrency",
+          "disposition": "dismissed",
+          "detail": "The record, the join, the pane and the enumerating records are static committed text read synchronously at suite time; no browser, server, watcher, timer, port or Storybook-style server is started by this milestone (C8), so no interleaving, race or teardown order exists to guard. The static reading is pinned by E6-E10 and E15-E17.",
+          "suite": "scripts/defer-payload-pane.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/defer-payload-pane.test.mjs",
+      "artefact": "scripts/defer-payload-pane.test.mjs (test \"E15 the pane enumerates the join’s two states, four rendered fields, nine labels and five closed reason words, and its state word is the join’s own\" at line 1031; edge [\"E15\",\"E16\",\"E17\",\"E18\",\"E23\"] of the intent's own coverage: E15 boundary criterion SC4: The one new panel surface renders exactly the join's answer: state word, block facts, resource URL and `transferSize` only where the join answered, and the named cannot-tell reason otherwise; it writes no cause, remedy, schematic, suggestion or identity the answer did not carry and no line the join did not produce. A mutant adding a remedy, cause or unreturned line to the pane reddens naming the pane and the line.; E16 boundary criterion SC4: The surface's enumerating pins move together in one landing: `PANEL_SURFACES` 40 to 41, `LOADERS` 40 to 41, written routes stay 10, `orderedPaths` 50 to 51, `research/raw/m061-surface.json` counts move (before values 40/40/50 and after 41/41/51), a copy-record row names the new `panel-*.ts`, and `app.spec.ts`, `chat-entry.component.spec.ts`, `page-picker.component.spec.ts`, `panel-demo.spec.ts` and `scripts/panel-routes.test.mjs` are updated with the moved citation lines. A mutant omitting any one of the route entry, loader key, fact, ordered path, census count or copy row reddens naming the missing one.; E17 precision criterion SC4: The sample fact in `panel-demo.ts` `FACTS` is the join's own answer over the record this milestone writes, re-derived field for field by `panel-demo.spec.ts`, and the pane declares no sentence while digest rows stay 204 and copy-record counts stay 31 surfaces and 213 sentences; a mutant inlining a different fact, adding a digest row or declaring a sentence reddens naming both the record and the fact or row.; E18 encoding criterion SC4: The pane renders the join's URL, amount, state word and reason word verbatim — no trimming, rounding, locale grouping, case folding or HTML interpretation — and its `data-state` is the join's state word; a mutant that formats, rounds or escapes differently reddens naming the line and the value it changed.; E23 concurrency dismissed: The record, the join, the pane and the enumerating records are static committed text read synchronously at suite time; no browser, server, watcher, timer, port or Storybook-style server is started by this milestone (C8), so no interleaving, race or teardown order exists to guard. The static reading is pinned by E6-E10 and E15-E17.; the suite carries 15 test declaration(s) in 8 group(s)) -> the plan's ## Held-out checks row for [\"E15\",\"E16\",\"E17\",\"E18\",\"E23\"] and the 5 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "6 test declaration citation(s) over 1 suite(s) hold SC4 through the edge row(s) [\"E15\",\"E16\",\"E17\",\"E18\",\"E23\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-pane.test.mjs",
+        "npm run check"
+      ]
+    },
+    {
+      "criterion": "SC5",
+      "criterionText": "Everything else the milestone touches stays true: the initial-bundle budget keeps `EXPECTED_INITIAL_BUDGET` `520kb`/`1mb` and `PRE_MILESTONE_INITIAL_KB` 535.44 (`scripts/panel-bundle-budget.test.mjs:81-83,103`) with the new eager surface-name bytes measured by a plain `npx nx run angular-ai-devtools:build-extension` and declared in `MILESTONE_BUDGET_MOVE` (currently `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling, 611,386 B measured, 4 B slack; `:110-112,138-139`) rather than raising a ceiling; every suite this milestone adds or changes carries its `SUITE_DIFF_REASONS` row (`scripts/gate-integrity.test.mjs:3594`), every record it writes or re-derives — the defer-payload record, its verdict-claims census, and each staled recording (`research/raw/m044-gate-shapes.json` `M044_CAPTURE=1`, `research/raw/m056-gate-stability.json` `M056_CAPTURE=1`, `research/raw/m048-surface-copy.json` `M048_CAPTURE=1`, `research/raw/m061-surface.json` `M061_CAPTURE=1`, plus any shape or census record a landing stales) — is written by its own armed writer, declared in `scripts/recordings.json` (42 rows at this head), never hand-edited, and re-derived in dependency order; no new dependency is installed, no fixture (`spikes/ng222-ssr`, `spikes/ng222-app`) is modified, no `chrome.*` mock, manifest entry or message type is added, the four pinned explainer sources (`tests/held-out/fixture-explainers-unchanged.test.mjs:79-87`) are unchanged and their pins keep reddening, and `npm run check`, `npm test`, `npx nx run angular-ai-devtools:build-extension` and `npm run test:held-out` pass at the shipped head. A mutant that raises the budget ceiling without a declared measured share, adds a suite without a `SUITE_DIFF_REASONS` row, hand-edits a record, modifies a fixture, adds a dependency or `chrome.*` member, edits a pinned explainer, or leaves a staled record un-re-derived reddens naming the byte, row, record, file or token it changed.",
+      "criterionCharacters": 1950,
+      "ruling": "not-required",
+      "reason": "The charter's portal clause makes a verdict required where an insurance-portal route can produce a criterion's facts. SC5 is \"Everything else the milestone touches stays true: the initial-bundle budget keeps `EXPECTED_INITIAL_BUDGET` `520kb`/`1mb` and `PRE_MILESTONE_INITIAL_KB` 535.44 (`scripts/panel-bundle-budget.test.mjs:81-83,103`) with the new eager surface-name bytes measured by a plain `npx nx run angular-ai-devtools:build-extension` and declared in `MILESTONE_BUDGET_MOVE` (currently `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling, 611,386 B measured, 4 B slack; `:110-112,138-139`) rather than raising a ceiling; every suite this milestone adds or changes carries its `SUITE_DIFF_REASONS` row (`scripts/gate-integrity.test.mjs:3594`), every record it writes or re-derives — the defer-payload record, its verdict-claims census, and each staled recording (`research/raw/m044-gate-shapes.json` `M044_CAPTURE=1`, `research/raw/m056-gate-stability.json` `M056_CAPTURE=1`, `research/raw/m048-surface-copy.json` `M048_CAPTURE=1`, `research/raw/m061-surface.json` `M061_CAPTURE=1`, plus any shape or census record a landing stales) — is written by its own armed writer, declared in `scripts/recordings.json` (42 rows at this head), never hand-edited, and re-derived in dependency order; no new dependency is installed, no fixture (`spikes/ng222-ssr`, `spikes/ng222-app`) is modified, no `chrome.*` mock, manifest entry or message type is added, the four pinned explainer sources (`tests/held-out/fixture-explainers-unchanged.test.mjs:79-87`) are unchanged and their pins keep reddening, and `npm run check`, `npm test`, `npx nx run angular-ai-devtools:build-extension` and `npm run test:held-out` pass at the shipped head. A mutant that raises the budget ceiling without a declared measured share, adds a suite without a `SUITE_DIFF_REASONS` row, hand-edits a record, modifies a fixture, adds a dependency or `chrome.*` member, edits a pinned explainer, or leaves a staled record un-re-derived reddens naming the byte, row, record, file or token it changed.\" - a fact this milestone proves node-side over one committed defer-block-and-resources record, the pure join extension/defer-payload-cost.js, the one lazy panel surface panel-defer-payload-cost.ts and the panel's own counts, budget and record manifest read as text; no portal route produces these facts, because the gate's one driver returns an element's toolElements, drawnRect, descriptor and noDevContext readings, and none of the four can say which block the record pairs with which Resource Timing entry, what transferSize that entry states, what the join answers as cannot-tell and with which closed reason word, what the one pane renders from the join's answer, or what the panel's counts, budget and record manifest measure, so a portal-backed row would name a driver that cannot carry the answer. The clause is answered rather than dodged: the evidence is the edge row(s) [\"E19\",\"E20\",\"E21\",\"E22\"] the intent itself assigns the criterion, each held by [\"scripts/defer-payload-unchanged.test.mjs\",\"scripts/defer-payload-unchanged.test.mjs\",\"scripts/defer-payload-unchanged.test.mjs\",\"scripts/defer-payload-unchanged.test.mjs\"] as the plan's own held-out mapping states, and the 4 test declaration citation(s) below name the file and the line that carry each part of them.",
+      "suite": "scripts/defer-payload-unchanged.test.mjs",
+      "test": "E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling",
+      "citations": [
+        {
+          "suite": "scripts/defer-payload-unchanged.test.mjs",
+          "test": "E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling",
+          "line": 2302,
+          "lineText": "test('E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling', (t) => {",
+          "holds": "the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling"
+        },
+        {
+          "suite": "scripts/defer-payload-unchanged.test.mjs",
+          "test": "E20 the recordings manifest declares every record this milestone writes or re-derives with its own armed writer and no baseline row from capture.head is dropped or changed",
+          "line": 2444,
+          "lineText": "test('E20 the recordings manifest declares every record this milestone writes or re-derives with its own armed writer and no baseline row from capture.head is dropped or changed', (t) => {",
+          "holds": "the recordings manifest declares every record this milestone writes or re-derives with its own armed writer and no baseline row from capture.head is dropped or changed"
+        },
+        {
+          "suite": "scripts/defer-payload-unchanged.test.mjs",
+          "test": "E21 the pinned explainer sources, the fixture trees, the extension manifest and runtime files and the dependency sets hash to the baseline and the pins keep reddening",
+          "line": 2557,
+          "lineText": "test('E21 the pinned explainer sources, the fixture trees, the extension manifest and runtime files and the dependency sets hash to the baseline and the pins keep reddening', (t) => {",
+          "holds": "the pinned explainer sources, the fixture trees, the extension manifest and runtime files and the dependency sets hash to the baseline and the pins keep reddening"
+        },
+        {
+          "suite": "scripts/defer-payload-unchanged.test.mjs",
+          "test": "E22 held-out: re-running each armed writer the manifest declares for this milestone beside the copy-check surface records twice and then unarmed leaves every record byte-identical by sha256 with no write on the second armed run and none on the default run",
+          "line": 2959,
+          "lineText": "test('E22 held-out: re-running each armed writer the manifest declares for this milestone beside the copy-check surface records twice and then unarmed leaves every record byte-identical by sha256 with no write on the second armed run and none on the default run', (t) => {",
+          "holds": "held-out E22: re-running each armed writer the manifest declares for this milestone beside the copy-check surface records twice and then unarmed leaves every record byte-identical by sha256 with no write on the second armed run and none on the default run"
+        }
+      ],
+      "edges": [
+        {
+          "edge": "E19",
+          "category": "boundary",
+          "disposition": "criterion SC5",
+          "detail": "The budget boundary: `EXPECTED_INITIAL_BUDGET` stays `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` stays 535.44 and `MILESTONE_BUDGET_MOVE` carries the milestone's measured eager share with its reason and byte evidence (from M079's `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling and 611,386 B measured); a total one byte over the declared ceiling fails and no ceiling is raised without the measurement. A mutant that raises the ceiling, edits the baseline or omits the measured share reddens naming the byte or the value it moved.",
+          "suite": "scripts/defer-payload-unchanged.test.mjs"
+        },
+        {
+          "edge": "E20",
+          "category": "adjacency",
+          "disposition": "criterion SC5",
+          "detail": "Record discipline: every record written or re-derived (the defer-payload record, its verdict-claims census, the staled gate-shape, stability, surface-copy and surface-count records) is written by its own armed writer, declared in `scripts/recordings.json` (42 rows at this head), re-derived in dependency order and never hand-edited; every suite added or changed has its `SUITE_DIFF_REASONS` row at `scripts/gate-integrity.test.mjs:3594`. A mutant adding a suite without its row, hand-editing a record or leaving a staled record un-re-derived reddens naming the row or record.",
+          "suite": "scripts/defer-payload-unchanged.test.mjs"
+        },
+        {
+          "edge": "E21",
+          "category": "boundary",
+          "disposition": "criterion SC5",
+          "detail": "The vetoes hold: no dependency is installed, no fixture (`spikes/ng222-ssr`, `spikes/ng222-app`) is modified, no `chrome.*` mock, manifest entry or message type is added, the four held-out pinned explainer sources stay unchanged and their pins keep reddening, no code generation, no Tier 2 opt-in, no DOM added to an inspected page and no page-side control is added. A mutant that modifies a fixture, adds a dependency, mock, manifest entry or message type, edits a pinned explainer or adds code generation reddens naming the file, token or dependency.",
+          "suite": "scripts/defer-payload-unchanged.test.mjs"
+        },
+        {
+          "edge": "E22",
+          "category": "idempotency",
+          "disposition": "held-out",
+          "detail": "Re-deriving the deferred payload record, the verdict-claims census and the armed surface records twice changes no byte: a second armed run is byte-identical and a default run writes nothing, as M068's and M080's armed writers pin. Pinned by a named test in the plan's Held-out checks.",
+          "suite": "scripts/defer-payload-unchanged.test.mjs"
+        }
+      ],
+      "artefactPath": "scripts/defer-payload-unchanged.test.mjs",
+      "artefact": "scripts/defer-payload-unchanged.test.mjs (test \"E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling\" at line 2302; edge [\"E19\",\"E20\",\"E21\",\"E22\"] of the intent's own coverage: E19 boundary criterion SC5: The budget boundary: `EXPECTED_INITIAL_BUDGET` stays `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` stays 535.44 and `MILESTONE_BUDGET_MOVE` carries the milestone's measured eager share with its reason and byte evidence (from M079's `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling and 611,386 B measured); a total one byte over the declared ceiling fails and no ceiling is raised without the measurement. A mutant that raises the ceiling, edits the baseline or omits the measured share reddens naming the byte or the value it moved.; E20 adjacency criterion SC5: Record discipline: every record written or re-derived (the defer-payload record, its verdict-claims census, the staled gate-shape, stability, surface-copy and surface-count records) is written by its own armed writer, declared in `scripts/recordings.json` (42 rows at this head), re-derived in dependency order and never hand-edited; every suite added or changed has its `SUITE_DIFF_REASONS` row at `scripts/gate-integrity.test.mjs:3594`. A mutant adding a suite without its row, hand-editing a record or leaving a staled record un-re-derived reddens naming the row or record.; E21 boundary criterion SC5: The vetoes hold: no dependency is installed, no fixture (`spikes/ng222-ssr`, `spikes/ng222-app`) is modified, no `chrome.*` mock, manifest entry or message type is added, the four held-out pinned explainer sources stay unchanged and their pins keep reddening, no code generation, no Tier 2 opt-in, no DOM added to an inspected page and no page-side control is added. A mutant that modifies a fixture, adds a dependency, mock, manifest entry or message type, edits a pinned explainer or adds code generation reddens naming the file, token or dependency.; E22 idempotency held-out: Re-deriving the deferred payload record, the verdict-claims census and the armed surface records twice changes no byte: a second armed run is byte-identical and a default run writes nothing, as M068's and M080's armed writers pin. Pinned by a named test in the plan's Held-out checks.; the suite carries 19 test declaration(s) in 0 group(s)) -> the plan's ## Held-out checks row for [\"E19\",\"E20\",\"E21\",\"E22\"] and the 3 further citation(s) beside it in this record, each opened at the line it states",
+      "reading": "4 test declaration citation(s) over 1 suite(s) hold SC5 through the edge row(s) [\"E19\",\"E20\",\"E21\",\"E22\"] the intent assigns it: every one is a line this checkout carries at this head, opened and read back by this suite, so the criterion is proved by a line a reader can open rather than by a drive no driver here performs",
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-unchanged.test.mjs",
+        "npm run check"
+      ]
+    }
+  ],
+  "edgeClaims": [
+    {
+      "edge": "E1",
+      "criterion": "SC1",
+      "category": "boundary",
+      "disposition": "criterion SC1",
+      "detail": "The loaded-and-paired boundary is exactly `state: complete` with `incrementalHydrationState: hydrated` and one entry the record pairs with the block in its observation window: such a block reports the entry's `name` and `transferSize`; a block in `initial`, `placeholder`, `loading` or `error`, or one with no paired entry, produces no cost finding and goes to the SC3 cannot-tell state. A mutant pairing a non-loaded block or reporting a cost the record does not support reddens naming the block.",
+      "claim": "The loaded-and-paired boundary is a block with state complete and incrementalHydrationState hydrated that one pair names to one completed entry starting inside the record's observation window: that block answers one cost row naming its state, incrementalHydrationState and triggers, the entry's name verbatim, its transferSize verbatim with the field word transferSize and the stated limit, while a block in initial, placeholder, loading or error, or one with no paired entry, answers cannot-tell and never a cost.",
+      "suite": "scripts/defer-payload-cost.test.mjs",
+      "test": "E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1333,
+          "lineText": "it('E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit', (t) => {",
+          "holds": "the test holding the loaded-and-paired block to one cost row naming block facts, the entry name verbatim, its transferSize verbatim with the field transferSize and the stated limit"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1392,
+          "lineText": "it('E1 a non-loaded block paired with a completed entry reports cannot-tell and never a cost', (t) => {",
+          "holds": "the named mutant pairing a non-loaded block to a completed entry reddens and answers cannot-tell, never a cost"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 423,
+          "lineText": "function rowFor(block, resources, pairs, spanStart, spanEnd) {",
+          "holds": "the loaded-and-paired gate is the one rowFor reads before it answers a cost row"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 426,
+          "lineText": "if (stateValue !== 'complete' || ihState !== 'hydrated') {",
+          "holds": "the gate reads state complete and incrementalHydrationState hydrated from the block"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 362,
+          "lineText": "function costRow(block, name, transferSize) {",
+          "holds": "the cost row carries the block facts, the entry name and its transferSize verbatim"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 109,
+          "lineText": "\"label\": \"labelled-paired-sample\",",
+          "holds": "the labelled paired sample names the one block and entry the record pairs for the positive path"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 17,
+          "lineText": "\"endTime\": 56",
+          "holds": "the record observation window endTime is the span the entry startTime lies inside"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cost.test.mjs"
+      ]
+    },
+    {
+      "edge": "E2",
+      "criterion": "SC1",
+      "category": "precision",
+      "disposition": "criterion SC1",
+      "detail": "The byte cost is the paired entry's `transferSize` value alone: no hardcoded number, no value from `encodedBodySize`, `decodedBodySize`, `duration` or another entry, no arithmetic, no unit conversion and no field the entry did not carry. A mutant that hardcodes a cost, changes the field it reads or names an unpaired resource reddens naming the block and the resource it changed.",
+      "claim": "The byte cost is the paired entry's transferSize value alone: no hardcoded number, no encodedBodySize, decodedBodySize or duration value, no second entry's size and no arithmetic or unit conversion; a measured transferSize of 0 is answered as the 0 the entry states with the field named, and a mutant hardcoding the cost, reading another field or entry or adding arithmetic or a unit conversion reddens naming the block and the resource it changed.",
+      "suite": "scripts/defer-payload-cost.test.mjs",
+      "test": "E2 the byte cost is the paired entry transferSize alone: 0 is answered as 0 with the field named and every unusable size answers cannot-tell",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1468,
+          "lineText": "it('E2 the byte cost is the paired entry transferSize alone: 0 is answered as 0 with the field named and every unusable size answers cannot-tell', (t) => {",
+          "holds": "the test holding the byte cost to the paired entry transferSize alone with 0 answered as 0"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1700,
+          "lineText": "it('a mutant reading encodedBodySize, decodedBodySize or duration reddens naming the block, the resource and both values', (t) => {",
+          "holds": "the named mutant reading encodedBodySize, decodedBodySize or duration reddens naming the block, the resource and both values"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1677,
+          "lineText": "it('a mutant hardcoding the cost reddens naming the block, the resource and both values', (t) => {",
+          "holds": "the named mutant hardcoding the cost reddens naming the block, the resource and both values"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1730,
+          "lineText": "it('a mutant taking the cost from another entry reddens naming the block, the resource and both values', (t) => {",
+          "holds": "the named mutant taking the cost from another entry reddens naming the block, the resource and both values"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 456,
+          "lineText": "const transferSize = fieldOf(entry, 'transferSize');",
+          "holds": "the join reads transferSize alone from the paired entry"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 153,
+          "lineText": "function isNonNegativeFiniteNumber(value) {",
+          "holds": "transferSize is judged as a non-negative finite number before a cost is answered"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 98,
+          "lineText": "\"transferSize\": 372,",
+          "holds": "the labelled sample entry states transferSize 372"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 88,
+          "lineText": "\"transferSize\": 300,",
+          "holds": "the second resource entry states transferSize 300"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cost.test.mjs"
+      ]
+    },
+    {
+      "edge": "E3",
+      "criterion": "SC1",
+      "category": "encoding",
+      "disposition": "criterion SC1",
+      "detail": "The resource URL (`name`) and cost are rendered as exact code points: no trimming, case folding, URL normalisation, number formatting, rounding, locale digit grouping or HTML escaping; `transferSize` 0 stated by the entry renders as the 0 the entry states with the field named. A mutant that trims or normalises a URL, formats or rounds the number, or renames the field reddens naming what it changed.",
+      "claim": "The resource URL and the cost are rendered as the exact code points the entry carries: no trimming, URL normalisation, rounding, locale digit grouping or HTML escaping, so the name http://localhost:4223/api/items and the transferSize 372 or 0 keep the characters the record states; a mutant trimming or normalising the URL, rounding or locale-grouping the number or renaming the field reddens naming the value it changed.",
+      "suite": "scripts/defer-payload-cost.test.mjs",
+      "test": "E3 the URL and cost are exact code points: no trimming, URL normalisation, rounding or locale grouping",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1565,
+          "lineText": "it('E3 the URL and cost are exact code points: no trimming, URL normalisation, rounding or locale grouping', (t) => {",
+          "holds": "the test holding the URL and cost to exact code points with no trimming, URL normalisation, rounding or locale grouping"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1970,
+          "lineText": "it('a mutant trimming or normalising the URL reddens naming the exact value it changed', (t) => {",
+          "holds": "the named mutant trimming or normalising the URL reddens naming the exact value it changed"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 2019,
+          "lineText": "it('a mutant rounding or locale-grouping the number reddens naming the exact value it changed', (t) => {",
+          "holds": "the named mutant rounding or locale-grouping the number reddens naming the exact value it changed"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 2066,
+          "lineText": "it('a mutant renaming the field reddens naming the field it changed', (t) => {",
+          "holds": "the named mutant renaming the field reddens naming the field it changed"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 94,
+          "lineText": "\"name\": \"http://localhost:4223/api/items\",",
+          "holds": "the labelled sample entry carries its URL name verbatim"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 460,
+          "lineText": "const name = fieldOf(entry, 'name');",
+          "holds": "the join reads the entry name verbatim without normalisation"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cost.test.mjs"
+      ]
+    },
+    {
+      "edge": "E4",
+      "criterion": "SC1",
+      "category": "ordering",
+      "disposition": "criterion SC1",
+      "detail": "Blocks and their paired entries appear in the record's own order and are never re-sorted by URL, size, state or start time; one block's paired entry is never rendered as another block's cost. A mutant that sorts, deduplicates two blocks' rows or attributes one block's entry to its neighbour reddens naming the block or order it changed.",
+      "claim": "Blocks and their paired entries keep the record's own order and are never re-sorted by URL, size, state or start time, and one block's paired entry is never attributed to its neighbour: a mutant re-sorting the block list, deduplicating two rows or attributing one block's entry to its neighbour reddens naming the block or the order it changed.",
+      "suite": "scripts/defer-payload-cost.test.mjs",
+      "test": "E4 blocks and their paired entries keep the record order and are never re-sorted",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1600,
+          "lineText": "it('E4 blocks and their paired entries keep the record order and are never re-sorted', (t) => {",
+          "holds": "the test holding blocks and their paired entries to the record order, never re-sorted"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1868,
+          "lineText": "it('a mutant re-sorting the block list, deduplicating two rows or attributing one block entry to its neighbour reddens naming the block or order it changed', (t) => {",
+          "holds": "the named mutant re-sorting, deduplicating or attributing one block entry to its neighbour reddens naming the block or the order it changed"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 33,
+          "lineText": "// entries keep the record's own order and are never re-sorted, one block's entry is never reported",
+          "holds": "the join keeps the record own block order and its paired entries and never re-sorts them"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 485,
+          "lineText": "for (let i = 0; i < blockCount; i += 1) {",
+          "holds": "the join walks the record blocks in the order the record lists them"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 22,
+          "lineText": "\"blockId\": \"ssr-fixture-b0\",",
+          "holds": "the record lists the SSR block first in its own order"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cost.test.mjs"
+      ]
+    },
+    {
+      "edge": "E5",
+      "criterion": "SC1",
+      "category": "adjacency",
+      "disposition": "criterion SC1",
+      "detail": "A resource entry the record pairs with one block is kept to that block: an entry the record paired with block A is not reported against block B, and an entry no block pairs with is never reported as a block's cost. A mutant that attributes an entry across blocks or to an unpaired block reddens naming both blocks and the entry.",
+      "claim": "A resource entry the record pairs with one block is kept to that block: an entry paired with block A is never reported against block B, and an entry no block pairs with is never reported as a block's cost; a mutant attributing an entry across blocks or to an unpaired block reddens naming the block and the resource it changed.",
+      "suite": "scripts/defer-payload-cost.test.mjs",
+      "test": "E5 an entry the record pairs with one block is kept to that block and an unpaired entry is never a block cost",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1631,
+          "lineText": "it('E5 an entry the record pairs with one block is kept to that block and an unpaired entry is never a block cost', (t) => {",
+          "holds": "the test holding a paired entry to its one block and refusing an unpaired entry as a block cost"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1788,
+          "lineText": "it('a mutant naming a resource the record did not pair with the block reddens naming the block and the resource it changed', (t) => {",
+          "holds": "the named mutant naming an unpaired resource reddens naming the block and the resource it changed"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 1813,
+          "lineText": "it('a mutant pairing a non-loaded block or reporting a cost for one reddens naming the block', (t) => {",
+          "holds": "the named mutant pairing a non-loaded block or reporting a cost for one reddens naming the block"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 399,
+          "lineText": "function entryPairedWithAnotherBlock(pairs, entryId, blockId) {",
+          "holds": "the join detects an entry paired with another block"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 453,
+          "lineText": "if (entryPairedWithAnotherBlock(pairs, entryId, blockId)) {",
+          "holds": "a shared entry answers shared-entry-or-block rather than a per-block cost"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 111,
+          "lineText": "\"entryId\": \"labelled-sample-e0\",",
+          "holds": "the record pairs the labelled sample block with its one entry id"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cost.test.mjs"
+      ]
+    },
+    {
+      "edge": "E6",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "The join's inputs are exactly the record fields this milestone writes: the defer block fields `type`, `state`, `incrementalHydrationState`, `hasErrorBlock`, `loadingBlock`, `placeholderBlock`, `triggers`, `hostNode`, `rootNodes` from `ng.ɵgetControlFlowBlocks` and the resource fields `name`, `initiatorType`, `startTime`, `duration`, `transferSize`, `responseStatus` from Resource Timing, plus the record's own observation-window pairing fields. A field outside that list, or a record/join field list that differs, reddens naming the field.",
+      "claim": "The join's inputs are exactly the record fields this milestone writes: the nine defer block fields type, state, incrementalHydrationState, hasErrorBlock, loadingBlock, placeholderBlock, triggers, hostNode and rootNodes, the six Resource Timing fields name, initiatorType, startTime, duration, transferSize and responseStatus, and the record's own observation-window pairing fields, published as one field list on both the record and the join; a field outside that list or a top-level record field the join reads reddens naming the field and both lists.",
+      "suite": "scripts/defer-payload-record-shape.test.mjs",
+      "test": "E6 the record block rows, resource rows, pairs and observation carry exactly the join’s published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1152,
+          "lineText": "it('E6 the record block rows, resource rows, pairs and observation carry exactly the join’s published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS', (t) => {",
+          "holds": "the test holding the record block rows, resource rows, pairs and observation to the join published DEFER_FIELDS, RESOURCE_FIELDS and PAIRING_FIELDS"
+        },
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1280,
+          "lineText": "it('E6 the join reads no top-level record field outside observation, blocks, resources and pairs, and a mutant reading one reddens naming the field and both lists', (t) => {",
+          "holds": "the test proving the join reads no top-level record field outside observation, blocks, resources and pairs"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 56,
+          "lineText": "const DEFER_FIELDS = Object.freeze([",
+          "holds": "DEFER_FIELDS publishes the nine defer block field names"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 67,
+          "lineText": "const RESOURCE_FIELDS = Object.freeze([",
+          "holds": "RESOURCE_FIELDS publishes the six Resource Timing field names"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 75,
+          "lineText": "const PAIRING_FIELDS = Object.freeze([",
+          "holds": "PAIRING_FIELDS publishes the observation-window pairing field names"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 14,
+          "lineText": "\"observation\": {",
+          "holds": "the record carries its observation window"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-record-shape.test.mjs"
+      ]
+    },
+    {
+      "edge": "E7",
+      "criterion": "SC2",
+      "category": "adjacency",
+      "disposition": "criterion SC2",
+      "detail": "The join reads no DOM, no page global (`ng`, `performance`, `window`, `document`), no `chrome.*`, no clock, no URL, no network, no `process` or `require` and no second record; its committed text is scanned for those tokens the way M064's `extension/import-failure.js` suite scans its module. A mutant adding any one read reddens naming the token and the file.",
+      "claim": "The join reads no DOM, no page global such as ng, performance, window or document, no chrome member, no clock, no URL, no network, no process or require and no second record; its committed text is scanned for those tokens after comments are stripped, and a mutant adding any one read reddens naming the token and the file.",
+      "suite": "scripts/defer-payload-record-shape.test.mjs",
+      "test": "E7 the join’s committed text names no DOM, page global, chrome member, clock, URL, network, process, require, timer, dynamic import or second-record path",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1330,
+          "lineText": "it('E7 the join’s committed text names no DOM, page global, chrome member, clock, URL, network, process, require, timer, dynamic import or second-record path', (t) => {",
+          "holds": "the test scanning the join committed text for DOM, page globals, chrome, clock, URL, network, process, require, timer, dynamic import and second-record paths"
+        },
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1352,
+          "lineText": "it('E7 a mutant adding any forbidden read, timer, URL literal or second-record path to the join reddens naming the token and the file', (t) => {",
+          "holds": "the named mutant adding a forbidden read, timer, URL literal or second-record path reddens naming the token and the file"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 3,
+          "lineText": "// One pure synchronous function `deferPayloadCost(record)` over exactly the record it is handed",
+          "holds": "the join is declared as one pure synchronous function over the record it is handed"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 36,
+          "lineText": "// The join reads only the record it is handed: no DOM, no page global, no extension API, no clock,",
+          "holds": "the join contract states no DOM, page global, extension API, clock, URL, network or second record read"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-record-shape.test.mjs"
+      ]
+    },
+    {
+      "edge": "E8",
+      "criterion": "SC2",
+      "category": "idempotency",
+      "disposition": "held-out",
+      "detail": "Evaluating the join twice over the same record answers deep-equal results in the same order, writes nothing into the record object it is handed, and leaves no mutation after a call; its committed text carries no clock, page-global, DOM or network read, proved with a throw-on-touch host context. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Evaluating the join twice over the same record answers deep-equal results in the same block order, writes nothing into the record object it is handed and leaves no mutation after a call, its committed text carries no clock, page-global, DOM or network read, and it runs under a throw-on-touch host context; a mutant reader that writes into its input, re-orders rows, answers differently on a second call or touches a forbidden host member reddens naming the field, the second reading or the host member.",
+      "suite": "scripts/defer-payload-record-shape.test.mjs",
+      "test": "E8 the join answers deep-equal twice over the same record in the same block order, writes nothing into the record and touches no forbidden host member",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1614,
+          "lineText": "it('E8 the join answers deep-equal twice over the same record in the same block order, writes nothing into the record and touches no forbidden host member', (t) => {",
+          "holds": "the held-out E8 test proving the join answers deep-equal twice in the same block order, writes nothing into the record and touches no forbidden host member"
+        },
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1642,
+          "lineText": "it('E8 a mutant reader that writes into its input, re-orders rows, answers differently on a second call or touches a forbidden host member reddens naming the field, the second reading or the host member', (t) => {",
+          "holds": "the named E8 mutant writing into its input, re-ordering rows, answering differently or touching a forbidden host member reddens naming the field, second reading or host member"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 166,
+          "lineText": "function copy(value, depth, ancestors) {",
+          "holds": "the join copies values out of the record so its answer shares nothing mutable with the input"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 470,
+          "lineText": "function deferPayloadCost(record) {",
+          "holds": "the join is one pure function of the record it is handed"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-record-shape.test.mjs"
+      ]
+    },
+    {
+      "edge": "E9",
+      "criterion": "SC2",
+      "category": "boundary",
+      "disposition": "criterion SC2",
+      "detail": "No new instrumentation tap, monkey-patch, injected script, DOM node, `chrome.*` mock, manifest entry, message type or network read is added: the record writer reads only `ng.ɵgetControlFlowBlocks` and Resource Timing entries, and the record is the only source the join reads. A mutant adding a tap, patch, mock, message type or network read reddens naming it.",
+      "claim": "No new page-side instrumentation is added: the record writer reads only ng.ɵgetControlFlowBlocks and Resource Timing entries and carries no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read, and the record is the armed writer's own; a mutant adding a tap, patch, mock, message type or network read reddens naming the token and the file.",
+      "suite": "scripts/defer-payload-record-shape.test.mjs",
+      "test": "E9 the record writer and the record carry no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read, and the record is the armed writer’s own",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1438,
+          "lineText": "it('E9 the record writer and the record carry no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read, and the record is the armed writer’s own', (t) => {",
+          "holds": "the test holding the record writer and the record to no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read"
+        },
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1495,
+          "lineText": "it('E9 a mutant adding a tap, patch, injected script, DOM node, chrome mock, manifest entry, message type or network read reddens naming the token and the file', (t) => {",
+          "holds": "the named mutant adding a tap, patch, injected script, DOM node, chrome mock, manifest entry, message type or network read reddens naming the token and the file"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 7,
+          "lineText": "\"command\": \"M081_CAPTURE=1 node --test scripts/defer-payload-cost.test.mjs\",",
+          "holds": "the record capture command names its own armed writer suite"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 11,
+          "lineText": "\"armedBy\": \"M081_CAPTURE=1\",",
+          "holds": "the record names the arm that writes it"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-record-shape.test.mjs"
+      ]
+    },
+    {
+      "edge": "E10",
+      "criterion": "SC2",
+      "category": "empty",
+      "disposition": "criterion SC2",
+      "detail": "A record with zero blocks or zero resource entries is answered as the empty case without inventing a block, a resource entry or a cost; a record missing the fields the join reads answers cannot-tell or the named absence rather than fabricating one. A mutant fabricating a block, entry or field from nothing reddens naming it.",
+      "claim": "A record with zero blocks or zero resource entries, or one missing observation, blocks, resources or pairs, or a row missing one of its declared fields, is answered as the empty or unreadable case with blocks [] and reason record-unreadable or no-paired-entry without inventing a block, a resource entry or a cost; a mutant fabricating a field or a block reddens naming it.",
+      "suite": "scripts/defer-payload-record-shape.test.mjs",
+      "test": "E10 a record with zero blocks answers cannot-tell with blocks [], reason no-paired-entry and limit null, and zero resource entries answer cannot-tell with no-paired-entry for its block",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1744,
+          "lineText": "it('E10 a record with zero blocks answers cannot-tell with blocks [], reason no-paired-entry and limit null, and zero resource entries answer cannot-tell with no-paired-entry for its block', (t) => {",
+          "holds": "the test answering a record with zero blocks or zero resource entries as cannot-tell with no invented block, entry or cost"
+        },
+        {
+          "file": "scripts/defer-payload-record-shape.test.mjs",
+          "line": 1898,
+          "lineText": "it('E10 a record missing observation, blocks, resources or pairs, or a row missing one of its declared fields, answers cannot-tell with blocks [] and reason record-unreadable, and a mutant fabricating a field reddens naming it', (t) => {",
+          "holds": "the test answering a record missing observation, blocks, resources or pairs or a row missing a field as record-unreadable and reddening on a mutant fabricating a field"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 472,
+          "lineText": "if (!readableRecord(record)) {",
+          "holds": "an unreadable record answers record-unreadable with no block row"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 498,
+          "lineText": "reason = rows.length > 0 ? rows[0].reason : NO_PAIRED_ENTRY;",
+          "holds": "a record with zero blocks answers no-paired-entry rather than inventing one"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 473,
+          "lineText": "return answer(CANNOT_TELL, [], null, RECORD_UNREADABLE, observed);",
+          "holds": "a missing or malformed record answers cannot-tell with blocks [] and record-unreadable"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-record-shape.test.mjs"
+      ]
+    },
+    {
+      "edge": "E11",
+      "criterion": "SC3",
+      "category": "empty",
+      "disposition": "criterion SC3",
+      "detail": "No loaded chunk for a block — a block not complete or not hydrated, no paired entry, an empty resource list, or a record with no resource entries — reports `cannot-tell` with a named reason and never zero bytes. A mutant that reports zero bytes for the absence reddens naming the block and the reason.",
+      "claim": "A block with no loaded chunk - one in initial, placeholder, loading or error, or whose incrementalHydrationState is not hydrated, a block with no paired entry, an empty pair list, an empty resource list or a record whose paired entry is gone - reports cannot-tell with the closed reason word block-not-loaded or no-paired-entry and never zero bytes; a mutant reporting zero bytes or an empty cost string reddens naming the block and the reason.",
+      "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+      "test": "E11 a block in initial, placeholder, loading or error, or whose incrementalHydrationState is not hydrated, answers cannot-tell with block-not-loaded and no cost and no URL",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1449,
+          "lineText": "it('E11 a block in initial, placeholder, loading or error, or whose incrementalHydrationState is not hydrated, answers cannot-tell with block-not-loaded and no cost and no URL', (t) => {",
+          "holds": "the test holding a block in initial, placeholder, loading or error or not hydrated to cannot-tell with block-not-loaded and no cost and no URL"
+        },
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1468,
+          "lineText": "it('E11 a block with no paired entry, an empty pair list, an empty resource list and a gone paired entry each answer no-paired-entry, and mutants reporting zero bytes or an empty cost string redden naming the block and the reason', (t) => {",
+          "holds": "the test holding a block with no paired entry, an empty pair list, an empty resource list or a gone paired entry to no-paired-entry and refusing a zero-byte mutant"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 49,
+          "lineText": "const BLOCK_NOT_LOADED = 'block-not-loaded';",
+          "holds": "BLOCK_NOT_LOADED is the closed reason word a non-loaded block answers"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 48,
+          "lineText": "const NO_PAIRED_ENTRY = 'no-paired-entry';",
+          "holds": "NO_PAIRED_ENTRY is the closed reason word an unpaired block answers"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 431,
+          "lineText": "if (blockPairs.length === 0) {",
+          "holds": "a block with no pair answers no-paired-entry rather than zero bytes"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cannot-tell.test.mjs"
+      ]
+    },
+    {
+      "edge": "E12",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "criterion SC3",
+      "detail": "A paired entry without a numeric non-negative finite `transferSize` (absent, null, NaN, a string, negative, infinite) reports `cannot-tell` naming the missing or unusable field and never 0; a `transferSize` 0 the entry states is reported as 0 with the field named and never confused with the absent entry. A mutant coercing a missing or non-numeric size to 0, or rejecting a measured 0, reddens naming which it changed.",
+      "claim": "A paired entry whose transferSize is absent, null, NaN, a string, a negative number or Infinity reports cannot-tell with the closed reason word missing-or-non-numeric-size naming the unusable field and never 0, an uncompleted entry or one outside the observation window reports no-paired-entry, and a measured transferSize of 0 is answered as the 0 the entry states with the field transferSize; a mutant coercing an unusable size to 0 or rejecting a measured 0 reddens naming which it changed.",
+      "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+      "test": "E12 a paired entry whose transferSize is absent, null, NaN, a string, a negative number or Infinity answers cannot-tell with missing-or-non-numeric-size naming the unusable field and never 0",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1525,
+          "lineText": "it('E12 a paired entry whose transferSize is absent, null, NaN, a string, a negative number or Infinity answers cannot-tell with missing-or-non-numeric-size naming the unusable field and never 0', (t) => {",
+          "holds": "the test holding an unusable transferSize to cannot-tell with missing-or-non-numeric-size and never 0"
+        },
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1566,
+          "lineText": "it('E12 a measured transferSize of 0 is answered as the 0 the entry states with field transferSize and never confused with an absent size, and mutants coercing an unusable size to 0 or rejecting a measured 0 redden naming which they changed', (t) => {",
+          "holds": "the test holding a measured transferSize of 0 to the 0 the entry states with field transferSize and a mutant coercing or rejecting it reddening"
+        },
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1544,
+          "lineText": "it('E12 an uncompleted entry or one starting outside the observation window answers no-paired-entry, and an entry starting at either inclusive window edge answers cost', (t) => {",
+          "holds": "the test holding an uncompleted or out-of-window entry to no-paired-entry and an entry at either inclusive window edge to cost"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 50,
+          "lineText": "const MISSING_OR_NON_NUMERIC_SIZE = 'missing-or-non-numeric-size';",
+          "holds": "MISSING_OR_NON_NUMERIC_SIZE is the closed reason word an unusable size answers"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 457,
+          "lineText": "if (!isNonNegativeFiniteNumber(transferSize)) {",
+          "holds": "a non-numeric, negative or infinite transferSize answers missing-or-non-numeric-size"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 16,
+          "lineText": "\"startTime\": 51,",
+          "holds": "the observation window startTime is 51 in the record"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 17,
+          "lineText": "\"endTime\": 56",
+          "holds": "the observation window endTime is 56 in the record"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cannot-tell.test.mjs"
+      ]
+    },
+    {
+      "edge": "E13",
+      "criterion": "SC3",
+      "category": "precision",
+      "disposition": "criterion SC3",
+      "detail": "Attribution limits are stated: a block paired with more than one entry, or one entry paired with several blocks, reports `cannot-tell` naming the shared entries or blocks rather than picking one, borrowing a size or claiming a per-block cost; an ordinary single pair states that the pairing is the record's observation-window pairing and that the defer record names no chunk. A mutant that picks one, drops a shared entry, drops the limit statement or claims a recorded chunk identity reddens naming the block and the limit.",
+      "claim": "Attribution limits are stated: an ordinary single pair answers cost with the limit observation-window-pairing-no-recorded-chunk-identity and carries no chunk identity and no claim that Angular recorded the chunk, while a block paired with more than one entry or one entry paired with several blocks reports cannot-tell with shared-entry-or-block in the record's own block order and never picks one, borrows a size or reports a per-block cost; a mutant picking one, dropping a shared entry or the limit or claiming a recorded chunk identity reddens naming the block and the limit.",
+      "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+      "test": "E13 an ordinary single pair answers cost with the limit observation-window-pairing-no-recorded-chunk-identity and carries no chunk identity and no claim that Angular recorded the chunk",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1600,
+          "lineText": "it('E13 an ordinary single pair answers cost with the limit observation-window-pairing-no-recorded-chunk-identity and carries no chunk identity and no claim that Angular recorded the chunk', (t) => {",
+          "holds": "the test holding an ordinary single pair to cost with the stated observation-window limit and no recorded chunk claim"
+        },
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1631,
+          "lineText": "it('E13 a block paired with more than one entry, or one entry paired with several blocks, answers cannot-tell with shared-entry-or-block in the record own block order and never picks one, borrows a size or reports a per-block cost', (t) => {",
+          "holds": "the test holding a shared entry or block to cannot-tell with shared-entry-or-block in the record block order and refusing a picked or borrowed size"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 54,
+          "lineText": "const LIMIT = 'observation-window-pairing-no-recorded-chunk-identity';",
+          "holds": "LIMIT is the stated observation-window pairing limit word"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 51,
+          "lineText": "const SHARED_ENTRY_OR_BLOCK = 'shared-entry-or-block';",
+          "holds": "SHARED_ENTRY_OR_BLOCK is the closed reason word a shared entry or block answers"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 434,
+          "lineText": "if (blockPairs.length > 1) {",
+          "holds": "a block paired with more than one entry answers shared-entry-or-block"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 46,
+          "lineText": "\"blockId\": \"labelled-sample-b0\",",
+          "holds": "the record names the labelled sample block its one pair attaches to"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cannot-tell.test.mjs"
+      ]
+    },
+    {
+      "edge": "E14",
+      "criterion": "SC3",
+      "category": "boundary",
+      "disposition": "criterion SC3",
+      "detail": "The cannot-tell answer names a closed reason word for each cause (no paired entry, block not loaded, missing or non-numeric size, shared entry or block, record unreadable) and writes no cost, no URL and no invented cause or remedy beside it; an answered cost also carries no cause or remedy. A mutant that adds a cause, remedy or cost beside the absence reddens naming it.",
+      "claim": "The join publishes exactly the two states answered and cannot-tell, the five closed reason words no-paired-entry, block-not-loaded, missing-or-non-numeric-size, shared-entry-or-block and record-unreadable and the one limit word; every cannot-tell answer names exactly one of those reason words with no cost, no URL and no cause or remedy beside it, and an answered cost carries no cause, remedy, suggestion or remedy-shaped token; a mutant adding a cause or remedy reddens naming the word or the block.",
+      "suite": "scripts/defer-payload-cannot-tell.test.mjs",
+      "test": "E14 the join publishes exactly the five closed reason words, the two states and the one limit word",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1666,
+          "lineText": "it('E14 the join publishes exactly the five closed reason words, the two states and the one limit word', (t) => {",
+          "holds": "the test holding the join to exactly the five closed reason words, the two states and the one limit word"
+        },
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1685,
+          "lineText": "it('E14 every cannot-tell answer names exactly one of the five closed reason words and writes no cost, no URL and no cause or remedy beside it', (t) => {",
+          "holds": "the test holding every cannot-tell answer to exactly one closed reason word with no cost, URL, cause or remedy beside it"
+        },
+        {
+          "file": "scripts/defer-payload-cannot-tell.test.mjs",
+          "line": 1720,
+          "lineText": "it('E14 an answered-cost answer carries no cause, no remedy, no suggestion and no remedy-shaped token, and a mutant adding one anywhere reddens naming the word or the block', (t) => {",
+          "holds": "the test holding an answered cost to no cause, remedy, suggestion or remedy-shaped token"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 83,
+          "lineText": "const REASONS = Object.freeze([",
+          "holds": "REASONS publishes the closed reason word list"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 82,
+          "lineText": "const STATES = Object.freeze([ANSWERED, CANNOT_TELL]);",
+          "holds": "STATES publishes the two states answered and cannot-tell"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 52,
+          "lineText": "const RECORD_UNREADABLE = 'record-unreadable';",
+          "holds": "RECORD_UNREADABLE is the closed reason word an unreadable record answers"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-cannot-tell.test.mjs"
+      ]
+    },
+    {
+      "edge": "E15",
+      "criterion": "SC4",
+      "category": "boundary",
+      "disposition": "criterion SC4",
+      "detail": "The one new panel surface renders exactly the join's answer: state word, block facts, resource URL and `transferSize` only where the join answered, and the named cannot-tell reason otherwise; it writes no cause, remedy, schematic, suggestion or identity the answer did not carry and no line the join did not produce. A mutant adding a remedy, cause or unreturned line to the pane reddens naming the pane and the line.",
+      "claim": "The one new panel surface renders exactly the join's answer from a short fact list: its state word, each block's own id, state, incrementalHydrationState and triggers, the entry's name and transferSize and the field word only where the join answered a cost, the stated limit word where the answer carries one and the closed cannot-tell reason word otherwise, with every line a label from its own table joined to a value the answer carries; a mutant adding a sentence, cause, remedy, schematic or unreturned line reddens naming the pane and the line.",
+      "suite": "scripts/defer-payload-pane.test.mjs",
+      "test": "E15 the pane enumerates the join’s two states, four rendered fields, nine labels and five closed reason words, and its state word is the join’s own",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1031,
+          "lineText": "it('E15 the pane enumerates the join’s two states, four rendered fields, nine labels and five closed reason words, and its state word is the join’s own', (t) => {",
+          "holds": "the test holding the pane to the join two states, four rendered fields, nine labels and five closed reason words"
+        },
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1096,
+          "lineText": "it('E15 every line the pane writes is one of its labels joined to a value the answer carries, and the cannot-tell reason word prints with no cost and no URL beside it', (t) => {",
+          "holds": "the test holding every pane line to one of its labels joined to a value the answer carries, with the cannot-tell reason word printing no cost and no URL"
+        },
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1206,
+          "lineText": "it('E15 a sentence, cause, remedy, schematic or unreturned line added to the pane reddens naming the pane and the line', (t) => {",
+          "holds": "the named mutant adding a sentence, cause, remedy, schematic or unreturned line to the pane reddens naming the pane and the line"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts",
+          "line": 97,
+          "lineText": "export const LABELS = {",
+          "holds": "LABELS enumerates the nine labels every pane line prints under"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts",
+          "line": 88,
+          "lineText": "export const FIELDS = ['state', 'blocks', 'limit', 'reason'] as const;",
+          "holds": "FIELDS enumerates the four join keys the pane renders"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts",
+          "line": 114,
+          "lineText": "export const REASONS = [",
+          "holds": "REASONS enumerates the five closed reason words the pane prints verbatim"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-pane.test.mjs"
+      ]
+    },
+    {
+      "edge": "E16",
+      "criterion": "SC4",
+      "category": "boundary",
+      "disposition": "criterion SC4",
+      "detail": "The surface's enumerating pins move together in one landing: `PANEL_SURFACES` 40 to 41, `LOADERS` 40 to 41, written routes stay 10, `orderedPaths` 50 to 51, `research/raw/m061-surface.json` counts move (before values 40/40/50 and after 41/41/51), a copy-record row names the new `panel-*.ts`, and `app.spec.ts`, `chat-entry.component.spec.ts`, `page-picker.component.spec.ts`, `panel-demo.spec.ts` and `scripts/panel-routes.test.mjs` are updated with the moved citation lines. A mutant omitting any one of the route entry, loader key, fact, ordered path, census count or copy row reddens naming the missing one.",
+      "claim": "The surface's enumerating pins move together in one landing: PANEL_SURFACES carries 41 names, LOADERS 41 keys, the route table 10 written path literals and 51 ordered paths, the copy digest keeps 204 rows, the copy record keeps 31 surfaces and 213 compared sentences and research/raw/m061-surface.json carries 41 surfaces, 41 loader keys, 51 ordered paths and 19 surface rows including the defer-payload-cost row; a mutant omitting the route entry, loader key, ordered path, census count or copy row or adding a second surface or digest row reddens naming the item it changed.",
+      "suite": "scripts/defer-payload-pane.test.mjs",
+      "test": "E16 PANEL_SURFACES carries 41 names, LOADERS 41 keys, 10 written routes and 51 ordered paths, and the M061 counts and copy record name the new pane",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1278,
+          "lineText": "it('E16 PANEL_SURFACES carries 41 names, LOADERS 41 keys, 10 written routes and 51 ordered paths, and the M061 counts and copy record name the new pane', (t) => {",
+          "holds": "the test holding PANEL_SURFACES 41, LOADERS 41, 10 written routes, 51 ordered paths, 204 digest rows, 31 copy-record surfaces, 213 sentences and the M061 counts to the new pane"
+        },
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1312,
+          "lineText": "it('E16 the M061 census carries one row for the deferred pane and the digest keeps 204 rows with 31 copy-record surfaces and 213 sentences', (t) => {",
+          "holds": "the test holding the M061 census to one row for the deferred pane and the digest to 204 rows with the copy record 31 and 213"
+        },
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1372,
+          "lineText": "it('E16 a mutant omitting the route entry, loader key, ordered path, census count or copy row, or adding a second surface or digest row, reddens naming the item it changed', (t) => {",
+          "holds": "the named mutant omitting the route entry, loader key, ordered path, census count or copy row or adding a second surface or digest row reddens naming the item it changed"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
+          "line": 18,
+          "lineText": "const PANEL_SURFACES = [",
+          "holds": "PANEL_SURFACES is declared as the ordered surface name list"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/app.routes.ts",
+          "line": 79,
+          "lineText": "'defer-payload-cost',",
+          "holds": "the route table lists the defer-payload-cost surface name"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.ts",
+          "line": 35,
+          "lineText": "const LOADERS: Record<",
+          "holds": "LOADERS is declared as the loader map the pane key belongs to"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.ts",
+          "line": 79,
+          "lineText": "'defer-payload-cost': () => import('./panel-defer-payload-cost') as never,",
+          "holds": "the LOADERS map carries the defer-payload-cost key importing its pane module"
+        },
+        {
+          "file": "research/raw/m061-surface.json",
+          "line": 19,
+          "lineText": "\"panelSurfaces\": 41,",
+          "holds": "the M061 surface record states panelSurfaces 41"
+        },
+        {
+          "file": "research/raw/m061-surface.json",
+          "line": 21,
+          "lineText": "\"loaderKeys\": 41,",
+          "holds": "the M061 surface record states loaderKeys 41"
+        },
+        {
+          "file": "research/raw/m061-surface.json",
+          "line": 23,
+          "lineText": "\"orderedPaths\": 51,",
+          "holds": "the M061 surface record states orderedPaths 51"
+        },
+        {
+          "file": "research/raw/m061-surface.json",
+          "line": 399,
+          "lineText": "\"id\": \"defer-payload-cost\",",
+          "holds": "the M061 surface record carries one surfaces row for defer-payload-cost"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-pane.test.mjs"
+      ]
+    },
+    {
+      "edge": "E17",
+      "criterion": "SC4",
+      "category": "precision",
+      "disposition": "criterion SC4",
+      "detail": "The sample fact in `panel-demo.ts` `FACTS` is the join's own answer over the record this milestone writes, re-derived field for field by `panel-demo.spec.ts`, and the pane declares no sentence while digest rows stay 204 and copy-record counts stay 31 surfaces and 213 sentences; a mutant inlining a different fact, adding a digest row or declaring a sentence reddens naming both the record and the fact or row.",
+      "claim": "The demo sample fact is the shipped join's own answer over research/raw/m081-defer-payload-record.json, re-derived field for field by panel-demo.spec.ts, and the pane declares no sentence while the digest rows stay 204 and the copy-record counts stay 31 surfaces and 213 sentences; a mutant inlining a different fact, adding a digest row or declaring a sentence reddens naming the record and the fact or row it changed.",
+      "suite": "scripts/defer-payload-pane.test.mjs",
+      "test": "E17 the demo sample fact is the shipped join’s own answer over research/raw/m081-defer-payload-record.json, field for field",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1562,
+          "lineText": "it('E17 the demo sample fact is the shipped join’s own answer over research/raw/m081-defer-payload-record.json, field for field', (t) => {",
+          "holds": "the test holding the demo sample fact to the shipped join own answer over research/raw/m081-defer-payload-record.json field for field"
+        },
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1621,
+          "lineText": "it('E17 a fact inlined from another answer reddens naming the record and the fact it changed', (t) => {",
+          "holds": "the named mutant inlining another answer reddens naming the record and the fact it changed"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-demo.ts",
+          "line": 1555,
+          "lineText": "FACTS['defer-payload-cost'] = {",
+          "holds": "panel-demo.ts stores the defer-payload-cost sample fact as the join own answer over the record"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 98,
+          "lineText": "\"transferSize\": 372,",
+          "holds": "the record labelled sample entry states transferSize 372 the demo fact re-derives"
+        },
+        {
+          "file": "research/raw/m061-surface.json",
+          "line": 30,
+          "lineText": "\"copyRecordSurfaces\": 31,",
+          "holds": "the copy record keeps 31 surfaces"
+        },
+        {
+          "file": "research/raw/m061-surface.json",
+          "line": 32,
+          "lineText": "\"copyRecordSentencesCompared\": 213,",
+          "holds": "the copy record keeps 213 compared sentences"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-pane.test.mjs"
+      ]
+    },
+    {
+      "edge": "E18",
+      "criterion": "SC4",
+      "category": "encoding",
+      "disposition": "criterion SC4",
+      "detail": "The pane renders the join's URL, amount, state word and reason word verbatim — no trimming, rounding, locale grouping, case folding or HTML interpretation — and its `data-state` is the join's state word; a mutant that formats, rounds or escapes differently reddens naming the line and the value it changed.",
+      "claim": "The pane renders the join's URL, amount, state word and reason word verbatim as the exact characters and digits the answer carries - no trimming, rounding, locale grouping, case folding or HTML interpretation - and its data-state is the join's state word; a mutant formatting, rounding, trimming, case-folding or HTML-escaping a value reddens naming the line and the value it changed.",
+      "suite": "scripts/defer-payload-pane.test.mjs",
+      "test": "E18 the pane renders the URL, the amount, the state word and the reason word verbatim with no trimming, rounding, locale grouping, case folding or HTML interpretation",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1728,
+          "lineText": "it('E18 the pane renders the URL, the amount, the state word and the reason word verbatim with no trimming, rounding, locale grouping, case folding or HTML interpretation', (t) => {",
+          "holds": "the test holding the pane to verbatim URL, amount, state word and reason word with no trimming, rounding, locale grouping, case folding or HTML interpretation"
+        },
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1810,
+          "lineText": "it('E18 a mutant formatting, rounding, trimming, case-folding or HTML-escaping a value reddens naming the line and the value it changed', (t) => {",
+          "holds": "the named mutant formatting, rounding, trimming, case-folding or HTML-escaping a value reddens naming the line and the value it changed"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts",
+          "line": 103,
+          "lineText": "transferSize: 'transferSize',",
+          "holds": "the pane prints the field word transferSize verbatim under its own label"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts",
+          "line": 210,
+          "lineText": "lines.push(line(LABELS.transferSize, transferSize));",
+          "holds": "the pane renders the transferSize value verbatim as the answer carries it"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 94,
+          "lineText": "\"name\": \"http://localhost:4223/api/items\",",
+          "holds": "the paired entry name the pane renders verbatim"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-pane.test.mjs"
+      ]
+    },
+    {
+      "edge": "E19",
+      "criterion": "SC5",
+      "category": "boundary",
+      "disposition": "criterion SC5",
+      "detail": "The budget boundary: `EXPECTED_INITIAL_BUDGET` stays `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` stays 535.44 and `MILESTONE_BUDGET_MOVE` carries the milestone's measured eager share with its reason and byte evidence (from M079's `{milestone: 'M079', costKb: 75.95}` at the 611.39 kB ceiling and 611,386 B measured); a total one byte over the declared ceiling fails and no ceiling is raised without the measurement. A mutant that raises the ceiling, edits the baseline or omits the measured share reddens naming the byte or the value it moved.",
+      "claim": "The budget boundary holds: EXPECTED_INITIAL_BUDGET keeps 520kb maximumWarning and 1mb maximumError, PRE_MILESTONE_INITIAL_KB stays 535.44 and MILESTONE_BUDGET_MOVE names M081 with its measured eager share, reason and byte evidence at the derived ceiling 611.41 kB holding the measured 611,406 B with one byte over the ceiling failing; a mutant raising the ceiling, editing the baseline or omitting the measured share reddens naming the byte or the value it moved.",
+      "suite": "scripts/defer-payload-unchanged.test.mjs",
+      "test": "E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2302,
+          "lineText": "test('E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling', (t) => {",
+          "holds": "the test holding EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 and MILESTONE_BUDGET_MOVE naming M081 with its measured share and byte evidence at the derived ceiling"
+        },
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2361,
+          "lineText": "test('E19 mutants: raising the ceiling, editing the baseline or omitting the measured share each reddens naming the byte or the value it moved', () => {",
+          "holds": "the named mutant raising the ceiling, editing the baseline or omitting the measured share reddens naming the byte or the value it moved"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 81,
+          "lineText": "export const EXPECTED_INITIAL_BUDGET = {",
+          "holds": "EXPECTED_INITIAL_BUDGET is declared as the pinned initial budget table"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 82,
+          "lineText": "maximumWarning: '520kb',",
+          "holds": "the budget maximumWarning stays 520kb"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 83,
+          "lineText": "maximumError: '1mb',",
+          "holds": "the budget maximumError stays 1mb"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 103,
+          "lineText": "export const PRE_MILESTONE_INITIAL_KB = 535.44;",
+          "holds": "PRE_MILESTONE_INITIAL_KB stays 535.44 kB"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 110,
+          "lineText": "export const MILESTONE_BUDGET_MOVE = {",
+          "holds": "MILESTONE_BUDGET_MOVE is declared as the cumulative move"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 111,
+          "lineText": "milestone: 'M081',",
+          "holds": "the declared move names milestone M081"
+        },
+        {
+          "file": "scripts/panel-bundle-budget.test.mjs",
+          "line": 112,
+          "lineText": "costKb: 75.97,",
+          "holds": "the declared move carries costKb 75.97"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-unchanged.test.mjs"
+      ]
+    },
+    {
+      "edge": "E20",
+      "criterion": "SC5",
+      "category": "adjacency",
+      "disposition": "criterion SC5",
+      "detail": "Record discipline: every record written or re-derived (the defer-payload record, its verdict-claims census, the staled gate-shape, stability, surface-copy and surface-count records) is written by its own armed writer, declared in `scripts/recordings.json` (42 rows at this head), re-derived in dependency order and never hand-edited; every suite added or changed has its `SUITE_DIFF_REASONS` row at `scripts/gate-integrity.test.mjs:3594`. A mutant adding a suite without its row, hand-editing a record or leaving a staled record un-re-derived reddens naming the row or record.",
+      "claim": "Record discipline holds: every record this milestone writes or re-derives carries its own armed writer row and an M0NN_CAPTURE=1 token in scripts/recordings.json, every row's suite exists and reads its own arm, no baseline row from capture.head is dropped or changed, the census record's capture block names its arm and suite, and every suite this milestone adds carries its SUITE_DIFF_REASONS row appended after the previous suite's row; a mutant dropping a row, changing a baseline row, hand-editing a capture block or adding a suite without its row reddens naming the suite or record.",
+      "suite": "scripts/defer-payload-unchanged.test.mjs",
+      "test": "E20 the recordings manifest declares every record this milestone writes or re-derives with its own armed writer and no baseline row from capture.head is dropped or changed",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2444,
+          "lineText": "test('E20 the recordings manifest declares every record this milestone writes or re-derives with its own armed writer and no baseline row from capture.head is dropped or changed', (t) => {",
+          "holds": "the test holding the recordings manifest to a writer suite and armed token for every record this milestone writes or re-derives with no baseline row dropped or changed"
+        },
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2527,
+          "lineText": "test('E20 every suite this milestone adds carries its SUITE_DIFF_REASONS row appended after the last earlier block', (t) => {",
+          "holds": "the test holding every suite this milestone adds to its SUITE_DIFF_REASONS row appended after the previous suite"
+        },
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2540,
+          "lineText": "test('E20 mutants: adding a suite without its SUITE_DIFF_REASONS row reddens naming the suite', () => {",
+          "holds": "the named mutant adding a suite without its SUITE_DIFF_REASONS row reddens naming the suite"
+        },
+        {
+          "file": "scripts/gate-integrity.test.mjs",
+          "line": 3594,
+          "lineText": "const SUITE_DIFF_REASONS = {",
+          "holds": "SUITE_DIFF_REASONS declares the reason each changed suite carries"
+        },
+        {
+          "file": "scripts/gate-integrity.test.mjs",
+          "line": 6601,
+          "lineText": "'scripts/defer-payload-unchanged.test.mjs':",
+          "holds": "the gate reason table carries the previous M081 suite row the census row follows"
+        },
+        {
+          "file": "scripts/recordings.json",
+          "line": 218,
+          "lineText": "\"recording\": \"research/raw/m081-defer-payload-record.json\",",
+          "holds": "the recordings manifest declares the defer-payload record row with its writer and arm"
+        },
+        {
+          "file": "scripts/recordings.json",
+          "line": 220,
+          "lineText": "\"arm\": \"M081_CAPTURE=1\"",
+          "holds": "the recordings manifest rows carry the M081 armed flag"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-unchanged.test.mjs"
+      ]
+    },
+    {
+      "edge": "E21",
+      "criterion": "SC5",
+      "category": "boundary",
+      "disposition": "criterion SC5",
+      "detail": "The vetoes hold: no dependency is installed, no fixture (`spikes/ng222-ssr`, `spikes/ng222-app`) is modified, no `chrome.*` mock, manifest entry or message type is added, the four held-out pinned explainer sources stay unchanged and their pins keep reddening, no code generation, no Tier 2 opt-in, no DOM added to an inspected page and no page-side control is added. A mutant that modifies a fixture, adds a dependency, mock, manifest entry or message type, edits a pinned explainer or adds code generation reddens naming the file, token or dependency.",
+      "claim": "The vetoes hold: the four pinned explainer sources, the two fixture trees spikes/ng222-ssr and spikes/ng222-app, the extension manifest and runtime files, page-reads.ts, devtools-limit.ts and the package dependency and devDependency name sets hash to the baseline, no manifest entry, content script, RELAYED_TYPE or message type is added, and no chrome member, chrome mock, content script, code generator or Tier 2 opt-in token appears in the milestone source; a mutant changing a fixture, explainer, dependency, extension runtime file, manifest entry, content script, message type or token reddens naming the file, token or dependency.",
+      "suite": "scripts/defer-payload-unchanged.test.mjs",
+      "test": "E21 the pinned explainer sources, the fixture trees, the extension manifest and runtime files and the dependency sets hash to the baseline and the pins keep reddening",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2557,
+          "lineText": "test('E21 the pinned explainer sources, the fixture trees, the extension manifest and runtime files and the dependency sets hash to the baseline and the pins keep reddening', (t) => {",
+          "holds": "the test holding the four pinned explainer sources, two fixture trees, extension runtime files and dependency sets to the baseline and the pins still reddening"
+        },
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2596,
+          "lineText": "test('E21 mutants: changing a fixture, an explainer source, a dependency, an extension runtime file, the page-read port or the DevTools limit each reddens naming the file, token or dependency', () => {",
+          "holds": "the named mutant changing a fixture, explainer, dependency, extension runtime file, page-read port or DevTools limit reddens naming the file, token or dependency"
+        },
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2846,
+          "lineText": "test('E21 no chrome member, content script, code generator or Tier 2 opt-in token is added to the milestone source', (t) => {",
+          "holds": "the test holding no chrome member, content script, code generator or Tier 2 opt-in token is added to the milestone source"
+        },
+        {
+          "file": "tests/held-out/fixture-explainers-unchanged.test.mjs",
+          "line": 79,
+          "lineText": "const PINS = {",
+          "holds": "the four held-out pinned explainer sources are declared in the pins table"
+        },
+        {
+          "file": "apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts",
+          "line": 8,
+          "lineText": "export const DEVTOOLS_PANEL_LIMIT =",
+          "holds": "DEVTOOLS_PANEL_LIMIT states the panel cannot be driven"
+        },
+        {
+          "file": "scripts/recordings.json",
+          "line": 213,
+          "lineText": "\"recording\": \"research/raw/m081-defer-payload-cost-inputs.json\",",
+          "holds": "the baseline record row is declared in the recordings manifest"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-unchanged.test.mjs"
+      ]
+    },
+    {
+      "edge": "E22",
+      "criterion": "SC5",
+      "category": "idempotency",
+      "disposition": "held-out",
+      "detail": "Re-deriving the deferred payload record, the verdict-claims census and the armed surface records twice changes no byte: a second armed run is byte-identical and a default run writes nothing, as M068's and M080's armed writers pin. Pinned by a named test in the plan's Held-out checks.",
+      "claim": "Re-deriving the armed records twice changes no byte: re-running each armed writer the recordings manifest declares for this milestone beside the armed copy-check surface-record writer twice and then unarmed leaves every record byte-identical by sha256 with no write on the second armed run and no write on the default run; a mutant writer that writes on the second armed run or on the default run reddens naming the record and the run.",
+      "suite": "scripts/defer-payload-unchanged.test.mjs",
+      "test": "E22 held-out: re-running each armed writer the manifest declares for this milestone beside the copy-check surface records twice and then unarmed leaves every record byte-identical by sha256 with no write on the second armed run and none on the default run",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2959,
+          "lineText": "test('E22 held-out: re-running each armed writer the manifest declares for this milestone beside the copy-check surface records twice and then unarmed leaves every record byte-identical by sha256 with no write on the second armed run and none on the default run', (t) => {",
+          "holds": "the held-out E22 test re-running each armed writer this milestone declares beside the copy-check writer twice and unarmed, leaving every record byte-identical"
+        },
+        {
+          "file": "scripts/defer-payload-unchanged.test.mjs",
+          "line": 2998,
+          "lineText": "test('E22 mutants: a writer that writes on the second armed run or on the default run reddens naming the record and the run', (t) => {",
+          "holds": "the named mutant writer writing on the second armed run or on the default run reddens naming the record and the run"
+        },
+        {
+          "file": "scripts/defer-payload-cost.test.mjs",
+          "line": 535,
+          "lineText": "it('M081_CAPTURE=1 re-derives, writes only what moved, and a second armed run changes no byte', (t) => {",
+          "holds": "the defer-payload record armed writer test writes only what moved and its second run changes no byte"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 11,
+          "lineText": "\"armedBy\": \"M081_CAPTURE=1\",",
+          "holds": "the defer-payload record capture block states the arm that writes it"
+        },
+        {
+          "file": "research/raw/m081-defer-payload-record.json",
+          "line": 9,
+          "lineText": "\"records\": \"research/raw/m081-defer-payload-record.json\",",
+          "holds": "the defer-payload record capture block names the record it is"
+        },
+        {
+          "file": "scripts/gate-integrity.test.mjs",
+          "line": 3594,
+          "lineText": "const SUITE_DIFF_REASONS = {",
+          "holds": "the gate reason table holds each suite row the milestone lands"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-unchanged.test.mjs"
+      ]
+    },
+    {
+      "edge": "E23",
+      "criterion": "SC4",
+      "category": "concurrency",
+      "disposition": "dismissed",
+      "detail": "The record, the join, the pane and the enumerating records are static committed text read synchronously at suite time; no browser, server, watcher, timer, port or Storybook-style server is started by this milestone (C8), so no interleaving, race or teardown order exists to guard. The static reading is pinned by E6-E10 and E15-E17.",
+      "claim": "The record, the join, the pane and the enumerating records are static committed text read synchronously at suite time: no browser, server, watcher, timer, port or Storybook-style server is started by this milestone, so no interleaving, race or teardown order exists to guard and the static reading is pinned by the other edges of this criterion; a mutant starting a watcher, timer, server or port reddens naming the token and the file.",
+      "suite": "scripts/defer-payload-pane.test.mjs",
+      "test": "E23 the suite reads committed text synchronously and starts no browser, server, watcher, timer or port",
+      "citations": [
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 1980,
+          "lineText": "it('E23 the suite reads committed text synchronously and starts no browser, server, watcher, timer or port', (t) => {",
+          "holds": "the dismissed concurrency edge E23 test holding the suite to synchronous committed text with no browser, server, watcher, timer or port started"
+        },
+        {
+          "file": "scripts/defer-payload-pane.test.mjs",
+          "line": 2072,
+          "lineText": "it('no test title, assertion or annotation of this suite claims a live surface, and every title the suite declares is scanned', (t) => {",
+          "holds": "the test holding no title, assertion or annotation of the pane suite claims a live surface"
+        },
+        {
+          "file": "extension/defer-payload-cost.js",
+          "line": 3,
+          "lineText": "// One pure synchronous function `deferPayloadCost(record)` over exactly the record it is handed",
+          "holds": "the join is a pure synchronous function over committed text"
+        },
+        {
+          "file": "apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts",
+          "line": 61,
+          "lineText": "* No runtime imports and no global CSS: the route `defer-payload-cost` reaches this module lazily",
+          "holds": "the pane module declares no runtime imports and is reached lazily"
+        }
+      ],
+      "absence": null,
+      "proves": [
+        "node --test scripts/m081-verdict-claims.test.mjs",
+        "node --test scripts/defer-payload-pane.test.mjs"
+      ]
+    }
+  ]
+}
