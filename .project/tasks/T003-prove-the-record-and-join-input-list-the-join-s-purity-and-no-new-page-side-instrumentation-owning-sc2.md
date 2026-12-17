@@ -67,6 +67,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/story-explain.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/trigger-payoff-inputs.test.mjs
 ---
 
 # T003 — Prove the record and join input list, the join's purity and no new page-side instrumentation, owning SC2
@@ -247,3 +248,4 @@ node --test scripts/trigger-payoff-record-shape.test.mjs && npm run check && npx
 ## Log
 
 - pending — sliced by the planner at M082's plan gate. This Log records the field lists compared, the scan tokens read, the throw-on-touch and idempotency readings of the held-out E4 where they sit, the named mutants and that no record or product source was changed.
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m081-verdict-claims.json (capture.head b334115bb2094b0797307cd6dac5faca87f1a6ec, captured at M081, capture contract not pinned by T003): declaring its reader suite scripts/trigger-payoff-inputs.test.mjs instead of the record
