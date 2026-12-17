@@ -17,10 +17,10 @@
 //     declaration's own source text, beside the sha256 of its file;
 //   - the eight pin suites with their paths and sha256;
 //   - the token stylesheet's line count, byte length and sha256;
-//   - every panel pin re-measured from the tree on every run rather than typed: the 40
+//   - every panel pin re-measured from the tree on every run rather than typed: the 41
 //     `PANEL_SURFACES` names and the 10 written route literals parsed from `app.routes.ts`, the
-//     `EXPECTED_INITIAL_BUDGET` 520kb/1mb and `PRE_MILESTONE_INITIAL_KB` 535.44 with the M079
-//     `MILESTONE_BUDGET_MOVE` 75.95 kB and its 611.39 kB ceiling parsed from the budget suite's own
+//     `EXPECTED_INITIAL_BUDGET` 520kb/1mb and `PRE_MILESTONE_INITIAL_KB` 535.44 with the M081
+//     `MILESTONE_BUDGET_MOVE` 75.97 kB and its 611.41 kB ceiling parsed from the budget suite's own
 //     constants, the `tsconfig.check.json` include and `tsconfig.app.json` include and exclude, the
 //     panel test target's include and exclude, the `test` chain's stages and globs parsed from
 //     `package.json`, and the recordings rows counted beside this record's own row;
@@ -1111,8 +1111,8 @@ describe('the design-system declaration baseline and the measured pins', () => {
     const measured = derived.measured;
     assert.equal(
       measured.panelSurfaces,
-      40,
-      `the panel declares ${String(measured.panelSurfaces)} PANEL_SURFACES names, where this head carries 40`,
+      41,
+      `the panel declares ${String(measured.panelSurfaces)} PANEL_SURFACES names, where this head carries 41`,
     );
     assert.equal(
       measured.writtenRouteLiterals,
@@ -1136,18 +1136,18 @@ describe('the design-system declaration baseline and the measured pins', () => {
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.milestone,
-      'M079',
-      `MILESTONE_BUDGET_MOVE names ${JSON.stringify(measured.bundle.milestoneBudgetMove.milestone)}, where the recorded move is M079`,
+      'M081',
+      `MILESTONE_BUDGET_MOVE names ${JSON.stringify(measured.bundle.milestoneBudgetMove.milestone)}, where the recorded move is M081`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.costKb,
-      75.95,
-      `MILESTONE_BUDGET_MOVE costKb reads ${String(measured.bundle.milestoneBudgetMove.costKb)}, where the recorded move is 75.95`,
+      75.97,
+      `MILESTONE_BUDGET_MOVE costKb reads ${String(measured.bundle.milestoneBudgetMove.costKb)}, where the recorded move is 75.97`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.ceilingKb,
-      611.39,
-      `the declared ceiling reads ${String(measured.bundle.milestoneBudgetMove.ceilingKb)}, where 535.44 + 75.95 is 611.39`,
+      611.41,
+      `the declared ceiling reads ${String(measured.bundle.milestoneBudgetMove.ceilingKb)}, where 535.44 + 75.97 is 611.41`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.ceilingKb,
@@ -1214,8 +1214,8 @@ describe('the design-system declaration baseline and the measured pins', () => {
     );
     assert.equal(
       measured.recordingsRows,
-      41,
-      `measured.recordingsRows is ${String(measured.recordingsRows)}, where scripts/recordings.json carries 41 rows beside this record own row — 40 at capture.head plus the m080-verdict-claims row T008 landed`,
+      44,
+      `measured.recordingsRows is ${String(measured.recordingsRows)}, where scripts/recordings.json carries 44 rows beside this record own row — 41 at the M080 head plus the three M081 rows landed at this head`,
     );
     t.diagnostic(
       `measured: ${String(measured.panelSurfaces)} panel surfaces, ${String(measured.writtenRouteLiterals)} written route literals, budget ${measured.bundle.expectedInitialBudget.maximumWarning}/${measured.bundle.expectedInitialBudget.maximumError}, baseline ${String(measured.bundle.preMilestoneInitialKb)} kB, move ${measured.bundle.milestoneBudgetMove.milestone} ${String(measured.bundle.milestoneBudgetMove.costKb)} kB to ceiling ${String(measured.bundle.milestoneBudgetMove.ceilingKb)} kB, test chain ${String(measured.testChain.stages.length)} stages and ${String(measured.testChain.globs.length)} globs with ${String(measured.testChain.storyGlobMatches)} story matches, ${String(measured.recordingsRows)} recordings rows beside this record own row`,

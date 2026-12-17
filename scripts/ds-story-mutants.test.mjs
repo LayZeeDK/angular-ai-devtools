@@ -103,16 +103,16 @@ const EXPECTED_STORIES = 11;
 const STORYBOOK_PACKAGE = '@storybook/angular';
 const STORYBOOK_VERSION = '11.0.6';
 
-const EXPECTED_PANEL_SURFACES = 40;
+const EXPECTED_PANEL_SURFACES = 41;
 const EXPECTED_WRITTEN_ROUTES = 10;
 const EXPECTED_INITIAL_BUDGET = {
   maximumWarning: '520kb',
   maximumError: '1mb',
 };
 const EXPECTED_PRE_MILESTONE_INITIAL_KB = 535.44;
-const EXPECTED_BUDGET_MOVE_MILESTONE = 'M079';
-const EXPECTED_BUDGET_MOVE_COST_KB = 75.95;
-const EXPECTED_BUDGET_CEILING_KB = 611.39;
+const EXPECTED_BUDGET_MOVE_MILESTONE = 'M081';
+const EXPECTED_BUDGET_MOVE_COST_KB = 75.97;
+const EXPECTED_BUDGET_CEILING_KB = 611.41;
 const EXPECTED_DECLARATIONS = 5;
 const EXPECTED_PIN_SUITES = 8;
 const EXPECTED_HASH_READINGS = EXPECTED_DECLARATIONS + EXPECTED_PIN_SUITES;
@@ -1299,8 +1299,8 @@ function describeReferences(refs) {
 }
 
 /**
- * The panel pins, asserted against the values SC5 holds: 40 surfaces, 10 written routes, the 520kb
- * warning and 1mb error, the 535.44 kB baseline and the M079 75.95 kB move to the 611.39 kB ceiling.
+ * The panel pins, asserted against the values SC5 holds: 41 surfaces, 10 written routes, the 520kb
+ * warning and 1mb error, the 535.44 kB baseline and the M081 75.97 kB move to the 611.41 kB ceiling.
  * @param {ReturnType<typeof readPanelPins>} pins
  * @param {string} source
  * @returns {void}
@@ -1311,7 +1311,7 @@ function assertPanelPins(pins, source) {
   assert.equal(
     surfaces.length,
     EXPECTED_PANEL_SURFACES,
-    `${source}: the route table declares ${String(surfaces.length)} PANEL_SURFACES name(s), where the panel surfaces number ${String(EXPECTED_PANEL_SURFACES)} — the count read against 40`,
+    `${source}: the route table declares ${String(surfaces.length)} PANEL_SURFACES name(s), where the panel surfaces number ${String(EXPECTED_PANEL_SURFACES)} — the count read against 41`,
   );
   assert.equal(
     new Set(surfaces).size,
@@ -3076,7 +3076,7 @@ export default {};
 });
 
 describe('the SC5 mutants redden (AC4; E17, E18, N8)', () => {
-  it('SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 40 or 10', (t) => {
+  it('SC5: a surface added to PANEL_SURFACES and a written path literal added each redden naming the count against 41 or 10', (t) => {
     const inputs = realInputs();
     {
       const mutatedRoutes = mutateText(
@@ -3094,7 +3094,7 @@ describe('the SC5 mutants redden (AC4; E17, E18, N8)', () => {
         'a PANEL_SURFACES name added',
       );
       assertNames(
-        ['41', '40', 'PANEL_SURFACES'],
+        ['42', '41', 'PANEL_SURFACES'],
         failure,
         'a PANEL_SURFACES name added',
       );
@@ -3174,7 +3174,7 @@ describe('the SC5 mutants redden (AC4; E17, E18, N8)', () => {
     const inputs = realInputs();
     const mutatedBudget = mutateText(
       inputs.budgetText,
-      'costKb: 75.95,',
+      'costKb: 75.97,',
       'costKb: 76.05,',
       'growing costKb past the declared move',
     );
@@ -3187,7 +3187,7 @@ describe('the SC5 mutants redden (AC4; E17, E18, N8)', () => {
       'costKb grown past the declared move',
     );
     assertNames(
-      ['76.05', '75.95', '611.49', '611.39', 'B', 'costKb'],
+      ['76.05', '75.97', '611.49', '611.41', 'B', 'costKb'],
       failure,
       'costKb grown past the declared move',
     );

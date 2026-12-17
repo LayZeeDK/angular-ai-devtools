@@ -112,20 +112,20 @@
     ]
   },
   "measured": {
-    "panelSurfaces": 40,
-    "loaderKeys": 40,
+    "panelSurfaces": 41,
+    "loaderKeys": 41,
     "writtenRouteLiterals": 10,
-    "orderedPaths": 50,
+    "orderedPaths": 51,
     "digestRows": 204,
     "copyRecordSurfaces": 31,
     "copyRecordSentencesCompared": 213,
     "bundle": {
-      "milestone": "M079",
+      "milestone": "M081",
       "baselineKb": 535.44,
-      "declaredMoveKb": 75.95,
-      "ceilingKb": 611.39
+      "declaredMoveKb": 75.97,
+      "ceilingKb": 611.41
     },
-    "recordingsRows": 41,
+    "recordingsRows": 44,
     "storyFiles": 11,
     "storybookPackage": {
       "files": [
@@ -150,7 +150,7 @@
       ],
       "excludedProjectDir": ".project",
       "exitCode": 0,
-      "matches": 1020
+      "matches": 1029
     }
   }
 }

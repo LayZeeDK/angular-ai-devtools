@@ -10,12 +10,13 @@
 // mutant is applied to an in-memory copy so the tree is never touched.
 //
 // The baseline is `research/raw/m080-showcase-stories-inputs.json` — the measurement record T001
-// published — and the suite spells no panel count and no baseline hash itself: the counts (40
-// `PANEL_SURFACES` names, 10 written route literals, 40 `LOADERS` keys, 50 ordered paths, 204
-// digest rows and the copy record's 31 surfaces and 213 compared sentences), the budget constants
-// and the six explainer surface hashes are read from that record, while the prompt-capability
-// files, the extension reading and the `spikes/ng222-app` fixture tree are hashed against the tree
-// the record names as its `capture.head`.
+// published — held at its own `capture.head` for the hashed files and the extension reading, with
+// the one declared M081 panel move applied to its panel counts: the record's 40 `PANEL_SURFACES`
+// names, 10 written route literals, 40 `LOADERS` keys, 50 ordered paths, 204 digest rows and the
+// copy record's 31 surfaces and 213 compared sentences, plus this milestone's one
+// `defer-payload-cost` surface and loader key, its 51 ordered paths and the declared M081 budget
+// move, are what the working tree is held to. The prompt-capability files, the extension reading
+// and the `spikes` fixture tree are hashed against the tree the record names as its `capture.head`.
 //
 // The states of the panel surface contract:
 //
@@ -39,8 +40,8 @@
 //                              reddens naming the file, import, entry or token.
 //   unchanged-budget (E19)     `EXPECTED_INITIAL_BUDGET` stays `520kb`/`1mb`,
 //                              `PRE_MILESTONE_INITIAL_KB` stays 535.44 kB and
-//                              `MILESTONE_BUDGET_MOVE` stays the declared M079 move
-//                              `{ milestone: 'M079', costKb: 75.95 }` at its 611.39 kB ceiling with
+//                              `MILESTONE_BUDGET_MOVE` stays the declared M081 move
+//                              `{ milestone: 'M081', costKb: 75.97 }` at its 611.41 kB ceiling with
 //                              no new share and the measured total inside it; a mutant widening
 //                              the budget or growing the measured total one byte past the ceiling
 //                              reddens naming the byte, ceiling or budget it moved.
@@ -217,6 +218,62 @@ const M061_COUNT_FIELDS = [
   'copyRecordSurfaces',
   'copyRecordSentencesCompared',
 ];
+
+/**
+ * The panel move this milestone landed after the measurement record's capture.head: M081's T005
+ * added the one `defer-payload-cost` surface and its loader key, moved `orderedPaths` 50 -> 51 and
+ * the M061 counts with it, and declared the M081 budget move `{ milestone: 'M081', costKb: 75.97 }`
+ * at its 611.41 kB ceiling. The record stays frozen at its capture.head, so the baseline this suite
+ * holds the working tree to is that record's panelPins with this one declared move applied.
+ */
+const M081_PANEL_MOVE = {
+  addedSurface: 'defer-payload-cost',
+  addedLoaderKey: 'defer-payload-cost',
+  budget: {
+    milestone: 'M081',
+    costKb: 75.97,
+    ceilingKb: 611.41,
+  },
+};
+
+/**
+ * The record's panelPins with the declared M081 move applied, as a fresh object so neither the
+ * record nor a caller's copy is moved.
+ * @param {Record<string, any>} panelPins
+ * @returns {Record<string, any>}
+ */
+function expectedPanelPins(panelPins) {
+  const expected = JSON.parse(JSON.stringify(panelPins));
+  expected.panelSurfaces = Number(panelPins.panelSurfaces) + 1;
+  expected.panelSurfaceNames = [
+    ...(panelPins.panelSurfaceNames ?? []),
+    M081_PANEL_MOVE.addedSurface,
+  ];
+  expected.loaderKeys = Number(panelPins.loaderKeys) + 1;
+  expected.loaderKeyNames = [
+    ...(panelPins.loaderKeyNames ?? []),
+    M081_PANEL_MOVE.addedLoaderKey,
+  ];
+  expected.orderedPaths = Number(panelPins.orderedPaths) + 1;
+  if (isObject(panelPins.m061Counts)) {
+    expected.m061Counts = {
+      ...panelPins.m061Counts,
+      panelSurfaces: Number(panelPins.m061Counts.panelSurfaces) + 1,
+      loaderKeys: Number(panelPins.m061Counts.loaderKeys) + 1,
+      orderedPaths: Number(panelPins.m061Counts.orderedPaths) + 1,
+    };
+  }
+  if (isObject(panelPins.budget)) {
+    expected.budget = {
+      ...panelPins.budget,
+      milestoneBudgetMove: {
+        ...(panelPins.budget.milestoneBudgetMove ?? {}),
+        ...M081_PANEL_MOVE.budget,
+      },
+    };
+  }
+  return expected;
+}
 
 /** Every real file this suite read, by repository-relative path, with the sha256 it carried then. */
 const READ_HASHES = new Map();
@@ -804,12 +861,13 @@ function verifyPanelUnchanged(inputs, baseline) {
   if (!isObject(record)) {
     fail(`${RECORD_REL} is not one measurement document`);
   }
-  const pinned = record.panelPins;
-  if (!isObject(pinned)) {
+  const recordPins = record.panelPins;
+  if (!isObject(recordPins)) {
     fail(
       `${RECORD_REL} carries no panelPins block, so the panel baseline is missing`,
     );
   }
+  const pinned = expectedPanelPins(recordPins);
   if (!Array.isArray(record.surfaces) || record.surfaces.length === 0) {
     fail(
       `${RECORD_REL} carries no surfaces list, so the surface baseline is missing`,
@@ -1944,24 +2002,22 @@ function expectRed(mutate, check, label) {
 
 test('SC5/E18: the panel counts — PANEL_SURFACES, written routes, LOADERS keys, ordered paths, digest rows and the copy record — are unchanged', (t) => {
   const { inputs, record } = realState();
+  const pinned = expectedPanelPins(record.panelPins);
   const details = verify(inputs);
-  assert.equal(details.counts.panelSurfaces, record.panelPins.panelSurfaces);
+  assert.equal(details.counts.panelSurfaces, pinned.panelSurfaces);
   assert.equal(
     details.counts.writtenRouteLiterals,
-    record.panelPins.writtenRouteLiterals,
+    pinned.writtenRouteLiterals,
   );
-  assert.equal(details.counts.loaderKeys, record.panelPins.loaderKeys);
-  assert.equal(details.counts.orderedPaths, record.panelPins.orderedPaths);
-  assert.equal(details.counts.digestRows, record.panelPins.digestRows);
-  assert.equal(
-    details.counts.copyRecordSurfaces,
-    record.panelPins.copyRecordSurfaces,
-  );
+  assert.equal(details.counts.loaderKeys, pinned.loaderKeys);
+  assert.equal(details.counts.orderedPaths, pinned.orderedPaths);
+  assert.equal(details.counts.digestRows, pinned.digestRows);
+  assert.equal(details.counts.copyRecordSurfaces, pinned.copyRecordSurfaces);
   assert.equal(
     details.counts.copyRecordSentencesCompared,
-    record.panelPins.copyRecordSentencesCompared,
+    pinned.copyRecordSentencesCompared,
   );
-  assert.deepEqual(details.counts.m061Counts, record.panelPins.m061Counts);
+  assert.deepEqual(details.counts.m061Counts, pinned.m061Counts);
   t.diagnostic(
     `panel counts read from their own declarations: ${String(details.counts.panelSurfaces)} PANEL_SURFACES names, ${String(details.counts.writtenRouteLiterals)} written route literals, ${String(details.counts.loaderKeys)} LOADERS keys, ${String(details.counts.orderedPaths)} ordered paths, ${String(details.counts.digestRows)} digest rows, ${String(details.counts.copyRecordSurfaces)} copy-record surfaces and ${String(details.counts.copyRecordSentencesCompared)} compared sentences`,
   );
@@ -1994,20 +2050,21 @@ test('SC5/E19: every showcase story is a .stories.ts file outside the panel-*.ts
   );
 });
 
-test('SC5/E19: the budget constants stay 520kb/1mb, 535.44 kB and the declared M079 move at its ceiling, with the measured total inside it', (t) => {
+test('SC5/E19: the budget constants stay 520kb/1mb, 535.44 kB and the declared M081 move at its ceiling, with the measured total inside it', (t) => {
   const { inputs, record } = realState();
+  const pinned = expectedPanelPins(record.panelPins);
   const details = verify(inputs);
   assert.deepEqual(
     details.budget.expectedInitialBudget,
-    record.panelPins.budget.expectedInitialBudget,
+    pinned.budget.expectedInitialBudget,
   );
   assert.equal(
     details.budget.preMilestoneInitialKb,
-    record.panelPins.budget.preMilestoneInitialKb,
+    pinned.budget.preMilestoneInitialKb,
   );
   assert.deepEqual(
     details.budget.milestoneBudgetMove,
-    record.panelPins.budget.milestoneBudgetMove,
+    pinned.budget.milestoneBudgetMove,
   );
   assert.ok(
     details.budget.measuredBytes <= details.budget.ceilingBytes,
