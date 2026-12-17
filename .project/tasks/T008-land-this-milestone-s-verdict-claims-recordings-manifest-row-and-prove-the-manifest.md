@@ -85,6 +85,7 @@ files:
   - scripts/m082-verdict-claims.test.mjs
   - scripts/trigger-payoff.test.mjs
   - scripts/trigger-payoff-cannot-tell.test.mjs
+  - scripts/trigger-payoff-pane.test.mjs
 ---
 
 # T008 — Land this milestone's verdict-claims recordings-manifest row and prove the manifest
@@ -166,3 +167,4 @@ node --experimental-strip-types --test scripts/recordings-manifest.test.mjs scri
 - 2026-12-17: task reset to pending — plan-files names the census suite scripts/m082-verdict-claims.test.mjs which reads scripts/recordings.json and the head-pinned record research/raw/m082-trigger-payoff-record.json whose capture.head is not this landing head; declare the census suite instead of the record
 - 2026-12-17: task reset to pending — plan-files names the manifest reader suite scripts/trigger-payoff.test.mjs which reads scripts/recordings.json and writes the head-pinned record research/raw/m082-trigger-payoff-record.json whose capture.head is not this landing head; declare the suite instead of the record
 - 2026-12-17: task reset to pending — plan-files names the reader suite scripts/trigger-payoff-cannot-tell.test.mjs of the head-pinned record research/raw/m082-trigger-payoff-record.json whose capture.head is not this landing head; declare the reader suite instead of the record
+- 2026-12-17: task reset to pending — plan-files names the reader suite scripts/trigger-payoff-pane.test.mjs of the head-pinned record research/raw/m082-trigger-payoff-record.json whose capture.head is not this landing head; declare the reader suite instead of the record
