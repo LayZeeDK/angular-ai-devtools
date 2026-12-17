@@ -1,0 +1,134 @@
+---
+id: T012
+title: Re-derive the two story fixture records after the shape records
+wave: 12
+status: pending
+deps: [T011]
+agent: null
+base: null
+worktree: null
+task_branch: null
+files:
+  - research/raw/m077-story-explain-inputs.json
+  - research/raw/m076-story-gap-inputs.json
+  - scripts/story-explain-inputs.test.mjs
+  - scripts/story-gap-inputs.test.mjs
+  - scripts/capability-guidance-inputs.test.mjs
+  - scripts/recordings-manifest.test.mjs
+  - scripts/showcase-panel-unchanged.test.mjs
+  - scripts/prompt-capability-guide.test.mjs
+  - apps/angular-ai-devtools/src/app/panel-demo.spec.ts
+  - apps/angular-ai-devtools/src/app/story-explain.component.spec.ts
+  - scripts/copy-check.test.mjs
+  - scripts/ds-story-inputs.test.mjs
+  - scripts/gate-integrity.test.mjs
+  - scripts/prompt-capability.test.mjs
+  - scripts/ds-panel-unchanged.test.mjs
+  - scripts/ds-story-mutants.test.mjs
+  - scripts/ds-tokens.test.mjs
+  - scripts/gate-integrity-default-tasks.test.mjs
+  - scripts/head-record.test.mjs
+  - scripts/m067-verdict-claims.test.mjs
+  - scripts/showcase-stories-inputs.test.mjs
+  - scripts/m068-verdict-claims.test.mjs
+  - scripts/m069-verdict-claims.test.mjs
+  - scripts/m075-verdict-claims.test.mjs
+  - scripts/m076-verdict-claims.test.mjs
+  - scripts/m077-verdict-claims.test.mjs
+  - scripts/story-gap-mutants.test.mjs
+  - scripts/story-explain-mutants.test.mjs
+  - scripts/m078-verdict-claims.test.mjs
+  - scripts/m079-verdict-claims.test.mjs
+  - scripts/m080-verdict-claims.test.mjs
+  - scripts/navigation-blocking.test.mjs
+  - scripts/outlet-verdict-claims.test.mjs
+  - scripts/story-gap.test.mjs
+  - scripts/chunk-failure-claims.test.mjs
+  - scripts/guard-verdict-claims.test.mjs
+  - scripts/m072-verdict-claims.test.mjs
+  - scripts/m073-verdict-claims.test.mjs
+  - scripts/m074-verdict-claims.test.mjs
+  - scripts/prompt-capability-unchanged.test.mjs
+  - scripts/story-explain.test.mjs
+  - scripts/storybook-mutants.test.mjs
+  - scripts/token-baseline.test.mjs
+  - scripts/tutor-answer.test.mjs
+  - scripts/guard-record-shapes.test.mjs
+  - scripts/outlet-record-shapes.test.mjs
+  - scripts/teardown-leak-shapes.test.mjs
+  - scripts/tutor-record-shapes.test.mjs
+  - scripts/tutor-signals-shapes.test.mjs
+  - scripts/teardown-leak.test.mjs
+---
+
+# T012 — Re-derive the two story fixture records after the shape records
+
+## Context
+
+After T010 and T011 re-derived the M044, M059 and M055 shape records, whose bytes move the grep
+readings `scripts/story-explain-inputs.test.mjs` and `scripts/story-gap-inputs.test.mjs` measure,
+`research/raw/m077-story-explain-inputs.json` and `research/raw/m076-story-gap-inputs.json` are
+re-derived once more at this head through their own armed writers. Both suites read the panel counts,
+the budget constants, the recordings rows and the story-file count at this head; the story-explain
+grep covers the repository outside the project directory, so the three re-derived shape records'
+bytes move its match count; the story-gap grep covers the product and script trees, so this
+milestone's suites and records move its match count. Each record's `capture.head` is held to itself
+rather than to HEAD.
+
+## Approach
+
+- Write this task's Log entry first, with the claims it will make: both records re-derived at this
+  head after the shape records, each byte-stable on a second armed run, each unarmed run green and
+  each `capture.head` held to itself, and no record hand-edited.
+- Re-derive `research/raw/m077-story-explain-inputs.json` through
+  `M077_CAPTURE=1 node --experimental-strip-types --test scripts/story-explain-inputs.test.mjs` at
+  this head; a second armed run moves no byte and the unarmed run is green.
+- Re-derive `research/raw/m076-story-gap-inputs.json` through
+  `M076_CAPTURE=1 node --experimental-strip-types --test scripts/story-gap-inputs.test.mjs` at this
+  head; a second armed run moves no byte and the unarmed run is green.
+- Where a fixed reading inside either suite must move to the value this head measures — a grep match
+  count or a recordings row count — the honest update is made here and named in the Log, with no
+  other assertion or exclusion weakened; re-run the readers of both records so a moved value reddens
+  here rather than in the project verify.
+- Touch no product source, fixture, manifest row, task log or other record; **no task Log may name a
+  file path** after its placeholder; nothing is installed.
+
+- Every suite the pinned-file closure names on a file this task changes is declared here and re-run
+  where its assertion moves, so a landing cannot red a suite it did not declare; no earlier assertion
+  is weakened and no expected count is loosened.
+
+## Interface contract
+
+None
+
+## Intent coverage
+
+- None
+
+## Acceptance criteria
+
+1. `research/raw/m077-story-explain-inputs.json` is re-derived at this head after the shape records
+   through its own armed writer `M077_CAPTURE=1 node --experimental-strip-types --test
+   scripts/story-explain-inputs.test.mjs`; a second armed run moves no byte, the unarmed run is
+   green and its `capture.head` is held to itself rather than HEAD.
+2. `research/raw/m076-story-gap-inputs.json` is re-derived at this head after the shape records
+   through its own armed writer `M076_CAPTURE=1 node --experimental-strip-types --test
+   scripts/story-gap-inputs.test.mjs`; a second armed run moves no byte, the unarmed run is green and
+   its `capture.head` is held to itself rather than HEAD.
+3. Any fixed reading that moved — a grep match count or a recordings row count — is the value this
+   head measures and is named in the Log, with no other assertion or exclusion weakened; no record
+   is hand-edited and no product source, fixture, manifest row, task log or other record is touched.
+4. The Verify runs both armed captures, both unarmed suites, `npm run check` and ends with
+   `npx prettier --check` on every touched file; the Log records each record's bytes and sha256
+   before and after, the head each was captured at, the moved readings and that the second armed
+   runs moved no byte, and the placeholder Log line names no path.
+
+## Verify
+
+```bash
+M077_CAPTURE=1 node --experimental-strip-types --test scripts/story-explain-inputs.test.mjs && M076_CAPTURE=1 node --experimental-strip-types --test scripts/story-gap-inputs.test.mjs && node --experimental-strip-types --test scripts/story-explain-inputs.test.mjs scripts/story-gap-inputs.test.mjs && npm run check && npx prettier --check research/raw/m077-story-explain-inputs.json research/raw/m076-story-gap-inputs.json scripts/story-explain-inputs.test.mjs scripts/story-gap-inputs.test.mjs
+```
+
+## Log
+
+- pending — sliced by the planner at M081's plan gate. This Log records each re-derived record's bytes and sha256 before and after, the head each was captured at, the moved grep and row readings, the second armed runs' idempotence and that no other assertion was weakened.
