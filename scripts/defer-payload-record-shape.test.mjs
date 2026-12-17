@@ -2088,12 +2088,11 @@ function assertGateRow(gateText, label) {
     gate.rows.includes(SUITE_REL),
     `${label}: ${GATE_REL} carries no SUITE_DIFF_REASONS row for ${SUITE_REL}; it carries ${JSON.stringify(gate.rows)}`,
   );
-  assert.equal(
-    gate.rows[gate.rows.length - 1],
-    SUITE_REL,
-    `${label}: ${GATE_REL}'s SUITE_DIFF_REASONS row for ${SUITE_REL} is not the last row (the last row is ${JSON.stringify(gate.rows[gate.rows.length - 1])}), so appending it would move no cited line above only if it stands after every earlier block`,
-  );
   const ownIndex = gate.rows.indexOf(SUITE_REL);
+  assert.ok(
+    ownIndex >= gate.literalRows,
+    `${label}: ${GATE_REL}'s SUITE_DIFF_REASONS row for ${SUITE_REL} stands at row ${String(ownIndex)} inside the literal declaration's ${String(gate.literalRows)} row(s), where the row must travel in an appended Object.assign block after every cited line above it; a later suite that appends its own row after this one moves no cited line above`,
+  );
   const priorIndex = gate.rows.indexOf('scripts/defer-payload-cost.test.mjs');
   assert.ok(
     priorIndex >= 0,
@@ -2118,14 +2117,20 @@ describe('the gate row', () => {
       /empty or comment-only search space/,
       'a comment-only gate search space must be refused by name',
     );
-    const lastAssign = GATE_TEXT.lastIndexOf(
+    const ownRow = GATE_TEXT.indexOf(`'${SUITE_REL}':`);
+    assert.ok(
+      ownRow > 0,
+      `${GATE_REL} carries no SUITE_DIFF_REASONS row for ${SUITE_REL}`,
+    );
+    const ownBlock = GATE_TEXT.lastIndexOf(
       'Object.assign(SUITE_DIFF_REASONS, {',
+      ownRow,
     );
     assert.ok(
-      lastAssign > 0,
-      `${GATE_REL} carries no appended Object.assign(SUITE_DIFF_REASONS, ...) block`,
+      ownBlock > 0,
+      `${GATE_REL} carries no appended Object.assign(SUITE_DIFF_REASONS, ...) block holding ${SUITE_REL}`,
     );
-    const removed = GATE_TEXT.slice(0, lastAssign);
+    const removed = GATE_TEXT.slice(0, ownBlock);
     const failure = reddens(
       'a gate suite without this suite’s SUITE_DIFF_REASONS row',
       () => assertGateRow(removed, `the gate row for ${SUITE_REL}`),
@@ -2133,7 +2138,7 @@ describe('the gate row', () => {
     );
     const gate = readGateReasons(GATE_TEXT);
     t.diagnostic(
-      `gate row: ${GATE_REL} carries ${String(gate.rowCount)} SUITE_DIFF_REASONS rows (${String(gate.literalRows)} literal, ${String(gate.assignedRows)} assigned) with ${SUITE_REL} last; removed-row mutant red: ${failure.message.split('\n')[0]}`,
+      `gate row: ${GATE_REL} carries ${String(gate.rowCount)} SUITE_DIFF_REASONS rows (${String(gate.literalRows)} literal, ${String(gate.assignedRows)} assigned) with ${SUITE_REL} appended in an Object.assign block after scripts/defer-payload-cost.test.mjs; removed-row mutant red: ${failure.message.split('\n')[0]}`,
     );
   });
 });
