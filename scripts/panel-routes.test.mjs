@@ -39,6 +39,7 @@ const surfaces = [
   'outlet',
   'story-index',
   'story-gap',
+  'defer-payload-cost',
   'visual-qa',
   'tutor-foundations',
   'tutor-signals',
@@ -150,8 +151,7 @@ function assertSurfaceRoutes(source) {
 
 /**
  * E1's third reading: the routes are built, not written out. A route that spells its own surface in
- * route data is the per-surface literal this factory replaced — one surface's bytes copied back into
- * the eager table — so it reddens here by count rather than passing as an extra working route.
+ * route data is the per-surface literal this factory replaced — one surface's bytes copied back into the eager table — so it reddens here by count rather than passing as an extra working route.
  */
 function assertNoSpelledOutSurfaceRoutes(source) {
   const spelled = [...source.matchAll(/data:\s*\{\s*surface:\s*'/g)].length;
@@ -1997,5 +1997,96 @@ test('E4: every declared route surface has a panel-demo LOADERS key', () => {
       ) &&
       String(err.message).includes('missing: story-gap'),
     'removing the story-gap loader must fail naming the missing surface story-gap',
+  );
+
+  // The M081 surface, pinned here at the end of E4's body for the reason the M065..M076 blocks
+  // above state: the claims records count this suite's tests and cite the `E1:` and `E4:` lines by
+  // line, so no test is inserted between them. The route entry and the loader key are proved here
+  // instead, each by the mutant that drops it, and `defer-payload-cost`'s entry costs the list no
+  // cited line because its two lines are paid for out of the notes above them.
+  const deferPayloadCostSurfaceSource = readFileSync(
+    join(
+      ROOT,
+      'apps',
+      'angular-ai-devtools',
+      'src',
+      'app',
+      'panel-defer-payload-cost.ts',
+    ),
+    'utf8',
+  );
+
+  // Green first, on the real files: the route is one entry of the list the factory is handed, the
+  // key is one entry of the map, and the pane is a module the key can reach.
+  assert.ok(
+    declaredSurfaces(routesSource).includes('defer-payload-cost'),
+    'PANEL_SURFACES must carry the defer-payload-cost entry this surface answers at, and it does not',
+  );
+  assert.equal(
+    routesSource.split("  'defer-payload-cost',\n").length - 1,
+    1,
+    'the defer-payload-cost route is one entry of PANEL_SURFACES, and one only',
+  );
+  assert.equal(
+    demoSource.split(
+      "  'defer-payload-cost': () => import('./panel-defer-payload-cost') as never,\n",
+    ).length - 1,
+    1,
+    'the demo carries exactly one defer-payload-cost LOADERS key, importing this module',
+  );
+  assert.ok(
+    deferPayloadCostSurfaceSource.includes(
+      'export function deferPayloadCostPanel',
+    ),
+    'panel-defer-payload-cost.ts must export deferPayloadCostPanel, the function its loader key resolves',
+  );
+  // The property E3 holds for every pane it lists, held for this one where no cited line can move: the
+  // demo reaches the surface through its loader key and never calls the function itself, which is what
+  // keeps the pane out of the eager graph.
+  assert.ok(
+    !demoSource.includes('deferPayloadCostPanel('),
+    'the demo calls no surface directly — deferPayloadCostPanel( must arrive through its own loader',
+  );
+
+  // Mutant: the route dropped from the list the factory is handed. The route that named it goes with
+  // it, so the pin must fail naming the surface it left behind.
+  const withoutDeferPayloadCostRoute = routesSource.replace(
+    "  'defer-payload-cost',\n",
+    '',
+  );
+  assert.notEqual(
+    withoutDeferPayloadCostRoute,
+    routesSource,
+    'the removed-defer-payload-cost-route mutant must change app.routes.ts',
+  );
+  assert.throws(
+    () => assertSurfaceRoutes(withoutDeferPayloadCostRoute),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes('route defer-payload-cost must exist'),
+    'a table without the defer-payload-cost route must fail naming the missing surface defer-payload-cost',
+  );
+
+  // Mutant: the loader key dropped from LOADERS. A route entry with no loader beside it renders
+  // nothing, so the check must fail naming the key rather than passing on the surfaces before it.
+  const withoutDeferPayloadCostLoader = demoSource.replace(
+    "  'defer-payload-cost': () => import('./panel-defer-payload-cost') as never,\n",
+    '',
+  );
+  assert.notEqual(
+    withoutDeferPayloadCostLoader,
+    demoSource,
+    'the defer-payload-cost loader mutant must change panel-demo.ts',
+  );
+  assert.throws(
+    () =>
+      assertAllSurfacesHaveLoaders(routesSource, withoutDeferPayloadCostLoader),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes(
+        'every app.routes.ts surface must have a panel-demo LOADERS key',
+      ) &&
+      String(err.message).includes('missing: defer-payload-cost'),
+    'removing the defer-payload-cost loader must fail naming the missing surface defer-payload-cost',
   );
 });

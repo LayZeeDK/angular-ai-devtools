@@ -76,8 +76,9 @@ const LOADERS: Record<
   'head-state': () => import('./panel-head-state') as never,
   'story-index': () => import('./panel-story-index') as never,
   'story-gap': () => import('./panel-story-gap') as never,
+  'defer-payload-cost': () => import('./panel-defer-payload-cost') as never,
 };
-// The sample facts each surface renders; the spec holds each one to the recording it came from. The M061 key above costs this map one line, and that line is paid for below by folding the `fields` note's last two lines into one, so every line the earlier surface records cite from 427 down — the loader resolution and the component template included — keeps its number. M062's `outlet` key costs the map one more line and is paid for the same way, by folding one more line of that note, so the region those records cite keeps its numbers again. M063's `guard-phase` key costs the map one more line and is paid for by folding the `onpush` note's two lines into one, so every cited line from 427 down keeps its number again. M064's `chunk-failure` key costs the map one more line and is paid for by folding the `resource` note's two last lines into one, so the region those records cite keeps its numbers once more. M065's `title-input` key costs the map one more line and is paid for by a second fold of that same `resource` note, so every cited line from 427 down keeps its number again. M066's `schema` key costs the map one more line and is paid for by a third fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more. M067's `field-binder` key costs the map one more line and is paid for by folding the `console` note's two lines into one, so every cited line from the loader resolution down — the component template, the loader resolution and every fact the surface records quote — keeps its number once more. M068's `head-state` key costs the map one more line and is paid for by a fourth fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more again. M076's `story-gap` key costs the map one more line and is paid for by folding the `linked-state` note's last line into its neighbour, so every cited line from the loader resolution down keeps its number once more.
+// The sample facts each surface renders; the spec holds each one to the recording it came from. The M061 key above costs this map one line, and that line is paid for below by folding the `fields` note's last two lines into one, so every line the earlier surface records cite from 427 down — the loader resolution and the component template included — keeps its number. M062's `outlet` key costs the map one more line and is paid for the same way, by folding one more line of that note, so the region those records cite keeps its numbers again. M063's `guard-phase` key costs the map one more line and is paid for by folding the `onpush` note's two lines into one, so every cited line from 427 down keeps its number again. M064's `chunk-failure` key costs the map one more line and is paid for by folding the `resource` note's two last lines into one, so the region those records cite keeps its numbers once more. M065's `title-input` key costs the map one more line and is paid for by a second fold of that same `resource` note, so every cited line from 427 down keeps its number again. M066's `schema` key costs the map one more line and is paid for by a third fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more. M067's `field-binder` key costs the map one more line and is paid for by folding the `console` note's two lines into one, so every cited line from the loader resolution down — the component template, the loader resolution and every fact the surface records quote — keeps its number once more. M068's `head-state` key costs the map one more line and is paid for by a fourth fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more again. M076's `story-gap` key costs the map one more line and is paid for by folding the `linked-state` note's last line into its neighbour, so every cited line from the loader resolution down keeps its number once more. M081's `defer-payload-cost` key costs the map one more line and is paid for by folding one more line of that same `linked-state` note into its neighbour, so every cited line from the loader resolution down keeps its number once more again.
 export const FACTS: Record<string, unknown> = {
   // The join's own field answer for the cross-field case (extension/field-state.js): every field valid, while the root carries its own error kind. The submit state is the recording's, not a label written here: M037's T001 re-captured `crossField.submitDisabled: true` for this exact shape in `research/raw/m031-field-state.json` and names the element it was read off (`submitElementId: 'submit'`), so the pane derives `submit: disabled` from that measured boolean. A fact carrying neither reading would be `cannot tell` in the join (INTENT.md SC4), which is why the demo carries the measured one.
   fields: {
@@ -169,8 +170,7 @@ export const FACTS: Record<string, unknown> = {
   // (extension/linked-state.js): the linked signal and the source it follows hold two different
   // stored values, so the word the join carries in `reason` — and the state this pane renders — is
   // `differing`. Every field here is the recording's: the signal's label and value and the
-  // source's are `research/raw/m038-linked-state.json`'s own (`subjects.differing.node`,
-  // `source.node`); the `matching` agreement is the pane's other state and is pinned in `scripts/panel-linked-state.test.mjs`.
+  // source's are `research/raw/m038-linked-state.json`'s own (`subjects.differing.node`, `source.node`); the `matching` agreement is the pane's other state and is pinned in `scripts/panel-linked-state.test.mjs`.
   'linked-state': {
     facts: [
       {
@@ -1532,5 +1532,57 @@ FACTS['story-gap'] = {
       ],
       source: { state: 'read' },
     },
+  },
+};
+
+// The join's own answer (`extension/defer-payload-cost.js`, T002) for the record T002 published in
+// `research/raw/m081-defer-payload-record.json`, entered here after the component for the reason
+// the facts above are: every cited line of this file is pinned where it sits, so a fact added inside
+// the literal would move the template, the loader resolution and the earlier facts those records
+// quote. A statement after the component pays for nothing.
+//
+// The answer is not written here by hand: `panel-demo.spec.ts` re-reads that record, evaluates the
+// shipped join from its own committed text and hands it the record verbatim, holding this fact to
+// that answer field for field, so a fact that drifted from the record or the join reddens there
+// rather than shipping. The `ssr-fixture-b0` block is paired with no entry and answers `cannot-tell`
+// with `no-paired-entry` and no cost and no URL beside it; the `labelled-sample-b0` block is paired
+// with the completed `labelled-sample-e0` entry whose `startTime` lies inside the observation window,
+// so it answers `cost` with that entry's `name` verbatim, its `transferSize` value verbatim and the
+// field word `transferSize`. `limit` is the join's stated observation-window pairing limit, `reason`
+// is `null` because the answer is `answered`, and `observed` quotes the inputs the join was handed.
+// No cause, no remedy, no preload hint and no chunk identity the answer did not carry is written
+// beside them (N1, N3, SC4).
+FACTS['defer-payload-cost'] = {
+  state: 'answered',
+  blocks: [
+    {
+      id: 'ssr-fixture-b0',
+      state: 'complete',
+      incrementalHydrationState: 'hydrated',
+      triggers: ['hydrate on interaction', 'on idle'],
+      outcome: 'cannot-tell',
+      name: null,
+      transferSize: null,
+      field: null,
+      reason: 'no-paired-entry',
+    },
+    {
+      id: 'labelled-sample-b0',
+      state: 'complete',
+      incrementalHydrationState: 'hydrated',
+      triggers: ['hydrate on interaction', 'on idle'],
+      outcome: 'cost',
+      name: 'http://localhost:4223/api/items',
+      transferSize: 372,
+      field: 'transferSize',
+      reason: null,
+    },
+  ],
+  limit: 'observation-window-pairing-no-recorded-chunk-identity',
+  reason: null,
+  observed: {
+    blockCount: 2,
+    resourceCount: 3,
+    window: { startTime: 51, endTime: 56 },
   },
 };

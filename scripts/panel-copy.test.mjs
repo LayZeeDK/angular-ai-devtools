@@ -1484,3 +1484,109 @@ test('the story-explain view declares no sentence: its whole copy is a label tab
       remedyFailure.message,
   );
 });
+
+test('the defer-payload-cost pane declares no sentence: its whole copy is a label table', async () => {
+  // M081 T005's pane: it renders the join's answer under nine labels and writes no sentence of its
+  // own, so the copy digest gains no row and the copy record gains no sentence. The row the armed
+  // copy-record writer derives for it names the same absence, and this pin keeps a sentence added
+  // to the pane from slipping past the copy suite by naming the string and the surface it wrote.
+  const deferPayloadCost =
+    'apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts';
+  const pane = await import(pathToFileURL(join(ROOT, deferPayloadCost)).href);
+  assert.deepEqual(
+    Object.values(pane.LABELS),
+    [
+      'state',
+      'id',
+      'incrementalHydrationState',
+      'triggers',
+      'name',
+      'transferSize',
+      'field',
+      'limit',
+      'reason',
+    ],
+    'the defer-payload-cost pane renders under exactly these nine labels',
+  );
+  assert.deepEqual(
+    [...pane.FIELDS],
+    ['state', 'blocks', 'limit', 'reason'],
+    'the defer-payload-cost pane enumerates the join’s four rendered fields and no fifth',
+  );
+  assert.deepEqual(
+    [...pane.STATES],
+    ['answered', 'cannot-tell'],
+    'the defer-payload-cost pane enumerates the join’s two state words and no third',
+  );
+  assert.deepEqual(
+    [...pane.REASONS],
+    [
+      'no-paired-entry',
+      'block-not-loaded',
+      'missing-or-non-numeric-size',
+      'shared-entry-or-block',
+      'record-unreadable',
+    ],
+    'the defer-payload-cost pane enumerates the join’s five closed reason words and no sixth',
+  );
+  assert.deepEqual(
+    codeScan(deferPayloadCost).sentences,
+    [],
+    `the defer-payload-cost pane writes no sentence-shaped literal, so its whole copy is a label table; it carries ${JSON.stringify(codeScan(deferPayloadCost).sentences)}`,
+  );
+  const census = JSON.parse(
+    readFileSync(join(ROOT, RECORD), 'utf8'),
+  ).surfaces.find((/** @type {any} */ row) => row.file === deferPayloadCost);
+  assert.ok(
+    census !== undefined,
+    'the surface census carries a row for the defer-payload-cost pane',
+  );
+  assert.equal(
+    census.id,
+    'defer-payload-cost',
+    'the census row is named by the surface’s key',
+  );
+
+  // No digest row is the defer-payload-cost pane's, so the digest gained none for a sentence it does
+  // not write, and the copy record's own counts did not move.
+  const digest = JSON.parse(readFileSync(join(ROOT, DIGEST), 'utf8'));
+  assert.deepEqual(
+    digest.entries.filter((entry) => entry.surface === 'defer-payload-cost'),
+    [],
+    'the digest holds no row rendered by the defer-payload-cost pane',
+  );
+
+  // Mutant: a remedy sentence added to the pane as a literal. The copy pin must redden naming the
+  // string it wrote and the surface it belongs to.
+  const sentence = 'preload the paired chunk to shrink the transfer size';
+  const mutated = sourceText(deferPayloadCost).replace(
+    'export const ANSWERED = ',
+    `export const PANE_NOTE = '${sentence}';\nexport const ANSWERED = `,
+  );
+  assert.notEqual(
+    mutated,
+    sourceText(deferPayloadCost),
+    'the sentence mutant must change the defer-payload-cost pane',
+  );
+  const sentenceFailure = reddens(
+    () =>
+      assert.deepEqual(
+        sentencesOf(mutated),
+        [],
+        `the ${census.id} pane writes no sentence-shaped literal; it carries ${JSON.stringify(sentencesOf(mutated))}`,
+      ),
+    'a sentence the join did not produce',
+  );
+  assert.match(
+    sentenceFailure.message,
+    /preload the paired chunk to shrink the transfer size/,
+    'the sentence mutant must redden the copy pin naming the sentence: ' +
+      sentenceFailure.message,
+  );
+  assert.match(
+    sentenceFailure.message,
+    /defer-payload-cost/,
+    'the sentence mutant must redden the copy pin naming the surface: ' +
+      sentenceFailure.message,
+  );
+});

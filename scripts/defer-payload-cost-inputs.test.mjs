@@ -1345,8 +1345,8 @@ describe('the defer-payload-cost baseline record', () => {
     const workingGate = readGateReasons(gate);
     assert.equal(
       workingGate.rowCount,
-      record.manifest.gateReasons.rowCount + 4,
-      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)}, this task appends one beside the scripts/defer-payload-cost.test.mjs row T002 landed, the scripts/defer-payload-record-shape.test.mjs row T003 landed and the scripts/defer-payload-cannot-tell.test.mjs row T004 appended`,
+      record.manifest.gateReasons.rowCount + 5,
+      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)}, this task appends one beside the scripts/defer-payload-cost.test.mjs row T002 landed, the scripts/defer-payload-record-shape.test.mjs row T003 landed, the scripts/defer-payload-cannot-tell.test.mjs row T004 appended and the scripts/defer-payload-pane.test.mjs row T005 appended`,
     );
     assert.ok(workingGate.rows.includes(SUITE_REL));
     assert.ok(workingGate.rows.includes('scripts/defer-payload-cost.test.mjs'));
@@ -1357,6 +1357,10 @@ describe('the defer-payload-cost baseline record', () => {
     assert.ok(
       workingGate.rows.includes('scripts/defer-payload-cannot-tell.test.mjs'),
       `${GATE_REL} carries no SUITE_DIFF_REASONS row for scripts/defer-payload-cannot-tell.test.mjs, the row T004 appended`,
+    );
+    assert.ok(
+      workingGate.rows.includes('scripts/defer-payload-pane.test.mjs'),
+      `${GATE_REL} carries no SUITE_DIFF_REASONS row for scripts/defer-payload-pane.test.mjs, the row T005 appended`,
     );
     assert.deepEqual(
       record.manifest.recordings.rowsBesideOwn,
