@@ -55,7 +55,6 @@ files:
   - scripts/m077-verdict-claims.test.mjs
   - scripts/m078-verdict-claims.test.mjs
   - scripts/m079-verdict-claims.test.mjs
-  - scripts/m080-verdict-claims.test.mjs
   - scripts/navigation-blocking.test.mjs
   - scripts/story-gap-inputs.test.mjs
   - scripts/chunk-failure-claims.test.mjs
@@ -76,6 +75,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/defer-payload-cost-inputs.test.mjs
 ---
 
 # T002 — Land the pure defer-payload-cost join and its armed record writer, proving SC1
@@ -279,3 +279,5 @@ M081_CAPTURE=1 node --test scripts/defer-payload-cost.test.mjs && node --test sc
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records the record's before and after bytes and sha256, the head it was captured at, the cost and cannot-tell rows the join answers, the named mutants and that no product source or fixture was changed.
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m080-verdict-claims.json (capture.head aa54e9d4, not T002 to re-derive); remove its M080 writer suite and declare its reader suite instead
+- 2026-12-17: task reset to pending — declare the reader suite of head-pinned research/raw/m080-verdict-claims.json instead of its M080 writer
