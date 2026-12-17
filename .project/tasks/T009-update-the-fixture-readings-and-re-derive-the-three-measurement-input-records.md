@@ -63,6 +63,7 @@ files:
   - scripts/defer-payload-unchanged.test.mjs
   - scripts/defer-payload-cost-inputs.test.mjs
   - scripts/defer-payload-record-shape.test.mjs
+  - scripts/m081-verdict-claims.test.mjs
 ---
 
 # T009 — Update the fixture readings and re-derive the three measurement input records
@@ -175,3 +176,4 @@ M078_CAPTURE=1 node --experimental-strip-types --test scripts/ds-story-inputs.te
 - 2026-12-17: task reset to pending — plan-files named research/raw/m059-record-shapes.json and research/raw/m055-record-shapes.json undeclared by T009 (written by declared suites scripts/teardown-leak-shapes.test.mjs and scripts/tutor-record-shapes.test.mjs and read by scripts/defer-payload-unchanged.test.mjs), and both are head-pinned records whose capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-unchanged.test.mjs instead and exempts the records in this Log, touching no record
 - 2026-12-17: task reset to pending — plan-files named research/raw/m080-verdict-claims.json and research/raw/m081-verdict-claims.json undeclared by T009 (written by declared suites scripts/m080-verdict-claims.test.mjs and scripts/m081-verdict-claims.test.mjs and read by scripts/defer-payload-cost-inputs.test.mjs), and both are head-pinned records whose capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-cost-inputs.test.mjs instead and exempts the records in this Log, touching no record
 - 2026-12-17: task reset to pending — plan-files named research/raw/m081-defer-payload-cost-inputs.json undeclared by T009 (written by scripts/defer-payload-cost-inputs.test.mjs and read by scripts/defer-payload-record-shape.test.mjs), and it is a head-pinned record whose capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-record-shape.test.mjs instead and exempts the record in this Log, touching no record
+- 2026-12-17: task reset to pending — plan-files named research/raw/m081-defer-payload-cost-inputs.json read by scripts/m081-verdict-claims.test.mjs, a suite undeclared by T009 that reads the head-pinned record written by scripts/defer-payload-cost-inputs.test.mjs with M081_CAPTURE=1, and its capture.head is not the landing head, so this task declares that reader suite scripts/m081-verdict-claims.test.mjs instead of re-deriving the record and exempts the record in this Log, touching no record
