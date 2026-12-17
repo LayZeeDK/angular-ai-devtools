@@ -60,6 +60,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/story-explain.test.mjs
   - scripts/story-gap.test.mjs
+  - scripts/defer-payload-unchanged.test.mjs
 ---
 
 # T010 — Re-derive the gate-shape and record-shape records this milestone's suites stale
@@ -152,3 +153,4 @@ M044_CAPTURE=1 node --experimental-strip-types --test scripts/gate-integrity.tes
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records each re-derived record's bytes and sha256 before and after, the head recorded, the suite enumeration and counts the records now carry, any fixed reading updated honestly and that no record was hand-edited.
+- 2026-12-17: task reset to pending — plan-files named research/raw/m078-ds-story-inputs.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json and research/raw/m055-record-shapes.json undeclared by T010 (written by declared suites scripts/ds-story-inputs.test.mjs, scripts/story-explain-inputs.test.mjs, scripts/story-gap-inputs.test.mjs and scripts/tutor-record-shapes.test.mjs, and read by scripts/defer-payload-unchanged.test.mjs), and all are head-pinned records whose capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-unchanged.test.mjs instead and exempts the records in this Log, touching no record
