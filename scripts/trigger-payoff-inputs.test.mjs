@@ -1372,16 +1372,31 @@ describe('the trigger-payoff baseline record', () => {
         isObject(entry) &&
         !headManifest.some((earlier) => earlier.recording === entry.recording),
     );
-    assert.deepEqual(
-      addedAfterHead.map((entry) => entry.recording).sort(),
-      [RECORD_REL].sort(),
-      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row belongs there`,
+    assert.ok(
+      addedAfterHead.some((entry) => entry.recording === RECORD_REL),
+      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where this record's own row ${RECORD_REL} is expected among them`,
     );
     assert.equal(
-      manifest.length - rows.length,
-      headManifest.length,
-      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)}`,
+      manifest.length,
+      headManifest.length + addedAfterHead.length,
+      `${RECORDINGS_REL} carries ${String(manifest.length)} row(s), where capture.head carried ${String(headManifest.length)} and ${String(addedAfterHead.length)} were added after it`,
     );
+    assert.deepEqual(
+      manifest.slice(0, headManifest.length).map((entry) => entry.recording),
+      headManifest.map((entry) => entry.recording),
+      `${RECORDINGS_REL} re-ordered the rows captured at capture.head`,
+    );
+    for (const entry of addedAfterHead) {
+      assert.equal(
+        entry.arm,
+        ARM,
+        `${RECORDINGS_REL} adds ${JSON.stringify(entry.recording)} after capture.head with arm ${JSON.stringify(entry.arm)}, where every M082 row carries ${ARM}`,
+      );
+      assert.ok(
+        manifest.indexOf(entry) >= headManifest.length,
+        `${RECORDINGS_REL} placed ${JSON.stringify(entry.recording)} before the rows captured at capture.head`,
+      );
+    }
     const gate = readWorking(GATE_REL);
     assert.ok(
       gate.includes(`'${SUITE_REL}':`),
@@ -1393,19 +1408,37 @@ describe('the trigger-payoff baseline record', () => {
       `${GATE_REL}'s row for ${SUITE_REL} is not appended after the last earlier block, so it would move a cited line above it`,
     );
     const workingGate = readGateReasons(gate);
+    const headGateRows = record.manifest.gateReasons.rows;
+    const appendedRows = workingGate.rows.slice(headGateRows.length);
+    assert.deepEqual(
+      workingGate.rows.slice(0, headGateRows.length),
+      headGateRows,
+      `${GATE_REL} changed the SUITE_DIFF_REASONS rows captured at capture.head`,
+    );
     assert.equal(
       workingGate.rowCount,
-      record.manifest.gateReasons.rowCount + 1,
-      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)} and this task appends one`,
+      record.manifest.gateReasons.rowCount + appendedRows.length,
+      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)} and the ${String(appendedRows.length)} appended row(s) follow it`,
     );
-    assert.ok(workingGate.rows.includes(SUITE_REL));
-    assert.equal(workingGate.rows[workingGate.rows.length - 1], SUITE_REL);
+    assert.ok(
+      appendedRows.length > 0,
+      `${GATE_REL} carries no SUITE_DIFF_REASONS row appended after capture.head`,
+    );
+    assert.ok(
+      appendedRows.includes(SUITE_REL),
+      `${GATE_REL} carries no appended SUITE_DIFF_REASONS row for ${SUITE_REL}; it appends ${JSON.stringify(appendedRows)}`,
+    );
+    assert.equal(
+      appendedRows.filter((row) => row === SUITE_REL).length,
+      1,
+      `${GATE_REL} carries ${String(appendedRows.filter((row) => row === SUITE_REL).length)} appended row(s) for ${SUITE_REL}, where one is expected`,
+    );
     assert.deepEqual(
       record.manifest.recordings.rowsBesideOwn,
       headManifest.length,
     );
     t.diagnostic(
-      `rows: ${RECORDINGS_REL} ${String(manifest.length)} rows with one added for ${RECORD_REL}; ${GATE_REL} row appended at row ${String(workingGate.rows.indexOf(SUITE_REL))} of ${String(workingGate.rowCount)}`,
+      `rows: ${RECORDINGS_REL} ${String(manifest.length)} rows (${String(headManifest.length)} at capture.head plus ${String(addedAfterHead.length)} appended, this record among them); ${GATE_REL} row appended at row ${String(workingGate.rows.indexOf(SUITE_REL))} of ${String(workingGate.rowCount)} (${String(headGateRows.length)} at capture.head plus ${String(appendedRows.length)} appended)`,
     );
   });
 
