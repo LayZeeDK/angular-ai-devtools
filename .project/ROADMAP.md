@@ -2738,7 +2738,7 @@ Goal: Name what a deferred chunk costs in bytes, so the panel explains a block's
 Depends on: [M020]
 Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
 Surfaces: panel
-Status: pending
+Status: active
 Archive: null
 Integrated: null
 
