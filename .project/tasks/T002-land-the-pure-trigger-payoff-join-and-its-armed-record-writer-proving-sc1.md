@@ -83,6 +83,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/trigger-payoff-inputs.test.mjs
 ---
 
 # T002 — Land the pure trigger-payoff join and its armed record writer, proving SC1
@@ -295,3 +296,4 @@ M082_CAPTURE=1 node --test scripts/trigger-payoff.test.mjs && node --test script
 ## Log
 
 - pending — sliced by the planner at M082's plan gate. This Log records the record's before and after bytes and sha256, the head it was captured at, the moved and cannot-tell rows the join answers, the named mutants and that no product source or fixture was changed.
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m081-verdict-claims.json (capture.head b334115bb2094b0797307cd6dac5faca87f1a6ec, captured at M081, capture contract not pinned by T002): declaring its reader suite scripts/trigger-payoff-inputs.test.mjs instead of the record
