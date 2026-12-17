@@ -67,6 +67,7 @@ files:
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/story-gap.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/defer-payload-unchanged.test.mjs
 ---
 
 # T013 — Re-derive the stability record and run the project verify
@@ -167,3 +168,4 @@ M056_CAPTURE=1 node --experimental-strip-types --test scripts/gate-stability-rec
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records the stability record's bytes and sha256 before and after with the head recorded, the claims record's unarmed reading and any head re-capture, the project verify's exit status and tail, and whether the tracked panel entry was restored or committed and why.
+- 2026-12-17: task reset to pending — plan-files named the head-pinned records research/raw/m078-ds-story-inputs.json (written by declared suite scripts/ds-story-inputs.test.mjs), research/raw/m077-story-explain-inputs.json (written by declared suite scripts/story-explain-inputs.test.mjs), research/raw/m076-story-gap-inputs.json (written by declared suite scripts/story-gap-inputs.test.mjs), research/raw/m059-record-shapes.json (written by declared suite scripts/teardown-leak-shapes.test.mjs) and research/raw/m055-record-shapes.json (written by declared suite scripts/tutor-record-shapes.test.mjs), all read by scripts/defer-payload-unchanged.test.mjs, undeclared by T013; their capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-unchanged.test.mjs instead and exempts the records in this Log, touching no record
