@@ -73,6 +73,7 @@ files:
   - scripts/story-explain.test.mjs
   - scripts/teardown-leak.test.mjs
   - scripts/trigger-payoff-inputs.test.mjs
+  - scripts/trigger-payoff-record-shape.test.mjs
 ---
 
 # T006 — Prove the budget boundary, the record discipline, the vetoes and armed-writer idempotence, owning SC5
@@ -214,3 +215,4 @@ node --test scripts/trigger-payoff-unchanged.test.mjs && npm run check && npx pr
 
 - pending — sliced by the planner at M082's plan gate. This Log records the budget constants and measured byte evidence read, the manifest and gate rows read, the armed-writer idempotence runs of the held-out E18, the vetoes checked and that no record or product source was changed.
 - 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m081-verdict-claims.json (capture.head b334115bb2094b0797307cd6dac5faca87f1a6ec, captured at M081, capture contract not pinned by T006): declaring its reader suite scripts/trigger-payoff-inputs.test.mjs instead of the record
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m082-trigger-payoff-inputs.json (capture.head bcab982ab0aa17c5a61c0c7c61dfbe21f4981ec2, captured at M082 T001, capture contract not pinned by T006): declaring its reader suite scripts/trigger-payoff-record-shape.test.mjs instead of the record
