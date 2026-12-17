@@ -37,6 +37,7 @@ import {
   readDependencyPin,
   readDsInventory,
   readPanelPins,
+  readShowcaseInventory,
   readStory,
   readStorybookConfig,
   readTestChain,
@@ -44,6 +45,8 @@ import {
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DECL_REL = 'apps/angular-ai-devtools/src/ds/ds-components.ts';
+const SHOWCASE_DECL_REL =
+  'apps/angular-ai-devtools/src/showcase/showcase-surfaces.ts';
 const READERS_REL = 'scripts/ds-story-readers.mjs';
 const SELF_REL = 'scripts/ds-story-variants.test.mjs';
 const EXPECTED_ROWS = 5;
@@ -564,8 +567,12 @@ function scanFilesOnDisk() {
 }
 
 /**
- * Refuse a second copy of the row list in any file but the one declaration, naming both files.
- * An empty or comment-only search space is refused by name rather than passed over nothing.
+ * Refuse a second copy of either inventory row list in any file but the one declaration each
+ * lives in, naming both files. `SHOWCASE_SURFACES` in the showcase declaration is its own
+ * separate inventory — six rows carrying `surface, component, selector, source, story` — and is
+ * not a second copy of the five-row `DS_COMPONENTS` list, while a second copy of either list
+ * anywhere under `apps/` and `scripts/` is refused. An empty or comment-only search space is
+ * refused by name rather than passed over nothing.
  *
  * @param {Array<{ path: string, text: string }>} files
  * @param {string} declarationPath
@@ -582,10 +589,18 @@ function scanForSecondCopies(files, declarationPath) {
   const offenders = [];
   const rowShape =
     /\{\s*component:\s*['"][^'"]+['"]\s*,\s*selector:\s*['"][^'"]+['"]\s*,\s*source:\s*['"][^'"]+['"]\s*,\s*story:\s*['"][^'"]+['"]/g;
+  const showcaseRowShape =
+    /\{\s*surface:\s*['"][^'"]+['"]\s*,\s*component:\s*['"][^'"]+['"]\s*,\s*selector:\s*['"][^'"]+['"]\s*,\s*source:\s*['"][^'"]+['"]\s*,\s*story:\s*['"][^'"]+['"]/g;
   for (const file of files) {
     const code = maskStringLiterals(stripComments(file.text));
     if (code.trim() !== '') codeFiles += 1;
     if (file.path === declarationPath) continue;
+    if (file.path === SHOWCASE_DECL_REL) {
+      // The showcase declaration carries its own inventory row list (surface, component, selector,
+      // source, story); it is not a second copy of the design-system row list and is held by the
+      // showcase inventory suites.
+      continue;
+    }
     const declaresConstant = /\bconst\s+DS_COMPONENTS\b/.test(code);
     const rows = (code.match(rowShape) ?? []).length;
     if (declaresConstant) {
@@ -593,6 +608,15 @@ function scanForSecondCopies(files, declarationPath) {
     } else if (rows >= 2) {
       offenders.push(
         `${file.path} (carries ${String(rows)} inventory-shaped row literal(s))`,
+      );
+    }
+    const declaresShowcase = /\bconst\s+SHOWCASE_SURFACES\b/.test(code);
+    const showcaseRows = (code.match(showcaseRowShape) ?? []).length;
+    if (declaresShowcase) {
+      offenders.push(`${file.path} (declares SHOWCASE_SURFACES)`);
+    } else if (showcaseRows >= 2) {
+      offenders.push(
+        `${file.path} (carries ${String(showcaseRows)} showcase inventory-shaped row literal(s))`,
       );
     }
   }
@@ -603,7 +627,7 @@ function scanForSecondCopies(files, declarationPath) {
   }
   if (offenders.length > 0) {
     fail(
-      `the DS_COMPONENTS row list lives in ${declarationPath} and a second copy sits in ${offenders.join('; ')} - a second copy would let a suite pass on an inventory this milestone does not ship`,
+      `the DS_COMPONENTS row list lives in ${declarationPath} and the showcase SHOWCASE_SURFACES row list lives in ${SHOWCASE_DECL_REL}; a second copy sits in ${offenders.join('; ')} - a second copy of either row list would let a suite pass on an inventory this milestone does not ship`,
     );
   }
   return { examined: files.length, codeFiles };
@@ -781,6 +805,64 @@ test('E5: a second copy of the row list under apps/ or scripts/ reddens naming b
       );
       return true;
     },
+  );
+
+  // The showcase declaration is its own separate inventory, not a second copy of the DS row list:
+  // the real scan above reads it without an offender, and a second copy of its row list is refused.
+  const showcaseText = readReal(SHOWCASE_DECL_REL);
+  const showcaseInventory = readShowcaseInventory(showcaseText);
+  assert.ok(
+    showcaseInventory.rows.length > 0,
+    `${SHOWCASE_DECL_REL} carries no showcase inventory row, so the showcase copy check would pass over nothing`,
+  );
+  const showcaseCopyPath = 'scripts/planted-showcase-copy.ts';
+  assert.throws(
+    () =>
+      scanForSecondCopies(
+        [...scanned, { path: showcaseCopyPath, text: showcaseText }],
+        DECL_REL,
+      ),
+    (error) => {
+      const message = messageOf(error);
+      assert.match(
+        message,
+        new RegExp(escapeForRegExp(showcaseCopyPath)),
+        `the second-copy refusal must name the file the showcase copy sits in: ${message}`,
+      );
+      assert.match(
+        message,
+        new RegExp(escapeForRegExp(SHOWCASE_DECL_REL)),
+        `the second-copy refusal must name the showcase declaration: ${message}`,
+      );
+      assert.match(
+        message,
+        /SHOWCASE_SURFACES|showcase inventory-shaped row literal/,
+        `the second-copy refusal must name the showcase row list it found: ${message}`,
+      );
+      return true;
+    },
+    'a second copy of the showcase row list must redden naming both files',
+  );
+  const renamedShowcase = showcaseText.replace(
+    'SHOWCASE_SURFACES',
+    'SECOND_SHOWCASE_ROW_LIST',
+  );
+  assert.notEqual(
+    renamedShowcase,
+    showcaseText,
+    'the unnamed showcase row-list mutant must rename the constant its own check skips',
+  );
+  assert.throws(
+    () =>
+      scanForSecondCopies(
+        [
+          ...scanned,
+          { path: 'scripts/planted-showcase-rows.ts', text: renamedShowcase },
+        ],
+        DECL_REL,
+      ),
+    /showcase inventory-shaped row literal/,
+    'a genuine showcase row list without the SHOWCASE_SURFACES name must still redden',
   );
 
   // An empty search space and a comment-only one are refused by name, never passed over.
@@ -1572,7 +1654,7 @@ test('E10: readDsInventory and readStory answer deep-equal values on a second ca
 
 // ------------------------------------------------- the six readers' contract ----
 
-test('the readers module exports the six pure readers and imports no file-system module or file read', () => {
+test('the readers module exports the seven pure readers and imports no file-system module or file read', () => {
   const source = readReal(READERS_REL);
   const declared = [
     ...source.matchAll(/^export\s+function\s+([A-Za-z_$][\w$]*)/gm),
@@ -1581,16 +1663,18 @@ test('the readers module exports the six pure readers and imports no file-system
     declared,
     [
       'readDsInventory',
+      'readShowcaseInventory',
       'readStory',
       'readStorybookConfig',
       'readTestChain',
       'readDependencyPin',
       'readPanelPins',
     ],
-    `the readers module must export the six contract readers; declared ${JSON.stringify(declared)}`,
+    `the readers module must export the seven contract readers; declared ${JSON.stringify(declared)}`,
   );
   for (const [name, value] of Object.entries({
     readDsInventory,
+    readShowcaseInventory,
     readStory,
     readStorybookConfig,
     readTestChain,

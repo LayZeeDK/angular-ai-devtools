@@ -1,0 +1,21 @@
+# Review — wave 7, cycle 1
+
+Cycle: 1
+Depth: full
+Wave verdict: pass
+Tasks reviewed: 1
+Reviewed HEAD: e1f63bce8a774397cfc7a94844bb1f6ed933faa6
+
+## T007 — Write this milestone's verdict-claims census and its record: pass
+
+- ✅ Verify ledger entry 7: `M080_CAPTURE=1 node --test scripts/m080-verdict-claims.test.mjs && node --test scripts/guard-verdict-claims.test.mjs scripts/overlay-verdict-claims.test.mjs scripts/tutor-answer.test.mjs scripts/tutor-signals-shapes.test.mjs scripts/navigation-blocking.test.mjs && npm run check && npx prettier --check scripts/m080-verdict-claims.test.mjs research/raw/m080-verdict-claims.json scripts/gate-integrity.test.mjs scripts/tutor-answer.test.mjs scripts/tutor-signals-shapes.test.mjs` passed at `5dd77b7395e81a128daa545579d954a320f295a6` (`pass`, recorded `2026-12-16T21:48:45+00:00`); at review head `node --test scripts/m080-verdict-claims.test.mjs` passed 16 tests, 16 pass, 0 fail.
+
+- ✅ `scripts/m080-verdict-claims.test.mjs` is 175199 bytes, sha256 `1bf9c88ec0916be3ca7194052460766929c3300772d63b263051a0c8ce7d927f`: `CAPTURE_ENV = 'M080_CAPTURE'` at `scripts/m080-verdict-claims.test.mjs:99`, the cited suites' declaration counts at `:135-139` are 16 for `scripts/showcase-inventory.test.mjs`, 11 for `scripts/showcase-data.test.mjs`, 14 for `scripts/showcase-test-chain.test.mjs`, 6 for `scripts/showcase-storybook.test.mjs` and 14 for `scripts/showcase-panel-unchanged.test.mjs`; the review-head run prints `M080: 5 criteria, 20 edge claim(s), 20 plan row(s), 5 coverage row(s), suites ["scripts/showcase-inventory.test.mjs","scripts/showcase-data.test.mjs","scripts/showcase-test-chain.test.mjs","scripts/showcase-storybook.test.mjs","scripts/showcase-panel-unchanged.test.mjs"]`.
+
+- ✅ `research/raw/m080-verdict-claims.json` is 160856 bytes, sha256 `e67f8c836a383c8a4d907634de0759a162a2b2eeabdde9828b4ff4e6f804d1ed` at review head with `schema` `m080-verdict-claims/v1` at `research/raw/m080-verdict-claims.json:2`, `criteria` at `:22`, `plan` at `:30`, `edges` at `:93`, `recordings` at `:137`, `capture` at `:142` and `capture.head` `aa54e9d447d33b5c4a129012cda80922dab2544d` at `:146`; it derives 5 criteria SC1-SC5 (criterionCharacters 1597, 1784, 1349, 1484, 2162), 20 edge claims E1-E20 from the intent's five-column table including the dismissed concurrency edge E14 and the held-out edges E5 and E10, 20 plan rows from the two-row table and eighteen bullets, 5 coverage rows and `evidence.plan.disagreements` empty; T007 armed-captured it at `5dd77b73` with sha256 `2be44fba5e316f5fa4900d0a988378877671201ee29cc7c100bdd2044505ec8b` and T013's landing preflight re-captured only `capture.head` to `aa54e9d4` at the same 160856 bytes.
+
+- ✅ Mutant results quoted: from the review-head run `plan-row mutant: E13 deleted from a scratch plan -> the plan's ## Held-out checks maps no suite for ["E13"]: every edge of ["E1","E2","E3","E4","E5","E6","E7","E8","E9","E10","E11","E12","E13","E14","E15","E16","E17","E18","E19","E20"] must be held by a row of the plan, or the edge cites a test the milestone never assigned`; the Log records the planted record mutant of a reworded `claims[0].criterionText` giving `census 16 tests run, 12 pass, 4 fail naming claims[0].criterionText and SC1 must quote the intent character for character; guard 9 tests run, 6 pass, 3 fail; overlay 10 tests run, 9 pass, 1 fail; navigation-blocking 27 tests run, 25 pass, 2 fail`, with the record restored byte-identical at 160856 bytes sha256 `2be44fba5e316f5fa4900d0a988378877671201ee29cc7c100bdd2044505ec8b`.
+
+- ✅ `scripts/gate-integrity.test.mjs:6541` carries the suite's `SUITE_DIFF_REASONS` row; `scripts/tutor-answer.test.mjs` adds M080 to the self-held claim-list list and `scripts/tutor-signals-shapes.test.mjs` adds M080 and names the measurement record in `GRAPH_RECORDS_SINCE` while keeping every earlier count pinned; landing `d8ac0fcad18c8b6d502746fb4d84b66e11b2ba39` changes 6 files — `scripts/m080-verdict-claims.test.mjs`, `research/raw/m080-verdict-claims.json`, `scripts/gate-integrity.test.mjs`, `scripts/tutor-answer.test.mjs`, `scripts/tutor-signals-shapes.test.mjs` and the task file — with no product source, story, configuration, dependency, manifest or panel file touched.
+
+## Intent coverage

@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: cap-1-capability-guidance
+milestone: show-1-showcase-stories
 phase: shipped
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
-branch: gsd-path/M079
-archive: .project/archive/079-cap-1-capability-guidance
+branch: gsd-path/M080
+archive: .project/archive/080-show-1-showcase-stories
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1631,3 +1631,16 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-16 — ship — build done; final review pending
 - 2026-12-16 — ship — final gate passed; shipping approval pending
 - 2026-12-16 — shipped — archive preflight passed; shipment recorded
+- 2026-12-16 — inspect — router bound next milestone
+- 2026-12-16 — inspect — pre-approval: {"kinds": ["intent", "plan"]}
+- 2026-12-16 — inspect — STATE repair: milestone named show-1-showcase-stories (was null)
+- 2026-12-16 — inspect — inspection artifacts passed
+- 2026-12-16 — define — definition started
+- 2026-12-16 — define — milestone intent approved
+- 2026-12-16 — plan — planning started
+- 2026-12-16 — plan — plan approved
+- 2026-12-16 — build — build started
+- 2026-12-17 — build — build complete
+- 2026-12-17 — ship — build done; final review pending
+- 2026-12-17 — ship — final gate passed; shipping approval pending
+- 2026-12-17 — shipped — archive preflight passed; shipment recorded

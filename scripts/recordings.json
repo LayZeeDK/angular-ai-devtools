@@ -198,5 +198,15 @@
     "recording": "research/raw/m079-verdict-claims.json",
     "suite": "scripts/m079-verdict-claims.test.mjs",
     "arm": "M079_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m080-showcase-stories-inputs.json",
+    "suite": "scripts/showcase-stories-inputs.test.mjs",
+    "arm": "M080_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m080-verdict-claims.json",
+    "suite": "scripts/m080-verdict-claims.test.mjs",
+    "arm": "M080_CAPTURE=1"
   }
 ]
