@@ -67,6 +67,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/trigger-payoff-inputs.test.mjs
 ---
 
 # T009 — Update the fixture readings and re-derive the three measurement input records
@@ -179,3 +180,4 @@ M078_CAPTURE=1 node --experimental-strip-types --test scripts/ds-story-inputs.te
 ## Log
 
 - pending — sliced by the planner at M082's plan gate. This Log records each fixture record's bytes and sha256 before and after, the head it was captured at, the moved panel, budget, recordings-row and grep readings, the second armed run's idempotence and that no other assertion was weakened.
+- 2026-12-17: task reset to pending — plan-files names the head-pinned record research/raw/m081-verdict-claims.json whose capture.head is not this landing head; declare its reader suite scripts/trigger-payoff-inputs.test.mjs instead of the record
