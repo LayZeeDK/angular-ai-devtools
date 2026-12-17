@@ -68,6 +68,9 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/story-explain.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/defer-payload-unchanged.test.mjs
+  - scripts/defer-payload-cost-inputs.test.mjs
+  - scripts/defer-payload-record-shape.test.mjs
 ---
 
 # T007 — Write this milestone's verdict-claims census and its record
@@ -218,3 +221,6 @@ M081_CAPTURE=1 node --test scripts/m081-verdict-claims.test.mjs && node --test s
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records the armed capture's bytes and sha256 before and after, the head it recorded, the five criterion claims and twenty-three edge claims it derived, the suites the plan mapping resolved and the declaration count each was pinned to, and that every reader and enumerator suite passed.
+- 2026-12-17: task reset to pending — plan-files named a head-pinned record undeclared by T007 (research/raw/m078-ds-story-inputs.json, m077-story-explain-inputs.json, m076-story-gap-inputs.json, m059-record-shapes.json and m055-record-shapes.json read by scripts/defer-payload-unchanged.test.mjs), and land refuses a declared recording whose capture.head is not the landing head, so this task declares its reader suite scripts/defer-payload-unchanged.test.mjs instead and exempts the records in this Log, touching no record
+- 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m080-verdict-claims.json undeclared by T007 (written by scripts/m080-verdict-claims.test.mjs with M080_CAPTURE=1 and read by scripts/defer-payload-cost-inputs.test.mjs), and land refuses a declared recording whose capture.head is not the landing head, so this task declares that reader suite instead and exempts the record in this Log, touching no record
+- 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m081-defer-payload-cost-inputs.json undeclared by T007 (written by scripts/defer-payload-cost-inputs.test.mjs with M081_CAPTURE=1 and read by scripts/defer-payload-record-shape.test.mjs), and land refuses a declared recording whose capture.head is not the landing head, so this task declares that reader suite scripts/defer-payload-record-shape.test.mjs instead and exempts the record in this Log, touching no record
