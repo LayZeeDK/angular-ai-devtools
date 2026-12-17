@@ -60,6 +60,7 @@ files:
   - scripts/teardown-leak-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/defer-payload-cost-inputs.test.mjs
 ---
 
 # T003 — Prove the record and join input list, the join's purity and no new page-side instrumentation, owning SC2
@@ -237,3 +238,4 @@ node --test scripts/defer-payload-record-shape.test.mjs && npm run check && npx 
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records the field lists compared, the scan tokens read, the throw-on-touch and idempotency readings of the held-out E8 where they sit, the named mutants and that no record or product source was changed.
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m080-verdict-claims.json (capture.head aa54e9d4, not T003 to re-derive); declare its reader suite scripts/defer-payload-cost-inputs.test.mjs instead
