@@ -1323,14 +1323,14 @@ describe('the defer-payload-cost baseline record', () => {
         !headManifest.some((earlier) => earlier.recording === entry.recording),
     );
     assert.deepEqual(
-      addedAfterHead.map((entry) => entry.recording),
-      [RECORD_REL],
-      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row belongs there`,
+      addedAfterHead.map((entry) => entry.recording).sort(),
+      [RECORD_REL, 'research/raw/m081-defer-payload-record.json'].sort(),
+      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row and the m081-defer-payload-record row T002 landed belong there`,
     );
     assert.equal(
       manifest.length - rows.length,
-      headManifest.length,
-      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)}`,
+      headManifest.length + 1,
+      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)} and T002 landed one further row (research/raw/m081-defer-payload-record.json)`,
     );
     const gate = readWorking(GATE_REL);
     assert.ok(
@@ -1345,10 +1345,11 @@ describe('the defer-payload-cost baseline record', () => {
     const workingGate = readGateReasons(gate);
     assert.equal(
       workingGate.rowCount,
-      record.manifest.gateReasons.rowCount + 1,
-      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)} and this task appends one`,
+      record.manifest.gateReasons.rowCount + 2,
+      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)} and this task appends one beside the scripts/defer-payload-cost.test.mjs row T002 landed`,
     );
     assert.ok(workingGate.rows.includes(SUITE_REL));
+    assert.ok(workingGate.rows.includes('scripts/defer-payload-cost.test.mjs'));
     assert.deepEqual(
       record.manifest.recordings.rowsBesideOwn,
       headManifest.length,
