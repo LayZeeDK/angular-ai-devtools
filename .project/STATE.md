@@ -2,10 +2,10 @@
 pipeline: gsd-path/v2
 project: angular-ai-devtools
 milestone: defer-payload-cost
-phase: roadmap
+phase: define
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: done
+status: active
 branch: gsd-path/M081
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1649,3 +1649,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-17 — define — definition started
 - 2026-12-17 — roadmap — roadmap re-slice started
 - 2026-12-17 — roadmap — program roadmap approved
+- 2026-12-17 — define — definition started
