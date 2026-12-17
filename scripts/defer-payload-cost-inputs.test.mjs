@@ -1324,13 +1324,17 @@ describe('the defer-payload-cost baseline record', () => {
     );
     assert.deepEqual(
       addedAfterHead.map((entry) => entry.recording).sort(),
-      [RECORD_REL, 'research/raw/m081-defer-payload-record.json'].sort(),
-      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row and the m081-defer-payload-record row T002 landed belong there`,
+      [
+        RECORD_REL,
+        'research/raw/m081-defer-payload-record.json',
+        'research/raw/m081-verdict-claims.json',
+      ].sort(),
+      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row, the m081-defer-payload-record row T002 landed and the m081-verdict-claims row T008 landed belong there`,
     );
     assert.equal(
       manifest.length - rows.length,
-      headManifest.length + 1,
-      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)} and T002 landed one further row (research/raw/m081-defer-payload-record.json)`,
+      headManifest.length + 2,
+      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)}, T002 landed one further row (research/raw/m081-defer-payload-record.json) and T008 landed one further row (research/raw/m081-verdict-claims.json)`,
     );
     const gate = readWorking(GATE_REL);
     assert.ok(
@@ -1345,8 +1349,8 @@ describe('the defer-payload-cost baseline record', () => {
     const workingGate = readGateReasons(gate);
     assert.equal(
       workingGate.rowCount,
-      record.manifest.gateReasons.rowCount + 6,
-      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)}, this task appends one beside the scripts/defer-payload-cost.test.mjs row T002 landed, the scripts/defer-payload-record-shape.test.mjs row T003 landed, the scripts/defer-payload-cannot-tell.test.mjs row T004 appended, the scripts/defer-payload-pane.test.mjs row T005 appended and the scripts/defer-payload-unchanged.test.mjs row T006 appended`,
+      record.manifest.gateReasons.rowCount + 7,
+      `${GATE_REL} carries ${String(workingGate.rowCount)} row(s), where capture.head carried ${String(record.manifest.gateReasons.rowCount)}, this task appends one beside the scripts/defer-payload-cost.test.mjs row T002 landed, the scripts/defer-payload-record-shape.test.mjs row T003 landed, the scripts/defer-payload-cannot-tell.test.mjs row T004 appended, the scripts/defer-payload-pane.test.mjs row T005 appended, the scripts/defer-payload-unchanged.test.mjs row T006 appended and the scripts/m081-verdict-claims.test.mjs row T007 appended`,
     );
     assert.ok(workingGate.rows.includes(SUITE_REL));
     assert.ok(workingGate.rows.includes('scripts/defer-payload-cost.test.mjs'));
@@ -1365,6 +1369,10 @@ describe('the defer-payload-cost baseline record', () => {
     assert.ok(
       workingGate.rows.includes('scripts/defer-payload-unchanged.test.mjs'),
       `${GATE_REL} carries no SUITE_DIFF_REASONS row for scripts/defer-payload-unchanged.test.mjs, the row T006 appended`,
+    );
+    assert.ok(
+      workingGate.rows.includes('scripts/m081-verdict-claims.test.mjs'),
+      `${GATE_REL} carries no SUITE_DIFF_REASONS row for scripts/m081-verdict-claims.test.mjs, the row T007 appended`,
     );
     assert.deepEqual(
       record.manifest.recordings.rowsBesideOwn,

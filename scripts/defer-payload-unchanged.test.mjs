@@ -2447,11 +2447,11 @@ test('E20 the recordings manifest declares every record this milestone writes or
   const records = details.records;
   assert.equal(records.baselineRows, record.manifest.recordings.rows.length);
   assert.ok(records.manifestRows >= records.baselineRows);
-  assert.deepEqual(records.appendedRows, [
-    'research/raw/m081-defer-payload-cost-inputs.json',
-    'research/raw/m081-defer-payload-record.json',
-  ]);
-  assert.equal(records.censusRow, 'absent');
+  assert.equal(
+    records.appendedRows.join(','),
+    'research/raw/m081-defer-payload-cost-inputs.json,research/raw/m081-defer-payload-record.json,research/raw/m081-verdict-claims.json',
+  );
+  assert.equal(records.censusRow, 'scripts/m081-verdict-claims.test.mjs');
   assert.ok(records.requiredRecords.length >= MILESTONE_RECORDS.length);
   for (const evidence of records.requiredRecords) {
     assert.match(evidence.arm, /^M\d{3}_CAPTURE=1$/);
