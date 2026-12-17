@@ -3000,7 +3000,11 @@ function captureClaims(path) {
     ISO.test(recorded.capture.capturedAt)
       ? recorded.capture.capturedAt
       : currentInstant();
-  const head = currentHead();
+  const head =
+    typeof recorded?.capture?.head === 'string' &&
+    SHA.test(recorded.capture.head)
+      ? recorded.capture.head
+      : currentHead();
   const record = atRecordedDocumentLocations(derived(capturedAt, head));
   const candidate = canonical(record);
   let moved = 'the record had not been written';

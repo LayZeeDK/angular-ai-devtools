@@ -2449,7 +2449,7 @@ test('E20 the recordings manifest declares every record this milestone writes or
   assert.ok(records.manifestRows >= records.baselineRows);
   assert.equal(
     records.appendedRows.join(','),
-    'research/raw/m081-defer-payload-cost-inputs.json,research/raw/m081-defer-payload-record.json,research/raw/m081-verdict-claims.json',
+    'research/raw/m081-defer-payload-cost-inputs.json,research/raw/m081-defer-payload-record.json,research/raw/m081-verdict-claims.json,research/raw/m082-trigger-payoff-inputs.json,research/raw/m082-trigger-payoff-record.json,research/raw/m082-verdict-claims.json',
   );
   assert.equal(records.censusRow, 'scripts/m081-verdict-claims.test.mjs');
   assert.ok(records.requiredRecords.length >= MILESTONE_RECORDS.length);

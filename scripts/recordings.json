@@ -233,5 +233,10 @@
     "recording": "research/raw/m082-trigger-payoff-record.json",
     "suite": "scripts/trigger-payoff.test.mjs",
     "arm": "M082_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m082-verdict-claims.json",
+    "suite": "scripts/m082-verdict-claims.test.mjs",
+    "arm": "M082_CAPTURE=1"
   }
 ]

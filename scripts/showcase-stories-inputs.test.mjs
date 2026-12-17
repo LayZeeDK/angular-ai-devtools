@@ -1897,13 +1897,16 @@ describe('the showcase-stories baseline record', () => {
         'research/raw/m081-defer-payload-cost-inputs.json',
         'research/raw/m081-defer-payload-record.json',
         'research/raw/m081-verdict-claims.json',
+        'research/raw/m082-trigger-payoff-inputs.json',
+        'research/raw/m082-trigger-payoff-record.json',
+        'research/raw/m082-verdict-claims.json',
       ].sort(),
-      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row, the m080-verdict-claims row T008 landed and this milestone's three new rows belong there`,
+      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row, the m080-verdict-claims row, the three M081 rows, the m082-trigger-payoff-inputs row M082 T001 landed, the m082-trigger-payoff-record row M082 T002 landed and the m082-verdict-claims census row M082 T008 landed belong there`,
     );
     assert.equal(
       manifest.length - rows.length,
-      headManifest.length + 4,
-      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)} and four rows landed after it (this record's own row, research/raw/m080-verdict-claims.json and this milestone's three new rows)`,
+      headManifest.length + 7,
+      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)} and seven rows landed after it (this record's own row, research/raw/m080-verdict-claims.json, the three M081 rows, research/raw/m082-trigger-payoff-inputs.json, research/raw/m082-trigger-payoff-record.json and research/raw/m082-verdict-claims.json)`,
     );
     const gate = readWorking(GATE_REL);
     assert.ok(
