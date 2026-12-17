@@ -76,6 +76,7 @@ files:
   - scripts/teardown-leak.test.mjs
   - scripts/trigger-payoff-unchanged.test.mjs
   - scripts/trigger-payoff-inputs.test.mjs
+  - scripts/trigger-payoff-record-shape.test.mjs
 ---
 
 # T007 — Write this milestone's verdict-claims census and its record
@@ -228,3 +229,4 @@ M082_CAPTURE=1 node --test scripts/m082-verdict-claims.test.mjs && node --test s
 - pending — sliced by the planner at M082's plan gate. This Log records the armed capture's bytes and sha256 before and after, the head it recorded, the five criterion claims and twenty edge claims it derived, the suites the plan mapping resolved and the declaration count each was pinned to, and that every reader and enumerator suite passed.
 - 2026-12-17: task reset to pending — plan-files names the head-pinned records research/raw/m078-ds-story-inputs.json, m077-story-explain-inputs.json, m076-story-gap-inputs.json, m059-record-shapes.json and m055-record-shapes.json whose capture.head is not this landing head; declare their reader suite scripts/trigger-payoff-unchanged.test.mjs instead of the records
 - 2026-12-17: task reset to pending — plan-files names the head-pinned records research/raw/m081-verdict-claims.json and research/raw/m082-trigger-payoff-inputs.json whose capture.head is not this landing head; declare the reader suite scripts/trigger-payoff-inputs.test.mjs instead of the records
+- 2026-12-17: task reset to pending — plan-files names the head-pinned record research/raw/m082-trigger-payoff-inputs.json whose capture.head is not this landing head; declare its reader suite scripts/trigger-payoff-record-shape.test.mjs instead of the record
