@@ -66,6 +66,7 @@ files:
   - scripts/story-gap.test.mjs
   - scripts/teardown-leak.test.mjs
   - scripts/trigger-payoff-unchanged.test.mjs
+  - scripts/trigger-payoff-inputs.test.mjs
 ---
 
 # T011 — Re-derive the tutor shape record after the gate and record shape records
@@ -132,3 +133,4 @@ M055_CAPTURE=1 node --experimental-strip-types --test scripts/tutor-record-shape
 
 - pending — sliced by the planner at M082's plan gate. This Log records the re-derived record's bytes and sha256 before and after, the head recorded, the map rows and citations read, any fixed reading updated honestly and that no record was hand-edited.
 - 2026-12-17: task reset to pending — plan-files named the head-pinned records research/raw/m078-ds-story-inputs.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json and research/raw/m059-record-shapes.json whose capture.head is not this landing head; declare their reader suite scripts/trigger-payoff-unchanged.test.mjs instead of the records
+- 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m081-verdict-claims.json (capture.head b334115bb2094b0797307cd6dac5faca87f1a6ec, captured at M081) whose capture.head is not this landing head; declare its reader suite scripts/trigger-payoff-inputs.test.mjs instead of the record
