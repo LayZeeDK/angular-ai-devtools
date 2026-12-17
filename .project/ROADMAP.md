@@ -2706,8 +2706,8 @@ Open questions
 Depends on: [M078]
 Programme: Generation 4 · Batch: design system · Group: design system
 Surfaces: panel
-Status: pending
-Archive: null
+Status: shipped
+Archive: .project/archive/080-show-1-showcase-stories
 Integrated: null
 
 Goal: The design system's Storybook also hosts the six panel surfaces as showcase stories, so the shell and the surfaces are reviewed on one surface.
