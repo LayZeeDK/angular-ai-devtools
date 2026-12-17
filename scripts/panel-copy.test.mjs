@@ -1590,3 +1590,109 @@ test('the defer-payload-cost pane declares no sentence: its whole copy is a labe
       sentenceFailure.message,
   );
 });
+
+test('the trigger-payoff pane declares no sentence: its whole copy is a label table', async () => {
+  // M082 T005's pane: it renders the join's answer under nine labels and writes no sentence of its
+  // own, so the copy digest gains no row and the copy record gains no sentence. The row the armed
+  // copy-record writer derives for it names the same absence, and this pin keeps a sentence added
+  // to the pane from slipping past the copy suite by naming the string and the surface it wrote.
+  const triggerPayoff =
+    'apps/angular-ai-devtools/src/app/panel-trigger-payoff.ts';
+  const pane = await import(pathToFileURL(join(ROOT, triggerPayoff)).href);
+  assert.deepEqual(
+    Object.values(pane.LABELS),
+    [
+      'state',
+      'id',
+      'triggers',
+      'beforeState',
+      'beforeIncrementalHydrationState',
+      'afterState',
+      'afterIncrementalHydrationState',
+      'limit',
+      'reason',
+    ],
+    'the trigger-payoff pane renders under exactly these nine labels',
+  );
+  assert.deepEqual(
+    [...pane.FIELDS],
+    ['state', 'blocks', 'limit', 'reason'],
+    'the trigger-payoff pane enumerates the join’s four rendered fields and no fifth',
+  );
+  assert.deepEqual(
+    [...pane.STATES],
+    ['answered', 'cannot-tell'],
+    'the trigger-payoff pane enumerates the join’s two state words and no third',
+  );
+  assert.deepEqual(
+    [...pane.REASONS],
+    [
+      'no-observed-move',
+      'no-paired-observation',
+      'zero-configured-triggers',
+      'shared-or-unreadable-observation',
+      'record-unreadable',
+    ],
+    'the trigger-payoff pane enumerates the join’s five closed reason words and no sixth',
+  );
+  assert.deepEqual(
+    codeScan(triggerPayoff).sentences,
+    [],
+    `the trigger-payoff pane writes no sentence-shaped literal, so its whole copy is a label table; it carries ${JSON.stringify(codeScan(triggerPayoff).sentences)}`,
+  );
+  const census = JSON.parse(
+    readFileSync(join(ROOT, RECORD), 'utf8'),
+  ).surfaces.find((/** @type {any} */ row) => row.file === triggerPayoff);
+  assert.ok(
+    census !== undefined,
+    'the surface census carries a row for the trigger-payoff pane',
+  );
+  assert.equal(
+    census.id,
+    'trigger-payoff',
+    'the census row is named by the surface’s key',
+  );
+
+  // No digest row is the trigger-payoff pane's, so the digest gained none for a sentence it does
+  // not write, and the copy record's own counts did not move.
+  const digest = JSON.parse(readFileSync(join(ROOT, DIGEST), 'utf8'));
+  assert.deepEqual(
+    digest.entries.filter((entry) => entry.surface === 'trigger-payoff'),
+    [],
+    'the digest holds no row rendered by the trigger-payoff pane',
+  );
+
+  // Mutant: a remedy sentence added to the pane as a literal. The copy pin must redden naming the
+  // string it wrote and the surface it belongs to.
+  const sentence = 'reload the page to replay the configured trigger';
+  const mutated = sourceText(triggerPayoff).replace(
+    'export const ANSWERED = ',
+    `export const PANE_NOTE = '${sentence}';\nexport const ANSWERED = `,
+  );
+  assert.notEqual(
+    mutated,
+    sourceText(triggerPayoff),
+    'the sentence mutant must change the trigger-payoff pane',
+  );
+  const sentenceFailure = reddens(
+    () =>
+      assert.deepEqual(
+        sentencesOf(mutated),
+        [],
+        `the ${census.id} pane writes no sentence-shaped literal; it carries ${JSON.stringify(sentencesOf(mutated))}`,
+      ),
+    'a sentence the join did not produce',
+  );
+  assert.match(
+    sentenceFailure.message,
+    /reload the page to replay the configured trigger/,
+    'the sentence mutant must redden the copy pin naming the sentence: ' +
+      sentenceFailure.message,
+  );
+  assert.match(
+    sentenceFailure.message,
+    /trigger-payoff/,
+    'the sentence mutant must redden the copy pin naming the surface: ' +
+      sentenceFailure.message,
+  );
+});

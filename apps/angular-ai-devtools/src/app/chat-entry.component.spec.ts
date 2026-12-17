@@ -719,7 +719,12 @@ describe('the chat route', () => {
       'outlet', // M062 SC4 surface: the outlet the route configuration requested, the name the router state matched, that route's own path and each absence the record states, or the state that names why it cannot be told
       'story-index', // M075 SC2 surface: the story index one page's main frame carries — the named source `window.__STORYBOOK_PREVIEW__`, the count the index itself states and one row per story carrying that story's own id and title in the index's own order — or the named absence the join answered, with no story row, no count, no remedy and no sentence of its own
       'story-gap', // M076 SC4 surface: the components no story names and the stories naming an unknown component — each uncovered component `name` and each unknown-component story `id` verbatim in its own order — or the named absence the join answered, with no row of either kind, no remedy and no sentence of its own
-      ...['defer-payload-cost', 'visual-qa', 'tutor-foundations'], // M081 SC4 surface: the defer-payload-cost join's own answer — its state word, one row per block carrying that block's `id`, `state`, `incrementalHydrationState` and each of its `triggers` words, the paired entry's `name` and `transferSize` value with the field word `transferSize` on a `cost` row only, the closed reason word on a `cannot-tell` row only with no cost and no URL beside it, and the stated limit word — with no cause, no remedy and no sentence of its own; M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart; M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
+      ...[
+        'defer-payload-cost',
+        'trigger-payoff',
+        'visual-qa',
+        'tutor-foundations',
+      ], // M081 SC4 surface: the defer-payload-cost join's own answer — its state word, one row per block carrying that block's `id`, `state`, `incrementalHydrationState` and each of its `triggers` words, the paired entry's `name` and `transferSize` value with the field word `transferSize` on a `cost` row only, the closed reason word on a `cannot-tell` row only with no cost and no URL beside it, and the stated limit word — with no cause, no remedy and no sentence of its own; M082 SC4 surface: the trigger-payoff join's own answer — its state word, one row per block carrying that block's `id`, its configured `triggers` strings each on its own line and, on a `moved` row only, the before and after `state` and `incrementalHydrationState` words, the closed reason word on a `cannot-tell` row only with no trigger string and no state value beside it, and the stated limit word — with no cause, no remedy and no sentence of its own; M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart; M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
       'tutor-signals', // M057 SC1, SC3 surface: the effect node by label and index, its upstream nodes, the ordering absence, or the three absences named apart
       'tutor-routing', // M058 SC1, SC3 surface: the terminal event by class and id, the route node by its own path and stated fields, the two absences side by side, or the cannot-tell state
       'webmcp-rehearsal', // M053 SC1-3 surface: the tool the model chose beside the result the tool returned, or the absent handle, the refusal or the unreadable list, each named
@@ -769,7 +774,12 @@ describe('the chat route', () => {
       'outlet', // M062 SC4 surface: the outlet the route config requested, the name the router state matched, that route's path and each absence, or the cannot-tell state
       'story-index', // M075 SC2 surface: the story index or the named absence, one row per story carrying its own id and title
       'story-gap', // M076 SC4 surface: the components no story names and the stories naming an unknown component, or the named absence
-      ...['defer-payload-cost', 'visual-qa', 'tutor-foundations'], // M081 SC4 surface: the defer-payload-cost join's own answer — its state word, one row per block carrying that block's `id`, `state`, `incrementalHydrationState` and each of its `triggers` words, the paired entry's `name` and `transferSize` value with the field word `transferSize` on a `cost` row only, the closed reason word on a `cannot-tell` row only with no cost and no URL beside it, and the stated limit word — with no cause, no remedy and no sentence of its own; M054 SC1-3 surface; M055 SC1-3 surface
+      ...[
+        'defer-payload-cost',
+        'trigger-payoff',
+        'visual-qa',
+        'tutor-foundations',
+      ], // M081 SC4 surface: the defer-payload-cost join's own answer — its state word, one row per block carrying that block's `id`, `state`, `incrementalHydrationState` and each of its `triggers` words, the paired entry's `name` and `transferSize` value with the field word `transferSize` on a `cost` row only, the closed reason word on a `cannot-tell` row only with no cost and no URL beside it, and the stated limit word — with no cause, no remedy and no sentence of its own; M082 SC4 surface: the trigger-payoff join's own answer — its state word, one row per block carrying that block's `id`, its configured `triggers` strings each on its own line and, on a `moved` row only, the before and after `state` and `incrementalHydrationState` words, the closed reason word on a `cannot-tell` row only with no trigger string and no state value beside it, and the stated limit word — with no cause, no remedy and no sentence of its own; M054 SC1-3 surface; M055 SC1-3 surface
       'tutor-signals', // M057 SC1, SC3 surface
       'tutor-routing', // M058 SC1, SC3 surface
       'webmcp-rehearsal', // M053 SC1-3 surface
@@ -839,6 +849,7 @@ describe('the chat route', () => {
       'story-index',
       'story-gap',
       'defer-payload-cost',
+      'trigger-payoff',
       'webmcp-rehearsal',
       'webmcp',
       'teardown-leak',

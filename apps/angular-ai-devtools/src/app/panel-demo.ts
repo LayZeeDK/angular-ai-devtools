@@ -31,7 +31,7 @@ type Surface = {
   /** Present only on a surface that renders its parts apart; absent means one flat list. */
   readonly blocks?: readonly Block[];
 };
-
+// The sample facts each surface renders; the spec holds each one to the recording it came from. The M061 key above costs this map one line, and that line is paid for below by folding the `fields` note's last two lines into one, so every line the earlier surface records cite from 427 down — the loader resolution and the component template included — keeps its number. M062's `outlet` key costs the map one more line and is paid for the same way, by folding one more line of that note, so the region those records cite keeps its numbers again. M063's `guard-phase` key costs the map one more line and is paid for by folding the `onpush` note's two lines into one, so every cited line from 427 down keeps its number again. M064's `chunk-failure` key costs the map one more line and is paid for by folding the `resource` note's two last lines into one, so the region those records cite keeps its numbers once more. M065's `title-input` key costs the map one more line and is paid for by a second fold of that same `resource` note, so every cited line from 427 down keeps its number again. M066's `schema` key costs the map one more line and is paid for by a third fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more. M067's `field-binder` key costs the map one more line and is paid for by folding the `console` note's two lines into one, so every cited line from the loader resolution down — the component template, the loader resolution and every fact the surface records quote — keeps its number once more. M068's `head-state` key costs the map one more line and is paid for by a fourth fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more again. M076's `story-gap` key costs the map one more line and is paid for by folding the `linked-state` note's last line into its neighbour, so every cited line from the loader resolution down keeps its number once more. M081's `defer-payload-cost` key costs the map one more line and is paid for by folding one more line of that same `linked-state` note into its neighbour, so every cited line from the loader resolution down keeps its number once more again.
 const LOADERS: Record<
   string,
   () => Promise<{ default: (fact: unknown) => Surface }>
@@ -77,8 +77,8 @@ const LOADERS: Record<
   'story-index': () => import('./panel-story-index') as never,
   'story-gap': () => import('./panel-story-gap') as never,
   'defer-payload-cost': () => import('./panel-defer-payload-cost') as never,
+  'trigger-payoff': () => import('./panel-trigger-payoff') as never,
 };
-// The sample facts each surface renders; the spec holds each one to the recording it came from. The M061 key above costs this map one line, and that line is paid for below by folding the `fields` note's last two lines into one, so every line the earlier surface records cite from 427 down — the loader resolution and the component template included — keeps its number. M062's `outlet` key costs the map one more line and is paid for the same way, by folding one more line of that note, so the region those records cite keeps its numbers again. M063's `guard-phase` key costs the map one more line and is paid for by folding the `onpush` note's two lines into one, so every cited line from 427 down keeps its number again. M064's `chunk-failure` key costs the map one more line and is paid for by folding the `resource` note's two last lines into one, so the region those records cite keeps its numbers once more. M065's `title-input` key costs the map one more line and is paid for by a second fold of that same `resource` note, so every cited line from 427 down keeps its number again. M066's `schema` key costs the map one more line and is paid for by a third fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more. M067's `field-binder` key costs the map one more line and is paid for by folding the `console` note's two lines into one, so every cited line from the loader resolution down — the component template, the loader resolution and every fact the surface records quote — keeps its number once more. M068's `head-state` key costs the map one more line and is paid for by a fourth fold of that same `resource` note, so every cited line from the loader resolution down keeps its number once more again. M076's `story-gap` key costs the map one more line and is paid for by folding the `linked-state` note's last line into its neighbour, so every cited line from the loader resolution down keeps its number once more. M081's `defer-payload-cost` key costs the map one more line and is paid for by folding one more line of that same `linked-state` note into its neighbour, so every cited line from the loader resolution down keeps its number once more again.
 export const FACTS: Record<string, unknown> = {
   // The join's own field answer for the cross-field case (extension/field-state.js): every field valid, while the root carries its own error kind. The submit state is the recording's, not a label written here: M037's T001 re-captured `crossField.submitDisabled: true` for this exact shape in `research/raw/m031-field-state.json` and names the element it was read off (`submitElementId: 'submit'`), so the pane derives `submit: disabled` from that measured boolean. A fact carrying neither reading would be `cannot tell` in the join (INTENT.md SC4), which is why the demo carries the measured one.
   fields: {
@@ -1584,5 +1584,47 @@ FACTS['defer-payload-cost'] = {
     blockCount: 2,
     resourceCount: 3,
     window: { startTime: 51, endTime: 56 },
+  },
+};
+
+// The join's own answer (`extension/trigger-payoff.js`, T002) for the record T002 published in
+// `research/raw/m082-trigger-payoff-record.json`, entered here after the component for the reason
+// the facts above are: every cited line of this file is pinned where it sits, so a fact added inside
+// the literal would move the template, the loader resolution and the earlier facts those records
+// quote. A statement after the component pays for nothing.
+//
+// The answer is not written here by hand: `panel-demo.spec.ts` re-reads that record, evaluates the
+// shipped join from its own committed text and hands it the record verbatim, holding this fact to
+// that answer field for field, so a fact that drifted from the record or the join reddens there
+// rather than shipping. The `ssr-fixture-b0` block moved from `initial`/`dehydrated` to
+// `complete`/`hydrated` with the configured trigger strings `hydrate on interaction` and
+// `on idle` verbatim and in the record's own order, so it answers `moved`; `limit` is the join's
+// stated observation-window pairing limit, `reason` is `null` because the answer is `answered`,
+// and `observed` quotes the inputs the join was handed. No cause, no remedy, no fired-trigger claim
+// and no identity the answer did not carry is written beside them (N9, SC4).
+FACTS['trigger-payoff'] = {
+  state: 'answered',
+  blocks: [
+    {
+      id: 'ssr-fixture-b0',
+      triggers: ['hydrate on interaction', 'on idle'],
+      beforeState: 'initial',
+      beforeIncrementalHydrationState: 'dehydrated',
+      afterState: 'complete',
+      afterIncrementalHydrationState: 'hydrated',
+      outcome: 'moved',
+      reason: null,
+    },
+  ],
+  limit: 'observation-window-pairing-no-recorded-fired-trigger',
+  reason: null,
+  observed: {
+    blockCount: 1,
+    observationCount: 2,
+    observation: {
+      source: 'research/raw/ssr-defer.json',
+      measuredAt: '2026-10-12T09:50:57.440Z',
+      base: 'http://localhost:4223',
+    },
   },
 };

@@ -40,6 +40,7 @@ const surfaces = [
   'story-index',
   'story-gap',
   'defer-payload-cost',
+  'trigger-payoff',
   'visual-qa',
   'tutor-foundations',
   'tutor-signals',
@@ -150,8 +151,7 @@ function assertSurfaceRoutes(source) {
 }
 
 /**
- * E1's third reading: the routes are built, not written out. A route that spells its own surface in
- * route data is the per-surface literal this factory replaced — one surface's bytes copied back into the eager table — so it reddens here by count rather than passing as an extra working route.
+ * E1's third reading: the routes are built, not written out. A route that spells its own surface in route data is the per-surface literal this factory replaced — one surface's bytes copied back into the eager table — so it reddens here by count rather than passing as an extra working route.
  */
 function assertNoSpelledOutSurfaceRoutes(source) {
   const spelled = [...source.matchAll(/data:\s*\{\s*surface:\s*'/g)].length;
@@ -2088,5 +2088,94 @@ test('E4: every declared route surface has a panel-demo LOADERS key', () => {
       ) &&
       String(err.message).includes('missing: defer-payload-cost'),
     'removing the defer-payload-cost loader must fail naming the missing surface defer-payload-cost',
+  );
+
+  // The M082 surface, pinned here at the end of E4's body for the reason the M065..M081 blocks
+  // above state: the claims records count this suite's tests and cite the `E1:` and `E4:` lines by
+  // line, so no test is inserted between them. The route entry and the loader key are proved here
+  // instead, each by the mutant that drops it, and `trigger-payoff`'s entry costs the list no
+  // cited line because its two lines are paid for out of the notes above them.
+  const triggerPayoffSurfaceSource = readFileSync(
+    join(
+      ROOT,
+      'apps',
+      'angular-ai-devtools',
+      'src',
+      'app',
+      'panel-trigger-payoff.ts',
+    ),
+    'utf8',
+  );
+
+  // Green first, on the real files: the route is one entry of the list the factory is handed, the
+  // key is one entry of the map, and the pane is a module the key can reach.
+  assert.ok(
+    declaredSurfaces(routesSource).includes('trigger-payoff'),
+    'PANEL_SURFACES must carry the trigger-payoff entry this surface answers at, and it does not',
+  );
+  assert.equal(
+    routesSource.split("  'trigger-payoff',\n").length - 1,
+    1,
+    'the trigger-payoff route is one entry of PANEL_SURFACES, and one only',
+  );
+  assert.equal(
+    demoSource.split(
+      "  'trigger-payoff': () => import('./panel-trigger-payoff') as never,\n",
+    ).length - 1,
+    1,
+    'the demo carries exactly one trigger-payoff LOADERS key, importing this module',
+  );
+  assert.ok(
+    triggerPayoffSurfaceSource.includes('export function triggerPayoffPanel'),
+    'panel-trigger-payoff.ts must export triggerPayoffPanel, the function its loader key resolves',
+  );
+  // The property E3 holds for every pane it lists, held for this one where no cited line can move: the
+  // demo reaches the surface through its loader key and never calls the function itself, which is what
+  // keeps the pane out of the eager graph.
+  assert.ok(
+    !demoSource.includes('triggerPayoffPanel('),
+    'the demo calls no surface directly — triggerPayoffPanel( must arrive through its own loader',
+  );
+
+  // Mutant: the route dropped from the list the factory is handed. The route that named it goes with
+  // it, so the pin must fail naming the surface it left behind.
+  const withoutTriggerPayoffRoute = routesSource.replace(
+    "  'trigger-payoff',\n",
+    '',
+  );
+  assert.notEqual(
+    withoutTriggerPayoffRoute,
+    routesSource,
+    'the removed-trigger-payoff-route mutant must change app.routes.ts',
+  );
+  assert.throws(
+    () => assertSurfaceRoutes(withoutTriggerPayoffRoute),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes('route trigger-payoff must exist'),
+    'a table without the trigger-payoff route must fail naming the missing surface trigger-payoff',
+  );
+
+  // Mutant: the loader key dropped from LOADERS. A route entry with no loader beside it renders
+  // nothing, so the check must fail naming the key rather than passing on the surfaces before it.
+  const withoutTriggerPayoffLoader = demoSource.replace(
+    "  'trigger-payoff': () => import('./panel-trigger-payoff') as never,\n",
+    '',
+  );
+  assert.notEqual(
+    withoutTriggerPayoffLoader,
+    demoSource,
+    'the trigger-payoff loader mutant must change panel-demo.ts',
+  );
+  assert.throws(
+    () =>
+      assertAllSurfacesHaveLoaders(routesSource, withoutTriggerPayoffLoader),
+    (err) =>
+      err instanceof assert.AssertionError &&
+      String(err.message).includes(
+        'every app.routes.ts surface must have a panel-demo LOADERS key',
+      ) &&
+      String(err.message).includes('missing: trigger-payoff'),
+    'removing the trigger-payoff loader must fail naming the missing surface trigger-payoff',
   );
 });

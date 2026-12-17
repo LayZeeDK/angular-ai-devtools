@@ -121,6 +121,7 @@ import { appRoutes } from './app.routes';
 import { FACTS, PanelDemoComponent } from './panel-demo';
 import * as StoryGap from './panel-story-gap';
 import * as DeferPayloadCost from './panel-defer-payload-cost';
+import * as TriggerPayoff from './panel-trigger-payoff';
 import {
   CANNOT_TELL as SCHEMA_CANNOT_TELL,
   DECLARED as SCHEMA_DECLARED,
@@ -3070,7 +3071,7 @@ describe('the panel demo', () => {
     }
     expect(surfaceName).toBe('console');
 
-    // The whole table, in order and to the count — fifty-one paths, the same ordered list
+    // The whole table, in order and to the count — fifty-two paths, the same ordered list
     // `app.spec.ts`, `chat-entry.component.spec.ts` and `page-picker.component.spec.ts` pin. This suite reads the table for this one route, so without it an appended route would leave it green while the other suites reddened (M045 T007, M047 T003).
     expect(appRoutes.map((candidate) => candidate.path)).toEqual([
       '',
@@ -3107,6 +3108,7 @@ describe('the panel demo', () => {
       'story-index', // M075 SC2 surface: the story index one page's main frame carries — the named source `window.__STORYBOOK_PREVIEW__`, the count the index itself states and one row per story carrying that story's own id and title in the index's own order — or the named absence the join answered, with no story row, no count, no remedy and no sentence of its own
       'story-gap', // M076 SC4 surface: the components no story names and the stories naming an unknown component — each uncovered component `name` and each unknown-component story `id` verbatim in its own order — or the named absence the join answered, with no row of either kind, no remedy and no sentence of its own
       'defer-payload-cost', // M081 SC4 surface: the defer-payload-cost join's own answer — its state word, one row per block carrying that block's `id`, `state`, `incrementalHydrationState` and each of its `triggers` words, the paired entry's `name` and `transferSize` value with the field word `transferSize` on a `cost` row only, the closed reason word on a `cannot-tell` row only with no cost and no URL beside it, and the stated limit word — with no cause, no remedy and no sentence of its own
+      'trigger-payoff', // M082 SC4 surface: the trigger-payoff join's own answer — its state word, one row per block carrying that block's `id`, its configured `triggers` strings each on its own line and, on a `moved` row only, the before and after `state` and `incrementalHydrationState` words, the closed reason word on a `cannot-tell` row only with no trigger string and no state value beside it, and the stated limit word — with no cause, no remedy and no sentence of its own
       'visual-qa', // M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart
       'tutor-foundations', // M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
       'tutor-signals', // M057 SC1, SC3 surface: the effect node by label and index, its upstream nodes, the ordering absence, or the three absences named apart
@@ -3124,7 +3126,7 @@ describe('the panel demo', () => {
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
     ]);
-    expect(appRoutes).toHaveLength(51);
+    expect(appRoutes).toHaveLength(52);
 
     // The capture's own payload shape, and the digest the join reads: both are the recording's.
     expect(recording.capture.payload.keys).toEqual([
@@ -12838,5 +12840,225 @@ describe('the defer-payload-cost surface', () => {
         false,
       );
     }
+  });
+});
+
+/** The part of T002's M082 trigger-payoff-record this spec reads. */
+interface TriggerPayoffRecord {
+  observation: { source: string; measuredAt: string; base: string };
+  observations: { observationId: string; side: string }[];
+  blocks: { blockId: string; beforeId: string; afterId: string }[];
+}
+
+/** One block row of the trigger-payoff join's answer. */
+interface TriggerPayoffRow {
+  id: string;
+  triggers: string[] | null;
+  beforeState: string | null;
+  beforeIncrementalHydrationState: string | null;
+  afterState: string | null;
+  afterIncrementalHydrationState: string | null;
+  outcome: string;
+  reason: string | null;
+}
+
+/** The trigger-payoff join's answer: the five contract fields and no sixth. */
+interface TriggerPayoffAnswer {
+  state: string;
+  blocks: TriggerPayoffRow[];
+  limit: string | null;
+  reason: string | null;
+  observed: unknown;
+}
+
+/** The trigger-payoff namespace, as `extension/trigger-payoff.js` publishes it. */
+interface TriggerPayoffNamespace {
+  triggerPayoff(record: unknown): TriggerPayoffAnswer;
+}
+
+/** T002's M082 record and its text, inlined from disk the way every recording in this spec arrives. */
+function readTriggerPayoffRecord(): {
+  record: TriggerPayoffRecord;
+  text: string;
+} {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../research/raw/m082-trigger-payoff-record.json',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  const text = inlinedText(
+    modules,
+    'research/raw/m082-trigger-payoff-record.json',
+  );
+  return { record: JSON.parse(text) as TriggerPayoffRecord, text };
+}
+
+/** The committed text of the shipped trigger-payoff join, inlined from disk. */
+function triggerPayoffJoinSource(): string {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../extension/trigger-payoff.js',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  return inlinedText(modules, 'extension/trigger-payoff.js');
+}
+
+/**
+ * The join `extension/trigger-payoff.js` publishes on the global, evaluated from its own committed
+ * text: the demo's sample fact is held to the join's answer for the recorded record, and not to a
+ * copy of it. The module is an IIFE with no imports, so running it is the whole of loading it.
+ */
+function triggerPayoffJoin(): TriggerPayoffNamespace {
+  const source = triggerPayoffJoinSource();
+  new Function(source)();
+  const join = (globalThis as unknown as { angularAiTriggerPayoff?: unknown })
+    .angularAiTriggerPayoff;
+  if (typeof join !== 'function') {
+    throw new Error(
+      'extension/trigger-payoff.js published no angularAiTriggerPayoff',
+    );
+  }
+  return {
+    triggerPayoff: join as (record: unknown) => TriggerPayoffAnswer,
+  };
+}
+
+/**
+ * The pin the trigger-payoff fact is held to: the fact is the join's answer over the recorded
+ * record, field for field and row for row, and a difference names the block row or the field it
+ * dropped rather than only as a diff of two objects. Kept callable with a doctored answer, so a
+ * mutant that inlines a different fact reddens naming the record and the fact it changed.
+ */
+function assertTriggerPayoffFact(
+  fact: unknown,
+  expected: TriggerPayoffAnswer,
+  what: string,
+): void {
+  const got = fact as Partial<TriggerPayoffAnswer> | null | undefined;
+  if (got === null || got === undefined || typeof got !== 'object') {
+    throw new Error(`${what}: the trigger-payoff fact is not an answer object`);
+  }
+  if (got.state !== expected.state) {
+    throw new Error(
+      `${what}: the trigger-payoff fact reports state ${JSON.stringify(got.state)} where the join answered ${JSON.stringify(expected.state)} for research/raw/m082-trigger-payoff-record.json`,
+    );
+  }
+  if (got.limit !== expected.limit) {
+    throw new Error(
+      `${what}: the trigger-payoff fact reports limit ${JSON.stringify(got.limit)} where the join answered ${JSON.stringify(expected.limit)} for research/raw/m082-trigger-payoff-record.json`,
+    );
+  }
+  if (got.reason !== expected.reason) {
+    throw new Error(
+      `${what}: the trigger-payoff fact reports reason ${JSON.stringify(got.reason)} where the join answered ${JSON.stringify(expected.reason)} for research/raw/m082-trigger-payoff-record.json`,
+    );
+  }
+  if (!Array.isArray(got.blocks)) {
+    throw new Error(`${what}: the trigger-payoff fact carries no blocks list`);
+  }
+  if (got.blocks.length !== expected.blocks.length) {
+    throw new Error(
+      `${what}: the trigger-payoff fact carries ${String(got.blocks.length)} block row(s) where the join answered ${String(expected.blocks.length)} for research/raw/m082-trigger-payoff-record.json`,
+    );
+  }
+  for (const row of expected.blocks) {
+    const recorded = got.blocks.find((candidate) => candidate.id === row.id);
+    if (recorded === undefined) {
+      throw new Error(
+        `${what}: the trigger-payoff fact dropped the block ${JSON.stringify(row.id)} the join answered for research/raw/m082-trigger-payoff-record.json`,
+      );
+    }
+    for (const key of [
+      'beforeState',
+      'beforeIncrementalHydrationState',
+      'afterState',
+      'afterIncrementalHydrationState',
+      'outcome',
+      'reason',
+    ] as const) {
+      if (recorded[key] !== row[key]) {
+        throw new Error(
+          `${what}: the trigger-payoff fact carries ${JSON.stringify(recorded[key])} for ${key} on ${JSON.stringify(row.id)} where the join answered ${JSON.stringify(row[key])} for research/raw/m082-trigger-payoff-record.json`,
+        );
+      }
+    }
+    if (JSON.stringify(recorded.triggers) !== JSON.stringify(row.triggers)) {
+      throw new Error(
+        `${what}: the trigger-payoff fact lists the triggers of ${JSON.stringify(row.id)} as ${JSON.stringify(recorded.triggers)} where the join answered ${JSON.stringify(row.triggers)} for research/raw/m082-trigger-payoff-record.json`,
+      );
+    }
+  }
+  if (JSON.stringify(got.observed) !== JSON.stringify(expected.observed)) {
+    throw new Error(
+      `${what}: the trigger-payoff fact's observed quote is not the inputs the join was handed for research/raw/m082-trigger-payoff-record.json`,
+    );
+  }
+}
+
+describe('the trigger-payoff surface', () => {
+  it('E13: the sample fact is the shipped join’s own answer over T002’s recorded record, field for field', async () => {
+    const join = triggerPayoffJoin();
+    const { record, text } = readTriggerPayoffRecord();
+    const expected = JSON.parse(
+      JSON.stringify(join.triggerPayoff(record)),
+    ) as TriggerPayoffAnswer;
+    const fact = FACTS['trigger-payoff'];
+
+    expect(Object.keys(expected)).toEqual([
+      'state',
+      'blocks',
+      'limit',
+      'reason',
+      'observed',
+    ]);
+    expect(text).toContain('"schema": "m082-trigger-payoff-record/v1"');
+    expect(expected.state).toBe('answered');
+    expect(expected.blocks.map((row) => row.id)).toEqual(['ssr-fixture-b0']);
+    expect(expected.blocks.map((row) => row.outcome)).toEqual(['moved']);
+
+    assertTriggerPayoffFact(fact, expected, 'the trigger-payoff fact');
+    expect(Object.keys(fact as object)).toEqual(Object.keys(expected));
+
+    // Mutant: a fact inlined from another answer — the moved row carrying a different before
+    // state. The pin must redden naming the record, the fact and the block it changed.
+    const inlined = {
+      ...expected,
+      blocks: expected.blocks.map((row) => ({
+        ...row,
+        beforeState: 'complete',
+      })),
+    };
+    expect(JSON.stringify(inlined)).not.toBe(JSON.stringify(expected));
+    const factFailure = reddens(
+      () =>
+        assertTriggerPayoffFact(inlined, expected, 'the trigger-payoff fact'),
+      'a fact inlined from another answer',
+    );
+    expect(factFailure.message).toContain('trigger-payoff');
+    expect(factFailure.message).toContain('ssr-fixture-b0');
+    expect(factFailure.message).toContain('beforeState');
+    expect(factFailure.message).toContain(
+      'research/raw/m082-trigger-payoff-record.json',
+    );
+
+    // The route is the one the user clicks: lazy, installed through the demo, named in route data.
+    const route = appRoutes.find(
+      (candidate) => candidate.path === 'trigger-payoff',
+    );
+    if (route === undefined || route.loadComponent === undefined) {
+      throw new Error('the trigger-payoff surface must exist and load lazily');
+    }
+    expect(route.component).toBeUndefined();
+    expect(await route.loadComponent()).toBe(PanelDemoComponent);
+    expect(route.data?.['surface']).toBe('trigger-payoff');
+    expect(route.data?.['surface']).not.toBe('defer-payload-cost');
+    expect(
+      appRoutes.filter((candidate) => candidate.path === 'trigger-payoff'),
+    ).toHaveLength(1);
+
+    // The demo renders the pane the module answers, and the pane is the loader key's own module.
+    const demo = await renderDemo('trigger-payoff');
+    const pane = TriggerPayoff.triggerPayoffPanel(FACTS['trigger-payoff']);
+    expect(demo.state()).toBe(expected.state);
+    expect(demo.lines()).toEqual(pane.lines);
+    expect(demo.text()).toBe(demo.lines().join('\n'));
   });
 });
