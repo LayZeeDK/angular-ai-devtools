@@ -54,14 +54,14 @@ const PREVIOUS_SUITE_REL = 'scripts/defer-payload-cannot-tell.test.mjs';
 const SURFACE = 'defer-payload-cost';
 
 /** The counts this landing moves, each read from the tree rather than typed into a record. */
-const PANEL_SURFACES_COUNT = 41;
-const LOADER_KEYS_COUNT = 41;
+const PANEL_SURFACES_COUNT = 42;
+const LOADER_KEYS_COUNT = 42;
 const WRITTEN_ROUTES_COUNT = 10;
-const ORDERED_PATHS_COUNT = 51;
+const ORDERED_PATHS_COUNT = 52;
 const DIGEST_ROWS_COUNT = 204;
 const COPY_RECORD_SURFACES_COUNT = 31;
 const COPY_RECORD_SENTENCES_COUNT = 213;
-const M061_SURFACE_ROWS_COUNT = 19;
+const M061_SURFACE_ROWS_COUNT = 20;
 
 const CONTRACT_STATES = ['answered', 'cannot-tell'];
 const CONTRACT_REASONS = [
@@ -967,8 +967,8 @@ function assertBudgetMove(budgetText, label) {
   );
   assert.equal(
     constants.milestoneBudgetMove.milestone,
-    'M081',
-    `${label}: MILESTONE_BUDGET_MOVE names ${JSON.stringify(constants.milestoneBudgetMove.milestone)}, where M081 is the milestone that declares this landing's cost`,
+    'M082',
+    `${label}: MILESTONE_BUDGET_MOVE names ${JSON.stringify(constants.milestoneBudgetMove.milestone)}, where M082 is the milestone that declares this landing's cost`,
   );
   assert.ok(
     constants.milestoneBudgetMove.costKb > 0,
@@ -976,13 +976,13 @@ function assertBudgetMove(budgetText, label) {
   );
   assert.equal(
     constants.milestoneBudgetMove.costKb,
-    75.97,
-    `${label}: MILESTONE_BUDGET_MOVE declares costKb ${String(constants.milestoneBudgetMove.costKb)}, where M081's measured eager share is 0.02 kB over the 75.95 kB M079 declared — a cumulative 75.97 kB`,
+    75.99,
+    `${label}: MILESTONE_BUDGET_MOVE declares costKb ${String(constants.milestoneBudgetMove.costKb)}, where M082's measured eager share is 0.02 kB over the 75.97 kB M081 declared — a cumulative 75.99 kB`,
   );
   assert.equal(
     constants.milestoneInitialKb,
-    611.41,
-    `${label}: the derived ceiling reads ${String(constants.milestoneInitialKb)}, where the declared 75.97 kB over 535.44 kB is 611.41 kB`,
+    611.43,
+    `${label}: the derived ceiling reads ${String(constants.milestoneInitialKb)}, where the declared 75.99 kB over 535.44 kB is 611.43 kB`,
   );
   assert.equal(
     constants.milestoneInitialKb,
@@ -1275,7 +1275,7 @@ describe('E15 the pane renders exactly the join’s answer and nothing beside it
 // ------------------------------------------- E16: the enumerating pins moved ----
 
 describe('E16 the enumerating pins moved together in one landing', () => {
-  it('E16 PANEL_SURFACES carries 41 names, LOADERS 41 keys, 10 written routes and 51 ordered paths, and the M061 counts and copy record name the new pane', (t) => {
+  it('E16 PANEL_SURFACES carries 42 names, LOADERS 42 keys, 10 written routes and 52 ordered paths, and the M061 counts and copy record name the new pane', (t) => {
     const pins = panelPinsOf();
     assertPanelPins(pins, 'the committed tree');
     assertCensusRow(M061_TEXT, 'the committed census');
@@ -1484,9 +1484,13 @@ describe('E16 the enumerating pins moved together in one landing', () => {
     );
 
     // Mutant: a second census row for the same file, so one surface would be measured twice.
+    const paneRow = m061.surfaces.find(
+      (/** @type {any} */ row) => row.file === PANE_REL,
+    );
+    assert.ok(paneRow, `${M061_REL} carries no surface row for ${PANE_REL}`);
     const doubledRow = JSON.stringify({
       ...m061,
-      surfaces: [...m061.surfaces, m061.surfaces[m061.surfaces.length - 1]],
+      surfaces: [...m061.surfaces, paneRow],
     });
     assert.notEqual(
       doubledRow,
@@ -1868,7 +1872,7 @@ describe('E18 the pane renders every value verbatim', () => {
 // ------------------------------------------------------- E19: the budget move ----
 
 describe('E19 the budget constants keep the ceiling the measurement plus its declared move', () => {
-  it('E19 the budget constants keep EXPECTED_INITIAL_BUDGET at 520kb/1mb, PRE_MILESTONE_INITIAL_KB at 535.44 and MILESTONE_BUDGET_MOVE naming M081 with its measured share', (t) => {
+  it('E19 the budget constants keep EXPECTED_INITIAL_BUDGET at 520kb/1mb, PRE_MILESTONE_INITIAL_KB at 535.44 and MILESTONE_BUDGET_MOVE naming M082 with its measured share', (t) => {
     const constants = assertBudgetMove(BUDGET_TEXT, 'the committed budget');
 
     // The reason states a measured byte total, so a move carried without its measurement reddens.
@@ -1883,8 +1887,8 @@ describe('E19 the budget constants keep the ceiling the measurement plus its dec
     );
     assert.match(
       move,
-      /M081/,
-      'the declared move names M081, the milestone that buys the bytes it declares',
+      /M082/,
+      'the declared move names M082, the milestone that buys the bytes it declares',
     );
     assert.match(
       move,
@@ -1893,8 +1897,8 @@ describe('E19 the budget constants keep the ceiling the measurement plus its dec
     );
     assert.match(
       move,
-      /611,406 B/,
-      'the declared move states its measured byte total 611,406 B, so the ceiling is a measurement plus its declared cost',
+      /611,424 B/,
+      'the declared move states its measured byte total 611,424 B, so the ceiling is a measurement plus its declared cost',
     );
     assert.match(
       move,
@@ -1912,7 +1916,7 @@ describe('E19 the budget constants keep the ceiling the measurement plus its dec
     reddens(
       'a ceiling raised by a whole kB',
       () => assertBudgetMove(raised, 'the raised-ceiling mutant'),
-      ['MILESTONE_BUDGET_MOVE', 'M081'],
+      ['MILESTONE_BUDGET_MOVE', 'M082'],
     );
 
     // Mutant: the warning ceiling widened, which is how a regression gets hidden.
@@ -1944,14 +1948,14 @@ describe('E19 the budget constants keep the ceiling the measurement plus its dec
     // Mutant: the move still naming the milestone whose ceiling it inherited.
     const staleMilestone = replaceOnce(
       BUDGET_TEXT,
-      "  milestone: 'M081',",
+      "  milestone: 'M082',",
       "  milestone: 'M079',",
       'the stale milestone mutant',
     );
     reddens(
       'a stale milestone on the declared move',
       () => assertBudgetMove(staleMilestone, 'the stale-milestone mutant'),
-      ['MILESTONE_BUDGET_MOVE', 'M081'],
+      ['MILESTONE_BUDGET_MOVE', 'M082'],
     );
 
     // Mutant: a ceiling set independently of its reason — the derived constant pinned at a figure
@@ -1959,7 +1963,7 @@ describe('E19 the budget constants keep the ceiling the measurement plus its dec
     const independentCeiling = replaceOnce(
       BUDGET_TEXT,
       'Math.round((PRE_MILESTONE_INITIAL_KB + MILESTONE_BUDGET_MOVE.costKb) * 100) /\n  100;',
-      '611.41;',
+      '611.43;',
       'the independent ceiling mutant',
     );
     reddens(
@@ -1969,7 +1973,7 @@ describe('E19 the budget constants keep the ceiling the measurement plus its dec
       ['MILESTONE_INITIAL_KB', 'baseline plus the declared move'],
     );
     t.diagnostic(
-      `E19 budget: EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB, MILESTONE_BUDGET_MOVE naming M081 at ${String(constants.milestoneBudgetMove.costKb)} kB and the derived ceiling ${String(constants.milestoneInitialKb)} kB`,
+      `E19 budget: EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB, MILESTONE_BUDGET_MOVE naming M082 at ${String(constants.milestoneBudgetMove.costKb)} kB and the derived ceiling ${String(constants.milestoneInitialKb)} kB`,
     );
   });
 });

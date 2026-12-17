@@ -14,7 +14,7 @@
 // The states of SC5:
 //
 //   budget-boundary (E19)   `EXPECTED_INITIAL_BUDGET` stays `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB`
-//                           stays 535.44 kB and `MILESTONE_BUDGET_MOVE` names M081 with its measured
+//                           stays 535.44 kB and `MILESTONE_BUDGET_MOVE` names M082 with its measured
 //                           eager share stated in its reason beside the measured byte total and the
 //                           eager file growth, at the derived ceiling `(baseline + costKb).toFixed(2)`;
 //                           the ceiling holds the measured byte total while one byte over it fails,
@@ -83,6 +83,7 @@ const BACKGROUND_REL = 'extension/background.js';
 const RELAY_REL = 'extension/relay.js';
 const EXTENSION_DIR = 'extension';
 const JOIN_REL = 'extension/defer-payload-cost.js';
+const TRIGGER_JOIN_REL = 'extension/trigger-payoff.js';
 const PANE_REL = 'apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts';
 const PACKAGE_REL = 'package.json';
 const PACKAGE_LOCK_REL = 'package-lock.json';
@@ -94,7 +95,8 @@ const CENSUS_RECORD_REL = 'research/raw/m081-verdict-claims.json';
 const EXPECTED_BUDGET = { maximumWarning: '520kb', maximumError: '1mb' };
 const PRE_MILESTONE_INITIAL_KB = 535.44;
 const BASELINE_MOVE = { milestone: 'M079', costKb: 75.95, ceilingKb: 611.39 };
-const DECLARED_MILESTONE = 'M081';
+const PREVIOUS_DECLARED_MOVE = { milestone: 'M081', costKb: 75.97 };
+const DECLARED_MILESTONE = 'M082';
 
 /** The records this milestone writes or re-derives, each with the role it plays in the milestone. */
 const MILESTONE_RECORDS = [
@@ -1101,31 +1103,32 @@ function verifyUnchanged(inputs, baseline) {
     );
   }
   const moveBlock = budgetText.slice(moveStart, moveEnd);
-  const m081At = moveBlock.lastIndexOf('M081');
-  if (m081At < 0) {
+  const moveAt = moveBlock.lastIndexOf(DECLARED_MILESTONE);
+  if (moveAt < 0) {
     fail(
-      `${BUDGET_REL}: MILESTONE_BUDGET_MOVE names M081 nowhere in its reason, so its own measured share and byte evidence cannot be read`,
+      `${BUDGET_REL}: MILESTONE_BUDGET_MOVE names ${DECLARED_MILESTONE} nowhere in its reason, so its own measured share and byte evidence cannot be read`,
     );
   }
-  const m081Block = moveBlock.slice(m081At);
-  const shareMatch =
-    /M081[^\n]{0,80}?adds its share of (\d+(?:\.\d+)?) kB/.exec(m081Block);
+  const moveSegment = moveBlock.slice(moveAt);
+  const shareMatch = new RegExp(
+    `${DECLARED_MILESTONE}[^\\n]{0,80}?adds its share of (\\d+(?:\\.\\d+)?) kB`,
+  ).exec(moveSegment);
   if (shareMatch === null) {
     fail(
-      `${BUDGET_REL}: MILESTONE_BUDGET_MOVE states no M081 measured eager share, where M081's share over the ${String(BASELINE_MOVE.costKb)} kB ${BASELINE_MOVE.milestone} declared is ${String(Number((move.costKb - BASELINE_MOVE.costKb).toFixed(2)))} kB`,
+      `${BUDGET_REL}: MILESTONE_BUDGET_MOVE states no ${DECLARED_MILESTONE} measured eager share, where ${DECLARED_MILESTONE}'s share over the ${String(PREVIOUS_DECLARED_MOVE.costKb)} kB ${PREVIOUS_DECLARED_MOVE.milestone} declared is ${String(Number((move.costKb - PREVIOUS_DECLARED_MOVE.costKb).toFixed(2)))} kB`,
     );
   }
   const shareKb = Number(shareMatch[1]);
   const expectedShareKb = Number(
-    (move.costKb - BASELINE_MOVE.costKb).toFixed(2),
+    (move.costKb - PREVIOUS_DECLARED_MOVE.costKb).toFixed(2),
   );
   if (shareKb !== expectedShareKb) {
     fail(
-      `${BUDGET_REL}: MILESTONE_BUDGET_MOVE states M081's measured share as ${String(shareKb)} kB, where costKb ${String(move.costKb)} kB over the ${String(BASELINE_MOVE.costKb)} kB ${BASELINE_MOVE.milestone} declared is ${String(expectedShareKb)} kB — the reason and the declared cost disagree`,
+      `${BUDGET_REL}: MILESTONE_BUDGET_MOVE states ${DECLARED_MILESTONE}'s measured share as ${String(shareKb)} kB, where costKb ${String(move.costKb)} kB over the ${String(PREVIOUS_DECLARED_MOVE.costKb)} kB ${PREVIOUS_DECLARED_MOVE.milestone} declared is ${String(expectedShareKb)} kB — the reason and the declared cost disagree`,
     );
   }
   const measuredMatches = [
-    ...m081Block.matchAll(/at\s+([\d,]+)\s+B\s+\(([\d.]+)\s+kB\)/g),
+    ...moveSegment.matchAll(/at\s+([\d,]+)\s+B\s+\(([\d.]+)\s+kB\)/g),
   ];
   if (measuredMatches.length === 0) {
     fail(
@@ -1145,19 +1148,19 @@ function verifyUnchanged(inputs, baseline) {
       `${BUDGET_REL}: the measured total ${String(measuredBytes)} B does not state ${String(Number((measuredBytes / 1000).toFixed(2)))} kB, where it reads ${String(measuredKb)} kB`,
     );
   }
-  if (!/eager/.test(m081Block)) {
+  if (!/eager/.test(moveSegment)) {
     fail(
       `${BUDGET_REL}: MILESTONE_BUDGET_MOVE states no eager file evidence, where the declared share names the eager files that grew`,
     );
   }
-  if (!/main\.js/.test(m081Block)) {
+  if (!/main\.js/.test(moveSegment)) {
     fail(
       `${BUDGET_REL}: MILESTONE_BUDGET_MOVE names no eager file (main.js) that grew, where the share is evidence rather than an adjective`,
     );
   }
   const growthMatch =
     /main\.js[^\n]{0,40}?grew (\d+) B \(([\d,]+) B → ([\d,]+) B\)/.exec(
-      m081Block,
+      moveSegment,
     );
   if (growthMatch === null) {
     fail(
@@ -1564,9 +1567,9 @@ function verifyUnchanged(inputs, baseline) {
   const addedRuntime = inputs.extensionFiles.filter(
     (rel) => !baselineRuntime.has(rel),
   );
-  if (asJson(addedRuntime) !== asJson([JOIN_REL])) {
+  if (asJson(addedRuntime) !== asJson([JOIN_REL, TRIGGER_JOIN_REL])) {
     fail(
-      `${EXTENSION_DIR}: carries the added runtime file(s) ${asJson(addedRuntime)}, where the only extension runtime file this milestone adds is ${JOIN_REL}, the pure defer-payload join — no content script, manifest entry or second runtime file is added`,
+      `${EXTENSION_DIR}: carries the added runtime file(s) ${asJson(addedRuntime)}, where the only extension runtime files these milestones add are ${JOIN_REL} and ${TRIGGER_JOIN_REL}, the pure defer-payload and trigger-payoff joins — no content script, manifest entry or other runtime file is added`,
     );
   }
   for (const rel of baseline.extensionRuntimePaths) {
@@ -2299,13 +2302,13 @@ function simulateWriterRuns(rules, initialSha) {
 
 // ------------------------------------------------------------ the green runs ----
 
-test('E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M081 with its measured share, byte total and eager evidence at the derived ceiling', (t) => {
+test('E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILESTONE_INITIAL_KB 535.44 kB and MILESTONE_BUDGET_MOVE naming M082 with its measured share, byte total and eager evidence at the derived ceiling', (t) => {
   const { inputs } = realState();
   const details = verify(inputs);
   const budget = details.budget;
   assert.deepEqual(budget.expectedInitialBudget, EXPECTED_BUDGET);
   assert.equal(budget.preMilestoneInitialKb, PRE_MILESTONE_INITIAL_KB);
-  assert.equal(budget.milestoneBudgetMove.milestone, 'M081');
+  assert.equal(budget.milestoneBudgetMove.milestone, 'M082');
   assert.equal(budget.baselineBudget.milestone, 'M079');
   assert.equal(budget.baselineBudget.costKb, 75.95);
   assert.ok(
@@ -2315,18 +2318,18 @@ test('E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILES
   assert.equal(
     budget.shareKb,
     0.02,
-    `M081's measured eager share reads ${String(budget.shareKb)} kB`,
+    `M082's measured eager share reads ${String(budget.shareKb)} kB`,
   );
-  assert.equal(budget.ceilingKb, 611.41);
-  assert.equal(budget.ceilingBytes, 611410);
-  assert.equal(budget.measuredBytes, 611406);
+  assert.equal(budget.ceilingKb, 611.43);
+  assert.equal(budget.ceilingBytes, 611430);
+  assert.equal(budget.measuredBytes, 611424);
   assert.ok(
-    budget.slackBytes >= 0 && budget.slackBytes === 4,
+    budget.slackBytes >= 0 && budget.slackBytes === 6,
     `the ceiling holds the measured total with ${String(budget.slackBytes)} B of slack`,
   );
-  assert.equal(budget.eagerGrowth.grewBytes, 20);
-  assert.equal(budget.eagerGrowth.fromBytes, 162334);
-  assert.equal(budget.eagerGrowth.toBytes, 162354);
+  assert.equal(budget.eagerGrowth.grewBytes, 18);
+  assert.equal(budget.eagerGrowth.fromBytes, 162354);
+  assert.equal(budget.eagerGrowth.toBytes, 162372);
   // The computed ceiling holds the measured total, and one byte over the ceiling fails.
   assert.equal(
     assertBudgetCeiling(
@@ -2354,7 +2357,7 @@ test('E19 the budget boundary keeps EXPECTED_INITIAL_BUDGET 520kb/1mb, PRE_MILES
     'one byte over the ceiling must fail naming the byte and the ceiling',
   );
   t.diagnostic(
-    `E19 budget: EXPECTED_INITIAL_BUDGET ${asJson(budget.expectedInitialBudget)}, PRE_MILESTONE_INITIAL_KB ${String(budget.preMilestoneInitialKb)} kB, MILESTONE_BUDGET_MOVE ${asJson(budget.milestoneBudgetMove)} over the ${asJson(budget.baselineBudget)} ${budget.baselineBudget.milestone} move, M081's share ${String(budget.shareKb)} kB, measured ${String(budget.measuredBytes)} B (${String(budget.measuredKb)} kB), ceiling ${String(budget.ceilingKb)} kB (${String(budget.ceilingBytes)} B), slack ${String(budget.slackBytes)} B, eager main.js grew ${String(budget.eagerGrowth.grewBytes)} B (${String(budget.eagerGrowth.fromBytes)} B → ${String(budget.eagerGrowth.toBytes)} B)`,
+    `E19 budget: EXPECTED_INITIAL_BUDGET ${asJson(budget.expectedInitialBudget)}, PRE_MILESTONE_INITIAL_KB ${String(budget.preMilestoneInitialKb)} kB, MILESTONE_BUDGET_MOVE ${asJson(budget.milestoneBudgetMove)} over the ${asJson(budget.baselineBudget)} ${budget.baselineBudget.milestone} move, M082's share ${String(budget.shareKb)} kB, measured ${String(budget.measuredBytes)} B (${String(budget.measuredKb)} kB), ceiling ${String(budget.ceilingKb)} kB (${String(budget.ceilingBytes)} B), slack ${String(budget.slackBytes)} B, eager main.js grew ${String(budget.eagerGrowth.grewBytes)} B (${String(budget.eagerGrowth.fromBytes)} B → ${String(budget.eagerGrowth.toBytes)} B)`,
   );
 });
 
@@ -2407,14 +2410,14 @@ test('E19 mutants: raising the ceiling, editing the baseline or omitting the mea
       (copy) => {
         copy.budgetText = replaceOnce(
           copy.budgetText,
-          'adds its share of 0.02 kB',
-          'adds its share',
+          'M082 (2026-12-17) adds its share of 0.02 kB',
+          'M082 (2026-12-17) adds its share',
           'the omitted-share mutant',
         );
       },
       (message) => {
         assert.ok(message.includes(BUDGET_REL), message);
-        assert.ok(message.includes('M081'), message);
+        assert.ok(message.includes('M082'), message);
         assert.ok(message.includes('0.02'), message);
       },
       'omitting the measured share must redden naming the value it moved',
@@ -2564,7 +2567,7 @@ test('E21 the pinned explainer sources, the fixture trees, the extension manifes
   assert.equal(vetoes.fixtureTrees['spikes/ng222-ssr'].files, 29);
   assert.equal(vetoes.fixtureTrees['spikes/ng222-app'].files, 53);
   assert.ok(vetoes.extensionRuntimeFiles > 0);
-  assert.deepEqual(vetoes.addedRuntimeFiles, [JOIN_REL]);
+  assert.deepEqual(vetoes.addedRuntimeFiles, [JOIN_REL, TRIGGER_JOIN_REL]);
   assert.equal(vetoes.dependencies, 9);
   assert.equal(vetoes.devDependencies, 23);
   assert.equal(vetoes.pins, 4);

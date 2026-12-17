@@ -17,10 +17,10 @@
 //     declaration's own source text, beside the sha256 of its file;
 //   - the eight pin suites with their paths and sha256;
 //   - the token stylesheet's line count, byte length and sha256;
-//   - every panel pin re-measured from the tree on every run rather than typed: the 41
+//   - every panel pin re-measured from the tree on every run rather than typed: the 42
 //     `PANEL_SURFACES` names and the 10 written route literals parsed from `app.routes.ts`, the
-//     `EXPECTED_INITIAL_BUDGET` 520kb/1mb and `PRE_MILESTONE_INITIAL_KB` 535.44 with the M081
-//     `MILESTONE_BUDGET_MOVE` 75.97 kB and its 611.41 kB ceiling parsed from the budget suite's own
+//     `EXPECTED_INITIAL_BUDGET` 520kb/1mb and `PRE_MILESTONE_INITIAL_KB` 535.44 with the M082
+//     `MILESTONE_BUDGET_MOVE` 75.99 kB and its 611.43 kB ceiling parsed from the budget suite's own
 //     constants, the `tsconfig.check.json` include and `tsconfig.app.json` include and exclude, the
 //     panel test target's include and exclude, the `test` chain's stages and globs parsed from
 //     `package.json`, and the recordings rows counted beside this record's own row;
@@ -1111,8 +1111,8 @@ describe('the design-system declaration baseline and the measured pins', () => {
     const measured = derived.measured;
     assert.equal(
       measured.panelSurfaces,
-      41,
-      `the panel declares ${String(measured.panelSurfaces)} PANEL_SURFACES names, where this head carries 41`,
+      42,
+      `the panel declares ${String(measured.panelSurfaces)} PANEL_SURFACES names, where this head carries 42`,
     );
     assert.equal(
       measured.writtenRouteLiterals,
@@ -1136,18 +1136,18 @@ describe('the design-system declaration baseline and the measured pins', () => {
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.milestone,
-      'M081',
-      `MILESTONE_BUDGET_MOVE names ${JSON.stringify(measured.bundle.milestoneBudgetMove.milestone)}, where the recorded move is M081`,
+      'M082',
+      `MILESTONE_BUDGET_MOVE names ${JSON.stringify(measured.bundle.milestoneBudgetMove.milestone)}, where the recorded move is M082`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.costKb,
-      75.97,
-      `MILESTONE_BUDGET_MOVE costKb reads ${String(measured.bundle.milestoneBudgetMove.costKb)}, where the recorded move is 75.97`,
+      75.99,
+      `MILESTONE_BUDGET_MOVE costKb reads ${String(measured.bundle.milestoneBudgetMove.costKb)}, where the recorded move is 75.99`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.ceilingKb,
-      611.41,
-      `the declared ceiling reads ${String(measured.bundle.milestoneBudgetMove.ceilingKb)}, where 535.44 + 75.97 is 611.41`,
+      611.43,
+      `the declared ceiling reads ${String(measured.bundle.milestoneBudgetMove.ceilingKb)}, where 535.44 + 75.99 is 611.43`,
     );
     assert.equal(
       measured.bundle.milestoneBudgetMove.ceilingKb,

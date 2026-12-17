@@ -74,7 +74,7 @@
     },
     {
       "path": "scripts/panel-copy.test.mjs",
-      "sha256": "c9bab50712e0c7e9c7b2eecc36a8ee081265f5f28892bc8808a89be4d065a892"
+      "sha256": "2f782aceb31c9182e6cbbe51d680713dccb2543b5743a76ff2add2ee00b3b921"
     }
   ],
   "stylesheet": {
@@ -85,7 +85,7 @@
     "byteStatement": "The stylesheet this record measures is 11648 bytes, the total stylesheet.bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
   },
   "measured": {
-    "panelSurfaces": 41,
+    "panelSurfaces": 42,
     "writtenRouteLiterals": 10,
     "bundle": {
       "suite": "scripts/panel-bundle-budget.test.mjs",
@@ -95,9 +95,9 @@
       },
       "preMilestoneInitialKb": 535.44,
       "milestoneBudgetMove": {
-        "milestone": "M081",
-        "costKb": 75.97,
-        "ceilingKb": 611.41
+        "milestone": "M082",
+        "costKb": 75.99,
+        "ceilingKb": 611.43
       },
       "projectInitialBudget": {
         "maximumWarning": "520kb",
@@ -154,7 +154,7 @@
       ],
       "storyGlobMatches": 0
     },
-    "recordingsRows": 44
+    "recordingsRows": 47
   },
   "preMilestone": {
     "head": "839fc320d1f792216e347daf35b16df77a3deaf6",

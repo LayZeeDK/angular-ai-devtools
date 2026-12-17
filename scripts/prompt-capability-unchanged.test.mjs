@@ -2,8 +2,8 @@
  * The panel is unchanged — M079 T006 (INTENT.md SC5; E19, E20, E21).
  *
  * This suite holds SC5 node-side over committed text. It reads the committed texts of
- * `apps/angular-ai-devtools/src/app/app.routes.ts` (the 41 `PANEL_SURFACES` names and 10 written
- * `path: '` literals), `apps/angular-ai-devtools/src/app/panel-demo.ts` (the 41 `LOADERS` keys),
+ * `apps/angular-ai-devtools/src/app/app.routes.ts` (the 42 `PANEL_SURFACES` names and 10 written
+ * `path: '` literals), `apps/angular-ai-devtools/src/app/panel-demo.ts` (the 42 `LOADERS` keys),
  * `extension/copy-digest.json` (the 204 digest rows), `research/raw/m048-surface-copy.json` (the
  * 31 copy-record surfaces and 213 compared sentences), `research/raw/m061-surface.json` (the same
  * counts block), `scripts/panel-bundle-budget.test.mjs` (the budget pins and the declared move),
@@ -16,8 +16,8 @@
  * The pins:
  *
  *   counts      the panel counts derived through `readPanelCounts` of
- *               `scripts/capability-guidance-readers.mjs` are 41 `PANEL_SURFACES`, 41 `LOADERS`
- *               keys, 10 written routes, 51 ordered paths, 204 digest rows, 31 copy-record surfaces
+ *               `scripts/capability-guidance-readers.mjs` are 42 `PANEL_SURFACES`, 42 `LOADERS`
+ *               keys, 10 written routes, 52 ordered paths, 204 digest rows, 31 copy-record surfaces
  *               and 213 compared sentences, and the M061 counts block agrees with them; a mutant
  *               adding one surface name, one written route, one loader key or one digest row
  *               reddens naming the count it moved (E19).
@@ -28,10 +28,10 @@
  *               carries a row for them; a guidance file renamed into the glob or named as a copy
  *               surface reddens naming the file and the copy-record count it would move (E19).
  *   budget      `EXPECTED_INITIAL_BUDGET` stays `520kb`/`1mb`, `PRE_MILESTONE_INITIAL_KB` stays
- *               535.44 kB, `MILESTONE_BUDGET_MOVE` names M081 with a 75.97 kB cumulative move to
- *               the 611.41 kB ceiling, the reason states the measured 611,406 B and M081's 0.02 kB
- *               share beside the earlier milestones' shares, and the measured 611,406 B sits inside
- *               the 611.41 kB ceiling (611,410 B); a mutant growing the measured total one byte past
+ *               535.44 kB, `MILESTONE_BUDGET_MOVE` names M082 with a 75.99 kB cumulative move to
+ *               the 611.43 kB ceiling, the reason states the measured 611,424 B and M082's 0.02 kB
+ *               share beside the earlier milestones' shares, and the measured 611,424 B sits inside
+ *               the 611.43 kB ceiling (611,430 B); a mutant growing the measured total one byte past
  *               the ceiling or widening the budget reddens naming the byte or the budget it moved
  *               (E21).
  *   held-out    the four held-out pins in `tests/held-out/fixture-explainers-unchanged.test.mjs`
@@ -112,19 +112,19 @@ const M079_SUITES = [
 ];
 
 const EXPECTED_COUNTS = {
-  panelSurfaces: 41,
+  panelSurfaces: 42,
   writtenRouteLiterals: 10,
-  loaderKeys: 41,
-  orderedPaths: 51,
+  loaderKeys: 42,
+  orderedPaths: 52,
   digestRows: 204,
   copyRecordSurfaces: 31,
   copyRecordSentencesCompared: 213,
 };
 
 const EXPECTED_M061_COUNTS = {
-  panelSurfaces: 41,
-  loaderKeys: 41,
-  orderedPaths: 51,
+  panelSurfaces: 42,
+  loaderKeys: 42,
+  orderedPaths: 52,
   digestRows: 204,
   copyRecordSurfaces: 31,
   copyRecordSentencesCompared: 213,
@@ -135,14 +135,14 @@ const EXPECTED_INITIAL_BUDGET = {
   maximumError: '1mb',
 };
 const EXPECTED_PRE_MILESTONE_INITIAL_KB = 535.44;
-const EXPECTED_BUDGET_MOVE_MILESTONE = 'M081';
-const EXPECTED_BUDGET_MOVE_COST_KB = 75.97;
-const EXPECTED_BUDGET_CEILING_KB = 611.41;
-const EXPECTED_BUDGET_CEILING_BYTES = 611410;
-const EXPECTED_PREVIOUS_COST_KB = 75.95;
+const EXPECTED_BUDGET_MOVE_MILESTONE = 'M082';
+const EXPECTED_BUDGET_MOVE_COST_KB = 75.99;
+const EXPECTED_BUDGET_CEILING_KB = 611.43;
+const EXPECTED_BUDGET_CEILING_BYTES = 611430;
+const EXPECTED_PREVIOUS_COST_KB = 75.97;
 const EXPECTED_SHARE_KB = 0.02;
-const EXPECTED_MEASURED_BYTES = 611406;
-const EXPECTED_MEASURED_KB = 611.41;
+const EXPECTED_MEASURED_BYTES = 611424;
+const EXPECTED_MEASURED_KB = 611.42;
 
 /** The `panel-*.ts` copy-surface glob `scripts/copy-check.test.mjs` walks under the app tree. */
 const COPY_SURFACE_GLOB = /^apps\/angular-ai-devtools\/src\/app\/panel-.*\.ts$/;
@@ -551,7 +551,7 @@ function verifyGuidancePlacement(files, texts, source) {
 // --------------------------------------------------------------- the budget ----
 
 /**
- * The measured M081 sentence parsed from the move's reason: the share it adds, the measured byte
+ * The measured M082 sentence parsed from the move's reason: the share it adds, the measured byte
  * total and kB it printed and the cumulative sum it declares.
  * @param {string} reason
  * @returns {{ shareKb: number, measuredBytes: number, measuredKb: number, cumulative: string }}
@@ -595,7 +595,7 @@ function readDeclaredShare(reason) {
 
 /**
  * The budget pins over one budget-suite text: the 520kb/1mb pins, the 535.44 kB baseline, the
- * declared M081 75.97 kB cumulative move to the 611.41 kB ceiling, the measured 611,406 B and the
+ * declared M082 75.99 kB cumulative move to the 611.43 kB ceiling, the measured 611,424 B and the
  * one-byte boundary the ceiling holds.
  * @param {string} budgetText
  * @param {string} source
@@ -1114,7 +1114,7 @@ function countTexts(inputs, overrides = {}) {
 // =------------------------------------------------------------------ the tests ----
 
 describe('the SC5 pins green on the untouched tree', () => {
-  it('SC5/E19: the panel counts are 41 PANEL_SURFACES, 41 LOADERS keys, 10 written routes, 51 ordered paths, 204 digest rows and the copy record 31 surfaces / 213 sentences', (t) => {
+  it('SC5/E19: the panel counts are 42 PANEL_SURFACES, 42 LOADERS keys, 10 written routes, 52 ordered paths, 204 digest rows and the copy record 31 surfaces / 213 sentences', (t) => {
     const inputs = loadRealInputs();
     const counts = countsOf(countTexts(inputs));
     assertCounts(counts, 'the untouched tree');
@@ -1141,7 +1141,7 @@ describe('the SC5 pins green on the untouched tree', () => {
     );
   });
 
-  it('SC5/E21: the budget keeps 520kb/1mb and 535.44 kB, declares the M081 75.97 kB move to the 611.41 kB ceiling and measures 611,406 B inside it', (t) => {
+  it('SC5/E21: the budget keeps 520kb/1mb and 535.44 kB, declares the M082 75.99 kB move to the 611.43 kB ceiling and measures 611,424 B inside it', (t) => {
     const inputs = loadRealInputs();
     assertBudgetPins(inputs.budgetText, 'the untouched tree');
     const pins = readBudgetPins(inputs.budgetText);
@@ -1219,7 +1219,7 @@ describe('the SC5 mutants redden (E19, E20, E21)', () => {
           'adding one surface name',
         ),
       }),
-      needles: ['42', '41', 'PANEL_SURFACES'],
+      needles: ['43', '42', 'PANEL_SURFACES'],
     });
     cases.push({
       what: 'a written path: literal added to appRoutes',
@@ -1243,7 +1243,7 @@ describe('the SC5 mutants redden (E19, E20, E21)', () => {
           'adding one loader key',
         ),
       }),
-      needles: ['42', '41', 'LOADERS'],
+      needles: ['43', '42', 'LOADERS'],
     });
     {
       const digest = JSON.parse(inputs.digestText);
@@ -1348,8 +1348,8 @@ describe('the SC5 mutants redden (E19, E20, E21)', () => {
     {
       const past = mutateText(
         inputs.budgetText,
-        'initial total at 611,406 B (611.41 kB)',
-        'initial total at 611,411 B (611.41 kB)',
+        'initial total at 611,424 B (611.42 kB)',
+        'initial total at 611,431 B (611.42 kB)',
         'growing the measured total one byte past the ceiling',
       );
       const failure = reddens(
@@ -1357,7 +1357,7 @@ describe('the SC5 mutants redden (E19, E20, E21)', () => {
         'the measured total grown one byte past the declared ceiling',
       );
       assertNames(
-        ['611411', '611.41', '611410', 'byte'],
+        ['611431', '611.43', '611430', 'byte'],
         failure,
         'the measured total grown one byte past the declared ceiling',
       );
@@ -1384,7 +1384,7 @@ describe('the SC5 mutants redden (E19, E20, E21)', () => {
     {
       const grown = mutateText(
         inputs.budgetText,
-        'costKb: 75.97,',
+        'costKb: 75.99,',
         'costKb: 76.95,',
         'growing the declared move costKb to 76.95',
       );
@@ -1393,7 +1393,7 @@ describe('the SC5 mutants redden (E19, E20, E21)', () => {
         'growing the declared move costKb to 76.95',
       );
       assertNames(
-        ['76.95', '75.97', '612.39', '611.41', 'costKb'],
+        ['76.95', '75.99', '612.39', '611.43', 'costKb'],
         failure,
         'growing the declared move costKb to 76.95',
       );

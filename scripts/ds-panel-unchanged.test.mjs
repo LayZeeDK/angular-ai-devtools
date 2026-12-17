@@ -12,13 +12,13 @@
  * The pins:
  *
  *   surfaces and routes   the `PANEL_SURFACES` names in order and the written `path: '` literals in
- *                         order, parsed from `app.routes.ts` through `readPanelPins`, are 41 surfaces
+ *                         order, parsed from `app.routes.ts` through `readPanelPins`, are 42 surfaces
  *                         and 10 written routes; each count read is reported in the diagnostic, and a
  *                         mutant adding one name or one `path: '` literal reddens naming the count it
- *                         read against 41 or 10 (E17).
+ *                         read against 42 or 10 (E17).
  *   budget                `EXPECTED_INITIAL_BUDGET` 520kb warning and 1mb error,
- *                         `PRE_MILESTONE_INITIAL_KB` 535.44 kB and `MILESTONE_BUDGET_MOVE` naming M081
- *                         with a 75.97 kB move to the 611.41 kB ceiling, read from the budget suite's
+ *                         `PRE_MILESTONE_INITIAL_KB` 535.44 kB and `MILESTONE_BUDGET_MOVE` naming M082
+ *                         with a 75.99 kB move to the 611.43 kB ceiling, read from the budget suite's
  *                         own constants through `readPanelPins`; each is reported in the diagnostic,
  *                         and a mutant moving `costKb`, moving the baseline or widening the budget
  *                         reddens naming the byte, the ceiling or the budget it moved.
@@ -65,16 +65,16 @@ const ENTRY_HTML_REL = 'apps/angular-ai-devtools/src/app/app.html';
 const GATE_REL = 'scripts/gate-integrity.test.mjs';
 
 /** The census that owes this suite its reason row, in the same task that adds it. */
-const EXPECTED_PANEL_SURFACES = 41;
+const EXPECTED_PANEL_SURFACES = 42;
 const EXPECTED_WRITTEN_ROUTES = 10;
 const EXPECTED_INITIAL_BUDGET = {
   maximumWarning: '520kb',
   maximumError: '1mb',
 };
 const EXPECTED_PRE_MILESTONE_INITIAL_KB = 535.44;
-const EXPECTED_BUDGET_MOVE_MILESTONE = 'M081';
-const EXPECTED_BUDGET_MOVE_COST_KB = 75.97;
-const EXPECTED_BUDGET_CEILING_KB = 611.41;
+const EXPECTED_BUDGET_MOVE_MILESTONE = 'M082';
+const EXPECTED_BUDGET_MOVE_COST_KB = 75.99;
+const EXPECTED_BUDGET_CEILING_KB = 611.43;
 const EXPECTED_DECLARATIONS = 5;
 const EXPECTED_PIN_SUITES = 8;
 const EXPECTED_HASH_READINGS = EXPECTED_DECLARATIONS + EXPECTED_PIN_SUITES;
@@ -284,8 +284,8 @@ function describeReferences(refs) {
 }
 
 /**
- * The panel pins, asserted against the values SC5 holds: 41 surfaces, 10 written routes, the 520kb
- * warning and 1mb error, the 535.44 kB baseline and the M081 75.97 kB move to the 611.41 kB ceiling.
+ * The panel pins, asserted against the values SC5 holds: 42 surfaces, 10 written routes, the 520kb
+ * warning and 1mb error, the 535.44 kB baseline and the M082 75.99 kB move to the 611.43 kB ceiling.
  * Every failure names the value it read and the value it was held to.
  * @param {ReturnType<typeof readPanelPins>} pins
  * @param {string} source
@@ -297,7 +297,7 @@ function assertPanelPins(pins, source) {
   assert.equal(
     surfaces.length,
     EXPECTED_PANEL_SURFACES,
-    `${source}: the route table declares ${String(surfaces.length)} PANEL_SURFACES name(s), where the panel surfaces number ${String(EXPECTED_PANEL_SURFACES)} — the count read against 41`,
+    `${source}: the route table declares ${String(surfaces.length)} PANEL_SURFACES name(s), where the panel surfaces number ${String(EXPECTED_PANEL_SURFACES)} — the count read against 42`,
   );
   assert.equal(
     new Set(surfaces).size,
@@ -463,7 +463,7 @@ function loadRecord() {
 }
 
 /**
- * The record's measured panel pins, held to the same tree reading the suite derives: the 41
+ * The record's measured panel pins, held to the same tree reading the suite derives: the 42
  * surfaces, 10 written routes and four budget constants. A disagreement names the record field, the
  * value it recorded and the value this head derives.
  * @param {Record<string, any>} record
@@ -669,7 +669,7 @@ function reddens(check, what) {
 // -------------------------------------------------------------------- tests ----
 
 describe('the panel pins green on the untouched tree', () => {
-  it('SC5/AC1: the route table reads 41 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell', (t) => {
+  it('SC5/AC1: the route table reads 42 surfaces and 10 written routes, the budget moves nowhere and the entry boots the shell', (t) => {
     const routesText = readText(ROUTES_REL);
     const budgetText = readText(BUDGET_REL);
     const mainText = readText(ENTRY_MAIN_REL);
@@ -786,7 +786,7 @@ describe('the panel pins green on the untouched tree', () => {
 });
 
 describe('the SC5 mutants redden', () => {
-  it('AC2/E17: a mutant adding one surface name to PANEL_SURFACES reddens naming the count it read against 41', (t) => {
+  it('AC2/E17: a mutant adding one surface name to PANEL_SURFACES reddens naming the count it read against 42', (t) => {
     const routesText = readText(ROUTES_REL);
     const budgetText = readText(BUDGET_REL);
     const mainText = readText(ENTRY_MAIN_REL);
@@ -816,8 +816,8 @@ describe('the SC5 mutants redden', () => {
       'a PANEL_SURFACES name added',
     );
     assert.ok(
-      failure.message.includes('42') && failure.message.includes('41'),
-      `the refusal must name the count it read against 41; it read ${JSON.stringify(failure.message)}`,
+      failure.message.includes('43') && failure.message.includes('42'),
+      `the refusal must name the count it read against 42; it read ${JSON.stringify(failure.message)}`,
     );
     assert.ok(
       failure.message.includes('PANEL_SURFACES'),
@@ -878,9 +878,9 @@ describe('the SC5 mutants redden', () => {
     const cases = [
       {
         what: 'moving costKb by 0.01 kB',
-        anchor: 'costKb: 75.97,',
-        replacement: 'costKb: 75.98,',
-        expect: ['75.98', '75.97', '611.4', '611.41', 'B', 'costKb'],
+        anchor: 'costKb: 75.99,',
+        replacement: 'costKb: 76.01,',
+        expect: ['76.01', '75.99', '611.4', '611.43', 'B', 'costKb'],
         label: 'costKb',
       },
       {

@@ -11,10 +11,10 @@
 //
 // The baseline is `research/raw/m080-showcase-stories-inputs.json` — the measurement record T001
 // published — held at its own `capture.head` for the hashed files and the extension reading, with
-// the one declared M081 panel move applied to its panel counts: the record's 40 `PANEL_SURFACES`
+// the two declared panel moves applied to its panel counts: the record's 40 `PANEL_SURFACES`
 // names, 10 written route literals, 40 `LOADERS` keys, 50 ordered paths, 204 digest rows and the
-// copy record's 31 surfaces and 213 compared sentences, plus this milestone's one
-// `defer-payload-cost` surface and loader key, its 51 ordered paths and the declared M081 budget
+// copy record's 31 surfaces and 213 compared sentences, plus the M081 `defer-payload-cost` and the
+// M082 `trigger-payoff` surfaces and loader keys, its 52 ordered paths and the declared M082 budget
 // move, are what the working tree is held to. The prompt-capability files, the extension reading
 // and the `spikes` fixture tree are hashed against the tree the record names as its `capture.head`.
 //
@@ -40,9 +40,9 @@
 //                              reddens naming the file, import, entry or token.
 //   unchanged-budget (E19)     `EXPECTED_INITIAL_BUDGET` stays `520kb`/`1mb`,
 //                              `PRE_MILESTONE_INITIAL_KB` stays 535.44 kB and
-//                              `MILESTONE_BUDGET_MOVE` stays the declared M081 move
-//                              `{ milestone: 'M081', costKb: 75.97 }` at its 611.41 kB ceiling with
-//                              no new share and the measured total inside it; a mutant widening
+//                              `MILESTONE_BUDGET_MOVE` stays the declared M082 move
+//                              `{ milestone: 'M082', costKb: 75.99 }` at its 611.43 kB ceiling with
+//                              its measured share and the measured total inside it; a mutant widening
 //                              the budget or growing the measured total one byte past the ceiling
 //                              reddens naming the byte, ceiling or budget it moved.
 //   unchanged-extension (E20)  no `chrome.*` member, page global, page read, content script,
@@ -220,47 +220,63 @@ const M061_COUNT_FIELDS = [
 ];
 
 /**
- * The panel move this milestone landed after the measurement record's capture.head: M081's T005
+ * The panel moves this milestone landed after the measurement record's capture.head: M081's T005
  * added the one `defer-payload-cost` surface and its loader key, moved `orderedPaths` 50 -> 51 and
  * the M061 counts with it, and declared the M081 budget move `{ milestone: 'M081', costKb: 75.97 }`
- * at its 611.41 kB ceiling. The record stays frozen at its capture.head, so the baseline this suite
- * holds the working tree to is that record's panelPins with this one declared move applied.
+ * at its 611.41 kB ceiling; M082's T005 added the one `trigger-payoff` surface and its loader key,
+ * moved `orderedPaths` 51 -> 52 and the M061 counts with it, and declared the M082 budget move
+ * `{ milestone: 'M082', costKb: 75.99 }` at its 611.43 kB ceiling. The record stays frozen at its
+ * capture.head, so the baseline this suite holds the working tree to is that record's panelPins
+ * with these declared moves applied.
  */
-const M081_PANEL_MOVE = {
-  addedSurface: 'defer-payload-cost',
-  addedLoaderKey: 'defer-payload-cost',
-  budget: {
-    milestone: 'M081',
-    costKb: 75.97,
-    ceilingKb: 611.41,
+const PANEL_MOVES = [
+  {
+    addedSurface: 'defer-payload-cost',
+    addedLoaderKey: 'defer-payload-cost',
+    budget: {
+      milestone: 'M081',
+      costKb: 75.97,
+      ceilingKb: 611.41,
+    },
   },
-};
+  {
+    addedSurface: 'trigger-payoff',
+    addedLoaderKey: 'trigger-payoff',
+    budget: {
+      milestone: 'M082',
+      costKb: 75.99,
+      ceilingKb: 611.43,
+    },
+  },
+];
 
 /**
- * The record's panelPins with the declared M081 move applied, as a fresh object so neither the
+ * The record's panelPins with the declared moves applied, as a fresh object so neither the
  * record nor a caller's copy is moved.
  * @param {Record<string, any>} panelPins
  * @returns {Record<string, any>}
  */
 function expectedPanelPins(panelPins) {
   const expected = JSON.parse(JSON.stringify(panelPins));
-  expected.panelSurfaces = Number(panelPins.panelSurfaces) + 1;
+  expected.panelSurfaces = Number(panelPins.panelSurfaces) + PANEL_MOVES.length;
   expected.panelSurfaceNames = [
     ...(panelPins.panelSurfaceNames ?? []),
-    M081_PANEL_MOVE.addedSurface,
+    ...PANEL_MOVES.map((move) => move.addedSurface),
   ];
-  expected.loaderKeys = Number(panelPins.loaderKeys) + 1;
+  expected.loaderKeys = Number(panelPins.loaderKeys) + PANEL_MOVES.length;
   expected.loaderKeyNames = [
     ...(panelPins.loaderKeyNames ?? []),
-    M081_PANEL_MOVE.addedLoaderKey,
+    ...PANEL_MOVES.map((move) => move.addedLoaderKey),
   ];
-  expected.orderedPaths = Number(panelPins.orderedPaths) + 1;
+  expected.orderedPaths = Number(panelPins.orderedPaths) + PANEL_MOVES.length;
   if (isObject(panelPins.m061Counts)) {
     expected.m061Counts = {
       ...panelPins.m061Counts,
-      panelSurfaces: Number(panelPins.m061Counts.panelSurfaces) + 1,
-      loaderKeys: Number(panelPins.m061Counts.loaderKeys) + 1,
-      orderedPaths: Number(panelPins.m061Counts.orderedPaths) + 1,
+      panelSurfaces:
+        Number(panelPins.m061Counts.panelSurfaces) + PANEL_MOVES.length,
+      loaderKeys: Number(panelPins.m061Counts.loaderKeys) + PANEL_MOVES.length,
+      orderedPaths:
+        Number(panelPins.m061Counts.orderedPaths) + PANEL_MOVES.length,
     };
   }
   if (isObject(panelPins.budget)) {
@@ -268,7 +284,7 @@ function expectedPanelPins(panelPins) {
       ...panelPins.budget,
       milestoneBudgetMove: {
         ...(panelPins.budget.milestoneBudgetMove ?? {}),
-        ...M081_PANEL_MOVE.budget,
+        ...PANEL_MOVES[PANEL_MOVES.length - 1].budget,
       },
     };
   }
@@ -2050,7 +2066,7 @@ test('SC5/E19: every showcase story is a .stories.ts file outside the panel-*.ts
   );
 });
 
-test('SC5/E19: the budget constants stay 520kb/1mb, 535.44 kB and the declared M081 move at its ceiling, with the measured total inside it', (t) => {
+test('SC5/E19: the budget constants stay 520kb/1mb, 535.44 kB and the declared M082 move at its ceiling, with the measured total inside it', (t) => {
   const { inputs, record } = realState();
   const pinned = expectedPanelPins(record.panelPins);
   const details = verify(inputs);
