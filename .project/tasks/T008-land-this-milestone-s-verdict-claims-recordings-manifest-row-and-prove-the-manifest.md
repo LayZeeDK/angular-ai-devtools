@@ -79,6 +79,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/trigger-payoff-unchanged.test.mjs
 ---
 
 # T008 — Land this milestone's verdict-claims recordings-manifest row and prove the manifest
@@ -154,3 +155,4 @@ node --experimental-strip-types --test scripts/recordings-manifest.test.mjs scri
 ## Log
 
 - pending — sliced by the planner at M082's plan gate. This Log records the row landed, the four manifest sides read, the row count after the landing, the suites re-run and that no record was re-derived or hand-edited.
+- 2026-12-17: task reset to pending — plan-files names the head-pinned records research/raw/m078-ds-story-inputs.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json, research/raw/m059-record-shapes.json and research/raw/m055-record-shapes.json whose capture.head is not this landing head; declare their reader suite scripts/trigger-payoff-unchanged.test.mjs instead of the records
