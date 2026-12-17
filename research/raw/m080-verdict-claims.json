@@ -143,7 +143,7 @@
     "command": "M080_CAPTURE=1 node --test scripts/m080-verdict-claims.test.mjs",
     "check": "node --test scripts/m080-verdict-claims.test.mjs",
     "records": "research/raw/m080-verdict-claims.json",
-    "head": "5dd77b7395e81a128daa545579d954a320f295a6",
+    "head": "aa54e9d447d33b5c4a129012cda80922dab2544d",
     "armedBy": "M080_CAPTURE=1",
     "capturedAt": "2026-12-16T21:39:07.796Z",
     "criteria": [
