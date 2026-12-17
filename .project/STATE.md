@@ -5,7 +5,7 @@ milestone: show-1-showcase-stories
 phase: build
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
-status: active
+status: done
 branch: gsd-path/M080
 archive: null
                     # the router rebinds before any next-milestone file change
@@ -1640,3 +1640,4 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-16 — plan — planning started
 - 2026-12-16 — plan — plan approved
 - 2026-12-16 — build — build started
+- 2026-12-17 — build — build complete

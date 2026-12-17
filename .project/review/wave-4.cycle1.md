@@ -1,0 +1,25 @@
+# Review — wave 4, cycle 1
+
+Cycle: 1
+Depth: full
+Wave verdict: pass
+Tasks reviewed: 1
+Reviewed HEAD: e1f63bce8a774397cfc7a94844bb1f6ed933faa6
+
+## T004 — Prove no showcase story runs in `npm test`, owning SC3: pass
+
+- ✅ Verify ledger entry 4: `node --test scripts/showcase-test-chain.test.mjs && npm run check && npx prettier --check scripts/showcase-test-chain.test.mjs scripts/gate-integrity.test.mjs` passed at `d8e2caa13cc64e1efe52cf86524e76b900c6f7f9` (`pass`, recorded `2026-12-16T20:35:30+00:00`); at review head `node --test scripts/showcase-test-chain.test.mjs` passed 14 tests, 14 pass, 0 fail.
+
+- ✅ `scripts/showcase-test-chain.test.mjs` is 64962 bytes, sha256 `5404106c75690b99bda52ba57af193a4197c7091bbd746b9d8f9e356485dab70`: the zero-match test stands at `scripts/showcase-test-chain.test.mjs:1230`, the no-runner test at `:1266`, the wired-stage mutant at `:1306`, E12 at `:1437`, E13 at `:1478` and the dismissed E14 test at `:1671`; it reads `package.json`, `apps/angular-ai-devtools/project.json`, `scripts/held-out-corpus.mjs`, the Storybook pair, the declaration and the six story files as text and states five stages and eight globs examined, 48 glob applications to the six story files, 0 matches, zero Storybook stages and zero Storybook runner, addon or `test:stories` tokens.
+
+- ✅ Mutant results quoted from the review-head run: `a test-storybook stage mutant red: the npm test chain stage "npx test-storybook" names test-storybook: no test-storybook, storybook test, @storybook/addon-vitest, @storybook/test-runner or test:stories stage may run in npm test`, `a play function mutant red: the showcase story file "apps/angular-ai-devtools/src/showcase/n1-update-cause.stories.ts" carries a play function token "play:": no showcase story, and no declaration, may carry a play function or an interaction test` and `a *.spec.ts story under the panel app mutant red: the test chain glob "**/*.spec.ts" (apps/angular-ai-devtools/project.json test target include, base "apps/angular-ai-devtools/src") matches the showcase story file "apps/angular-ai-devtools/src/showcase/n1-update-cause.spec.ts": no chain glob may match a showc`.
+
+- ✅ The Log records the real-tree mutant renaming the declaration's story path to `apps/angular-ai-devtools/src/showcase/n1-update-cause.spec.ts`, which reddened the suite naming the glob `**/*.spec.ts` and the file (14 tests, pass 7, fail 7) and was restored byte-identical at `fcbfa658dc79515db4556292eaae0833eb1f3b1ccf67db4cba2cebc672eee58b`; the stripped `SUITE_DIFF_REASONS` row reddened T004 AC4 naming `scripts/showcase-test-chain.test.mjs` and was restored at `810e6de824332a9f51af520cd2984780a858e80923b1d628678cd60427c40a06`.
+
+- ✅ `scripts/gate-integrity.test.mjs:6511` carries the suite's `SUITE_DIFF_REASONS` row appended after its last block; landing `04b1cad7f68f47461d7de52cdd0636a85b29d1ef` changes 3 files — `scripts/showcase-test-chain.test.mjs`, `scripts/gate-integrity.test.mjs` and the task file — with no manifest, configuration, story, declaration or record changed.
+
+## Intent coverage
+
+### SC3 — No showcase story runs in `npm test`, proved by reading the chain as text: `package.json`'s `scripts.test` and every stage it calls (`node --experimental-strip-types --test "scripts/**/*.test.mjs" "extension/**/*.test.mjs" "src/**/*.test.ts" "src/**/*.spec.ts"`, `node scripts/run-user-scope-tests.mjs`, `npm run test:skills`, `npm run test:app`, `npm run test:held-out`) plus the panel app's own test target (`apps/angular-ai-devtools/project.json`, `@angular/build:unit-test`, `include: ["**/*.spec.ts"]`, `exclude: ["**/*.node.test.ts"]`); no stage runs a Storybook test runner (no `test-storybook`, `storybook test`, `@storybook/addon-vitest` or `@storybook/test-runner` stage, and no `test:stories` script) and every one of the chain's globs is applied to the showcase story files proving zero matches (the `.stories.` suffix is matched by none of them; the reading states the stages and globs examined rather than passing on nothing); no showcase story carries a `play` function or an interaction test, and no npm script or configuration names a Storybook addon; a mutant that wires a Storybook test stage into `scripts.test` or into the panel test target, adds a `test:stories` script, or names a showcase story so a chain glob matches it (a `*.spec.ts` file under the panel app or under `src/`) reddens naming the stage or the glob it added.: pass
+
+- ✅ SC3 including E11-E14 is held at review head `e1f63bce8a774397cfc7a94844bb1f6ed933faa6`: the five stages and eight globs are enumerated at `scripts/showcase-test-chain.test.mjs:1230` and the six showcase story files match none of them (48 applications, 0 matches); no `test-storybook`, `storybook test`, `@storybook/addon-vitest`, `@storybook/test-runner` or `test:stories` stage, script or addon exists (`:1266`, `:1478`), no story carries a `play` function, interaction test or `@storybook` import, and the dismissed concurrency edge E14 is stated and proved at `:1671` as static committed text read synchronously with no live surface; prohibition N4 holds, with all 14 tests passing in the review-head run.
