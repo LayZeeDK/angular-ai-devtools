@@ -88,6 +88,8 @@ files:
   - scripts/story-explain.test.mjs
   - scripts/story-gap.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/defer-payload-cost-inputs.test.mjs
+  - scripts/defer-payload-record-shape.test.mjs
 ---
 
 # T005 — Land the one defer-payload panel surface, move every enumerating pin and declare the budget move, owning SC4
@@ -306,3 +308,5 @@ node scripts/ensure-sidecar-deps.mjs && npx nx run angular-ai-devtools:build-ext
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records the moved surface, loader key and ordered path counts, the M061 census readings before and after, the arm that re-derived it, the declared budget move with its measured byte total, the restore of the tracked panel entry and that no fixture, dependency or mock was added, with no path named here.
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m080-verdict-claims.json (M080 capture, not T005 to re-derive); declare its reader suite scripts/defer-payload-cost-inputs.test.mjs instead
+- 2026-12-17: task reset to pending — plan-files named head-pinned research/raw/m081-defer-payload-cost-inputs.json (M081 capture, not T005 to re-derive); declare its reader suite scripts/defer-payload-record-shape.test.mjs instead
