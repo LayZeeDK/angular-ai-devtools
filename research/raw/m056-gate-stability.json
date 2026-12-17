@@ -6,7 +6,7 @@
   "question": "which commands refuse at this head, what does each one print, and does the stage name the predecessor whose ship commit git does not record?",
   "verdict": "all 3 measurements pass at this head: the fix-record stage held to M044 exits 0 with no refusal, the gate-integrity suite exits 0 with no refusal and the fix-record stage on this branch exits 0 with no refusal",
   "archive": {
-    "command": "npm run gate:fix-record -- --milestone M044 --head b1df2116aa1889ab106045857d784e536ef657c1",
+    "command": "npm run gate:fix-record -- --milestone M044 --head 765bd935f7a197d6c657ca4a6d2c6c7d0345fc6f",
     "exitCode": 0,
     "refusal": null,
     "summary": "gate-integrity: pass - 0 finding(s), 7 mention(s)",
@@ -16,21 +16,21 @@
       "mentions": 7,
       "claimsExamined": 4,
       "taskLogsExamined": 5,
-      "changedPaths": 1889
+      "changedPaths": 1955
     },
     "detail": {
       "milestone": "M044",
       "stage": "fix-record",
-      "range": "d94502d174aff31b0b1ebbab200d5e47939dec39..b1df2116aa1889ab106045857d784e536ef657c1",
-      "why": "the stage held to M044 at b1df2116 exits 0 with no refusal, deriving its range by rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, b1df2116 (build: re-derive the m044 gate-shape record for T013 after the declared showcase-stories suite edit); the live run over this tree's own milestone and its own head exits 0 with no refusal, which is recorded below as plainRun and is the same stage the predecessor section holds to the commit this record names rather than to HEAD.",
+      "range": "d94502d174aff31b0b1ebbab200d5e47939dec39..765bd935f7a197d6c657ca4a6d2c6c7d0345fc6f",
+      "why": "the stage held to M044 at 765bd935 exits 0 with no refusal, deriving its range by rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, 765bd935 (chore(M081 T013): declare scripts/defer-payload-record-shape.test.mjs alongside head-pinned record); the live run over this tree's own milestone and its own head exits 0 with no refusal, which is recorded below as plainRun and is the same stage the predecessor section holds to the commit this record names rather than to HEAD.",
       "refusalLines": [],
-      "readingLine": "gate-integrity: fix-record clean - examined 4 claim(s) in 5 task log(s) of .project/archive/044-gate-integrity/tasks (logs of M044) against 1889 changed path(s) of d94502d174aff31b0b1ebbab200d5e47939dec39..b1df2116aa1889ab106045857d784e536ef657c1 (rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, b1df2116 (build: re-derive the m044 gate-shape record for T013 after the declared showcase-stories suite edit); claims: declared)",
+      "readingLine": "gate-integrity: fix-record clean - examined 4 claim(s) in 5 task log(s) of .project/archive/044-gate-integrity/tasks (logs of M044) against 1955 changed path(s) of d94502d174aff31b0b1ebbab200d5e47939dec39..765bd935f7a197d6c657ca4a6d2c6c7d0345fc6f (rule ship: M043's ship commit, d94502d1 (ship: M043 — stability-explainer); the head is the commit the caller named, 765bd935 (chore(M081 T013): declare scripts/defer-payload-record-shape.test.mjs alongside head-pinned record); claims: declared)",
       "plainRun": {
         "command": "npm run gate:fix-record",
-        "milestone": "M080",
+        "milestone": "M081",
         "exitCode": 0,
         "refusal": null,
-        "summary": "gate-integrity: pass - 0 finding(s), 94 mention(s)",
+        "summary": "gate-integrity: pass - 0 finding(s), 75 mention(s)",
         "refusalLines": []
       }
     }
@@ -56,7 +56,7 @@
     }
   },
   "predecessor": {
-    "command": "node scripts/gate-integrity.mjs --check fix-record --milestone M056 --head b1df2116aa1889ab106045857d784e536ef657c1",
+    "command": "node scripts/gate-integrity.mjs --check fix-record --milestone M056 --head 765bd935f7a197d6c657ca4a6d2c6c7d0345fc6f",
     "exitCode": 0,
     "refusal": null,
     "summary": "gate-integrity: pass - 0 finding(s), 4 mention(s)",
@@ -70,7 +70,7 @@
       "prints": "pass - 0 finding(s), 4 mention(s)",
       "lines": [
         "gate-integrity: <root> milestone M056; stages fix-record",
-        "gate-integrity: fix-record clean - examined 4 claim(s) in 7 task log(s) of .project/archive/056-gate-phase-stability/tasks (logs of M056) against 1209 changed path(s) of 1aff7555a201e78ad10c1e450b3cf4b61c8663cc..b1df2116aa1889ab106045857d784e536ef657c1 (rule ship: M055's ship commit, 1aff7555 (ship: M055 — tutor-foundations); the head is the commit the caller named, b1df2116 (build: re-derive the m044 gate-shape record for T013 after the declared showcase-stories suite edit); claims: declared)",
+        "gate-integrity: fix-record clean - examined 4 claim(s) in 7 task log(s) of .project/archive/056-gate-phase-stability/tasks (logs of M056) against 1275 changed path(s) of 1aff7555a201e78ad10c1e450b3cf4b61c8663cc..765bd935f7a197d6c657ca4a6d2c6c7d0345fc6f (rule ship: M055's ship commit, 1aff7555 (ship: M055 — tutor-foundations); the head is the commit the caller named, 765bd935 (chore(M081 T013): declare scripts/defer-payload-record-shape.test.mjs alongside head-pinned record); claims: declared)",
         "gate-integrity: mention build-guard.ts at .project/archive/056-gate-phase-stability/tasks/T001-reproduce-the-three-red-assertions-and-publish-one-record.md:81 (T001) - recorded and not judged",
         "gate-integrity: mention SYNTHESIS.md at .project/archive/056-gate-phase-stability/tasks/T003-hold-the-recording-to-a-range-that-does-not-move-when-the-ship-commit-appears.md:82 (T003) - recorded and not judged",
         "gate-integrity: mention research/raw/m056-gate-stability.json at .project/archive/056-gate-phase-stability/tasks/T003-hold-the-recording-to-a-range-that-does-not-move-when-the-ship-commit-appears.md:89 (T003) - recorded and not judged",
@@ -84,7 +84,7 @@
     "command": "set \"M056_CAPTURE=1\"&& node --test scripts/gate-stability-record.test.mjs",
     "check": "node --test scripts/gate-stability-record.test.mjs",
     "records": "research/raw/m056-gate-stability.json",
-    "head": "b1df2116aa1889ab106045857d784e536ef657c1",
+    "head": "765bd935f7a197d6c657ca4a6d2c6c7d0345fc6f",
     "criteria": [
       "SC1",
       "SC4"
