@@ -2732,3 +2732,399 @@ Risks
 Open questions
 - none
 
+### M081 — defer-payload-cost
+
+Goal: Name what a deferred chunk costs in bytes, so the panel explains a block's weight rather than only its state.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The byte cost of the chunk a defer block loaded, read from the defer block record and the loaded resource.
+- A panel surface rendering each block's payload cost and the chunk it names, from a short fact list.
+- A named cannot-tell state when a block has no loaded chunk or the size cannot be attributed.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Changing the fixture or the build to make a payload appear.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the SSR fixture, a loaded defer block reports the byte cost of its chunk, and a mutant that hardcodes the cost reddens naming the block.
+2. The finding is produced from the defer block record and the page's loaded resources alone, with no new page-side instrumentation.
+3. A block with no loaded chunk reports cannot-tell rather than zero bytes.
+
+Risks
+- Spike DEF-S1 is unrun (part of the unrun DEF-S1..S5 family) and decides what byte cost the page exposes; the observable stays provisional until it is answered.
+- A chunk shared by several blocks makes per-block attribution wrong unless the finding states its limit.
+
+Open questions
+- [RESEARCH] DEF-S1: unrun; what it finds sets this milestone's shape.
+
+### M082 — trigger-payoff
+
+Goal: Explain what a defer trigger bought, naming the trigger that fired and the block it moved.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The trigger that fired and the block state it moved, read from the defer block record.
+- A panel surface rendering the trigger, the payoff and the block state from a short fact list.
+- A named cannot-tell state when no trigger was observed for a block.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Guessing which trigger fired when the record carries none.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the SSR fixture, a trigger that fires produces a finding naming the trigger and the block it moved, and a mutant that names another trigger reddens.
+2. The finding is produced from the recorded defer block state alone, with no new page-side instrumentation.
+3. A block with no observed trigger reports cannot-tell rather than naming a trigger.
+
+Risks
+- Spike DEF-S2 is unrun (part of the unrun DEF-S1..S5 family) and decides what trigger evidence the record carries.
+- The defer record carries no timings, so payoff can only be read from state and must say so.
+
+Open questions
+- [RESEARCH] DEF-S2: unrun; what it finds sets this milestone's shape.
+
+### M083 — nested-order
+
+Goal: Explain the order of nested defer blocks, naming which block holds another and which loaded first.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The parent and child relationship among nested defer blocks and their recorded states.
+- A panel surface rendering the nesting order and the state of each block from a short fact list.
+- A named cannot-tell state when the nesting cannot be read from the record.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Inferring a nesting order the record does not carry.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the SSR fixture, two nested defer blocks produce an ordering finding naming parent, child and each state; a mutant that flattens the order reddens.
+2. The finding is produced from the recorded block states alone, with no new page-side instrumentation.
+3. A subject whose nesting the record does not carry reports cannot-tell rather than an order.
+
+Risks
+- Spike DEF-S3 is unrun (part of the unrun DEF-S1..S5 family) and decides whether the record exposes nesting.
+- Two blocks in the same state can look ordered by position alone, which is not evidence of load order.
+
+Open questions
+- [RESEARCH] DEF-S3: unrun; what it finds sets this milestone's shape.
+
+### M084 — error-block
+
+Goal: Report an @error block that showed, naming its block and the error state it renders.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- An @error block whose error state is visible in the defer block record.
+- A panel surface rendering the block and its error state from a short fact list.
+- A named cannot-tell state when no error block state is recorded.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Reporting an error the block record does not carry.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On a page whose @error block showed, the finding names the block and its error state; a mutant that hides the error block reddens.
+2. The finding is produced from the recorded block state alone, with no new page-side instrumentation.
+3. A page with no error block state reports cannot-tell rather than a clean result.
+
+Risks
+- Spike DEF-S4 is unrun (part of the unrun DEF-S1..S5 family) and decides whether an @error block's state is readable.
+- An error block can be rendered by a client-only branch, so the finding must quote the state it read.
+
+Open questions
+- [RESEARCH] DEF-S4: unrun; what it finds sets this milestone's shape.
+
+### M085 — layout-shift
+
+Goal: Measure a layout shift that followed a deferred block's load, naming the block and the shift reading.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- A layout shift recorded by the page's PerformanceObserver around a defer block load.
+- A panel surface rendering the block, the shift value and the time window from a short fact list.
+- A named cannot-tell state when no shift was observed in the window.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Attributing a shift to a block when no timing joins them.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the fixture, a defer load followed by a layout shift produces a finding naming the block and the measured shift; a mutant that drops the shift reddens.
+2. The finding is produced from PerformanceObserver readings and the defer record alone, with no new page-side instrumentation.
+3. A window with no observed shift reports cannot-tell rather than zero.
+
+Risks
+- Spike DEF-S5 is unrun (part of the unrun DEF-S1..S5 family) and decides what shift evidence the page exposes.
+- A shift caused by another element in the same window can be attributed to the block wrongly unless the window is bounded.
+
+Open questions
+- [RESEARCH] DEF-S5: unrun; what it finds sets this milestone's shape.
+
+### M086 — hydration-timeline
+
+Goal: Show the ordering of hydration work for the loaded page, naming the sequence rather than a duration.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The hydration counters and status the page records, read in the order they moved.
+- A panel surface rendering the hydration sequence from a short fact list.
+- A named cannot-tell state when no hydration ran for the page.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Inventing an order the hydration record does not carry.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the SSR fixture, a hydrated page produces an ordering finding naming the hydration work it observed; a mutant that sorts it wrongly reddens.
+2. The finding is produced from the page's hydration record alone, with no new page-side instrumentation.
+3. A client-only page reports cannot-tell rather than an empty timeline.
+
+Risks
+- Spike family HYD-S2..S4 is unrun and decides what hydration evidence the page exposes; the observable stays provisional until they are answered.
+- The hydration counters are cumulative, so an order inferred from counts alone must say it is inferred.
+
+Open questions
+- [RESEARCH] HYD-S2..S4: unrun; what they find sets this milestone's shape.
+
+### M087 — hydration-skipped
+
+Goal: Say why a node's hydration was skipped, naming the component and the recorded skip status.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The per-node skipped status and the componentsSkippedHydration counter, when the page carries them.
+- A panel surface rendering the skipped node and its recorded reason from a short fact list.
+- A named cannot-tell state when no skipped status is recorded.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Assuming a node was skipped because its status is absent.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On a page carrying a skipped status, the finding names the skipped component and its status; a mutant that reports it as hydrated reddens.
+2. The finding is produced from the page's hydration record alone, with no new page-side instrumentation.
+3. A page with no skipped status reports cannot-tell rather than zero skipped.
+
+Risks
+- Spike family HYD-S2..S4 is unrun and decides what hydration evidence the page exposes; the observable stays provisional until they are answered.
+- The skipped status is documented in source but not exercised on the current fixture, so the first honest result may be cannot-tell.
+
+Open questions
+- [RESEARCH] HYD-S2..S4: unrun; what they find sets this milestone's shape.
+
+### M088 — text-mismatch
+
+Goal: Report a server versus client text mismatch where the page exposes one, and state cannot-tell where the runtime does not record it.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- A hydration mismatch the page records, with the component host, the expected node and the actual node.
+- A panel surface rendering the mismatch and both nodes from a short fact list.
+- A named cannot-tell state for a text-only difference the runtime does not record.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Reporting a text mismatch the runtime does not expose.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On a page with a recorded hydration mismatch, the finding names the component host and both node details; a mutant that swaps them reddens.
+2. The finding is produced from the page's hydration record alone, with no new page-side instrumentation.
+3. A text-only difference that the runtime does not record reports cannot-tell rather than a clean match.
+
+Risks
+- Spike family HYD-S2..S4 is unrun and decides what hydration evidence the page exposes; the observable stays provisional until they are answered.
+- Measured on research/16-ssr-runtime.md: a text-only difference never shows in the dev-mode hydration info, so the text case may remain cannot-tell only.
+
+Open questions
+- [RESEARCH] HYD-S2..S4: unrun; what they find sets this milestone's shape.
+
+### M089 — dehydrated-state
+
+Goal: Report which dehydrated views remain and the transfer state the page holds, naming each entry without its body.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The dehydrated view state and transfer state entries the page records.
+- A panel surface rendering each dehydrated view and transfer state key from a short fact list.
+- A named cannot-tell state when the page is not server-rendered.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Reproducing a transfer state body in an answer beyond the fact list.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the SSR fixture, a dehydrated page reports its remaining dehydrated views and transfer state keys; a mutant that drops one entry reddens naming it.
+2. The finding is produced from the page's hydration and transfer state records alone, with no new page-side instrumentation.
+3. A client-only page reports cannot-tell rather than an empty state.
+
+Risks
+- Spike family HYD-S2..S4 is unrun and decides what hydration evidence the page exposes; the observable stays provisional until they are answered.
+- A transfer state body can carry page data, so only its key and size may reach a prompt.
+
+Open questions
+- [RESEARCH] HYD-S2..S4: unrun; what they find sets this milestone's shape.
+
+### M090 — server-log
+
+Goal: Report the server log lines produced for a server-rendered page, naming each line without inventing one.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: cross-package
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The server log artefact supplied for the loaded page, read line by line.
+- A panel surface rendering the log lines for the page from a short fact list.
+- A named cannot-tell state when no log artefact names the page.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Fetching a log the page never supplied.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the SSR fixture with a supplied server log, the finding names the lines for the loaded request; a mutant that omits one reddens.
+2. The finding is produced from the supplied log artefact alone, with no new page-side instrumentation.
+3. A page with no supplied log reports cannot-tell rather than an empty log.
+
+Risks
+- Spike family HYD-S2..S4 is unrun and decides what hydration evidence the page exposes; the observable stays provisional until they are answered.
+- The server log is another process's artefact and the page holds none of it, so a missing log is a normal outcome.
+
+Open questions
+- [RESEARCH] HYD-S2..S4: unrun; what they find sets this milestone's shape.
+
+### M091 — ssr-payload-budget
+
+Goal: Report the server-rendered payload's byte budget, naming what consumes it per received resource.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: cross-package
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The byte sizes of the server HTML, transfer state and received resources for the loaded page.
+- A panel surface rendering the payload budget and its largest consumers from a short fact list.
+- A named cannot-tell state when the page was not server-rendered.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Estimating a size the page did not measure.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On the SSR fixture, a server-rendered page reports its payload byte budget and top consumers; a mutant that doubles a size reddens naming it.
+2. The finding is produced from resource timing and the transfer state record alone, with no new page-side instrumentation.
+3. A client-only page reports cannot-tell rather than zero bytes.
+
+Risks
+- Spike family HYD-S2..S4 is unrun and decides what hydration evidence the page exposes; the observable stays provisional until they are answered.
+- Resource Timing sizes are encoded sizes and can differ from the server's own count, so the source must be named.
+
+Open questions
+- [RESEARCH] HYD-S2..S4: unrun; what they find sets this milestone's shape.
+
+### M092 — render-vs-hydration
+
+Goal: Split the loaded page's time between server render and client hydration where the page exposes both.
+Depends on: [M020]
+Programme: Generation 5 · Batch: 4-5 · Group: @angular/core
+Surfaces: panel
+Status: pending
+Archive: null
+Integrated: null
+
+Scope: in
+- The server render and client hydration timings the page exposes, if any.
+- A panel surface rendering the two sides and their difference from a short fact list.
+- A named cannot-tell state when the server timing is absent.
+
+Scope: out
+- A page-side control, input or widget; AR-6 keeps every interaction in the panel.
+- Code generation of app code; a finding may name a modern Angular pattern and an official schematic only.
+- Inferring a server render time from the client's arrival time.
+- DOM added to an inspected page (AR-3).
+
+Success criteria
+1. On a page that exposes both timings, the finding names the server render time and the hydration time; a mutant that swaps them reddens.
+2. The finding is produced from the page's timing readings alone, with no new page-side instrumentation.
+3. A page whose server timing is absent reports cannot-tell rather than an inferred split.
+
+Risks
+- Spike family HYD-S2..S4 is unrun and decides what hydration evidence the page exposes; the observable stays provisional until they are answered.
+- Measured on research/16-ssr-runtime.md: Server-Timing was absent on the dev server, so the first honest result may be cannot-tell only.
+
+Open questions
+- [RESEARCH] HYD-S2..S4: unrun; what they find sets this milestone's shape.
+

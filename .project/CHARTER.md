@@ -177,6 +177,23 @@ questions, answered in the panel, on the developer's machine.
 ## Corrections
 
 <!-- Verbatim user rulings that amend this charter. Append-only. -->
+- 2026-12-17: Generation 5 admission (first slice: defer and hydration). Generation 4
+  (M069-M080) is closed with all twelve entries shipped, integrated, tagged and
+  archived. **Generation 5 — defer, hydration, animation, template blocks** opens, and
+  its first slice enters `Full scope: in`: `M081 defer-payload-cost`, `M082
+  trigger-payoff`, `M083 nested-order`, `M084 error-block`, `M085 layout-shift`, `M086
+  hydration-timeline`, `M087 hydration-skipped`, `M088 text-mismatch`, `M089
+  dehydrated-state`, `M090 server-log`, `M091 ssr-payload-budget`, `M092
+  render-vs-hydration`. Numbering continues from M080 and never restarts (backlog §2).
+  The owner's standing instruction of 2026-12-16 admits the generation in three roadmap
+  slices of at most twelve entries each; `dom-drift`, the least coupled hydration entry,
+  carries to the second slice with the animation features, the control-flow tap, the
+  template-block review and four of the `for-*` milestones (ruling A16 in the backlog).
+  The remaining template blocks carry to the third slice. The family-prefixed spike
+  gates DEF-S1..S5 and HYD-S2..S4 are unrun and are carried in each entry's Risks and
+  Open questions as FAMILY-S; they are not rows of the `docs/feature-proposals.md`
+  S1-S23 table and are never a bare `Gate: S` line.
+
 - 2026-11-20: programme 2 · Generation 3 remainder admission. The twelve Generation 3
   entries the 2026-11-14 Correction carried are admitted as the next generation, and
   enter `Full scope: in`: `M057 tutor-signals`, `M058 tutor-routing`, `M059
