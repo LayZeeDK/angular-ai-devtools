@@ -1,0 +1,114 @@
+{
+  "schema": "m081-defer-payload-record/v1",
+  "milestone": "M081",
+  "task": "T002",
+  "question": "Which block facts, resource URL and transferSize byte cost does the defer-payload join pair from the record M081 writes, which block answers cannot-tell and what attribution limit does the joined answer state?",
+  "capture": {
+    "command": "M081_CAPTURE=1 node --test scripts/defer-payload-cost.test.mjs",
+    "check": "node --test scripts/defer-payload-cost.test.mjs",
+    "records": "research/raw/m081-defer-payload-record.json",
+    "head": "03aa231042bcf878efb7754db5842ffd41857e64",
+    "armedBy": "M081_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives the record from the two committed observations at capture.head and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against the tree at capture.head rather than against its own head, so a later task that moves the panel, the recordings manifest or anything else moves nothing in this derivation"
+  },
+  "observation": {
+    "window": {
+      "startTime": 51,
+      "endTime": 56
+    }
+  },
+  "blocks": [
+    {
+      "blockId": "ssr-fixture-b0",
+      "type": 0,
+      "state": "complete",
+      "incrementalHydrationState": "hydrated",
+      "hasErrorBlock": false,
+      "loadingBlock": {
+        "exists": false,
+        "minimumTime": null,
+        "afterTime": null
+      },
+      "placeholderBlock": {
+        "exists": true,
+        "minimumTime": null
+      },
+      "triggers": [
+        "hydrate on interaction",
+        "on idle"
+      ],
+      "hostNode": "<!--ngh=d0-->",
+      "rootNodes": [
+        "<app-deferred>"
+      ]
+    },
+    {
+      "blockId": "labelled-sample-b0",
+      "type": 0,
+      "state": "complete",
+      "incrementalHydrationState": "hydrated",
+      "hasErrorBlock": false,
+      "loadingBlock": {
+        "exists": false,
+        "minimumTime": null,
+        "afterTime": null
+      },
+      "placeholderBlock": {
+        "exists": true,
+        "minimumTime": null
+      },
+      "triggers": [
+        "hydrate on interaction",
+        "on idle"
+      ],
+      "hostNode": "<!--ngh=d0-->",
+      "rootNodes": [
+        "<app-deferred>"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "entryId": "ssr-transfer-r1-e0",
+      "completed": true,
+      "name": "http://localhost:4223/api/items",
+      "initiatorType": "fetch",
+      "startTime": 51,
+      "duration": 5,
+      "transferSize": 372,
+      "responseStatus": 200
+    },
+    {
+      "entryId": "ssr-transfer-r2-e0",
+      "completed": true,
+      "name": "http://localhost:4223/api/items",
+      "initiatorType": "fetch",
+      "startTime": 49,
+      "duration": 7,
+      "transferSize": 300,
+      "responseStatus": 200
+    },
+    {
+      "entryId": "labelled-sample-e0",
+      "completed": true,
+      "name": "http://localhost:4223/api/items",
+      "initiatorType": "fetch",
+      "startTime": 51,
+      "duration": 5,
+      "transferSize": 372,
+      "responseStatus": 200
+    }
+  ],
+  "pairs": [
+    {
+      "blockId": "labelled-sample-b0",
+      "entryId": "labelled-sample-e0"
+    }
+  ],
+  "labelledSample": {
+    "label": "labelled-paired-sample",
+    "blockId": "labelled-sample-b0",
+    "entryId": "labelled-sample-e0",
+    "statement": "This labelled paired sample is a recorded sample derived from the two committed observations; no live capture was taken."
+  }
+}

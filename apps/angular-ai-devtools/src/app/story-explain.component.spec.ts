@@ -1468,7 +1468,7 @@ describe('the story-explain surface', () => {
     ).toBe(
       appRoutes.findIndex((candidate) => candidate.path === 'image-budget') + 1,
     );
-    expect(appRoutes).toHaveLength(50);
+    expect(appRoutes).toHaveLength(51);
 
     const source = routesSource();
     const surfacesBlock = source.slice(

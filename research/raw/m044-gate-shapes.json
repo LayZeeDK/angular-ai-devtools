@@ -8,8 +8,8 @@
   "archiveReferences": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps",
     "suiteSelection": "a tracked file under scripts/, extension/ or apps/ whose basename carries `.test.` or `.spec.` before its extension",
-    "filesExamined": 488,
-    "suitesExamined": 264,
+    "filesExamined": 498,
+    "suitesExamined": 271,
     "examined": 254,
     "movedSubtrees": [
       "build",
@@ -21,7 +21,7 @@
     ],
     "movedSubtreesDerivedFrom": {
       "command": "readdir .project\\archive/<NNN>-<slug>",
-      "archivesExamined": 79,
+      "archivesExamined": 80,
       "rule": "every directory name any archived milestone directory carries is a subtree the archive move relocates; a file the archive writes there (MANIFEST.md) is not"
     },
     "counts": {
@@ -2415,6 +2415,7 @@
           ".project/archive/077-storybook-story-explain/research/SYNTHESIS.md",
           ".project/archive/078-ds-story-variants/research/SYNTHESIS.md",
           ".project/archive/079-cap-1-capability-guidance/research/SYNTHESIS.md",
+          ".project/archive/080-show-1-showcase-stories/research/SYNTHESIS.md",
           "research/SYNTHESIS.md"
         ],
         "presentInTheTree": true
@@ -2655,8 +2656,8 @@
       "named": "d94502d1",
       "commit": "d94502d174aff31b0b1ebbab200d5e47939dec39"
     },
-    "examined": 294,
-    "filesListed": 666,
+    "examined": 301,
+    "filesListed": 676,
     "differing": [
       {
         "file": "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
@@ -2727,9 +2728,9 @@
         "file": "apps/angular-ai-devtools/src/app/app.spec.ts",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 424,
+        "addedLines": 440,
         "removedLines": 3,
-        "addedAssertionLines": 120,
+        "addedAssertionLines": 125,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -2740,7 +2741,7 @@
         "file": "apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 92,
+        "addedLines": 93,
         "removedLines": 13,
         "addedAssertionLines": 2,
         "removedAssertionLines": 0,
@@ -2792,9 +2793,9 @@
         "file": "apps/angular-ai-devtools/src/app/page-picker.component.spec.ts",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 122,
+        "addedLines": 125,
         "removedLines": 3,
-        "addedAssertionLines": 28,
+        "addedAssertionLines": 29,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -2831,11 +2832,11 @@
         "file": "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 11364,
-        "removedLines": 736,
-        "addedAssertionLines": 1592,
-        "removedAssertionLines": 166,
-        "recutAssertionLines": 166,
+        "addedLines": 11854,
+        "removedLines": 744,
+        "addedAssertionLines": 1645,
+        "removedAssertionLines": 168,
+        "recutAssertionLines": 168,
         "droppedAssertionLines": 0,
         "recutAssertions": [
           "expect(demo.state()",
@@ -2912,6 +2913,8 @@
           "expect(demo.text()",
           "expect(unprinted",
           "expect(demo.text()",
+          "expect(route.component",
+          "expect(await route.loadComponent()",
           "expect(surfaceName",
           "expect(FACTS['navigation']",
           "expect(answer.state",
@@ -3372,6 +3375,84 @@
         "reason": "wholly added at this head: M050 T001 measures the three consequence chains in `research/raw/m050-chains.json` and T002 pins the judgement `extension/dead-click.js` over the router chain, the two refused chains, the unbounded and empty records and the four mutants, a reading the measured commit carries no file to edit"
       },
       {
+        "file": "scripts/defer-payload-cannot-tell.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 1876,
+        "removedLines": 0,
+        "addedAssertionLines": 123,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M081 T004 owns SC3 and proves the cannot-tell answers, the shared-entry limit and the closed reason words over committed text and the committed record through the pure readers of scripts/defer-payload-readers.mjs (maskStringLiterals and readGateReasons), evaluating the join extension/defer-payload-cost.js from its committed text in bare node:vm contexts with no file write, no install and nothing opened — E11 asserts each no-loaded-chunk case answers cannot-tell with a closed reason word and no cost and no URL: a block in initial, placeholder, loading or error or whose incrementalHydrationState is not-configured or dehydrated answers block-not-loaded for the block the record pairs ssr-fixture-b0 and labelled-sample-b0 apart, a block with no paired entry, an empty pair list, an empty resource list and a record whose paired entry is gone each answer no-paired-entry, and mutants answering a zero-byte cost row, writing transferSize 0, writing an empty cost string beside the absence or reporting a zero-byte cost row for a block with no paired entry each redden naming the block and the reason word; E12 asserts a paired entry whose transferSize is absent, null, NaN, a string, a negative number or Infinity answers missing-or-non-numeric-size and never 0, an uncompleted entry or one starting before or after the observation window answers no-paired-entry while an entry starting at either inclusive window edge answers cost, and a measured transferSize of 0 is answered as the 0 the entry states with field transferSize beside the absent size, with mutants coercing an unusable size to 0, rejecting a measured 0 and reading the window end as exclusive each reddening naming the block and the reason word or the edge; E13 asserts an ordinary single pair answers cost naming the entry name and its transferSize verbatim with the limit observation-window-pairing-no-recorded-chunk-identity and no chunk claim and no chunk name, a block paired with more than one entry and one entry paired with several blocks each answer shared-entry-or-block in the record own block order with no borrowed size and no per-block cost, and mutants picking one shared entry, dropping the shared entry, dropping the limit word and claiming a recorded chunk identity each redden naming the block and the limit they changed; E14 asserts the join publishes exactly the five closed reason words no-paired-entry, block-not-loaded, missing-or-non-numeric-size, shared-entry-or-block and record-unreadable, the two states answered and cannot-tell and the one limit word, that six cannot-tell scenarios each name one of the five words with no cost, no URL and no cause or remedy beside it, and that an answered-cost answer carries no cause, remedy, suggestion or remedy-shaped word over its keys and values, with mutants adding a sixth reason word, a URL or a cost beside an absence and a remedy key, a cause key and a remedy-shaped value reddening naming the word or the block; every mutant is applied to an in-memory copy so the tree is never written, every empty or comment-only search space is refused by name, the suite own test titles are scanned so no title claims a driven panel, an opened browser or a taken capture, no record or product source is edited, and the last test proves every real file the suite read byte-identical by sha256"
+      },
+      {
+        "file": "scripts/defer-payload-cost-inputs.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 2934,
+        "removedLines": 0,
+        "addedAssertionLines": 272,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M081 T001 measures the defer-payload baseline over committed text through the pure readers of scripts/defer-payload-readers.mjs — the nine defer-block keys and six resource keys with their committed values and per-result counts, the panel counts 40/40/10/50/204/31/213, the 24 FACTS keys, the M061 counts and 18 surface rows, the four budget constants, the 42 recordings rows with the manifest bytes and the SUITE_DIFF_REASONS anchor and row count, the four pinned explainer hashes and two fixture tree hashes, the dependency snapshot and the devtools-limit.ts line pair — published at research/raw/m081-defer-payload-cost-inputs.json behind M081_CAPTURE=1 with a second armed run moving no byte; it reads no product source, installs nothing, starts no browser and edits no fixture"
+      },
+      {
+        "file": "scripts/defer-payload-cost.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 2108,
+        "removedLines": 0,
+        "addedAssertionLines": 198,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M081 T002 lands the pure defer-payload-cost join extension/defer-payload-cost.js and its armed record writer, proving SC1 over committed text and the committed record with modules evaluated in a bare node:vm context and every mutant applied to an in-memory copy so the tree is never written — the join publishes globalThis.angularAiDeferPayloadCost and globalThis.deferPayloadCost beside the published field lists DEFER_FIELDS (the nine defer-record fields), RESOURCE_FIELDS (the six resource-entry fields), PAIRING_FIELDS (observation, pairs, blockId, entryId, completed), STATES (answered, cannot-tell), REASONS (no-paired-entry, block-not-loaded, missing-or-non-numeric-size, shared-entry-or-block, record-unreadable) and LIMIT (observation-window-pairing-no-recorded-chunk-identity), reads only the record it is handed with no DOM, page global, chrome.* member, clock, URL, network, process or require read, writes nothing into its input and answers deep-equal on a second call; the armed writer M081_CAPTURE=1 derives research/raw/m081-defer-payload-record.json from the two committed observations read as text through scripts/defer-payload-readers.mjs (readDeferBlockShape and readResourceShape) at capture.head — the SSR block after.blocks[\"app-root\"] type 0 under blockId ssr-fixture-b0 with its nine fields verbatim and no pair, the three committed ssr-transfer.json results resource entries (0 + 1 + 1 = 2 entries) with entryIds derived from their result and entry positions and completed true, the labelled paired sample block labelled-sample-b0 carrying the same nine fields at state complete and incrementalHydrationState hydrated, its entry labelled-sample-e0 carrying the six fields of the committed /?transfer=0 entry verbatim with completed true, the observation window covering its startTime and the one pair naming both, and the top-level labelledSample label labelled-paired-sample with a statement that it is a recorded sample and no live capture — writing only on a moved value, refusing a candidate that is not the fixed point of its own default derivation, with a second armed run moving no byte and a default run asserting the committed record is exactly its derivation and its own bytes did not move; the SC1 E1-E5 pins answer one cost row for the loaded-and-paired sample naming the block facts (state, incrementalHydrationState, triggers), the entry name verbatim, its transferSize value verbatim and field transferSize with the stated limit, the SSR block cannot-tell with no cost, a non-loaded block paired in an in-memory record cannot-tell and never a cost, a transferSize of 0 answered as 0 with the field named and never confused with an absent or unusable size, and blocks and paired entries kept in the record own order; the in-memory mutants — a hardcoded cost, a cost read from encodedBodySize, decodedBodySize or duration, a cost taken from another entry, arithmetic or unit conversion, a resource named that the record did not pair with the block, a pairing of a non-loaded block, a cost reported for a non-loaded block, a re-sorted block list, deduplicated rows, one block entry attributed to its neighbour, a trimmed or normalised URL, a rounded or locale-grouped number, a renamed field and a forbidden DOM, page-global, chrome, clock, URL, network, process or require read — each redden naming the block, the resource, the field or the exact value it changed, every empty or comment-only search space is refused by name, the recordings manifest and SUITE_DIFF_REASONS rows name the record and the suite, and the suite last test proves every real file it read byte-identical by sha256; nothing is installed, no browser, server or DevTools panel is started, no live capture is taken and no product source or fixture is changed"
+      },
+      {
+        "file": "scripts/defer-payload-pane.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 2129,
+        "removedLines": 0,
+        "addedAssertionLines": 154,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M081 T005 owns SC4 and proves the one lazy panel surface defer-payload-cost, every enumerating pin it moves and the budget move it declares over committed text through the pure readers of scripts/defer-payload-readers.mjs (maskStringLiterals, readPanelPins, readBudgetConstants and readGateReasons), executing the pane module this tree ships and the join extension/defer-payload-cost.js from its committed text in bare node:vm contexts with no file write, no install and no browser or panel drive — E15 asserts the pane enumerates the join own two states, four rendered fields, nine labels and five closed reason words, that every line it writes is one of its labels joined to a value the answer carries over the committed answer, a measured-zero answer, a no-paired-entry answer, a record-unreadable answer and an empty-blocks answer, that the closed cannot-tell reason word prints with no cost and no URL beside it and that the cost row alone carries the entry name, its transferSize and the field word, with mutants adding a sentence, a cause, a remedy, a schematic file or an unlabelled line to the pane and a page read to it each reddening naming the pane and the line or token it wrote; E16 asserts PANEL_SURFACES carries 41 names, LOADERS 41 keys, the route table 10 written path literals and 51 ordered paths, the copy digest 204 rows, the copy record 31 surfaces and 213 compared sentences and research/raw/m061-surface.json 41/41/51 counts with 19 surface rows including one armed row for the pane, with mutants omitting the route entry, omitting or doubling the surface name, omitting the loader key, omitting an ordered path, moving an M061 count, omitting or doubling the pane census row, omitting a copy-record row and adding a digest row each reddening naming the item it changed; E17 asserts the demo sample fact is the join own answer over research/raw/m081-defer-payload-record.json field for field, with mutants inlining another entry byte count, inlining a cost onto the cannot-tell row and dropping the fact reddening naming the record and the fact they changed; E18 asserts the entry URL, a fractional transferSize, a URL carrying surrounding spaces and an HTML fragment, the state word and the reason word each render verbatim with no trimming, rounding, locale grouping or case folding, with mutants trimming, rounding, grouping, folding or escaping a value reddening naming the pane and the call that reshaped it; the budget test asserts EXPECTED_INITIAL_BUDGET stays 520kb/1mb, PRE_MILESTONE_INITIAL_KB stays 535.44, MILESTONE_BUDGET_MOVE names M081 with its measured eager share stated and MILESTONE_INITIAL_KB is that baseline plus the declared cost, with mutants raising the ceiling, widening the warning, editing the baseline and naming a stale milestone each reddening naming the value they moved; the static-reading test pins that the suite names no browser driver, server, watcher, timer, process spawn or file write and reads its texts synchronously; every mutant is applied to an in-memory copy so the tree is never written, every empty or comment-only search space is refused by name, the suite own test titles are scanned so no title claims a driven panel, an opened browser or a taken capture, and the last test proves every real file the suite read byte-identical by sha256"
+      },
+      {
+        "file": "scripts/defer-payload-record-shape.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 2163,
+        "removedLines": 0,
+        "addedAssertionLines": 93,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M081 T003 owns SC2 and proves the record and join input list, the join purity and no new page-side instrumentation over committed text and the committed record through the pure readers of scripts/defer-payload-readers.mjs (maskStringLiterals and readGateReasons), evaluating the join from its committed text in bare node:vm contexts with no file write, no install and nothing opened — E6 asserts one published field list: every block row carries blockId plus exactly the nine DEFER_FIELDS (type, state, incrementalHydrationState, hasErrorBlock, loadingBlock, placeholderBlock, triggers, hostNode, rootNodes), every resource row entryId and completed plus exactly the six RESOURCE_FIELDS (name, initiatorType, startTime, duration, transferSize, responseStatus), every pair exactly blockId and entryId, the observation the window startTime and endTime, and the join published DEFER_FIELDS, RESOURCE_FIELDS, PAIRING_FIELDS and its STATES, REASONS and LIMIT equal the record own field names, with a proxy recording every top-level read so the join reads no top-level field outside observation, blocks, resources and pairs; E7 strips the join comments and scans its committed text for document, window, ng, performance, navigator, location, storage, chrome, Date, Intl, timers, URL, URLSearchParams, fetch, XMLHttpRequest, WebSocket, EventSource, require, process, eval, Function, module, exports, file reads, message types, DOM nodes, defineProperty, import(, ɵgetControlFlowBlocks, another angularAi global, a URL literal and a second-record path; E9 scans the record writer committed text for no monkey-patch, injected script, DOM node, chrome mock, manifest entry, message type or network read beside its nine allowed imports and its one armed writeFileSync, and scans the record structurally so its top-level keys, capture and labelledSample blocks, block, resource and pair rows and observation window carry exactly their declared fields and no instrumentation key, with capture.armedBy M081_CAPTURE=1 and capture.command M081_CAPTURE=1 node --test scripts/defer-payload-cost.test.mjs stating the armed writer only; E8 is held with a throw-on-touch host context over every forbidden host member — two calls over the same record answer deep-equal in the record block order, a deep clone taken before the calls shows no key added, moved or deleted, the record is unchanged over a frozen copy and no trap is reached; E10 answers a zero-block record cannot-tell with blocks [], reason no-paired-entry and limit null, zero resource entries cannot-tell with no-paired-entry for its block, and a record missing observation, blocks, resources or pairs or a row missing a declared readability field cannot-tell with blocks [] and reason record-unreadable, while a missing transferSize is the join named missing-or-non-numeric-size case and never a fabricated cost; its named in-memory mutants — a block row carrying an extra field or missing one, a join DEFER_FIELDS, RESOURCE_FIELDS or PAIRING_FIELDS list with a field added, dropped or renamed, a join reading the top-level capture or labelledSample field, each forbidden join read, timer, URL literal and second-record path, each writer instrumentation token, manifest-entry literal and network import, a record top-level messageType, block-row script and tampered capture.armedBy or capture.manifest, a join writing into its input, re-ordering rows, drifting on a second reading and touching each forbidden host member, a join fabricating a block, a resource entry or a missing field, and a gate suite without this suite SUITE_DIFF_REASONS row — each redden naming the field, token, literal, host member or second reading and the file; every empty or comment-only search space is refused by name, and the last test proves every real file the suite read byte-identical by sha256; no record, product source, fixture or configuration file is edited and the gate row is appended after the last block so no cited line above moves"
+      },
+      {
+        "file": "scripts/defer-payload-unchanged.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 3347,
+        "removedLines": 0,
+        "addedAssertionLines": 180,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M081 T006 owns SC5 and proves the budget boundary (E19), the record discipline (E20), the vetoes (E21) and held-out armed-writer idempotence (E22) over committed text through the pure readers of scripts/defer-payload-readers.mjs (maskStringLiterals, readBudgetConstants, readGateReasons, readHeldOutPins, readManifestRows and readPackageSnapshot), reading the baseline research/raw/m081-defer-payload-cost-inputs.json at its own capture.head through git ls-tree and git cat-file with no file write, no build, no install, no browser or DevTools panel drive and no live capture; E19 asserts EXPECTED_INITIAL_BUDGET stays 520kb/1mb, PRE_MILESTONE_INITIAL_KB stays 535.44 kB, MILESTONE_BUDGET_MOVE names M081 with its 0.02 kB measured eager share stated in its reason beside the measured 611,406 B (611.41 kB) total and the eager main.js growth 20 B (162,334 B -> 162,354 B), and the computed ceiling (535.44 + 75.97).toFixed(2) = 611.41 kB holds the measured 611,406 B with 4 B of slack while one byte over the ceiling fails, with mutants raising costKb, editing the baseline, omitting the measured share and widening the warning each reddening naming the value it moved; E20 asserts the recordings manifest carries a row with a writer suite and an armed M0NN_CAPTURE=1 token for every record this milestone writes or re-derives (the baseline inputs record, the defer-payload record, the re-derived surface record, the copy-check surface records, the staled gate-shape, stability, record-shape and fixture records, and the verdict-claims census once its row is present), every row suite exists and reads its own arm, the record capture block names its arm and suite, no baseline manifest row or gate row from capture.head is dropped or changed, and every suite this milestone adds carries a non-empty SUITE_DIFF_REASONS row appended after the literal declaration with the own row after the previous suite, with mutants adding a suite without its row, dropping a manifest row, changing a baseline row and hand-editing a record capture block each reddening naming the suite or record; E21 asserts the four pinned explainer sources, the two fixture trees at their git tree hashes, the extension manifest and runtime files, the package dependency and devDependency name sets, page-reads.ts and devtools-limit.ts hash to the baseline, the extension reading carries no added manifest entry, content script, RELAYED_TYPE or message type, the held-out pins still name the four sources and redden when an in-memory copy is doctored, and no chrome member, chrome mock, content script, code generator or Tier 2 opt-in token appears in the milestone source, with mutants changing a fixture, explainer, dependency, extension runtime file, manifest entry, content script, message type or token each reddening naming the file, token or dependency; held-out E22 re-runs each armed writer the manifest declares for this milestone beside the copy-check surface records twice and then unarmed, asserting each record byte-identical by sha256 with no write on the second armed run and none on the default run, and proves the rule bites with an in-memory writer mutant that writes on the second armed run or on the default run reddening naming the record and the run; N12 scans every title, assertion and annotation of the suites this milestone adds for a live-surface claim with mutants reddening naming the suite and the claim; every mutant is applied to an in-memory copy so the tree is never written, every empty or comment-only search space is refused by name, two readings answer deep-equal and write nothing into their inputs, and the last test proves every real file the suite read byte-identical by sha256; no record, product source, fixture, dependency or configuration file is edited and the row is appended after the last block so no cited line above moves"
+      },
+      {
         "file": "scripts/doc-fix-alignment.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
@@ -3638,7 +3719,7 @@
         "file": "scripts/gate-integrity.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 6543,
+        "addedLines": 6613,
         "removedLines": 0,
         "addedAssertionLines": 348,
         "removedAssertionLines": 0,
@@ -3973,6 +4054,19 @@
         "reason": "wholly added at this head: M080 T007 is the milestone verdict-claims census — one claim per criterion the intent declares (SC1-SC5), each quoting the criterion character for character with the number of characters quoted and ruling not-required with a reason answering the charter portal clause by name, and one edge claim per edge E1-E20 of the intent own five-column table carrying edge, criterion, category, disposition and detail verbatim (the dismissed concurrency edge E14 included, its disposition cell as written, beside the held-out edges E5 and E10), its suite read through planEdgeMapping from scripts/verdict-claims-intent.mjs over the plan ## Held-out checks two-row table (E5, E10) and eighteen bullets (E1-E4, E6-E9, E11-E20) and its test title declared in this checkout; every criterion citation is opened on every run and held to the line that declares the test it names, every edge citation is re-opened and held to the text it quotes, and the five cited suites are pinned to their declaration counts at this head (16 showcase-inventory tests, 11 showcase-data tests, 14 showcase-test-chain tests, 6 showcase-storybook tests, 14 showcase-panel-unchanged tests) so an emptied suite reddens instead of passing vacuously; the plan two tables agree on every edge at this head and the record states evidence.plan.disagreements as the empty list, pinned by the census and held by scripts/navigation-blocking.test.mjs; the milestone is derived from the branch the state file binds, standing down as one skipped suite on a branch that binds another while the armed run refuses there; the mutants are a reworded quote, a citation one line off, a claim naming a test its suite does not declare, a claim dropping the suite its edge maps to, and a held-out row deleted from a scratch plan, each reddening naming the claim, field or edge that moved; M080_CAPTURE=1 re-derives research/raw/m080-verdict-claims.json only when a value moved, a second armed run moves no byte and the default run asserts the record is exactly what this head derives and that its own bytes did not move, with capture.head and capture.capturedAt held to the record so a later task does not re-capture it; a reading the measured commit carries no file to edit"
       },
       {
+        "file": "scripts/m081-verdict-claims.test.mjs",
+        "status": "A",
+        "atTheMeasuredHead": false,
+        "addedLines": 3643,
+        "removedLines": 0,
+        "addedAssertionLines": 163,
+        "removedAssertionLines": 0,
+        "recutAssertionLines": 0,
+        "droppedAssertionLines": 0,
+        "recutAssertions": [],
+        "reason": "wholly added at this head: M081 T007 is the milestone verdict-claims census — one claim per criterion the intent declares (SC1-SC5), each quoting the criterion character for character with the number of characters quoted and ruling not-required with a reason answering the charter portal clause by name, and one edge claim per edge E1-E23 of the intent own five-column table carrying edge, criterion, category, disposition and detail verbatim (the dismissed concurrency edge E23 included, its disposition cell as written, beside the held-out edges E8 and E22), its suite read through planEdgeMapping from scripts/verdict-claims-intent.mjs over the plan ## Held-out checks two-row table (E8, E22) and twenty-one bullets (E1-E7, E9-E21, E23) and its test title declared in this checkout; every criterion citation is opened on every run and held to the line that declares the test it names, every edge citation is re-opened and held to the text it quotes, and the five cited suites are pinned to their declaration counts at this head (27 defer-payload-cost tests, 12 defer-payload-record-shape tests, 13 defer-payload-cannot-tell tests, 15 defer-payload-pane tests, 19 defer-payload-unchanged tests) so an emptied suite reddens instead of passing vacuously; the plan two tables agree on every edge at this head and the record states evidence.plan.disagreements as the empty list, pinned by the census and held by scripts/navigation-blocking.test.mjs; the milestone is derived from the branch the state file binds, standing down as one skipped suite on a branch that binds another while the armed run refuses there; the mutants are a reworded quote, a citation one line off, a claim naming a test its suite does not declare, a claim dropping the suite its edge maps to, and a held-out row deleted from a scratch plan, each reddening naming the claim, field or edge that moved; M081_CAPTURE=1 re-derives research/raw/m081-verdict-claims.json only when a value moved, a second armed run moves no byte and the default run asserts the record is exactly what this head derives and that its own bytes did not move, with capture.head and capture.capturedAt held to the record so a later task does not re-capture it; a reading the measured commit carries no file to edit"
+      },
+      {
         "file": "scripts/navigation-blocking.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
@@ -4095,9 +4189,9 @@
         "file": "scripts/panel-copy.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 1486,
+        "addedLines": 1592,
         "removedLines": 0,
-        "addedAssertionLines": 150,
+        "addedAssertionLines": 162,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -4134,9 +4228,9 @@
         "file": "scripts/panel-routes.test.mjs",
         "status": "M",
         "atTheMeasuredHead": true,
-        "addedLines": 1442,
+        "addedLines": 1533,
         "removedLines": 94,
-        "addedAssertionLines": 173,
+        "addedAssertionLines": 184,
         "removedAssertionLines": 4,
         "recutAssertionLines": 4,
         "droppedAssertionLines": 0,
@@ -4282,9 +4376,9 @@
         "file": "scripts/recordings-manifest.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 441,
+        "addedLines": 482,
         "removedLines": 0,
-        "addedAssertionLines": 39,
+        "addedAssertionLines": 45,
         "removedAssertionLines": 0,
         "recutAssertionLines": 0,
         "droppedAssertionLines": 0,
@@ -4347,7 +4441,7 @@
         "file": "scripts/showcase-panel-unchanged.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 2716,
+        "addedLines": 2773,
         "removedLines": 0,
         "addedAssertionLines": 119,
         "removedAssertionLines": 0,
@@ -4360,7 +4454,7 @@
         "file": "scripts/showcase-stories-inputs.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 3332,
+        "addedLines": 3338,
         "removedLines": 0,
         "addedAssertionLines": 279,
         "removedAssertionLines": 0,
@@ -4581,7 +4675,7 @@
         "file": "scripts/tutor-answer.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 2145,
+        "addedLines": 2149,
         "removedLines": 0,
         "addedAssertionLines": 136,
         "removedAssertionLines": 0,
@@ -4646,7 +4740,7 @@
         "file": "scripts/tutor-signals-shapes.test.mjs",
         "status": "A",
         "atTheMeasuredHead": false,
-        "addedLines": 992,
+        "addedLines": 997,
         "removedLines": 0,
         "addedAssertionLines": 95,
         "removedAssertionLines": 0,
@@ -4774,32 +4868,32 @@
       }
     ],
     "counts": {
-      "differing": 147,
+      "differing": 154,
       "edited": 22,
-      "added": 125,
-      "removedAssertionLines": 198,
-      "recutAssertionLines": 198,
+      "added": 132,
+      "removedAssertionLines": 200,
+      "recutAssertionLines": 200,
       "droppedAssertionLines": 0,
-      "addedAssertionLines": 15839
+      "addedAssertionLines": 17110
     },
     "reading": "every suite this tree carries is compared with the head the intent measured at, and each one that differs carries the reason it differs, the lines it moved and the assertion lines among them; a removed assertion line whose own assertion was added back with the same call and the same subject is recorded as re-cut, and one that was not is recorded as dropped, so no suite that differs is left unexplained and no assertion is argued about rather than counted"
   },
   "wholeTree": {
     "command": "git ls-files --cached --others --exclude-standard -- scripts extension apps src .claude/skills .commandcode/skills",
-    "examined": 294,
-    "filesListed": 666,
+    "examined": 301,
+    "filesListed": 676,
     "suites": {
-      "scripts": 200,
+      "scripts": 207,
       "extension": 11,
       "apps": 53,
       "src": 2,
       "skills": 28,
-      "total": 294
+      "total": 301
     },
     "declarations": {
-      "tests": 3987,
-      "describes": 571,
-      "total": 4558
+      "tests": 4114,
+      "describes": 605,
+      "total": 4719
     },
     "rule": "a suite is a file under one of the named roots whose basename carries `.test.` or `.spec.` before its extension; a declaration is a line whose first token is `test(`, `it(` or `describe(`",
     "run": {
@@ -4873,6 +4967,6 @@
       "wholeTree.suites"
     ],
     "reading": "an armed run re-measures all three sections from the repository it is standing in: the suites git tracks, the range git records for the milestone, and the recorded navigation stream with its event types read from the installed router chunk. A default run reads the same three measurements back and asserts the recording is exactly what this head derives.",
-    "at": "2026-12-16T23:16:29.444Z"
+    "at": "2026-12-17T06:43:57.330Z"
   }
 }

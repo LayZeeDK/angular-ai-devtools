@@ -1891,13 +1891,19 @@ describe('the showcase-stories baseline record', () => {
     );
     assert.deepEqual(
       addedAfterHead.map((entry) => entry.recording).sort(),
-      [RECORD_REL, 'research/raw/m080-verdict-claims.json'].sort(),
-      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row and the m080-verdict-claims row T008 landed belong there`,
+      [
+        RECORD_REL,
+        'research/raw/m080-verdict-claims.json',
+        'research/raw/m081-defer-payload-cost-inputs.json',
+        'research/raw/m081-defer-payload-record.json',
+        'research/raw/m081-verdict-claims.json',
+      ].sort(),
+      `${RECORDINGS_REL} adds ${JSON.stringify(addedAfterHead.map((entry) => entry.recording))} after capture.head, where only this record's own row, the m080-verdict-claims row T008 landed and this milestone's three new rows belong there`,
     );
     assert.equal(
       manifest.length - rows.length,
-      headManifest.length + 1,
-      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)} and T008 landed one further row (research/raw/m080-verdict-claims.json)`,
+      headManifest.length + 4,
+      `${RECORDINGS_REL} carries ${String(manifest.length - rows.length)} row(s) beside this record's own, where ${RECORDINGS_REL} at capture.head carried ${String(headManifest.length)} and four rows landed after it (this record's own row, research/raw/m080-verdict-claims.json and this milestone's three new rows)`,
     );
     const gate = readWorking(GATE_REL);
     assert.ok(

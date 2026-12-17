@@ -77,7 +77,7 @@ const CRITERIA = ['SC1', 'SC4'];
  * commit that writes it. `git rev-parse` resolves it, so a commit this repository does not carry is a
  * refusal rather than a range over nothing.
  */
-const MEASURED_AT = 'b1df2116aa1889ab106045857d784e536ef657c1';
+const MEASURED_AT = '765bd935f7a197d6c657ca4a6d2c6c7d0345fc6f';
 
 /**
  * The milestone whose predecessor rule this section records. Pinned rather than read from STATE: the

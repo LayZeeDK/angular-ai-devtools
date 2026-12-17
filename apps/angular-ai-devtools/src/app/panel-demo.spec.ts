@@ -120,6 +120,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { appRoutes } from './app.routes';
 import { FACTS, PanelDemoComponent } from './panel-demo';
 import * as StoryGap from './panel-story-gap';
+import * as DeferPayloadCost from './panel-defer-payload-cost';
 import {
   CANNOT_TELL as SCHEMA_CANNOT_TELL,
   DECLARED as SCHEMA_DECLARED,
@@ -3069,10 +3070,8 @@ describe('the panel demo', () => {
     }
     expect(surfaceName).toBe('console');
 
-    // The whole table, in order and to the count — fifty paths, the same ordered list
-    // `app.spec.ts`, `chat-entry.component.spec.ts` and `page-picker.component.spec.ts` pin. This
-    // suite reads the table for this one route, so without it an appended route would leave it
-    // green while the other suites reddened (M045 T007, M047 T003).
+    // The whole table, in order and to the count — fifty-one paths, the same ordered list
+    // `app.spec.ts`, `chat-entry.component.spec.ts` and `page-picker.component.spec.ts` pin. This suite reads the table for this one route, so without it an appended route would leave it green while the other suites reddened (M045 T007, M047 T003).
     expect(appRoutes.map((candidate) => candidate.path)).toEqual([
       '',
       'signal-provenance',
@@ -3107,6 +3106,7 @@ describe('the panel demo', () => {
       'outlet', // M062 SC4 surface: the outlet the route configuration requested, the name the router state matched, that route's own path and each absence the record states, or the state that names why it cannot be told
       'story-index', // M075 SC2 surface: the story index one page's main frame carries — the named source `window.__STORYBOOK_PREVIEW__`, the count the index itself states and one row per story carrying that story's own id and title in the index's own order — or the named absence the join answered, with no story row, no count, no remedy and no sentence of its own
       'story-gap', // M076 SC4 surface: the components no story names and the stories naming an unknown component — each uncovered component `name` and each unknown-component story `id` verbatim in its own order — or the named absence the join answered, with no row of either kind, no remedy and no sentence of its own
+      'defer-payload-cost', // M081 SC4 surface: the defer-payload-cost join's own answer — its state word, one row per block carrying that block's `id`, `state`, `incrementalHydrationState` and each of its `triggers` words, the paired entry's `name` and `transferSize` value with the field word `transferSize` on a `cost` row only, the closed reason word on a `cannot-tell` row only with no cost and no URL beside it, and the stated limit word — with no cause, no remedy and no sentence of its own
       'visual-qa', // M054 SC1-3 surface: each measured property's computed value beside the baseline declaration, or the three absences named apart
       'tutor-foundations', // M055 SC1-3 surface: the artefact file, the milestone and the criterion a record states for a question, or the four absences named apart
       'tutor-signals', // M057 SC1, SC3 surface: the effect node by label and index, its upstream nodes, the ordering absence, or the three absences named apart
@@ -3124,7 +3124,7 @@ describe('the panel demo', () => {
       'dead-click', // M050 SC1-2 surface: each start with no terminal and the window it was judged over, the count compared, or the cannot-tell reason, with the refused chains named
       'what-changed', // M051 SC1-2 surface: each field the two records disagree on with its before and after (or the one value that exists), the count compared, or the cannot-tell reason
     ]);
-    expect(appRoutes).toHaveLength(50);
+    expect(appRoutes).toHaveLength(51);
 
     // The capture's own payload shape, and the digest the join reads: both are the recording's.
     expect(recording.capture.payload.keys).toEqual([
@@ -12356,5 +12356,487 @@ describe('the story-gap surface', () => {
       StoryGap.storyGapPanel(gap).text,
     );
     expect(JSON.stringify(gap)).toBe(before);
+  });
+});
+
+/** The part of T002's M081 defer-payload-record this spec reads. */
+interface DeferPayloadRecord {
+  observation: { window: { startTime: number; endTime: number } };
+  blocks: { blockId: string; state: string }[];
+  resources: { entryId: string; completed: boolean; name: string }[];
+  pairs: { blockId: string; entryId: string }[];
+}
+
+/** One block row of the defer-payload-cost join's answer. */
+interface DeferPayloadRow {
+  id: string;
+  state: string;
+  incrementalHydrationState: string;
+  triggers: string[];
+  outcome: string;
+  name: string | null;
+  transferSize: number | null;
+  field: string | null;
+  reason: string | null;
+}
+
+/** The defer-payload-cost join's answer: the five contract fields and no sixth. */
+interface DeferPayloadAnswer {
+  state: string;
+  blocks: DeferPayloadRow[];
+  limit: string | null;
+  reason: string | null;
+  observed: unknown;
+}
+
+/** The defer-payload-cost namespace, as `extension/defer-payload-cost.js` publishes it. */
+interface DeferPayloadNamespace {
+  deferPayloadCost(record: unknown): DeferPayloadAnswer;
+}
+
+/** T002's M081 record and its text, inlined from disk the way every recording in this spec arrives. */
+function readDeferPayloadRecord(): {
+  record: DeferPayloadRecord;
+  text: string;
+} {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../research/raw/m081-defer-payload-record.json',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  const text = inlinedText(
+    modules,
+    'research/raw/m081-defer-payload-record.json',
+  );
+  return { record: JSON.parse(text) as DeferPayloadRecord, text };
+}
+
+/** The committed text of the shipped defer-payload-cost join, inlined from disk. */
+function deferPayloadJoinSource(): string {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../extension/defer-payload-cost.js',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  return inlinedText(modules, 'extension/defer-payload-cost.js');
+}
+
+/** The committed text of the defer-payload-cost pane, inlined from disk. */
+function deferPayloadPaneSource(): string {
+  const modules = (import.meta as unknown as GlobSurface).glob(
+    '../../../../apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts',
+    { query: '?raw', import: 'default', eager: true },
+  );
+  return inlinedText(
+    modules,
+    'apps/angular-ai-devtools/src/app/panel-defer-payload-cost.ts',
+  );
+}
+
+/**
+ * The join `extension/defer-payload-cost.js` publishes on the global, evaluated from its own
+ * committed text: the demo's sample fact is held to the join's answer for the recorded record, and
+ * not to a copy of it. The module is an IIFE with no imports, so running it is the whole of loading
+ * it.
+ */
+function deferPayloadJoin(): DeferPayloadNamespace {
+  const source = deferPayloadJoinSource();
+  new Function(source)();
+  const join = (
+    globalThis as unknown as { angularAiDeferPayloadCost?: unknown }
+  ).angularAiDeferPayloadCost;
+  if (typeof join !== 'function') {
+    throw new Error(
+      'extension/defer-payload-cost.js published no angularAiDeferPayloadCost',
+    );
+  }
+  return {
+    deferPayloadCost: join as (record: unknown) => DeferPayloadAnswer,
+  };
+}
+
+/**
+ * The pin the defer-payload-cost fact is held to: the fact is the join's own answer over the
+ * recorded record, field for field and row for row, and a difference names the block row or the
+ * field it dropped rather than only as a diff of two objects. Kept callable with a doctored answer,
+ * so a mutant that inlines a different fact reddens naming the record and the fact it changed.
+ */
+function assertDeferPayloadFact(
+  fact: unknown,
+  expected: DeferPayloadAnswer,
+  what: string,
+): void {
+  const got = fact as Partial<DeferPayloadAnswer> | null | undefined;
+  if (got === null || got === undefined || typeof got !== 'object') {
+    throw new Error(
+      `${what}: the defer-payload-cost fact is not an answer object`,
+    );
+  }
+  if (got.state !== expected.state) {
+    throw new Error(
+      `${what}: the defer-payload-cost fact reports state ${JSON.stringify(got.state)} where the join answered ${JSON.stringify(expected.state)}`,
+    );
+  }
+  if (got.limit !== expected.limit) {
+    throw new Error(
+      `${what}: the defer-payload-cost fact reports limit ${JSON.stringify(got.limit)} where the join answered ${JSON.stringify(expected.limit)}`,
+    );
+  }
+  if (got.reason !== expected.reason) {
+    throw new Error(
+      `${what}: the defer-payload-cost fact reports reason ${JSON.stringify(got.reason)} where the join answered ${JSON.stringify(expected.reason)}`,
+    );
+  }
+  if (!Array.isArray(got.blocks)) {
+    throw new Error(
+      `${what}: the defer-payload-cost fact carries no blocks list`,
+    );
+  }
+  if (got.blocks.length !== expected.blocks.length) {
+    throw new Error(
+      `${what}: the defer-payload-cost fact carries ${String(got.blocks.length)} block row(s) where the join answered ${String(expected.blocks.length)}`,
+    );
+  }
+  for (const row of expected.blocks) {
+    const recorded = got.blocks.find((candidate) => candidate.id === row.id);
+    if (recorded === undefined) {
+      throw new Error(
+        `${what}: the defer-payload-cost fact dropped the block ${JSON.stringify(row.id)} the join answered`,
+      );
+    }
+    for (const key of [
+      'state',
+      'incrementalHydrationState',
+      'outcome',
+      'name',
+      'transferSize',
+      'field',
+      'reason',
+    ] as const) {
+      if (recorded[key] !== row[key]) {
+        throw new Error(
+          `${what}: the defer-payload-cost fact carries ${JSON.stringify(recorded[key])} for ${key} on ${JSON.stringify(row.id)} where the join answered ${JSON.stringify(row[key])}`,
+        );
+      }
+    }
+    if (JSON.stringify(recorded.triggers) !== JSON.stringify(row.triggers)) {
+      throw new Error(
+        `${what}: the defer-payload-cost fact lists the triggers of ${JSON.stringify(row.id)} as ${JSON.stringify(recorded.triggers)} where the join answered ${JSON.stringify(row.triggers)}`,
+      );
+    }
+  }
+  if (JSON.stringify(got.observed) !== JSON.stringify(expected.observed)) {
+    throw new Error(
+      `${what}: the defer-payload-cost fact's observed quote is not the inputs the join was handed`,
+    );
+  }
+}
+
+/** One source file's code, comments stripped, for the purity scans. */
+function deferPayloadCodeOf(source: string): string {
+  return source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');
+}
+
+/** The sentence-shaped string literals one source writes, with its comments stripped. */
+function deferPayloadSentences(source: string): string[] {
+  const code = deferPayloadCodeOf(source);
+  const literals = [...code.matchAll(/(['"])([^'"\n]*)\1/g)].map(
+    (match) => match[2] ?? '',
+  );
+  return literals.filter((literal) => /\s/.test(literal));
+}
+
+/** What the defer-payload-cost pane must never read: a page, a record, a global or a network (E20, E21). */
+const DEFER_PAYLOAD_PANE_FORBIDDEN: readonly {
+  pattern: RegExp;
+  what: string;
+}[] = [
+  { pattern: /\bdocument\s*[.[]/, what: 'reads the document' },
+  { pattern: /\bwindow\s*[.[]/, what: 'reads the window' },
+  { pattern: /\bglobalThis\b/, what: 'reads the global object' },
+  { pattern: /\bchrome\b/, what: 'reads the extension API' },
+  { pattern: /\bperformance\b/, what: 'reads the performance timeline' },
+  { pattern: /\bfetch\s*\(/, what: 'fetches over the network' },
+  { pattern: /\brequire\s*\(/, what: 'requires a module' },
+  { pattern: /\bprocess\b/, what: 'reads the process' },
+  { pattern: /^\s*import\s/m, what: 'imports at runtime' },
+  { pattern: /\bnew\s+Function\b/, what: 'evaluates a string' },
+  { pattern: /\bDate\b|\bIntl\b/, what: 'reads the clock or a locale' },
+  { pattern: /\bURLSearchParams\b|\bnew\s+URL\b/, what: 'reads a URL' },
+];
+
+describe('the defer-payload-cost surface', () => {
+  it('E17: the sample fact is the shipped join’s own answer over T002’s recorded record, field for field', async () => {
+    const join = deferPayloadJoin();
+    const { record, text } = readDeferPayloadRecord();
+    const expected = JSON.parse(
+      JSON.stringify(join.deferPayloadCost(record)),
+    ) as DeferPayloadAnswer;
+    const fact = FACTS['defer-payload-cost'];
+
+    // The join's own key list is the five contract fields in the contract's order and no sixth.
+    expect(Object.keys(expected)).toEqual([
+      'state',
+      'blocks',
+      'limit',
+      'reason',
+      'observed',
+    ]);
+    // The recorded record is the one the fact was derived from: two blocks, three entries, one pair.
+    expect(text).toContain('"schema": "m081-defer-payload-record/v1"');
+    expect(expected.state).toBe('answered');
+    expect(expected.blocks.map((row) => row.id)).toEqual([
+      'ssr-fixture-b0',
+      'labelled-sample-b0',
+    ]);
+    expect(expected.blocks.map((row) => row.outcome)).toEqual([
+      'cannot-tell',
+      'cost',
+    ]);
+
+    // Green first: the fact the demo carries is the join's answer, field for field.
+    assertDeferPayloadFact(fact, expected, 'the defer-payload-cost fact');
+    expect(Object.keys(fact as object)).toEqual(Object.keys(expected));
+
+    // Mutant: a fact inlined from another answer — the cost row carrying another entry's URL. The
+    // pin must redden naming the face it changed and the block it changed it on.
+    const otherEntry = expected.blocks.map((row) =>
+      row.outcome === 'cost' ? { ...row, transferSize: 0 } : { ...row },
+    );
+    const inlined = { ...expected, blocks: otherEntry };
+    expect(JSON.stringify(inlined)).not.toBe(JSON.stringify(expected));
+    const factFailure = reddens(
+      () =>
+        assertDeferPayloadFact(
+          inlined,
+          expected,
+          'the defer-payload-cost fact',
+        ),
+      'a fact inlined from another answer',
+    );
+    expect(factFailure.message).toContain('defer-payload-cost');
+    expect(factFailure.message).toContain('labelled-sample-b0');
+    expect(factFailure.message).toContain('transferSize');
+
+    // Mutant: the cannot-tell row given a cost the join did not answer. The pin must redden naming
+    // the block whose cost was invented.
+    const inventedCost = {
+      ...expected,
+      blocks: expected.blocks.map((row) =>
+        row.outcome === 'cannot-tell'
+          ? {
+              ...row,
+              transferSize: 372,
+              name: 'http://localhost:4223/api/items',
+            }
+          : { ...row },
+      ),
+    };
+    const costFailure = reddens(
+      () =>
+        assertDeferPayloadFact(
+          inventedCost,
+          expected,
+          'the defer-payload-cost fact',
+        ),
+      'a cost the join did not answer',
+    );
+    expect(costFailure.message).toContain('ssr-fixture-b0');
+    expect(costFailure.message).toContain('for name on');
+
+    // The route is the one the user clicks: lazy, installed through the demo, named in route data.
+    const route = appRoutes.find(
+      (candidate) => candidate.path === 'defer-payload-cost',
+    );
+    if (route === undefined || route.loadComponent === undefined) {
+      throw new Error(
+        'the defer-payload-cost surface must exist and load lazily',
+      );
+    }
+    expect(route.component).toBeUndefined();
+    expect(await route.loadComponent()).toBe(PanelDemoComponent);
+    expect(route.data?.['surface']).toBe('defer-payload-cost');
+    // Its own name, so a copy of another surface's route cannot stand in for it.
+    expect(route.data?.['surface']).not.toBe('story-gap');
+    expect(
+      appRoutes.filter((candidate) => candidate.path === 'defer-payload-cost'),
+    ).toHaveLength(1);
+
+    // The demo renders the pane the module answers, and the pane is the loader key's own module.
+    const demo = await renderDemo('defer-payload-cost');
+    const pane = DeferPayloadCost.deferPayloadCostPanel(
+      FACTS['defer-payload-cost'],
+    );
+    expect(demo.state()).toBe(expected.state);
+    expect(demo.lines()).toEqual(pane.lines);
+    expect(demo.text()).toBe(demo.lines().join('\n'));
+  });
+
+  it('E15, E18, E23: renders only its own labels joined to values the answer carries, and no sentence of its own', () => {
+    const join = deferPayloadJoin();
+    const { record } = readDeferPayloadRecord();
+    const answer = JSON.parse(
+      JSON.stringify(join.deferPayloadCost(record)),
+    ) as DeferPayloadAnswer;
+    const answerKeys = Object.keys(answer);
+
+    // The pane renders the four keys above the record quote, in that order, and never `observed`.
+    expect([...DeferPayloadCost.FIELDS]).toEqual(
+      answerKeys.filter((key) => key !== 'observed'),
+    );
+    expect(Object.values(DeferPayloadCost.LABELS)).toEqual([
+      'state',
+      'id',
+      'incrementalHydrationState',
+      'triggers',
+      'name',
+      'transferSize',
+      'field',
+      'limit',
+      'reason',
+    ]);
+    expect([...DeferPayloadCost.STATES]).toEqual(['answered', 'cannot-tell']);
+    expect([...DeferPayloadCost.REASONS]).toEqual([
+      'no-paired-entry',
+      'block-not-loaded',
+      'missing-or-non-numeric-size',
+      'shared-entry-or-block',
+      'record-unreadable',
+    ]);
+    expect(DeferPayloadCost.LIMIT).toBe(answer.limit);
+
+    // The pane's metamorphic renders over answers the join itself answers.
+    const costZero = JSON.parse(
+      JSON.stringify(
+        join.deferPayloadCost({
+          ...record,
+          resources: record.resources.map((entry) =>
+            entry.entryId === 'labelled-sample-e0'
+              ? { ...entry, transferSize: 0 }
+              : entry,
+          ),
+        }),
+      ),
+    ) as DeferPayloadAnswer;
+    const cannotTell = JSON.parse(
+      JSON.stringify(join.deferPayloadCost({ ...record, pairs: [] })),
+    ) as DeferPayloadAnswer;
+    const answers: DeferPayloadAnswer[] = [answer, costZero, cannotTell];
+
+    // Every line is a label from the pane's own table and a value the answer carried, verbatim.
+    const labels: readonly string[] = Object.values(DeferPayloadCost.LABELS);
+    for (const rendered of answers) {
+      const pane = DeferPayloadCost.deferPayloadCostPanel(rendered);
+      expect(pane.lines[0]).toBe(`state: ${rendered.state}`);
+      for (const line of pane.lines) {
+        const label = line.slice(0, line.indexOf(': '));
+        expect(labels).toContain(label);
+        expect(line.slice(line.indexOf(': ') + 2).length).toBeGreaterThan(0);
+      }
+      expect(pane.text).toBe(pane.lines.join('\n'));
+      expect(pane.kind).toBe(rendered.state);
+    }
+
+    // The cost values render verbatim: the entry's URL and its measured byte count, unrounded.
+    const costLines = DeferPayloadCost.deferPayloadCostPanel(answer).lines;
+    expect(costLines).toContain('name: http://localhost:4223/api/items');
+    expect(costLines).toContain('transferSize: 372');
+    expect(costLines).toContain('field: transferSize');
+    expect(costLines).toContain(
+      'limit: observation-window-pairing-no-recorded-chunk-identity',
+    );
+    // A measured zero is answered as the zero it states and never as an absence.
+    expect(DeferPayloadCost.deferPayloadCostPanel(costZero).lines).toContain(
+      'transferSize: 0',
+    );
+    // The cannot-tell reason word prints with no cost and no URL beside it.
+    const cannotLines = DeferPayloadCost.deferPayloadCostPanel(
+      answer,
+    ).lines.slice(
+      0,
+      DeferPayloadCost.deferPayloadCostPanel(answer).lines.indexOf(
+        'id: labelled-sample-b0',
+      ),
+    );
+    expect(cannotLines).toContain('reason: no-paired-entry');
+    expect(cannotLines.filter((line) => line.startsWith('name: '))).toEqual([]);
+    expect(
+      cannotLines.filter((line) => line.startsWith('transferSize: ')),
+    ).toEqual([]);
+    expect(cannotLines.filter((line) => line.startsWith('field: '))).toEqual(
+      [],
+    );
+    expect(
+      DeferPayloadCost.deferPayloadCostPanel(cannotTell).lines,
+    ).not.toContain(
+      'limit: observation-window-pairing-no-recorded-chunk-identity',
+    );
+    expect(DeferPayloadCost.deferPayloadCostPanel(cannotTell).state).toBe(
+      'cannot-tell',
+    );
+
+    // No cause, no remedy, no preload hint and no advice: the words a pane would have to write for
+    // itself, scanned over every answer it renders.
+    const renderedText = answers
+      .map((entry) => DeferPayloadCost.deferPayloadCostPanel(entry).text)
+      .join('\n');
+    for (const word of [
+      'fix',
+      'remedy',
+      'schematic',
+      'suggestion',
+      'suggest',
+      'cause',
+      'because',
+      'should',
+      'preload',
+      'install',
+      'generate',
+      'command',
+    ]) {
+      expect(new RegExp(`\\b${word}\\b`, 'i').test(renderedText)).toBe(false);
+    }
+
+    // A value that is no answer at all and a state word nobody wrote.
+    expect(DeferPayloadCost.deferPayloadCostPanel(undefined).lines).toEqual([
+      'state: cannot-tell',
+    ]);
+    expect(
+      DeferPayloadCost.deferPayloadCostPanel({ state: 'derived' }).lines,
+    ).toEqual(['state: derived']);
+
+    // The same answer twice renders the same bytes, and the pane writes nothing into the answer.
+    const before = JSON.stringify(answer);
+    expect(DeferPayloadCost.deferPayloadCostPanel(answer).text).toBe(
+      DeferPayloadCost.deferPayloadCostPanel(answer).text,
+    );
+    expect(JSON.stringify(answer)).toBe(before);
+
+    // Copy pin: the pane's whole copy is a label table, so its code writes no sentence-shaped
+    // literal, and a sentence added to it reddens naming the surface and the string it wrote.
+    const source = deferPayloadPaneSource();
+    expect(deferPayloadSentences(source)).toEqual([]);
+    const sentence = 'preload the paired chunk to shrink the transfer size';
+    const withSentence = source.replace(
+      'export const ANSWERED = ',
+      `export const PANE_NOTE = '${sentence}';\nexport const ANSWERED = `,
+    );
+    expect(withSentence).not.toBe(source);
+    const invented = reddens(() => {
+      const sentences = deferPayloadSentences(withSentence);
+      if (sentences.length > 0) {
+        throw new Error(
+          `the defer-payload-cost pane declares no sentence and it writes ${JSON.stringify(sentences)}`,
+        );
+      }
+    }, 'a sentence the join did not produce');
+    expect(invented.message).toContain('defer-payload-cost');
+    expect(invented.message).toContain(sentence);
+
+    // Purity: the pane reads no page, opens no record and names no global (E20, E21).
+    const code = deferPayloadCodeOf(source);
+    for (const { pattern, what } of DEFER_PAYLOAD_PANE_FORBIDDEN) {
+      expect(pattern.test(code), `the defer-payload-cost pane ${what}`).toBe(
+        false,
+      );
+    }
   });
 });

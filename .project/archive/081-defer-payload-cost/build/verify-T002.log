@@ -1,0 +1,328 @@
+head: 03aa231042bcf878efb7754db5842ffd41857e64 at 2026-12-17T03:14:59.648Z
+▶ the defer-payload record, armed
+  ✔ M081_CAPTURE=1 re-derives, writes only what moved, and a second armed run changes no byte (68.2865ms)
+  ℹ armed run: nothing moved, nothing written
+  ℹ armed idempotence: 3542 bytes, sha256 86a985bd4298e5705e734c5a0790a6b3d6be4cc5694844369ae42b42fd10164b before and after the second run
+✔ the defer-payload record, armed (68.904ms)
+▶ the defer-payload record
+  ✔ unarmed: the record is exactly what its capture head derives from the committed observations (0.4807ms)
+  ℹ record: head 03aa231042bcf878efb7754db5842ffd41857e64, 3542 bytes, sha256 86a985bd4298e5705e734c5a0790a6b3d6be4cc5694844369ae42b42fd10164b
+  ✔ the record carries the SSR block verbatim with no pair, the three results resource entries and the labelled paired sample (1.3585ms)
+  ℹ record rows: SSR ssr-fixture-b0 "complete"/"hydrated" unpaired; sample labelled-sample-b0 paired to labelled-sample-e0 (http://localhost:4223/api/items, transferSize 372); window {"startTime":51,"endTime":56}; resources ssr-transfer-r1-e0, ssr-transfer-r2-e0, labelled-sample-e0
+  ✔ the recordings manifest and SUITE_DIFF_REASONS carry this record and this suite (1.9827ms)
+  ℹ manifest: scripts/recordings.json row for research/raw/m081-defer-payload-record.json names scripts/defer-payload-cost.test.mjs with M081_CAPTURE=1; scripts/gate-integrity.test.mjs carries its SUITE_DIFF_REASONS row after scripts/defer-payload-cost-inputs.test.mjs
+  ✔ a default run is a read: the record bytes hash the same before and after (0.1297ms)
+  ℹ research/raw/m081-defer-payload-record.json at load: 3542 bytes, sha256 86a985bd4298e5705e734c5a0790a6b3d6be4cc5694844369ae42b42fd10164b
+  ℹ research/raw/m081-defer-payload-record.json after the run: sha256 86a985bd4298e5705e734c5a0790a6b3d6be4cc5694844369ae42b42fd10164b
+✔ the defer-payload record (4.1397ms)
+▶ the pure join in a bare vm context
+  ✔ the module publishes the join and the six field lists on the global object of a bare context (0.7878ms)
+  ℹ published: join arity 1, DEFER_FIELDS 9, RESOURCE_FIELDS 6, PAIRING_FIELDS 5, STATES ["answered","cannot-tell"], REASONS 5, LIMIT observation-window-pairing-no-recorded-chunk-identity
+  ✔ the committed module text names no DOM, page global, extension API, clock, URL, network, process or require read, and a mutant adding one reddens naming the token and the file (24.2421ms)
+  ℹ scan: extension/defer-payload-cost.js clean over 24 forbidden tokens; 17 in-memory mutants reddened naming the token and the file
+  ✔ the join reads only the record it is handed, writes nothing into it and answers deep-equal on a second call (1.1292ms)
+  ℹ purity: second reading deep-equal; frozen record unchanged at 2757 bytes before and after two calls
+  ✔ a record with zero blocks answers cannot-tell with blocks [], reason no-paired-entry and limit null, and an empty resource list answers no-paired-entry (0.786ms)
+  ℹ empty: zero blocks -> cannot-tell/no-paired-entry; empty resources -> cannot-tell/no-paired-entry, block labelled-sample-b0 no-paired-entry
+  ✔ a record or row that is not the shape answers record-unreadable with blocks [] and no cost (3.2181ms)
+  ℹ unreadable: 10 malformed in-memory records each answered cannot-tell/record-unreadable with blocks []
+✔ the pure join in a bare vm context (30.3764ms)
+▶ SC1 over the committed record
+  ✔ E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit (0.5349ms)
+  ℹ E1: answered limit observation-window-pairing-no-recorded-chunk-identity; ssr-fixture-b0 -> cannot-tell/no-paired-entry; labelled-sample-b0 -> cost http://localhost:4223/api/items transferSize 372 field transferSize
+  ✔ E1 a non-loaded block paired with a completed entry reports cannot-tell and never a cost (1.8275ms)
+  ℹ E1 non-loaded: 6 in-memory record copies each answered cannot-tell/block-not-loaded for labelled-sample-b0 with no cost
+  ✔ E2 the byte cost is the paired entry transferSize alone: 0 is answered as 0 with the field named and every unusable size answers cannot-tell (4.6949ms)
+  ℹ E2: measured 0 answers 0 with field transferSize; absent/null/NaN/string/negative/infinite each answer missing-or-non-numeric-size with no name and no number
+  ✔ E3 the URL and cost are exact code points: no trimming, URL normalisation, rounding or locale grouping (1.1344ms)
+  ℹ E3: padded "  http://localhost:4223/api/items?x=1  ", mixed-case "HTTP://LOCALHOST:4223/API/items", fractional 1234.567 verbatim
+  ✔ E4 blocks and their paired entries keep the record order and are never re-sorted (0.4054ms)
+  ℹ E4: row order ["ssr-fixture-b0","zeta-block","labelled-sample-b0"] preserved; zeta-block 20, labelled-sample-b0 372
+  ✔ E5 an entry the record pairs with one block is kept to that block and an unpaired entry is never a block cost (0.3829ms)
+  ℹ E5: unpaired http://localhost:4223/unpaired 999 not attributed; labelled-sample-b0 stays http://localhost:4223/api/items 372
+✔ SC1 over the committed record (9.1667ms)
+▶ the mutants
+  ✔ a mutant hardcoding the cost reddens naming the block, the resource and both values (1.4283ms)
+  ℹ hardcoded cost mutant red: a hardcoded cost: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 999, where the paired entry states 372
+  ✔ a mutant reading encodedBodySize, decodedBodySize or duration reddens naming the block, the resource and both values (2.1647ms)
+  ℹ encodedBodySize mutant red: a cost read from encodedBodySize: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 999, where the paired entry states 372
+  ℹ decodedBodySize mutant red: a cost read from decodedBodySize: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 888, where the paired entry states 372
+  ℹ duration mutant red: a cost read from duration: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 77, where the paired entry states 372
+  ✔ a mutant taking the cost from another entry reddens naming the block, the resource and both values (0.7153ms)
+  ℹ another-entry mutant red: a cost taken from another entry: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 300, where the paired entry states 372
+  ✔ a mutant adding arithmetic or a unit conversion reddens naming the block, the resource and both values (1.37ms)
+  ℹ arithmetic mutant red: a cost with arithmetic: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 373, where the paired entry states 372
+  ℹ unit conversion mutant red: a cost with unit conversion: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 0.36328125, where the paired entry states 372
+  ✔ a mutant naming a resource the record did not pair with the block reddens naming the block and the resource it changed (0.8382ms)
+  ℹ unpaired-resource-name mutant red: an unpaired resource name: block labelled-sample-b0 named resource "http://localhost:4223/unpaired", where the paired entry labelled-sample-e0 carries "http://localhost:4223/api/items"
+  ✔ a mutant pairing a non-loaded block or reporting a cost for one reddens naming the block (1.4091ms)
+  ℹ non-loaded-pairing mutant red: a pairing of a non-loaded block: block ssr-fixture-b0 outcome is "cost" naming "http://localhost:4223/api/items" 372, where the record supports no cost
+  ℹ non-loaded-cost mutant red: a cost reported for a non-loaded block: block ssr-fixture-b0 outcome is "cost" naming "http://localhost:4223/api/items" 0, where the record supports no cost
+  ✔ a mutant re-sorting the block list, deduplicating two rows or attributing one block entry to its neighbour reddens naming the block or order it changed (2.0327ms)
+  ℹ re-sorted mutant red: a re-sorted block list: row 0 id is "labelled-sample-b0", where the record's block 0 is "ssr-fixture-b0"
+  ℹ deduplicated mutant red: a deduplicated pair of rows: row count 2 where the record carries 3 blocks ["ssr-fixture-b0","labelled-sample-b0","labelled-sample-b1"]
+  ℹ neighbour mutant red: one block entry attributed to its neighbour: block labelled-sample-b1 named resource "http://localhost:4223/api/items", where the paired entry labelled-sample-e1 carries "http://localhost:4223/items-two"
+  ✔ a mutant trimming or normalising the URL reddens naming the exact value it changed (1.4282ms)
+  ℹ trimmed URL mutant red: a trimmed URL: block labelled-sample-b0 named resource "http://localhost:4223/api/items", where the paired entry labelled-sample-e0 carries "http://localhost:4223/api/items "
+  ℹ normalised URL mutant red: a normalised URL: block labelled-sample-b0 named resource "https://localhost:4223/api/items", where the paired entry labelled-sample-e0 carries "http://localhost:4223/api/items"
+  ✔ a mutant rounding or locale-grouping the number reddens naming the exact value it changed (10.49ms)
+  ℹ rounded number mutant red: a rounded number: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 373, where the paired entry states 372.5
+  ℹ locale-grouped mutant red: a locale-grouped number: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is "1,234", where the paired entry states 1234
+  ✔ a mutant renaming the field reddens naming the field it changed (0.8183ms)
+  ℹ renamed field mutant red: a renamed field: block labelled-sample-b0 resource "http://localhost:4223/api/items" field is "bytes", where the join read transferSize
+✔ the mutants (22.9363ms)
+▶ the read-only seal
+  ✔ every real file the suite read is byte-identical by sha256 at the end (1.3889ms)
+✔ the read-only seal (1.4303ms)
+ℹ tests 27
+ℹ suites 6
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.8275
+▶ the defer-payload record
+  ✔ unarmed: the record is exactly what its capture head derives from the committed observations (73.3989ms)
+  ℹ record: head 03aa231042bcf878efb7754db5842ffd41857e64, 3542 bytes, sha256 86a985bd4298e5705e734c5a0790a6b3d6be4cc5694844369ae42b42fd10164b
+  ✔ the record carries the SSR block verbatim with no pair, the three results resource entries and the labelled paired sample (0.8218ms)
+  ℹ record rows: SSR ssr-fixture-b0 "complete"/"hydrated" unpaired; sample labelled-sample-b0 paired to labelled-sample-e0 (http://localhost:4223/api/items, transferSize 372); window {"startTime":51,"endTime":56}; resources ssr-transfer-r1-e0, ssr-transfer-r2-e0, labelled-sample-e0
+  ✔ the recordings manifest and SUITE_DIFF_REASONS carry this record and this suite (2.2191ms)
+  ℹ manifest: scripts/recordings.json row for research/raw/m081-defer-payload-record.json names scripts/defer-payload-cost.test.mjs with M081_CAPTURE=1; scripts/gate-integrity.test.mjs carries its SUITE_DIFF_REASONS row after scripts/defer-payload-cost-inputs.test.mjs
+  ✔ a default run is a read: the record bytes hash the same before and after (0.1582ms)
+  ℹ research/raw/m081-defer-payload-record.json at load: 3542 bytes, sha256 86a985bd4298e5705e734c5a0790a6b3d6be4cc5694844369ae42b42fd10164b
+  ℹ research/raw/m081-defer-payload-record.json after the run: sha256 86a985bd4298e5705e734c5a0790a6b3d6be4cc5694844369ae42b42fd10164b
+✔ the defer-payload record (77.4224ms)
+▶ the pure join in a bare vm context
+  ✔ the module publishes the join and the six field lists on the global object of a bare context (2.0335ms)
+  ℹ published: join arity 1, DEFER_FIELDS 9, RESOURCE_FIELDS 6, PAIRING_FIELDS 5, STATES ["answered","cannot-tell"], REASONS 5, LIMIT observation-window-pairing-no-recorded-chunk-identity
+  ✔ the committed module text names no DOM, page global, extension API, clock, URL, network, process or require read, and a mutant adding one reddens naming the token and the file (27.4494ms)
+  ℹ scan: extension/defer-payload-cost.js clean over 24 forbidden tokens; 17 in-memory mutants reddened naming the token and the file
+  ✔ the join reads only the record it is handed, writes nothing into it and answers deep-equal on a second call (1.3605ms)
+  ℹ purity: second reading deep-equal; frozen record unchanged at 2757 bytes before and after two calls
+  ✔ a record with zero blocks answers cannot-tell with blocks [], reason no-paired-entry and limit null, and an empty resource list answers no-paired-entry (0.9413ms)
+  ℹ empty: zero blocks -> cannot-tell/no-paired-entry; empty resources -> cannot-tell/no-paired-entry, block labelled-sample-b0 no-paired-entry
+  ✔ a record or row that is not the shape answers record-unreadable with blocks [] and no cost (3.8969ms)
+  ℹ unreadable: 10 malformed in-memory records each answered cannot-tell/record-unreadable with blocks []
+✔ the pure join in a bare vm context (35.9817ms)
+▶ SC1 over the committed record
+  ✔ E1 the loaded-and-paired block answers one cost row naming the block facts, the entry name verbatim, its transferSize verbatim and the field transferSize, with the stated limit (0.7682ms)
+  ℹ E1: answered limit observation-window-pairing-no-recorded-chunk-identity; ssr-fixture-b0 -> cannot-tell/no-paired-entry; labelled-sample-b0 -> cost http://localhost:4223/api/items transferSize 372 field transferSize
+  ✔ E1 a non-loaded block paired with a completed entry reports cannot-tell and never a cost (2.231ms)
+  ℹ E1 non-loaded: 6 in-memory record copies each answered cannot-tell/block-not-loaded for labelled-sample-b0 with no cost
+  ✔ E2 the byte cost is the paired entry transferSize alone: 0 is answered as 0 with the field named and every unusable size answers cannot-tell (3.5461ms)
+  ℹ E2: measured 0 answers 0 with field transferSize; absent/null/NaN/string/negative/infinite each answer missing-or-non-numeric-size with no name and no number
+  ✔ E3 the URL and cost are exact code points: no trimming, URL normalisation, rounding or locale grouping (2.5191ms)
+  ℹ E3: padded "  http://localhost:4223/api/items?x=1  ", mixed-case "HTTP://LOCALHOST:4223/API/items", fractional 1234.567 verbatim
+  ✔ E4 blocks and their paired entries keep the record order and are never re-sorted (0.5586ms)
+  ℹ E4: row order ["ssr-fixture-b0","zeta-block","labelled-sample-b0"] preserved; zeta-block 20, labelled-sample-b0 372
+  ✔ E5 an entry the record pairs with one block is kept to that block and an unpaired entry is never a block cost (0.4824ms)
+  ℹ E5: unpaired http://localhost:4223/unpaired 999 not attributed; labelled-sample-b0 stays http://localhost:4223/api/items 372
+✔ SC1 over the committed record (10.3202ms)
+▶ the mutants
+  ✔ a mutant hardcoding the cost reddens naming the block, the resource and both values (1.7163ms)
+  ℹ hardcoded cost mutant red: a hardcoded cost: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 999, where the paired entry states 372
+  ✔ a mutant reading encodedBodySize, decodedBodySize or duration reddens naming the block, the resource and both values (2.5943ms)
+  ℹ encodedBodySize mutant red: a cost read from encodedBodySize: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 999, where the paired entry states 372
+  ℹ decodedBodySize mutant red: a cost read from decodedBodySize: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 888, where the paired entry states 372
+  ℹ duration mutant red: a cost read from duration: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 77, where the paired entry states 372
+  ✔ a mutant taking the cost from another entry reddens naming the block, the resource and both values (0.8501ms)
+  ℹ another-entry mutant red: a cost taken from another entry: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 300, where the paired entry states 372
+  ✔ a mutant adding arithmetic or a unit conversion reddens naming the block, the resource and both values (1.8354ms)
+  ℹ arithmetic mutant red: a cost with arithmetic: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 373, where the paired entry states 372
+  ℹ unit conversion mutant red: a cost with unit conversion: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 0.36328125, where the paired entry states 372
+  ✔ a mutant naming a resource the record did not pair with the block reddens naming the block and the resource it changed (1.0124ms)
+  ℹ unpaired-resource-name mutant red: an unpaired resource name: block labelled-sample-b0 named resource "http://localhost:4223/unpaired", where the paired entry labelled-sample-e0 carries "http://localhost:4223/api/items"
+  ✔ a mutant pairing a non-loaded block or reporting a cost for one reddens naming the block (1.6719ms)
+  ℹ non-loaded-pairing mutant red: a pairing of a non-loaded block: block ssr-fixture-b0 outcome is "cost" naming "http://localhost:4223/api/items" 372, where the record supports no cost
+  ℹ non-loaded-cost mutant red: a cost reported for a non-loaded block: block ssr-fixture-b0 outcome is "cost" naming "http://localhost:4223/api/items" 0, where the record supports no cost
+  ✔ a mutant re-sorting the block list, deduplicating two rows or attributing one block entry to its neighbour reddens naming the block or order it changed (2.5017ms)
+  ℹ re-sorted mutant red: a re-sorted block list: row 0 id is "labelled-sample-b0", where the record's block 0 is "ssr-fixture-b0"
+  ℹ deduplicated mutant red: a deduplicated pair of rows: row count 2 where the record carries 3 blocks ["ssr-fixture-b0","labelled-sample-b0","labelled-sample-b1"]
+  ℹ neighbour mutant red: one block entry attributed to its neighbour: block labelled-sample-b1 named resource "http://localhost:4223/api/items", where the paired entry labelled-sample-e1 carries "http://localhost:4223/items-two"
+  ✔ a mutant trimming or normalising the URL reddens naming the exact value it changed (1.7518ms)
+  ℹ trimmed URL mutant red: a trimmed URL: block labelled-sample-b0 named resource "http://localhost:4223/api/items", where the paired entry labelled-sample-e0 carries "http://localhost:4223/api/items "
+  ℹ normalised URL mutant red: a normalised URL: block labelled-sample-b0 named resource "https://localhost:4223/api/items", where the paired entry labelled-sample-e0 carries "http://localhost:4223/api/items"
+  ✔ a mutant rounding or locale-grouping the number reddens naming the exact value it changed (11.7164ms)
+  ℹ rounded number mutant red: a rounded number: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is 373, where the paired entry states 372.5
+  ℹ locale-grouped mutant red: a locale-grouped number: block labelled-sample-b0 resource "http://localhost:4223/api/items" transferSize is "1,234", where the paired entry states 1234
+  ✔ a mutant renaming the field reddens naming the field it changed (0.9896ms)
+  ℹ renamed field mutant red: a renamed field: block labelled-sample-b0 resource "http://localhost:4223/api/items" field is "bytes", where the join read transferSize
+✔ the mutants (26.9768ms)
+▶ the read-only seal
+  ✔ every real file the suite read is byte-identical by sha256 at the end (1.9652ms)
+✔ the read-only seal (2.3432ms)
+▶ recordings-manifest
+  ✔ every row satisfies the four sides (20.1886ms)
+  ✔ refuses an empty manifest (0.2304ms)
+  ✔ refuses a manifest with the m068 row dropped (13.9398ms)
+  ✔ mutant: m055 pointed at guard-record-shapes reddens naming row, record and zero mentions (14.233ms)
+✔ recordings-manifest (49.617ms)
+▶ recordings-manifest reverse
+  ✔ every capture-backed record on disk has a row stating its derived suite and arm (29.7828ms)
+  ✔ mutant: the m076 verdict-claims row deleted in memory reddens naming the record it orphaned (41.258ms)
+  ✔ mutant: an arm disagreeing with its record capture reddens naming the arm (19.4324ms)
+  ✔ mutant: the m077 verdict-claims row deleted in memory reddens naming the record it orphaned (47.8702ms)
+  ✔ mutant: the m077 verdict-claims row arm changed away from its record capture reddens naming the arm (20.8473ms)
+  ✔ mutant: the m078 verdict-claims row deleted in memory reddens naming the record it orphaned (37.5505ms)
+  ✔ mutant: the m078 verdict-claims row re-armed away from its record capture reddens naming the arm it changed (18.3486ms)
+  ✔ mutant: the m079 verdict-claims row deleted in memory reddens naming the record it orphaned (32.2898ms)
+  ✔ mutant: the m079 verdict-claims row re-armed away from its record capture reddens naming the arm it changed (17.4302ms)
+  ✔ mutant: the m080 verdict-claims row deleted in memory reddens naming the record it orphaned (35.5856ms)
+  ✔ mutant: the m080 verdict-claims row re-armed away from its record capture reddens naming the arm it changed (22.4181ms)
+✔ recordings-manifest reverse (323.5263ms)
+ℹ tests 41
+ℹ suites 7
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 500.5346
+skill-lint: 22 SKILL.md files, no findings
+skills-registered: 22 project skill(s), the loader skips none of them
+  [OK  ] check-loads:di-doctor
+  [OK  ] check-tested:di-doctor: tests 6, pass 6, fail 0
+  [OK  ] check-loads:error-explainer
+  [OK  ] check-tested:error-explainer: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-panel
+  [OK  ] check-tested:extension-panel: tests 6, pass 6, fail 0
+  [OK  ] check-loads:interop
+  [OK  ] check-tested:interop: tests 10, pass 10, fail 0
+  [OK  ] check-loads:model-init
+  [OK  ] check-tested:model-init: tests 6, pass 6, fail 0
+  [OK  ] check-loads:signal-provenance
+  [OK  ] check-tested:signal-provenance: tests 6, pass 6, fail 0
+  [OK  ] check-loads:stale-view
+  [OK  ] check-tested:stale-view: tests 6, pass 6, fail 0
+  [OK  ] check-loads:state
+  [OK  ] check-tested:state: tests 12, pass 12, fail 0
+  [OK  ] check-loads:attached
+  [OK  ] check-tested:attached: tests 4, pass 4, fail 0
+  [OK  ] check-loads:coexist
+  [OK  ] check-tested:coexist: tests 6, pass 6, fail 0
+  [OK  ] check-loads:extension-enabled
+  [OK  ] check-tested:extension-enabled: tests 7, pass 7, fail 0
+  [OK  ] check-loads:live-reads
+  [OK  ] check-tested:live-reads: tests 10, pass 10, fail 0
+  [OK  ] check-loads:read-only
+  [OK  ] check-tested:read-only: tests 6, pass 6, fail 0
+  [OK  ] check-loads:setup
+  [OK  ] check-tested:setup: tests 8, pass 8, fail 0
+  [OK  ] contract:control-ai-browsers: contract checks pass
+  [OK  ] contract:control-angular-dev-app: contract checks pass
+  [OK  ] contract:control-angular-devtools: contract checks pass
+  [OK  ] contract:control-pangular-inspector: contract checks pass
+  [OK  ] contract:control-vitest-browser-angular: contract checks pass
+  [OK  ] scripts-in-step: 3 copies in step
+verification gate (structure): pass
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M081; stages archive-paths
+gate-integrity: archive-paths clean - examined 26 live path reference(s) of 254 reference(s) in 266 suite(s), across 6 relocated subtree(s)
+gate-integrity: pass - 0 finding(s)
+gate-integrity: D:/projects/sandbox/angular-ai-devtools milestone M081; stages fix-record
+gate-integrity: fix-record clean - examined 23 claim(s) in 13 task log(s) of .project/tasks (logs of M081) against 31 changed path(s) of 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64 (rule ship: M080's ship commit, 39d769c4 (ship: M080 — show-1-showcase-stories); the head is this tree's HEAD, 03aa2310 (plan: re-declare T002 m080 writer suite alongside its reader suite); claims: declared)
+gate-integrity: fix-record pins - 74 declared path(s) byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as changes
+gate-integrity: pin scripts/extension-playwright-assertions.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/panel-demo.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/answer-block.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability-guide.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/capability-guidance-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-panel-unchanged.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/story-explain.component.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/answer-block.component.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin apps/angular-ai-devtools/src/app/prompt-capability-absent.spec.ts at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/answer-record-shape.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/ds-panel-unchanged.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-stories-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/copy-check.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/ds-story-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/ds-tokens.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/gate-integrity-default-tasks.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/head-record.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability-absent.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-data.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m067-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m068-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m069-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m074-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m075-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/story-explain.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m076-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m077-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m078-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m079-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m080-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/navigation-blocking.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/story-gap-inputs.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/chunk-failure-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/guard-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m072-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m073-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-verdict-claims.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-index.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-mutants.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/prompt-capability-unchanged.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/showcase-inventory.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/token-baseline.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-answer.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-record-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/storybook-reader.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/guard-record-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/outlet-record-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/tutor-signals-shapes.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/teardown-leak.test.mjs at .project/tasks/T001-measure-the-defer-payload-baseline-land-the-shared-pure-readers-and-publish-the-baseline-record.md:226 (T001) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m080-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:286 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/m080-verdict-claims.test.mjs at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:286 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin research/raw/m081-defer-payload-record.json at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:287 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin extension/defer-payload-cost.js at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:288 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin research/raw/m081-defer-payload-record.json at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:290 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost.test.mjs at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:290 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost.test.mjs at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:290 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost.test.mjs at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:290 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/recordings-manifest.test.mjs at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:290 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin extension/defer-payload-cost.js at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:291 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin extension/defer-payload-cost.js at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:292 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin scripts/defer-payload-cost.test.mjs at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:292 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: pin research/raw/m081-defer-payload-record.json at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:292 (T002) - declared and byte-identical across 39d769c4d197c74483fe6c85552e61d1456dec28..03aa231042bcf878efb7754db5842ffd41857e64, recorded and not judged as a change
+gate-integrity: mention research/raw/m080-verdict-claims.json at .project/tasks/T002-land-the-pure-defer-payload-cost-join-and-its-armed-record-writer-proving-sc1.md:286 (T002) - recorded and not judged
+gate-integrity: pass - 0 finding(s), 1 mention(s)
+Checking formatting...
+All matched files use Prettier code style!
+Checking formatting...
+All matched files use Prettier code style!
+npm notice run check
+npm notice run node scripts/ensure-sidecar-deps.mjs && tsc -p tsconfig.json && npm run lint:skills && npm run verify:skills && npm run check:skills && npm run check:panel && npm run check:extension && npm run check:companion && npm run gate:verification && npm run gate:archive-paths && npm run gate:fix-record && npm run format:check
+npm notice run lint:skills
+npm notice run node scripts/skill-lint.mjs
+npm notice run verify:skills
+npm notice run node scripts/skills-registered.mjs
+npm notice run check:skills
+npm notice run tsc -p .commandcode/skills/tsconfig.json && tsc -p .commandcode/skills/tsconfig.run-code.json
+npm notice run check:panel
+npm notice run tsc -p apps/angular-ai-devtools/tsconfig.check.json
+npm notice run check:extension
+npm notice run tsc -p extension/tsconfig.json
+npm notice run check:companion
+npm notice run tsc -p packages/ai-devtools-companion/tsconfig.json
+npm notice run gate:verification
+npm notice run node scripts/verification-gate.mjs
+npm notice run gate:archive-paths
+npm notice run node scripts/gate-integrity.mjs --check archive
+npm notice run gate:fix-record
+npm notice run node scripts/gate-integrity.mjs --check fix-record
+npm notice run format:check
+npm notice run prettier --check .
+npm notice run npx
+npm notice run prettier --check extension/defer-payload-cost.js scripts/defer-payload-cost.test.mjs research/raw/m081-defer-payload-record.json scripts/recordings.json scripts/gate-integrity.test.mjs

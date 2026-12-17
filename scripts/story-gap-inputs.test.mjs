@@ -22,7 +22,7 @@
 // panel surfaces, loader keys, ordered paths, digest rows, the M075 pane's sentences, the declared
 // bundle ceiling over its baseline, the content-script declarations, the eleven `.stories.*` files
 // this tree carries (five design-system stories and six showcase stories) and the story-gap grep
-// reading this head carries (exit 1 with 0 matches before the join existed, exit 0 with 271 matches
+// reading this head carries (exit 1 with 0 matches before the join existed, exit 0 with 278 matches
 // at this head). Every count is re-measured from the tree on every run.
 //
 // A default run is a read: it derives every field from the recorded inputs and the tree, asserts the
@@ -945,7 +945,7 @@ describe('the recorded fixture pair', () => {
     );
     assert.equal(
       measured.storyGap.matches,
-      271,
+      278,
       'the story-gap git grep matches the code, route, pane and suites this head carries',
     );
     t.diagnostic(

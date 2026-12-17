@@ -208,5 +208,20 @@
     "recording": "research/raw/m080-verdict-claims.json",
     "suite": "scripts/m080-verdict-claims.test.mjs",
     "arm": "M080_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m081-defer-payload-cost-inputs.json",
+    "suite": "scripts/defer-payload-cost-inputs.test.mjs",
+    "arm": "M081_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m081-defer-payload-record.json",
+    "suite": "scripts/defer-payload-cost.test.mjs",
+    "arm": "M081_CAPTURE=1"
+  },
+  {
+    "recording": "research/raw/m081-verdict-claims.json",
+    "suite": "scripts/m081-verdict-claims.test.mjs",
+    "arm": "M081_CAPTURE=1"
   }
 ]

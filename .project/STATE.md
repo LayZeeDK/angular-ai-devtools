@@ -1,13 +1,13 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: show-1-showcase-stories
+milestone: defer-payload-cost
 phase: shipped
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: done
-branch: gsd-path/M080
-archive: .project/archive/080-show-1-showcase-stories
+branch: gsd-path/M081
+archive: .project/archive/081-defer-payload-cost
                     # the router rebinds before any next-milestone file change
                     # the bound branch is never main; ship integrates it there
 integration_default: direct
@@ -1641,6 +1641,19 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-16 — plan — plan approved
 - 2026-12-16 — build — build started
 - 2026-12-17 — build — build complete
+- 2026-12-17 — ship — build done; final review pending
+- 2026-12-17 — ship — final gate passed; shipping approval pending
+- 2026-12-17 — shipped — archive preflight passed; shipment recorded
+- 2026-12-17 — inspect — generation 5 opened; inspection started
+- 2026-12-17 — inspect — inspection artifacts passed
+- 2026-12-17 — define — definition started
+- 2026-12-17 — roadmap — roadmap re-slice started
+- 2026-12-17 — roadmap — program roadmap approved
+- 2026-12-17 — define — definition started
+- 2026-12-17 — define — milestone intent approved
+- 2026-12-17 — plan — planning started
+- 2026-12-17 — plan — plan approved
+- 2026-12-17 — build — build started
 - 2026-12-17 — ship — build done; final review pending
 - 2026-12-17 — ship — final gate passed; shipping approval pending
 - 2026-12-17 — shipped — archive preflight passed; shipment recorded

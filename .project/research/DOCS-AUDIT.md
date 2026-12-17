@@ -1,7 +1,7 @@
 # Docs Audit
-Repo root: D:\projects\sandbox\angular-ai-devtools
-Audited: 2026-11-19
-Audited HEAD: 2ece0b80ad8b8b78e337077a3592f663e7ab50e7
+Repo root: D:/projects/sandbox/angular-ai-devtools
+Audited: 2026-12-17
+Audited HEAD: fa3fe66d089367206dca0d67a95f8aeee7cbebcd
 Alignment mode: no
 
 ## Summary
@@ -1342,26 +1342,11 @@ Alignment mode: no
 | "generated using Angular CLI version 22.2.2" | command | unverifiable | the fixture has no `node_modules` installed (`spikes/ng222-ssr/node_modules` is absent), so the generating CLI cannot be confirmed; `package.json` declares `@angular/cli ^22.2.2` (`spikes/ng222-ssr/README.md:3`). |
 
 ## Descriptive docs
-
-- `research/SYNTHESIS.md`
-  the M055 milestone synthesis: it restates what the milestone's own records already measure
-  (`research/raw/m055-record-shapes.json`, `research/raw/m055-surface.json`,
-  `research/raw/m055-verdict-claims.json`) and carries no claim of its own that a test could
-  contradict; every number it cites is one those records pin and their suites re-derive on every
-  run.
-
-- `.commandcode/skills/prove-join-absence-folding/SKILL.md`
-  one property, one bound, one command: `check.mjs` fails on a real break of the
-  shipped joins and passes once it is reverted.
-- `.commandcode/skills/prove-console-cannot-tell/SKILL.md`
-  one property, one bound, one command: `check.mjs` fails when the digest guard is
-  removed and passes once it is restored.
-- `.commandcode/skills/prove-overlay-observer-purity/SKILL.md`
-  one property, one bound, one command: `model.mjs` fails on a target-only filter
-  and on a disabled injection guard, and passes on the shipped code.
-- `.commandcode/skills/prove-graph-serialize-closure/SKILL.md`
-  one property, one bound, one command: `model.mjs` fails on a renumbering node
-  loop and records the standing finding on string edge ends.
+- .commandcode/skills/prove-console-cannot-tell/SKILL.md
+- .commandcode/skills/prove-graph-serialize-closure/SKILL.md
+- .commandcode/skills/prove-join-absence-folding/SKILL.md
+- .commandcode/skills/prove-overlay-observer-purity/SKILL.md
+- research/SYNTHESIS.md
 
 ## User rulings
 
