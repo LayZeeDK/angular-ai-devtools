@@ -1,0 +1,928 @@
+{
+  "schema": "m081-defer-payload-cost-inputs/v1",
+  "milestone": "M081",
+  "task": "T001",
+  "question": "Which block and resource field names do the committed defer and Resource Timing observations carry at this head, which panel counts, budget constants, recordings-manifest rows, gate reasons, held-out pins, fixture trees, dependency sets and DevTools-limit lines does this milestone rest on?",
+  "capture": {
+    "command": "M081_CAPTURE=1 node --test scripts/defer-payload-cost-inputs.test.mjs",
+    "check": "node --test scripts/defer-payload-cost-inputs.test.mjs",
+    "records": "research/raw/m081-defer-payload-cost-inputs.json",
+    "head": "425fb5d27b887eca6555d4cab4dab485221882fa",
+    "armedBy": "M081_CAPTURE=1",
+    "reading": "the record is read back by its unarmed run, which re-derives every invariant field from the tree at capture.head and asserts this record is exactly that derivation while writing nothing; its head is held to capture.head rather than HEAD: the record states the commit it was captured at, and a later checkout compares the derivation against the tree at capture.head rather than against its own head, so a later task that moves the panel counts, the budget constants, the recordings manifest, the gate reasons, the pinned explainers, the fixtures or the dependencies moves nothing in this baseline"
+  },
+  "observations": {
+    "defer": {
+      "path": "research/raw/ssr-defer.json",
+      "sha256": "5bd31833755b2c25160d327a3ac204603b84e162ea2d19c50bed5ec00c740a0f",
+      "block": {
+        "blocksKey": "app-root",
+        "type": 0
+      },
+      "keys": [
+        "type",
+        "state",
+        "incrementalHydrationState",
+        "hasErrorBlock",
+        "loadingBlock",
+        "placeholderBlock",
+        "triggers",
+        "hostNode",
+        "rootNodes"
+      ],
+      "before": {
+        "keys": [
+          "type",
+          "state",
+          "incrementalHydrationState",
+          "hasErrorBlock",
+          "loadingBlock",
+          "placeholderBlock",
+          "triggers",
+          "hostNode",
+          "rootNodes"
+        ],
+        "values": {
+          "type": 0,
+          "state": "initial",
+          "incrementalHydrationState": "dehydrated",
+          "hasErrorBlock": false,
+          "loadingBlock": {
+            "exists": false,
+            "minimumTime": null,
+            "afterTime": null
+          },
+          "placeholderBlock": {
+            "exists": true,
+            "minimumTime": null
+          },
+          "triggers": [
+            "hydrate on interaction",
+            "on idle"
+          ],
+          "hostNode": "<!--ngh=d0-->",
+          "rootNodes": [
+            "<app-deferred>"
+          ]
+        }
+      },
+      "after": {
+        "keys": [
+          "type",
+          "state",
+          "incrementalHydrationState",
+          "hasErrorBlock",
+          "loadingBlock",
+          "placeholderBlock",
+          "triggers",
+          "hostNode",
+          "rootNodes"
+        ],
+        "values": {
+          "type": 0,
+          "state": "complete",
+          "incrementalHydrationState": "hydrated",
+          "hasErrorBlock": false,
+          "loadingBlock": {
+            "exists": false,
+            "minimumTime": null,
+            "afterTime": null
+          },
+          "placeholderBlock": {
+            "exists": true,
+            "minimumTime": null
+          },
+          "triggers": [
+            "hydrate on interaction",
+            "on idle"
+          ],
+          "hostNode": "<!--ngh=d0-->",
+          "rootNodes": [
+            "<app-deferred>"
+          ]
+        }
+      },
+      "transition": {
+        "state": {
+          "before": "initial",
+          "after": "complete"
+        },
+        "incrementalHydrationState": {
+          "before": "dehydrated",
+          "after": "hydrated"
+        },
+        "changedKeys": [
+          "state",
+          "incrementalHydrationState"
+        ]
+      }
+    },
+    "transfer": {
+      "path": "research/raw/ssr-transfer.json",
+      "sha256": "d27e9864b8f3748e4d8729a8ba29534e24c85b3b6d3315f53ed72c6b4e9e55d2",
+      "resourceKeys": [
+        "name",
+        "initiatorType",
+        "startTime",
+        "duration",
+        "transferSize",
+        "responseStatus"
+      ],
+      "resultCount": 3,
+      "totalEntries": 2,
+      "results": [
+        {
+          "path": "/",
+          "entries": 0,
+          "keys": []
+        },
+        {
+          "path": "/?transfer=0",
+          "entries": 1,
+          "keys": [
+            "name",
+            "initiatorType",
+            "startTime",
+            "duration",
+            "transferSize",
+            "responseStatus"
+          ]
+        },
+        {
+          "path": "/client",
+          "entries": 1,
+          "keys": [
+            "name",
+            "initiatorType",
+            "startTime",
+            "duration",
+            "transferSize",
+            "responseStatus"
+          ]
+        }
+      ]
+    },
+    "paired": {
+      "blockSelector": "after.blocks[\"app-root\"] type-0",
+      "pairedResourceEntry": null,
+      "pairedEntryCount": 0,
+      "absent": true,
+      "statement": "No entry in the transfer observation is paired with the defer block: the block carries no resource name or URL and the only resource entries are the API items fetch entries, so no resource entry names the block or carries any value the block states."
+    }
+  },
+  "fields": {
+    "deferBlock": [
+      "type",
+      "state",
+      "incrementalHydrationState",
+      "hasErrorBlock",
+      "loadingBlock",
+      "placeholderBlock",
+      "triggers",
+      "hostNode",
+      "rootNodes"
+    ],
+    "resourceEntry": [
+      "name",
+      "initiatorType",
+      "startTime",
+      "duration",
+      "transferSize",
+      "responseStatus"
+    ]
+  },
+  "panelPins": {
+    "panelSurfaces": 40,
+    "panelSurfaceNames": [
+      "after-render",
+      "sanitizer",
+      "redirect",
+      "fields",
+      "lint",
+      "router",
+      "legacy",
+      "onpush",
+      "resource",
+      "linked-state",
+      "render-phase",
+      "performance",
+      "navigation",
+      "error-boundary",
+      "stability",
+      "console",
+      "console-read",
+      "title-input",
+      "schema",
+      "field-binder",
+      "head-state",
+      "outlet",
+      "story-index",
+      "story-gap",
+      "visual-qa",
+      "tutor-foundations",
+      "tutor-signals",
+      "tutor-routing",
+      "webmcp-rehearsal",
+      "webmcp",
+      "teardown-leak",
+      "components",
+      "copy-check",
+      "interaction-story",
+      "error-routing",
+      "locale-correctness",
+      "guard-phase",
+      "chunk-failure",
+      "dead-click",
+      "what-changed"
+    ],
+    "writtenRouteLiterals": 10,
+    "writtenRoutes": [
+      "",
+      "signal-provenance",
+      "di-doctor",
+      "error-explainer",
+      "stale-view",
+      "interop",
+      "chat",
+      "picker",
+      "image-budget",
+      "story-explain"
+    ],
+    "loaderKeys": 40,
+    "loaderKeyNames": [
+      "fields",
+      "redirect",
+      "sanitizer",
+      "after-render",
+      "lint",
+      "router",
+      "legacy",
+      "onpush",
+      "resource",
+      "linked-state",
+      "render-phase",
+      "performance",
+      "navigation",
+      "error-boundary",
+      "stability",
+      "console",
+      "console-read",
+      "components",
+      "copy-check",
+      "interaction-story",
+      "dead-click",
+      "what-changed",
+      "webmcp",
+      "webmcp-rehearsal",
+      "visual-qa",
+      "tutor-foundations",
+      "tutor-signals",
+      "tutor-routing",
+      "teardown-leak",
+      "error-routing",
+      "locale-correctness",
+      "outlet",
+      "guard-phase",
+      "chunk-failure",
+      "title-input",
+      "schema",
+      "field-binder",
+      "head-state",
+      "story-index",
+      "story-gap"
+    ],
+    "facts": {
+      "line": 81,
+      "keys": [
+        "fields",
+        "redirect",
+        "sanitizer",
+        "after-render",
+        "lint",
+        "router",
+        "legacy",
+        "onpush",
+        "resource",
+        "linked-state",
+        "render-phase",
+        "performance",
+        "navigation",
+        "error-boundary",
+        "stability",
+        "console",
+        "console-read",
+        "components",
+        "copy-check",
+        "interaction-story",
+        "dead-click",
+        "what-changed",
+        "webmcp",
+        "webmcp-rehearsal"
+      ],
+      "count": 24
+    },
+    "orderedPaths": 50,
+    "digestRows": 204,
+    "copyRecord": {
+      "surfaces": 31,
+      "declaredSentences": 179,
+      "inlineSentences": 34,
+      "sentencesCompared": 213,
+      "citations": 582
+    },
+    "m061": {
+      "counts": {
+        "panelSurfaces": 40,
+        "loaderKeys": 40,
+        "orderedPaths": 50,
+        "digestRows": 204,
+        "copyRecordSurfaces": 31,
+        "copyRecordSentencesCompared": 213
+      },
+      "surfaceRows": 18
+    }
+  },
+  "budget": {
+    "suite": "scripts/panel-bundle-budget.test.mjs",
+    "expectedInitialBudget": {
+      "maximumWarning": "520kb",
+      "maximumError": "1mb"
+    },
+    "preMilestoneInitialKb": 535.44,
+    "milestoneBudgetMove": {
+      "milestone": "M079",
+      "costKb": 75.95,
+      "ceilingKb": 611.39
+    },
+    "milestoneInitialKb": 611.39,
+    "declarations": {
+      "EXPECTED_INITIAL_BUDGET": {
+        "line": 81,
+        "lineText": "export const EXPECTED_INITIAL_BUDGET = {"
+      },
+      "PRE_MILESTONE_INITIAL_KB": {
+        "line": 103,
+        "lineText": "export const PRE_MILESTONE_INITIAL_KB = 535.44;"
+      },
+      "MILESTONE_BUDGET_MOVE": {
+        "line": 110,
+        "lineText": "export const MILESTONE_BUDGET_MOVE = {"
+      },
+      "MILESTONE_INITIAL_KB": {
+        "line": 138,
+        "lineText": "export const MILESTONE_INITIAL_KB ="
+      }
+    }
+  },
+  "manifest": {
+    "recordings": {
+      "path": "scripts/recordings.json",
+      "rowsAtHead": 42,
+      "ownRowsAtHead": 0,
+      "rowsBesideOwn": 42,
+      "rows": [
+        {
+          "recording": "research/raw/m044-gate-shapes.json",
+          "suite": "scripts/gate-integrity.test.mjs",
+          "arm": "M044_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m056-gate-stability.json",
+          "suite": "scripts/gate-stability-record.test.mjs",
+          "arm": "M056_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m064-verdict-claims.json",
+          "suite": "scripts/chunk-failure-claims.test.mjs",
+          "arm": "M064_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m055-record-shapes.json",
+          "suite": "scripts/tutor-record-shapes.test.mjs",
+          "arm": "M055_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m068-head-record.json",
+          "suite": "scripts/head-record.test.mjs",
+          "arm": "M068_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m069-token-baseline.json",
+          "suite": "scripts/token-baseline.test.mjs",
+          "arm": "M069_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m069-verdict-claims.json",
+          "suite": "scripts/m069-verdict-claims.test.mjs",
+          "arm": "M069_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m070-answer-blocks.json",
+          "suite": "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+          "arm": "M070_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m039-render-phase.json",
+          "suite": "scripts/render-phase-capture.test.mjs",
+          "arm": "M039_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m041-navigation.json",
+          "suite": "scripts/navigation-capture.test.mjs",
+          "arm": "M041_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m045-console-panel.json",
+          "suite": "scripts/console-panel-record.test.mjs",
+          "arm": "M045_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m058-record-shapes.json",
+          "suite": "scripts/tutor-routing-shapes.test.mjs",
+          "arm": "M058_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m059-record-shapes.json",
+          "suite": "scripts/teardown-leak-shapes.test.mjs",
+          "arm": "M059_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m062-record-shapes.json",
+          "suite": "scripts/outlet-record-shapes.test.mjs",
+          "arm": "M062_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m062-verdict-claims.json",
+          "suite": "scripts/outlet-verdict-claims.test.mjs",
+          "arm": "M062_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m063-record-shapes.json",
+          "suite": "scripts/guard-record-shapes.test.mjs",
+          "arm": "M063_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m063-verdict-claims.json",
+          "suite": "scripts/guard-verdict-claims.test.mjs",
+          "arm": "M063_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m064-import-failure.json",
+          "suite": "scripts/import-failure.test.mjs",
+          "arm": "M064_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m064-portal-capture.json",
+          "suite": "scripts/chunk-failure-capture.test.mjs",
+          "arm": "M064_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m067-field-binder.json",
+          "suite": "scripts/field-binder-record.test.mjs",
+          "arm": "M067_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m067-verdict-claims.json",
+          "suite": "scripts/m067-verdict-claims.test.mjs",
+          "arm": "M067_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m068-verdict-claims.json",
+          "suite": "scripts/m068-verdict-claims.test.mjs",
+          "arm": "M068_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m057-record-shapes.json",
+          "suite": "scripts/tutor-signals-shapes.test.mjs",
+          "arm": "M057_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m072-verdict-claims.json",
+          "suite": "scripts/m072-verdict-claims.test.mjs",
+          "arm": "M072_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m073-harness-measurement.json",
+          "suite": "apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
+          "arm": "M073_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m073-verdict-claims.json",
+          "suite": "scripts/m073-verdict-claims.test.mjs",
+          "arm": "M073_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m048-surface-copy.json",
+          "suite": "scripts/copy-check.test.mjs",
+          "arm": "M048_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m061-surface.json",
+          "suite": "scripts/copy-check.test.mjs",
+          "arm": "M061_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m074-extension-probe.json",
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
+          "arm": "M074_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m074-verdict-claims.json",
+          "suite": "scripts/m074-verdict-claims.test.mjs",
+          "arm": "M074_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m075-storybook-preview.json",
+          "suite": "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+          "arm": "M075_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m075-verdict-claims.json",
+          "suite": "scripts/m075-verdict-claims.test.mjs",
+          "arm": "M075_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m076-story-gap-inputs.json",
+          "suite": "scripts/story-gap-inputs.test.mjs",
+          "arm": "M076_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m076-verdict-claims.json",
+          "suite": "scripts/m076-verdict-claims.test.mjs",
+          "arm": "M076_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m077-story-explain-inputs.json",
+          "suite": "scripts/story-explain-inputs.test.mjs",
+          "arm": "M077_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m077-verdict-claims.json",
+          "suite": "scripts/m077-verdict-claims.test.mjs",
+          "arm": "M077_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m078-ds-story-inputs.json",
+          "suite": "scripts/ds-story-inputs.test.mjs",
+          "arm": "M078_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m078-verdict-claims.json",
+          "suite": "scripts/m078-verdict-claims.test.mjs",
+          "arm": "M078_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m079-capability-guidance-inputs.json",
+          "suite": "scripts/capability-guidance-inputs.test.mjs",
+          "arm": "M079_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m079-verdict-claims.json",
+          "suite": "scripts/m079-verdict-claims.test.mjs",
+          "arm": "M079_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m080-showcase-stories-inputs.json",
+          "suite": "scripts/showcase-stories-inputs.test.mjs",
+          "arm": "M080_CAPTURE=1"
+        },
+        {
+          "recording": "research/raw/m080-verdict-claims.json",
+          "suite": "scripts/m080-verdict-claims.test.mjs",
+          "arm": "M080_CAPTURE=1"
+        }
+      ],
+      "bytes": 6315,
+      "sha256": "649b8ff538b994f364fa47d86e9530544fc6b7f9fba12ecc3fdf03790fa4a140",
+      "byteStatement": "The recordings manifest this record measures is 6315 bytes, the total manifest.recordings.bytes carries — stated here in prose because scripts/recording-consistency.test.mjs holds a recording that measures bytes to say that total in a sentence, and a scan that examined no sentence of a recording proves nothing, while the number stated stays the one the field beside the sentence records, so the prose cannot drift from the measurement it repeats."
+    },
+    "gateReasons": {
+      "path": "scripts/gate-integrity.test.mjs",
+      "anchorLine": 3594,
+      "anchor": {
+        "line": 3594,
+        "lineText": "const SUITE_DIFF_REASONS = {"
+      },
+      "literalRows": 24,
+      "assignedRows": 124,
+      "rowCount": 148,
+      "rows": [
+        "scripts/panel-bundle-budget.test.mjs",
+        "scripts/panel-routes.test.mjs",
+        "scripts/copy-to-agent.test.mjs",
+        "scripts/doc-fix-alignment.test.mjs",
+        "scripts/docs-correction.test.mjs",
+        "tests/docs-alignment.test.mjs",
+        "scripts/performance-capture.test.mjs",
+        "scripts/autonomy-gaps.test.mjs",
+        "scripts/docs-audit-disposition.test.mjs",
+        "scripts/navigation-blocking.test.mjs",
+        "scripts/navigation-capture.test.mjs",
+        "scripts/panel-typecheck-scope.test.mjs",
+        "scripts/retired-suites.test.mjs",
+        "scripts/gate-integrity.test.mjs",
+        "scripts/gate-integrity-default-tasks.test.mjs",
+        "scripts/gate-stability-record.test.mjs",
+        "scripts/console-join.test.mjs",
+        "apps/angular-ai-devtools/src/app/app.spec.ts",
+        "apps/angular-ai-devtools/src/app/chat-entry.component.spec.ts",
+        "apps/angular-ai-devtools/src/app/page-picker.component.spec.ts",
+        "apps/angular-ai-devtools/src/app/panel-demo.spec.ts",
+        "scripts/console-panel-render.test.mjs",
+        "scripts/console-panel-record.test.mjs",
+        "scripts/component-search.test.mjs",
+        "scripts/teardown-leak.test.mjs",
+        "scripts/teardown-leak-shapes.test.mjs",
+        "scripts/copy-check.test.mjs",
+        "scripts/interaction-story.test.mjs",
+        "scripts/dead-click.test.mjs",
+        "scripts/what-changed.test.mjs",
+        "scripts/webmcp-api.test.mjs",
+        "scripts/webmcp-audit.test.mjs",
+        "scripts/user-scope-autonomy.test.mjs",
+        "scripts/webmcp-execute-tool.test.mjs",
+        "scripts/webmcp-rehearsal.test.mjs",
+        "scripts/visual-qa-style-read.test.mjs",
+        "scripts/visual-qa-style.test.mjs",
+        "scripts/tutor-record-shapes.test.mjs",
+        "scripts/tutor-answer.test.mjs",
+        "scripts/tutor-signals-shapes.test.mjs",
+        "scripts/tutor-signals.test.mjs",
+        "scripts/tutor-signals-graph.test.mjs",
+        "scripts/tutor-routing-shapes.test.mjs",
+        "scripts/tutor-routing.test.mjs",
+        "scripts/prove-skills-audited.test.mjs",
+        "scripts/error-routing-shapes.test.mjs",
+        "scripts/error-routing.test.mjs",
+        "scripts/locale-correctness-shapes.test.mjs",
+        "scripts/locale-correctness.test.mjs",
+        "scripts/nx-config-policy.test.mjs",
+        "scripts/panel-copy.test.mjs",
+        "scripts/extension-manifest.test.mjs",
+        "scripts/outlet-state.test.mjs",
+        "scripts/outlet-answer.test.mjs",
+        "apps/angular-ai-devtools/src/app/panel-outlet.spec.ts",
+        "scripts/outlet-verdict-claims.test.mjs",
+        "scripts/outlet-record-shapes.test.mjs",
+        "scripts/guard-phase.test.mjs",
+        "extension/manifest.test.mjs",
+        "scripts/guard-answer.test.mjs",
+        "apps/angular-ai-devtools/src/app/panel-guard-phase.spec.ts",
+        "scripts/guard-verdict-claims.test.mjs",
+        "scripts/guard-record-shapes.test.mjs",
+        "scripts/import-failure.test.mjs",
+        "scripts/chunk-failure.test.mjs",
+        "scripts/chunk-failure-copy.test.mjs",
+        "scripts/chunk-failure-claims.test.mjs",
+        "scripts/chunk-failure-capture.test.mjs",
+        "scripts/title-capture.test.mjs",
+        "scripts/title-input.test.mjs",
+        "scripts/m066-schema-record.test.mjs",
+        "scripts/schema-attribution.test.mjs",
+        "scripts/field-binder-record.test.mjs",
+        "scripts/field-binder.test.mjs",
+        "scripts/m067-verdict-claims.test.mjs",
+        "scripts/head-record.test.mjs",
+        "scripts/head-state.test.mjs",
+        "scripts/m068-verdict-claims.test.mjs",
+        "scripts/token-baseline.test.mjs",
+        "scripts/panel-styles.test.mjs",
+        "scripts/ds-tokens.test.mjs",
+        "scripts/image-budget.test.mjs",
+        "scripts/m069-verdict-claims.test.mjs",
+        "apps/angular-ai-devtools/src/app/explainer-answer-record.spec.ts",
+        "scripts/answer-record-shape.test.mjs",
+        "scripts/answer-block.test.mjs",
+        "apps/angular-ai-devtools/src/app/answer-block.component.spec.ts",
+        "scripts/recordings-manifest.test.mjs",
+        "apps/angular-ai-devtools/src/app/panel-confirm.service.spec.ts",
+        "apps/angular-ai-devtools/src/app/panel-clipboard.service.spec.ts",
+        "apps/angular-ai-devtools/src/app/panel-shell.component.spec.ts",
+        "apps/angular-ai-devtools/src/app/panel-toast.service.spec.ts",
+        "apps/angular-ai-devtools/src/app/panel-tooltip.spec.ts",
+        "scripts/panel-confirm-gate.test.mjs",
+        "scripts/panel-services-guard.test.mjs",
+        "scripts/m072-verdict-claims.test.mjs",
+        "apps/angular-ai-devtools/src/app/harness-loader-measure.spec.ts",
+        "apps/angular-ai-devtools/src/app/panel-shell.harness.spec.ts",
+        "scripts/panel-harness-declaration.test.mjs",
+        "apps/angular-ai-devtools/src/app/answer-block.harness.spec.ts",
+        "scripts/panel-harness-claims.test.mjs",
+        "scripts/m073-verdict-claims.test.mjs",
+        "apps/angular-ai-devtools-extension-e2e/src/extension.spec.ts",
+        "scripts/extension-playwright-limit.test.mjs",
+        "scripts/extension-profile-guard.test.mjs",
+        "apps/angular-ai-devtools-extension-e2e/src/extension-proof.spec.ts",
+        "scripts/extension-playwright-assertions.test.mjs",
+        "scripts/m074-verdict-claims.test.mjs",
+        "apps/angular-ai-devtools-extension-e2e/src/storybook-preview.spec.ts",
+        "scripts/storybook-index.test.mjs",
+        "scripts/storybook-reader.test.mjs",
+        "extension/relay.test.mjs",
+        "extension/background.test.mjs",
+        "scripts/storybook-mutants.test.mjs",
+        "scripts/m075-verdict-claims.test.mjs",
+        "scripts/story-gap-inputs.test.mjs",
+        "scripts/story-gap.test.mjs",
+        "scripts/story-gap-mutants.test.mjs",
+        "scripts/m076-verdict-claims.test.mjs",
+        "scripts/story-explain-inputs.test.mjs",
+        "scripts/story-explain.test.mjs",
+        "apps/angular-ai-devtools/src/app/story-explain.component.spec.ts",
+        "scripts/story-explain-mutants.test.mjs",
+        "scripts/m077-verdict-claims.test.mjs",
+        "scripts/ds-story-inputs.test.mjs",
+        "scripts/ds-story-variants.test.mjs",
+        "scripts/ds-storybook-app.test.mjs",
+        "scripts/ds-panel-unchanged.test.mjs",
+        "scripts/ds-story-mutants.test.mjs",
+        "scripts/m078-verdict-claims.test.mjs",
+        "scripts/capability-guidance-inputs.test.mjs",
+        "scripts/prompt-capability.test.mjs",
+        "scripts/prompt-capability-guide.test.mjs",
+        "scripts/prompt-capability-absent.test.mjs",
+        "scripts/prompt-capability-ready.test.mjs",
+        "scripts/prompt-capability-unchanged.test.mjs",
+        "scripts/m079-verdict-claims.test.mjs",
+        "apps/angular-ai-devtools/src/app/extension-prompt.service.spec.ts",
+        "apps/angular-ai-devtools/src/app/prompt-capability-absent.spec.ts",
+        "apps/angular-ai-devtools/src/app/prompt-capability-guidance.component.spec.ts",
+        "apps/angular-ai-devtools/src/app/prompt-capability-ready.spec.ts",
+        "scripts/showcase-stories-inputs.test.mjs",
+        "scripts/showcase-inventory.test.mjs",
+        "scripts/showcase-data.test.mjs",
+        "scripts/showcase-test-chain.test.mjs",
+        "scripts/showcase-storybook.test.mjs",
+        "scripts/showcase-panel-unchanged.test.mjs",
+        "scripts/m080-verdict-claims.test.mjs"
+      ],
+      "ownRowAtHead": false,
+      "sha256": "9c6fdb0d7f623910df7f0f193fc72ba963a4c3211f026e27aa17a3f79228882c"
+    }
+  },
+  "diagnostics": {
+    "devtoolsLimit": {
+      "path": "apps/angular-ai-devtools-extension-e2e/src/devtools-limit.ts",
+      "linePair": {
+        "start": 8,
+        "end": 9
+      },
+      "lineTexts": [
+        "export const DEVTOOLS_PANEL_LIMIT =",
+        "'chrome.devtools is undefined outside DevTools, and a devtools:// target is not a page Playwright surfaces, so the DevTools panel cannot be driven.';"
+      ],
+      "sha256": "653b006a08f970323de874ee9e1e6a7bc3a27282d7e3105654c9550c55aa2f3f"
+    }
+  },
+  "pins": {
+    "suite": "tests/held-out/fixture-explainers-unchanged.test.mjs",
+    "suiteSha256": "6e2ebc2e9e60ef45a78ef6994a7d468c06e2c78a5e2a1d6716d170512fc2a2b6",
+    "table": {
+      "startLine": 79,
+      "endLine": 88
+    },
+    "questionsLine": 589,
+    "rows": [
+      {
+        "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+        "pinnedSha256": "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9",
+        "sha256": "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+        "pinnedSha256": "f1f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a",
+        "sha256": "f1f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+        "pinnedSha256": "198d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1",
+        "sha256": "198d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+        "pinnedSha256": "2d7dc542b76e01a75fb23f1b96cc767aa4106c195ee6e9244ad1a7c49eaf365c",
+        "sha256": "2d7dc542b76e01a75fb23f1b96cc767aa4106c195ee6e9244ad1a7c49eaf365c"
+      }
+    ]
+  },
+  "explainers": {
+    "sources": [
+      {
+        "file": "apps/angular-ai-devtools/src/app/n1-update-cause.component.ts",
+        "sha256": "caa3823db08959531520d39fe4618d836f0393dca495cd7ad1f6fec5bf3b9ce9"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n2-signal-provenance.component.ts",
+        "sha256": "f1f79b9be62a18e9440514b6e5b347a270aadc49a5d95174dab0868e6b46f98a"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/n3-di-doctor.component.ts",
+        "sha256": "198d09f4278a30d1170baae0c33e6a183707a27cfc4d638abb4685383cd08ef1"
+      },
+      {
+        "file": "apps/angular-ai-devtools/src/app/error-explainer.component.ts",
+        "sha256": "2d7dc542b76e01a75fb23f1b96cc767aa4106c195ee6e9244ad1a7c49eaf365c"
+      }
+    ],
+    "fixtures": [
+      {
+        "path": "spikes/ng222-ssr",
+        "treeHash": "7db0d1b35915fcff34d8bc42ceafaa28ef1beabe",
+        "files": 29
+      },
+      {
+        "path": "spikes/ng222-app",
+        "treeHash": "f91dafbfaf01d24f000cbb3230405ac95d772713",
+        "files": 53
+      }
+    ]
+  },
+  "dependencies": {
+    "package": "package.json",
+    "packageLock": "package-lock.json",
+    "dependencies": [
+      "@angular/cdk",
+      "@angular/common",
+      "@angular/compiler",
+      "@angular/core",
+      "@angular/forms",
+      "@angular/platform-browser",
+      "@angular/router",
+      "rxjs",
+      "tslib"
+    ],
+    "devDependencies": [
+      "@angular-devkit/core",
+      "@angular-devkit/schematics",
+      "@angular/build",
+      "@angular/cli",
+      "@angular/compiler-cli",
+      "@angular/language-service",
+      "@nx/angular",
+      "@nx/devkit",
+      "@nx/js",
+      "@nx/playwright",
+      "@nx/web",
+      "@opencode/plugin",
+      "@playwright/test",
+      "@schematics/angular",
+      "@storybook/angular",
+      "@swc/helpers",
+      "@types/chrome",
+      "@types/node",
+      "jsdom",
+      "prettier",
+      "typescript",
+      "vitest",
+      "yaml"
+    ],
+    "lockRoot": {
+      "name": "angular-ai-devtools-workspace",
+      "entryKeys": [
+        "name",
+        "dependencies",
+        "devDependencies"
+      ],
+      "dependencies": [
+        "@angular/cdk",
+        "@angular/common",
+        "@angular/compiler",
+        "@angular/core",
+        "@angular/forms",
+        "@angular/platform-browser",
+        "@angular/router",
+        "rxjs",
+        "tslib"
+      ],
+      "devDependencies": [
+        "@angular-devkit/core",
+        "@angular-devkit/schematics",
+        "@angular/build",
+        "@angular/cli",
+        "@angular/compiler-cli",
+        "@angular/language-service",
+        "@nx/angular",
+        "@nx/devkit",
+        "@nx/js",
+        "@nx/playwright",
+        "@nx/web",
+        "@opencode/plugin",
+        "@playwright/test",
+        "@schematics/angular",
+        "@storybook/angular",
+        "@swc/helpers",
+        "@types/chrome",
+        "@types/node",
+        "jsdom",
+        "prettier",
+        "typescript",
+        "vitest",
+        "yaml"
+      ]
+    },
+    "match": {
+      "dependencies": true,
+      "devDependencies": true
+    }
+  }
+}
