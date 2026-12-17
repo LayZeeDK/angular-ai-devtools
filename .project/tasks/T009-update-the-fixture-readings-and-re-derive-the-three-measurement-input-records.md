@@ -60,6 +60,7 @@ files:
   - scripts/tutor-record-shapes.test.mjs
   - scripts/tutor-signals-shapes.test.mjs
   - scripts/teardown-leak.test.mjs
+  - scripts/defer-payload-unchanged.test.mjs
 ---
 
 # T009 — Update the fixture readings and re-derive the three measurement input records
@@ -169,3 +170,4 @@ M078_CAPTURE=1 node --experimental-strip-types --test scripts/ds-story-inputs.te
 ## Log
 
 - pending — sliced by the planner at M081's plan gate. This Log records each fixture record's bytes and sha256 before and after, the head it was captured at, the moved panel, budget, recordings-row and grep readings, the second armed run's idempotence and that no other assertion was weakened.
+- 2026-12-17: task reset to pending — plan-files named research/raw/m059-record-shapes.json and research/raw/m055-record-shapes.json undeclared by T009 (written by declared suites scripts/teardown-leak-shapes.test.mjs and scripts/tutor-record-shapes.test.mjs and read by scripts/defer-payload-unchanged.test.mjs), and both are head-pinned records whose capture.head is not the landing head, so this task declares the reader suite scripts/defer-payload-unchanged.test.mjs instead and exempts the records in this Log, touching no record
