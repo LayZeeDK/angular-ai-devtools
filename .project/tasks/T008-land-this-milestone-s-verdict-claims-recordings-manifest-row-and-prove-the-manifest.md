@@ -75,6 +75,7 @@ files:
   - scripts/defer-payload-unchanged.test.mjs
   - scripts/defer-payload-cost-inputs.test.mjs
   - scripts/defer-payload-record-shape.test.mjs
+  - scripts/defer-payload-cost.test.mjs
 ---
 
 # T008 — Land this milestone's verdict-claims recordings-manifest row and prove the manifest
@@ -152,3 +153,4 @@ node --experimental-strip-types --test scripts/recordings-manifest.test.mjs scri
 - 2026-12-17: task reset to pending — plan-files named the head-pinned records research/raw/m078-ds-story-inputs.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json, research/raw/m059-record-shapes.json and research/raw/m055-record-shapes.json undeclared by T008 (each written by its own armed writer and read by scripts/defer-payload-unchanged.test.mjs), and land refuses a declared recording whose capture.head is not the landing head, so this task declares their reader suite scripts/defer-payload-unchanged.test.mjs instead and exempts the records in this Log, touching no record
 - 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m080-verdict-claims.json undeclared by T008 (written by scripts/m080-verdict-claims.test.mjs with M080_CAPTURE=1 and read by scripts/defer-payload-cost-inputs.test.mjs), and land refuses a declared recording whose capture.head is not the landing head, so this task declares that reader suite scripts/defer-payload-cost-inputs.test.mjs instead and exempts the record in this Log, touching no record
 - 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m081-defer-payload-cost-inputs.json undeclared by T008 (written by scripts/defer-payload-cost-inputs.test.mjs with M081_CAPTURE=1 and read by scripts/defer-payload-record-shape.test.mjs), and land refuses a declared recording whose capture.head is not the landing head, so this task declares that reader suite scripts/defer-payload-record-shape.test.mjs instead and exempts the record in this Log, touching no record
+- 2026-12-17: task reset to pending — plan-files named scripts/defer-payload-cost.test.mjs undeclared by T008 (it reads scripts/recordings.json, the manifest row this task lands), so this task declares that reader suite and exempts the head-pinned records it reads and writes in this Log, touching no record
