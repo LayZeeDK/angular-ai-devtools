@@ -1,8 +1,8 @@
 ---
 pipeline: gsd-path/v2
 project: angular-ai-devtools
-milestone: null
-phase: define
+milestone: trigger-payoff
+phase: plan
                     # inspect only for brownfield; greenfield starts at define
                     # roadmap only in program flow (CHARTER.md exists)
 status: active
@@ -1660,3 +1660,6 @@ it on completion. If this file and the artifacts disagree, the artifacts win
 - 2026-12-17 — inspect — router bound next milestone
 - 2026-12-17 — inspect — inspection artifacts passed
 - 2026-12-17 — define — definition started
+- 2026-12-17 — define — STATE repair: milestone named trigger-payoff (was null)
+- 2026-12-17 — define — milestone intent approved
+- 2026-12-17 — plan — planning started
