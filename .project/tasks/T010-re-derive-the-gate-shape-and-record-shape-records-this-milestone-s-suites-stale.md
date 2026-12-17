@@ -67,6 +67,7 @@ files:
   - apps/angular-ai-devtools/src/app/story-explain.component.spec.ts
   - scripts/story-gap.test.mjs
   - scripts/story-explain.test.mjs
+  - scripts/trigger-payoff-unchanged.test.mjs
 ---
 
 # T010 — Re-derive the gate-shape and record-shape records this milestone's suites stale
@@ -158,3 +159,4 @@ M044_CAPTURE=1 node --test scripts/gate-integrity.test.mjs && M059_CAPTURE=1 nod
 ## Log
 
 - pending — sliced by the planner at M082's plan gate. This Log records each re-derived record's bytes and sha256 before and after, the head each was captured at, the moved suite, extension and record counts, the second armed runs' idempotence and that no other assertion was weakened.
+- 2026-12-17: task reset to pending — plan-files named the head-pinned records research/raw/m078-ds-story-inputs.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json and research/raw/m055-record-shapes.json whose capture.head is not this landing head; declare their reader suite scripts/trigger-payoff-unchanged.test.mjs instead of the records
