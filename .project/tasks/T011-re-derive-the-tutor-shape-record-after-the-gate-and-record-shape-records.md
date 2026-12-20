@@ -2,11 +2,11 @@
 id: T011
 title: Re-derive the tutor shape record after the gate and record shape records
 wave: 11
-status: pending
+status: in-progress
 deps: [T010]
-agent: null
-base: null
-worktree: null
+agent: build_T011
+base: ab6493c2bd2a12bb51a935b242d8048ad000d17a
+worktree: D:\projects\sandbox\angular-ai-devtools
 task_branch: null
 files:
   - research/raw/m055-record-shapes.json
@@ -136,3 +136,4 @@ M055_CAPTURE=1 node --experimental-strip-types --test scripts/tutor-record-shape
 - 2026-12-17: task reset to pending — plan-files named the head-pinned records research/raw/m078-ds-story-inputs.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json and research/raw/m059-record-shapes.json whose capture.head is not this landing head; declare their reader suite scripts/trigger-payoff-unchanged.test.mjs instead of the records
 - 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m081-verdict-claims.json (capture.head b334115bb2094b0797307cd6dac5faca87f1a6ec, captured at M081) whose capture.head is not this landing head; declare its reader suite scripts/trigger-payoff-inputs.test.mjs instead of the record
 - 2026-12-17: task reset to pending — plan-files named the head-pinned record research/raw/m082-trigger-payoff-inputs.json (capture.head bcab982ab0aa17c5a61c0c7c61dfbe21f4981ec2, captured at M082 T001) whose capture.head is not this landing head; declare its reader suite scripts/trigger-payoff-record-shape.test.mjs instead of the record
+- claims this task re-derives `research/raw/m055-record-shapes.json` at this head through its own armed writer (`M055_CAPTURE=1 node --experimental-strip-types --test scripts/tutor-record-shapes.test.mjs`) after T010 re-derived the M044 gate-shape and M059 record-shape records, byte-stable on a second armed run, its map carrying the three new records of this milestone and the re-derived records with every citation and artefact path resolving at this head, `scripts/tutor-record-shapes.test.mjs` green unarmed, any fixed reading that moved named honestly and updated here, and no record hand-edited, no suite, count, pin or tolerance weakened and no product source, fixture, manifest row or other record touched; the head-pinned records research/raw/m078-ds-story-inputs.json, research/raw/m081-verdict-claims.json, research/raw/m077-story-explain-inputs.json, research/raw/m076-story-gap-inputs.json, research/raw/m059-record-shapes.json and research/raw/m082-trigger-payoff-inputs.json whose capture.head is not this landing head are exempted in this Log and their reader suites `scripts/trigger-payoff-unchanged.test.mjs`, `scripts/trigger-payoff-inputs.test.mjs` and `scripts/trigger-payoff-record-shape.test.mjs` are declared instead
